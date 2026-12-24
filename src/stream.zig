@@ -111,6 +111,8 @@ pub const Stream = struct {
     phase: ?lines.Phase = null,
     detail: bool = false,
     blank: bool = false,
+    /// The cursor stands behind a question, sudo's for example, and its line has no end yet.
+    asking: bool = false,
     /// The transition of the cycle framing has been shown.
     parted: bool = false,
     pacnew: []const []const u8 = &.{},
@@ -370,9 +372,11 @@ pub const Stream = struct {
         if (std.mem.startsWith(u8, t, ":: ")) if (lines.yesNo(t)) |end| if (text.trim(t[end..]).len == 0 and (s.m2() or s.kit.theme == .mohawk or s.kit.theme == .konsens)) {
             try s.header(.ASK, text.trim(t[2..end]));
             try s.put(t[end..]);
+            s.asking = true;
             return true;
         };
         try s.put(seg);
+        s.asking = true;
         return true;
     }
 
@@ -381,6 +385,9 @@ pub const Stream = struct {
     fn route(s: *Stream, raw: []const u8, delim: []const u8) Error!void {
         if (s.o.probe) |look| try look(raw);
         const seg: Seg = .{ .raw = raw, .plain = try text.plain(s.tmp.allocator(), raw), .delim = delim };
+        defer if (seg.eol()) {
+            s.asking = false;
+        };
         if ((s.o.report != null or s.o.cycles) and seg.eol()) try s.notes.see(s.keep.allocator(), text.trim(seg.plain));
         if (s.plan != null) {
             if (try s.planTakes(seg)) return;
@@ -461,7 +468,7 @@ pub const Stream = struct {
         const t = text.trim(seg.plain);
         if (t.len == 0) {
             s.detail = false;
-            if (s.phase == null) return s.put(seg.raw);
+            if (s.phase == null or s.asking) return s.put(seg.raw); // the end of an answer is no blank line
             s.blank = true;
             return s.put(try s.ctx().ridge());
         }
@@ -745,6 +752,27 @@ test "characters may arrive in halves" {
     const out = try play(&pieces, null, .{});
     defer testing.allocator.free(out);
     try testing.expectEqualStrings(line, out);
+}
+
+test "nothing slips in behind a password prompt" {
+    for ([_]theme.Theme{ .mohawk_ii, .mohawk, .konsens }) |t| for ([_][2][]const u8{ .{ "[sudo] password for maus: ", "maus:" }, .{ ":: Proceed with installation? [Y/n] ", "[Y/n]" } }) |question| {
+        const out = try play(&.{
+            .{ .bytes = ":: Synchronizing package databases...\r\n extra is up to date\r\n", .pause = 0.5 },
+            .{ .bytes = question[0], .pause = 1 },
+            .{ .bytes = "\r\n", .pause = 0.5 },
+            .{ .bytes = ":: Searching databases for updates...\r\n", .pause = 0 },
+        }, null, .{ .theme = t });
+        defer testing.allocator.free(out);
+        var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+        defer arena.deinit();
+        var rows = std.mem.splitScalar(u8, out, '\n');
+        const row = while (rows.next()) |r| {
+            const plain = text.trim(try text.plain(arena.allocator(), r));
+            if (std.mem.indexOf(u8, plain, question[1]) != null) break plain;
+        } else return error.TestUnexpectedResult;
+        errdefer std.debug.print("{t}: {s}\n", .{ t, row });
+        try testing.expect(std.mem.endsWith(u8, row, question[1]));
+    };
 }
 
 test "rescue shows what was held back, once" {
