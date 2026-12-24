@@ -1,6 +1,6 @@
 == themes · 100x40, 0 wraps
-ec58 242f 11e8 3a3e 85a9 7cb0 977c 673d 4937 f6f5 d033 8d78 d407 2ad8 7f18 8242 aed1 dd3d 9fce 2361 fd28 c5b2 4d66 82e8
-2e44 97eb 1fb2 f769 83f5 7346
+09f7 98b9 a165 3b38 aeaf f2c6 c474 d739 93c5 701e 7984 7a3f 13da b928 24a9 d5fd 0ca4 6163 970f 0354 e7d8 8d6f 80bf 5d8c
+3f4e 818e 712f 0cc3 448d 62dc
 af4e740e   F2 Auto · English                      yayx Setup Utility
 8111ed63    Themes   Cycle   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -40,10 +40,10 @@ c783638f │ │  ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1 
 1bfc293a │ │  ◈ Updating initra…                                            │ F10   Save & Exit             │
 1820d375 │ │    ΑΡΧΗ initramfs · linux 7.3.8-arch1-1  ─•───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == arcade marked · 100x40, 0 wraps
-d68d 29f5 ce34 cf48 37ea 78a0 c41b 11ee 424a a07c e845 6c75
+f6b3 b0af 625e 2784 dd10 d860 6ef6 d706 6b2c 9d09 5f56 2976
 af4e740e   F2 Auto · English                      yayx Setup Utility
 8111ed63    Themes   Cycle   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -83,10 +83,10 @@ d1d4d924 │    • • • • • · ·  4/7                                  
 fd6ae2d3 │    ◈ Updating initra…                                            │ F10   Save & Exit             │
 0a1fb734 │      ΑΡΧΗ initramfs · building  •───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00:00     │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 100x40, 0 wraps
-9dbd
+54b7
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 8111ed63    Themes   Cycle   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -126,10 +126,10 @@ ad227a1b │    • • • • • · ·  4/7                                  
 4b124c60 │    ◈ Updating initra… · 1 s                                      │ F10   Save & Exit             │
 39a21c6a │      ΑΡΧΗ initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈┈┈┈┈┈───•──  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == cycle · 100x40, 0 wraps
-9e22 f1fb
+e047 453f
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 f3004063    Themes   Cycle   Features   Info   Save & Exit
 c676e9fe ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -169,10 +169,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == cycle off · 100x40, 0 wraps
-f622
+070f
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 f3004063    Themes   Cycle   Features   Info   Save & Exit
 43d646d2 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -212,10 +212,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features · 100x40, 0 wraps
-692e
+56a4
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 9a7fe6ab ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -255,10 +255,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: standard · 100x40, 0 wraps
-65d2 f00d f00d f00d
+efdc f2e7 f2e7 f2e7
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -298,10 +298,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: cinema · 100x40, 0 wraps
-4c46 3767 3767 3767
+7704 0abb 0abb 0abb
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -341,10 +341,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: manifest · 100x40, 0 wraps
-540a 3027 3027 3027
+b576 af41 af41 af41
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -384,10 +384,10 @@ c6483282 │    │   mesa             1:26.1.0-1    → 1:26.2.0-1       42.10 
 b37fdd58 │    │   tmux             3.8-1         → 3.8_a-1           0.42 M │ F10   Save & Exit             │
 31bf9c8f │    │   zig              0.17.0-1      → 0.17.1-2         68.50 M │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: download_graph · 100x40, 0 wraps
-c379 d98f 56a3 a332
+29be 15f3 53b0 12ac
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -427,10 +427,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 100x40, 0 wraps
-d038 ae73 0fba f3c4
+0fc1 d696 7c79 32da
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -470,10 +470,10 @@ dc452dbf │     imagemagick: viewing images with icat [installed]            �
 d98b12f0 │    • • • • ◆ ◆ • • • • •                                         │ F10   Save & Exit             │
 3bd3271f │    ✓ 11 of 11 packages in 00:03 · 11 upgraded                    │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: hook_stage · 100x40, 0 wraps
-9502 4717 d7c8 a9e8
+0dda 400c bb17 c3dd
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -513,10 +513,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: report · 100x40, 0 wraps
-c631 590c 590c 590c
+4ee2 40ba 40ba 40ba
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -556,10 +556,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: table · 100x40, 0 wraps
-da57 6ffe 6ffe 6ffe
+3243 f386 f386 f386
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -599,10 +599,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: icons · 100x40, 0 wraps
-cabd 7036 7036 7036
+e939 7169 7169 7169
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -642,10 +642,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: greek · 100x40, 0 wraps
-1835 2622 2622 2622
+847e 1466 1466 1466
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -685,10 +685,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == greek names off · 100x40, 0 wraps
-3953
+395f
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -728,10 +728,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == quiet · 100x40, 0 wraps
-7042
+4746
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -771,10 +771,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == info · 100x40, 0 wraps
-fa0c
+9ead
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a29c01dd    Themes   Cycle   Features   Info   Save & Exit
 6f0248b9 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -814,10 +814,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == save and exit · 100x40, 0 wraps
-296d
+8ab6
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 0973d05f    Themes   Cycle   Features   Info   Save & Exit
 0eba022f ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -857,10 +857,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == question · 100x40, 0 wraps
-bcc7
+51aa
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 0973d05f    Themes   Cycle   Features   Info   Save & Exit
 0eba022f ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -900,10 +900,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == defaults? · 100x40, 0 wraps
-7276
+0611
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 0973d05f    Themes   Cycle   Features   Info   Save & Exit
 39f4a0d2 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -943,7 +943,7 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == saved, half a second later · 100x40, 0 wraps
 fc9e cf3d

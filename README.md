@@ -158,6 +158,7 @@ Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Credits
 
 Idea & design: **Mausmann**. Built with Claude Code & Antigravity.
+yayx is part of ARKHE, a desktop in the making, and runs happily without it.
 Nothing would happen here without [yay](https://github.com/Jguer/yay) and pacman.
 yayx is an independent project and not affiliated with yay or Arch Linux.
 

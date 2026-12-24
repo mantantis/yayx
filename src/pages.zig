@@ -352,7 +352,7 @@ fn foot(s: *Setup, cols: usize, rows: usize, side: bool) Error!void {
         .{ s.c.accent, if (s.said == .saved) themeName(s, s.saved.theme) else "" },
     }));
     try center(s, cols, rows, try paint(s, &.{.{ s.c.faint(), if (side)
-        "Version " ++ runner.version ++ " · Copyright (C) 2026 Mausmann Systems"
+        "yayx " ++ runner.version ++ " · © 2026 Mausmann · ARKHE"
     else
         t(s, "F5 Demo · F9 Defaults · F10 Save · Esc Quit", "F5 Demo · F9 Standard · F10 Speichern · Esc Ende") }}));
 }
