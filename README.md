@@ -32,8 +32,8 @@ the installation as a forge, and a report of what is left to do.*
 ## What is yayx?
 
 You type `yay` as always. yayx starts the real `/usr/bin/yay` in a terminal of its
-own, reads along and draws what happens. Your answers, your password and your
-Ctrl+C go straight to yay, and its exit status comes back to you.
+own, reads along and draws what happens. Your answers and your Ctrl+C reach yay
+unchanged, and its exit status comes back to you.
 
 - **Before you say yes:** every package with its old and new version, sorted by
   what it is, major jumps marked, and a hint if you will have to reboot or log in again.
@@ -51,9 +51,22 @@ An upgrade is a bad moment for a pretty program to crash. So:
   segmentation faults and stack overflows are provoked on purpose in every CI run;
   yay finishes every time.
 - In pipes and scripts yayx steps aside and becomes yay (`exec`).
-- An option of yayx never reaches yay, not even a misspelled one. A leftover bare
-  `yay` would upgrade the system.
-- Typed input is wiped from memory after it has been handed on. yayx never goes online.
+- An option of yayx never reaches yay, and a slip like `--setpu` gets a “did you
+  mean”. A leftover bare `yay` would upgrade the system.
+- yayx never goes online.
+
+## Root, sudo and your password
+
+Run yayx as yourself, never with `sudo`. It has no special rights and wants none.
+
+- **The prompt is sudo's own.** When yay needs root, it calls `sudo`, exactly as it
+  does without yayx.
+- **Your keystrokes pass through.** yayx sits between your keyboard and yay, so the
+  password comes by as well. It is never stored and never logged, it is wiped from
+  memory once handed on, and yayx leaves no core dumps while yay runs. Better to
+  check than to trust: it all happens in [`src/pty.zig`](src/pty.zig).
+- **sudo may ask again.** It remembers you per terminal, and yay gets one of its own
+  here. The password you typed a minute ago next door does not count.
 
 ## Themes
 
@@ -92,12 +105,21 @@ Keyboard and mouse, English and German.
 
 ## Installation
 
-You need **Zig 0.17.x**, and `yay`, obviously.
+You need `yay`, obviously, and **Zig 0.17**, which only does the building:
 
 ```sh
+sudo pacman -S --needed git zig
 git clone https://github.com/mantantis/yayx.git
 cd yayx
 zig build --prefix ~/.local    # installs ~/.local/bin/yayx
+```
+
+The build needs no `sudo` and stays in your home directory. If your shell cannot find
+`yayx` afterwards, `~/.local/bin` is not in your `PATH`; Arch leaves that to you. In
+`~/.zshrc` or `~/.bashrc`:
+
+```sh
+export PATH="$HOME/.local/bin:$PATH"
 ```
 
 Try it without touching the system:
@@ -107,14 +129,21 @@ yayx --demo
 yayx --setup
 ```
 
-If you like it, let `yay` start it. In `~/.zshrc` or `~/.bashrc`:
+If you like it, let `yay` start it, in the same file:
 
 ```sh
 alias yay=yayx
 ```
 
-`command yay` is still the plain one. To get rid of yayx, delete the alias, the
-binary, `~/.config/yayx` and `~/.local/state/yayx`. That is all there is.
+`command yay` is still the plain one.
+
+- **Worth having:** `sudo pacman -S pacman-contrib`. The report uses its `pacdiff` to
+  find forgotten `.pacnew` files, and suggests its `paccache` against a full cache.
+- **Updating:** `git pull && zig build --prefix ~/.local` in the cloned directory.
+- **Arch has moved on to a newer Zig?** yayx says so when you build it. Until it has
+  caught up, Zig 0.17.1 from [ziglang.org](https://ziglang.org/download/) does the job.
+- **Getting rid of it:** delete the alias, the binary, `~/.config/yayx` and
+  `~/.local/state/yayx`. That is all there is.
 
 ## Beyond the upgrade
 
@@ -144,7 +173,7 @@ binary, `~/.config/yayx` and `~/.local/state/yayx`. That is all there is.
 ## Roadmap
 
 - `--chronicle`: the history of your upgrades, as something you want to read
-- A first release and an AUR package
+- A first release and an AUR package, ready-made, so that nobody needs Zig
 
 ## Building and testing
 
