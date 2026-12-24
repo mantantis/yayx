@@ -162,6 +162,10 @@ yayx is part of ARKHE, a desktop in the making, and runs happily without it.
 Nothing would happen here without [yay](https://github.com/Jguer/yay) and pacman.
 yayx is an independent project and not affiliated with yay or Arch Linux.
 
+<p align="center">
+  <a href="https://ko-fi.com/mausmann" title="Buy me a coffee on Ko-fi"><img src="assets/kofi-top.svg" alt="Like yayx? Buy me a coffee on Ko-fi"><br><img src="assets/kofi.webp" alt="A punk rat with a turquoise mohawk glances into its coffee mug and winks" height="148"><br><img src="assets/kofi-bottom.svg" alt="The yak already had his."></a>
+</p>
+
 ## License
 
 `Copyright (C) 2026 Mausmann` · [GNU GPL v3.0 or later](LICENSE), with additional

@@ -65,6 +65,8 @@ themselves are not part of yayx:
   © 2017-2024 Adobe, SIL Open Font License 1.1
 - `assets/logo-*.svg`: “yay” in outlines of IBM Plex Mono, Copyright 2017 IBM Corp.,
   SIL Open Font License 1.1
+- `assets/kofi-*.svg`: outlines of Fredoka, Copyright 2016 The Fredoka Project Authors,
+  SIL Open Font License 1.1
 
 Contact: <mailto:mausmann.dev@proton.me> (or via GitHub, <https://github.com/mantantis>).
 
@@ -103,6 +105,6 @@ Es gelten die in der englischen Fassung genannten Bedingungen zu Autorennennung
 
 ## 5. Schriften
 
-Einige Bilder enthalten Schriftzüge, die aus Noto Serif, Noto Serif CJK und IBM
-Plex Mono gezeichnet wurden (SIL Open Font License 1.1). Die Schriften selbst
-sind nicht Teil von yayx. Die Aufstellung steht in der englischen Fassung.
+Einige Bilder enthalten Schriftzüge, die aus Noto Serif, Noto Serif CJK, IBM
+Plex Mono und Fredoka gezeichnet wurden (SIL Open Font License 1.1). Die Schriften
+selbst sind nicht Teil von yayx. Die Aufstellung steht in der englischen Fassung.
