@@ -55,6 +55,8 @@ pub const Parsed = struct {
     case_query: []const u8 = "",
     case_days: u32 = 14,
     bad_arg: ?[]const u8 = null,
+    /// The option `bad_arg` was probably meant to be.
+    meant: ?[]const u8 = null,
     yay_args: std.ArrayList([]const u8) = .empty,
 
     pub fn deinit(self: *Parsed, gpa: Allocator) void {
@@ -103,6 +105,25 @@ const options: std.StaticStringMap(Option) = .initComptime(.{
     .{ "--pantheon", Option{ .value = .pantheon } },
 });
 
+/// The yayx option a name misses by one letter. Two would already hit `--repo`.
+/// `-setup` counts too: yay reads single letters there and ends up upgrading.
+fn nearMiss(name: []const u8) ?[]const u8 {
+    if (name.len < 2 or name[0] != '-') return null;
+    for (options.keys()) |known| if (oneOff(name, known)) return known;
+    return null;
+}
+
+/// One letter wrong, missing or too many, or two swapped.
+fn oneOff(a: []const u8, b: []const u8) bool {
+    const short, const long = if (a.len <= b.len) .{ a, b } else .{ b, a };
+    if (long.len - short.len > 1) return false;
+    const eql = std.mem.eql;
+    const i = std.mem.indexOfDiff(u8, short, long) orelse return false;
+    if (short.len < long.len) return eql(u8, short[i..], long[i + 1 ..]);
+    if (eql(u8, short[i + 1 ..], long[i + 1 ..])) return true;
+    return short[i] == long[i + 1] and short[i + 1] == long[i] and eql(u8, short[i + 2 ..], long[i + 2 ..]);
+}
+
 /// What a call does to the system. A bare word starts yay's search, which may install.
 pub const Run = enum { query, update, install, remove };
 
@@ -116,10 +137,12 @@ pub fn runOf(args: []const []const u8) Run {
     var query = false;
     var update = false;
     var long = false;
+    var clean = false;
     var names: usize = 0;
     for (args) |a| {
         if (std.mem.startsWith(u8, a, "--")) {
             long = true;
+            clean = clean or std.mem.eql(u8, a, "--clean");
         } else if (a.len > 1 and a[0] == '-') {
             for (a[1..]) |ch| {
                 if (op == null and std.ascii.isUpper(ch)) {
@@ -127,6 +150,7 @@ pub fn runOf(args: []const []const u8) Run {
                 } else {
                     query = query or std.mem.indexOfScalar(u8, "silgpcw", ch) != null;
                     update = update or ch == 'u';
+                    clean = clean or ch == 'c';
                 }
             }
         } else names += 1;
@@ -135,14 +159,15 @@ pub fn runOf(args: []const []const u8) Run {
         'S' => if (query) .query else if (update) .update else if (names > 0) .install else .query,
         'U' => if (names > 0) .install else .query,
         'R' => if (names > 0) .remove else .query,
+        'Y' => if (clean) .remove else if (names > 0 and !long) .install else .query,
         else => .query,
     };
 }
 
 test changesSystem {
-    const yes = [_][]const []const u8{ &.{}, &.{"-Syu"}, &.{ "-S", "zig" }, &.{ "-Rns", "zig" }, &.{ "-U", "x.zst" }, &.{"search"}, &.{ "-Syu", "--noconfirm" } };
+    const yes = [_][]const []const u8{ &.{}, &.{"-Syu"}, &.{ "-S", "zig" }, &.{ "-Rns", "zig" }, &.{ "-U", "x.zst" }, &.{"search"}, &.{ "-Syu", "--noconfirm" }, &.{"-Yc"}, &.{ "-Y", "--clean" }, &.{ "-Y", "search" } };
     for (yes) |a| try testing.expect(changesSystem(a));
-    const no = [_][]const []const u8{ &.{"-Qu"}, &.{ "-Ss", "zig" }, &.{ "-Si", "zig" }, &.{"-Sc"}, &.{"-Ps"}, &.{"-Sy"}, &.{ "--version", "x" } };
+    const no = [_][]const []const u8{ &.{"-Qu"}, &.{ "-Ss", "zig" }, &.{ "-Si", "zig" }, &.{"-Sc"}, &.{"-Ps"}, &.{"-Sy"}, &.{ "--version", "x" }, &.{ "-Y", "--gendb" }, &.{ "-Y", "--editor", "iro", "--save" } };
     for (no) |a| try testing.expect(!changesSystem(a));
 }
 
@@ -151,6 +176,7 @@ test runOf {
     try testing.expectEqual(Run.update, runOf(&.{ "-Syu", "zig" }));
     try testing.expectEqual(Run.install, runOf(&.{ "-S", "zig" }));
     try testing.expectEqual(Run.remove, runOf(&.{ "-Rns", "zig" }));
+    try testing.expectEqual(Run.remove, runOf(&.{"-Yc"}));
 }
 
 /// A yayx option never reaches yay, not even when it is wrong: what would be left
@@ -163,7 +189,13 @@ pub fn parse(gpa: Allocator, argv: []const []const u8) Allocator.Error!Parsed {
     while (i < argv.len) : (i += 1) {
         const a = argv[i];
         const eq = std.mem.indexOfScalar(u8, a, '=');
-        const option = options.get(a[0 .. eq orelse a.len]) orelse {
+        const name = a[0 .. eq orelse a.len];
+        const option = options.get(name) orelse {
+            if (nearMiss(name)) |known| {
+                out.bad_arg = name;
+                out.meant = known;
+                return out;
+            }
             try out.yay_args.append(gpa, a);
             continue;
         };
@@ -281,6 +313,51 @@ test "no yayx option ends in a bare yay" {
         try testing.expect(p.bad_arg != null or p.action != .run_yay or only_this_run);
         for (p.yay_args.items) |a| try testing.expect(!std.mem.startsWith(u8, a, name));
     };
+}
+
+test "a slip of the finger does not reach yay" {
+    const slips = [_][2][]const u8{
+        .{ "--setpu", "--setup" },    .{ "--raport", "--report" },       .{ "--them=katana", "--theme" }, .{ "--sett-theme", "--set-theme" },
+        .{ "-setup", "--setup" },     .{ "-demo", "--demo" },            .{ "--stil", "--still" },        .{ "--no-sprite", "--no-sprites" },
+        .{ "---report", "--report" }, .{ "--yayx-hlep", "--yayx-help" },
+    };
+    for (slips) |s| {
+        var p = try parse(testing.allocator, &.{ s[0], "mohawk" });
+        defer p.deinit(testing.allocator);
+        try testing.expectEqualStrings(s[1], p.meant.?);
+        try testing.expect(std.mem.startsWith(u8, s[0], p.bad_arg.?));
+    }
+}
+
+/// From yay 13.1.1 (pkg/settings/parser) and the manual of pacman 7.
+const of_yay_and_pacman =
+    \\add afterclean allsource answerclean answerdiff answeredit answerupgrade arch asdeps asexplicit ask askremovemake askyesremovemake
+    \\assume-installed aur aurrpcurl aururl batchinstall bottomup build builddir cachedir cascade changelog check clean cleanafter
+    \\cleanbuild cleanmenu color combinedupgrade complete completioninterval config confirm currentconfig database dbonly dbpath debug
+    \\defaultconfig delete deps deptest devel diffmenu disable-download-timeout disable-sandbox disable-sandbox-filesystem
+    \\disable-sandbox-syscalls doublelineresults downloadonly edit-key editmenu editor editorflags explicit export file files finger
+    \\force foreign gendb geninteg getpkgbuild git gitflags gpg gpgdir gpgflags group groups help holdver hookdir ignore ignorearch
+    \\ignoregroup import import-tb info init install keepsrc key keyserver list list-keys list-sigs log logfile lsign-key
+    \\machinereadable makepkg makepkgconf mflags native needed news noanswerclean noanswerdiff noansweredit noanswerupgrade noarchive
+    \\nobuild nocheck nocolor noconfirm nodeps noextract nomakepkgconf noprepare noprogressbar norebuild noredownload noremovemake
+    \\nosave noscriptlet nosign numberupgrades overwrite owns packagelist pacman pgpfetch populate print print-format printsrcinfo
+    \\provides query quiet rebuild rebuildall rebuildtree recursive recv-keys redownload redownloadall refresh refresh-keys regex remove
+    \\removemake repackage repo repo-list requestsplitn rmdeps root rootdir save search searchby separatesources show sign
+    \\singlelineresults skipchecksums skipinteg skippgpcheck sortby source stats sudo sudoflags sudoloop sync syncdeps sysroot
+    \\sysupgrade topdown unneeded unrequired unvote updatedb upgrade upgrades useask verbose verify verifysource version vote web yay
+;
+
+test "every option of yay and pacman gets through" {
+    var it = std.mem.tokenizeAny(u8, of_yay_and_pacman, " \n");
+    var n: usize = 0;
+    while (it.next()) |name| : (n += 1) {
+        const long = try std.mem.concat(testing.allocator, u8, &.{ "--", name });
+        defer testing.allocator.free(long);
+        errdefer std.debug.print("held back: {s}\n", .{long});
+        try testing.expect(options.get(long) == null and nearMiss(long) == null);
+    }
+    try testing.expect(n > 150);
+    for ([_][]const u8{ "-", "--", "-S", "-Syu", "-Yc", "-Qdtq", "-Rns", "-Ss", "-Sca", "-h" }) |short| try testing.expect(nearMiss(short) == null);
 }
 
 test "options of yay and pacman pass through" {

@@ -35,7 +35,7 @@ def check(name, ok, info=""):
         print("FAILED", name, info)
 
 
-def run(args, *, tty=True, config=None, **more):
+def run(args, *, tty=True, config=None, installed=True, **more):
     """→ exit status, output, calls of the stand-ins, saved configuration, remembered crashes."""
     with tempfile.TemporaryDirectory() as d:
         d = pathlib.Path(d)
@@ -43,7 +43,7 @@ def run(args, *, tty=True, config=None, **more):
             f = d / "bin" / name
             f.parent.mkdir(exist_ok=True)
             f.write_text(STAND_IN + body + "\n")
-            f.chmod(0o755)
+            f.chmod(0o755 if installed or name != "yay" else 0o644)
         if config:
             (d / "config/yayx").mkdir(parents=True)
             (d / "config/yayx/config").write_text(config)
@@ -104,6 +104,20 @@ def crashes(args, noted, **more):
     check(n + ": silent", "the end" in out and "SIGSEGV" not in out and "owner" not in out, out)
 
 
+def missing(tty):
+    """Without yay there is a word about it, and no report on a run that never was."""
+    code, out, calls, _, got = run(["-Syu"], tty=tty, installed=False)
+    check(f"yay missing tty={tty}: exit status", code == 127, (code, out))
+    check(f"yay missing tty={tty}: says so, once", out.count("yay is not installed") == 1 and len(out.strip().splitlines()) == 1, out)
+    check(f"yay missing tty={tty}: leaves it at that", not calls and got is None, (calls, got))
+
+
+def slip(typed, meant):
+    code, out, calls, *_ = run([typed])
+    check(f"{typed}: no yay", code == 2 and not calls, (code, calls))
+    check(f"{typed}: asks back", f"Did you mean {meant}?" in out, out)
+
+
 def saving():
     code, out, calls, cfg, _ = run(["--set-theme=konsens", "--episodes", "on", "--pantheon", "aus", "--symbole", "gross"], config="download_graph = true\n")
     check("saving", code == 0 and not yays(calls), (code, calls))
@@ -144,8 +158,10 @@ jobs += [(stays_off, [a + "=on"], True) for a in flags + actions]
 jobs += [(stays_off, [v, x], True) for v, x in (("--set-theme", "random"), ("--set-lang", "de"), ("--cycles", "off"), ("--episodes", "an"), ("--pantheon", "on"), ("--icons", "owl"), ("--symbole", "nonsense"))]
 jobs += [(passes, [f, "-Qu"], ["-Qu"], t) for f in flags + ["--theme=konsens", "--lang=de", "--profile=kino"] for t in (True, False)]
 jobs += [(passes, a, a, t) for a in ([], ["-Qu", "--quiet"], ["-S", "x", "--answerclean=None", "--noconfirm"]) for t in (True, False)]
-jobs += [(crashes, a, True) for a in ([], ["-Syu"], ["-S", "x"], ["-Rns", "x"], ["--still", "-Syu"])]
+jobs += [(crashes, a, True) for a in ([], ["-Syu"], ["-S", "x"], ["-Rns", "x"], ["--still", "-Syu"], ["-Yc"])]
 jobs += [(crashes, a, False) for a in (["-Qu"], ["-Ss", "x"], ["-Sc"])]
+jobs += [(missing, t) for t in (True, False)]
+jobs += [(slip, *w) for w in (("--setpu", "--setup"), ("-setup", "--setup"), ("--raport", "--report"), ("--them=katana", "--theme"))]
 jobs += [(saving,), (lasting,), (shape,), (window,)]
 with ThreadPoolExecutor(8) as pool:
     for f in [pool.submit(*j) for j in jobs]:

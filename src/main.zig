@@ -133,7 +133,12 @@ pub fn main(init: std.process.Init) !void {
     const active_lang: Lang = (parsed.lang_override orelse cfg.language).resolve(sys_lang);
 
     if (parsed.bad_arg) |bad| {
-        const msg = try std.fmt.allocPrint(arena, "{s}: {s}\n", .{
+        const msg = if (parsed.meant) |meant| try std.fmt.allocPrint(arena, "yayx: {s} {s}. {s} {s}?\n", .{
+            Text.in(.{ .en = "there is no", .de = "es gibt kein" }, active_lang),
+            bad,
+            Text.in(.{ .en = "Did you mean", .de = "Meintest du" }, active_lang),
+            meant,
+        }) else try std.fmt.allocPrint(arena, "{s}: {s}\n", .{
             Text.in(.{ .en = "yayx: invalid or missing option value", .de = "yayx: ungültiger oder fehlender Optionswert" }, active_lang),
             bad,
         });
@@ -186,13 +191,20 @@ pub fn main(init: std.process.Init) !void {
         },
         .chronicle => {
             const msg = Text.in(.{
-                .en = "yayx (Zig): this module is next on the roadmap — see README.md.\n",
-                .de = "yayx (Zig): dieses Modul folgt als Nächstes laut Roadmap — siehe README.md.\n",
+                .en = "yayx: the chronicle is still to come, see the roadmap in README.md.\n",
+                .de = "yayx: Die Chronik kommt noch, siehe Roadmap in der README.md.\n",
             }, active_lang);
             try writeStdout(io, msg);
         },
         .run_yay => {
             const args = parsed.yay_args.items;
+            if (!yayx.pty.yayExists(env.get("PATH") orelse "")) {
+                writeStderr(io, Text.in(.{
+                    .en = "yayx: yay is not installed, and without it there is nothing to see. Get it here: https://github.com/Jguer/yay\n",
+                    .de = "yayx: yay ist nicht installiert, und ohne yay gibt es nichts zu sehen. Hier entlang: https://github.com/Jguer/yay\n",
+                }, active_lang));
+                std.process.exit(127);
+            }
             if (!yayx.pty.interactive()) std.process.exit(yayx.pty.execRaw(arena, args));
             const card = if (run_cfg.cycles) yayx.cycle.cardFor(arena, args) catch null else null;
             const stream = openStream(init, run_cfg, pixels, active_lang, args, parsed, card) catch null;

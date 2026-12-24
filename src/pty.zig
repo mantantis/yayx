@@ -40,6 +40,18 @@ fn yayBinary() [*:0]const u8 {
     return "yay";
 }
 
+/// Is there a yay to start, in its usual place or elsewhere in `path`?
+pub fn yayExists(path: []const u8) bool {
+    if (access("/usr/bin/yay", 1) == 0) return true;
+    var buf: [std.fs.max_path_bytes]u8 = undefined;
+    var it = std.mem.tokenizeScalar(u8, path, ':');
+    while (it.next()) |dir| {
+        const file = std.fmt.bufPrintSentinel(&buf, "{s}/yay", .{dir}, 0) catch continue;
+        if (access(file, 1) == 0) return true;
+    }
+    return false;
+}
+
 fn buildArgv(gpa: Allocator, args: []const []const u8) Allocator.Error![:null]?[*:0]u8 {
     const argv = try gpa.allocSentinel(?[*:0]u8, args.len + 1, null);
     argv[0] = @constCast("yay");

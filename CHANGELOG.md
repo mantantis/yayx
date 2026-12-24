@@ -25,6 +25,7 @@ Everything that will be in 0.1.0.
 
 ### Safety
 - Failures while drawing (errors, panics, fatal signals) never reach yay: the run continues unadorned and the cause goes to `~/.local/state/yayx/error.log`.
-- Options of yayx never reach yay, not even wrong ones.
+- Options of yayx never reach yay. Wrong values are turned down, and a name that is one letter off gets a “did you mean”.
+- Without yay, yayx says so and leaves it at that.
 - `SIGTERM`, `SIGHUP`, `SIGINT` and `SIGQUIT` are handed on to yay. Typed input is wiped from memory after forwarding, and yayx leaves no core dumps while yay runs.
 - `zig build golden` compares everything yayx draws, step by step, with `tests/golden`.
