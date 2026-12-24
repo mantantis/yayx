@@ -1,0 +1,998 @@
+== themes · 100x40, 0 wraps
+ec58 242f 11e8 3a3e 85a9 7cb0 977c 673d 4937 f6f5 d033 8d78 d407 2ad8 7f18 8242 aed1 dd3d 9fce 2361 fd28 c5b2 4d66 82e8
+2e44 97eb 1fb2 f769 83f5 7346
+af4e740e   F2 Auto · English                      yayx Setup Utility
+8111ed63    Themes   Cycle   Features   Info   Save & Exit
+003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+7cfbfb1b │ Update theme                                         [mohawk-ii] │ One run, one drawing:         │
+eea9e402 │                                                                  │ downloads as mountains of     │
+79f9abde │▎ • mohawk-ii      ⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄    0%    │ light, the installation       │
+bbeb616d │  · mohawk         ▕────▸· · · · · · · · · · · · · · · · ▏  11%   │ forges the Λ blade, colors    │
+1f19e1c1 │  · arcade         [━━━━━━━━y▪ ●▪  ▪  ▪  ▪● ▪  ▪ ж▪  ▪  ▪]  23%   │ from ICHOR                    │
+37c4f189 │  · railgun        ▕━━━━═━━━━═━━»·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄▏  35%   │                               │
+6b2a85e6 │  · katana         ⟨━━━━━━━━━━━━━▰▰▰❯░▫──▫──▫──▫──▫──▫──▫⟩  47%   │ ARKHE                         │
+0376bcc3 │  · boss-hp        ┃███████████████▓▒░···················┃  59%   │ Is saved.                     │
+3b6b9470 │  · matrix         ⟦ｸｻｾﾁﾄﾇ0ｲｵｸｻｾﾁﾄﾇ0ｲｵｸｻｾﾁﾄﾇ0ｲ⠈⠐⠠⠁⠂⠄⠈⠐⠠⠁⠂⟧  70%   │                               │
+08c4c244 │  · synchro        ▕⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒┃⣀⡠⠔⠊⠉⠒▏  82%   │                               │
+8a07ee86 │  · thermoptik     ▕░░░░▒▒░░░░░░░░▒▒░░░░░░░░▒▓▒░━░░░▓░◉ ·▏  94%   │                               │
+fcd28050 │  · konsens        ▕━━━━━━━━━━┃━━━━━━━━━┃━━━━━━━━━ Κ Λ Α ▏ 100%   │                               │
+2f94d07c │  · nachleuchten   ▕━━━╍━━━╍━━━╍━━━╍━━━╍━━━╍━━━╍━━━╍━━━╍✦▏ 100%   │                               │
+081d38a6 │  · random         ▕▶─  ──·  ·   ──       ──  ·    ── ·  ▏   1%   │                               │
+8035fd83 │                                                                  │                               │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+e5256560 │ ( 4/11) upgrading mesa                 ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100% │                               │
+cb8ea168 │ ( 5/11) upgrading hyprland             ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100% │                               │
+e2069e80 │ ( 6/11) upgrading apparmor             ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100% │                               │
+565d27b8 │ ( 7/11) upgrading libxkbcommon         ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100% │                               │
+0f3261a6 │ ( 8/11) upgrading python-filelock      ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100% │                               │
+099c9534 │ ( 9/11) upgrading kitty                ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100% │                               │
+57f67f3f │ │                  Optional dependencies for kitty               │                               │
+2770f30f │     imagemagick: viewing images with icat [installed]            │                               │
+8a350009 │ (10/11) upgrading zig                  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100% │                               │
+135e7ad3 │ (11/11) upgrading tmux                 ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100% ├───────────────────────────────┤
+b68c6e85 │ │                                                                │ →←    Select tab              │
+30835110 │ ◇  HOOKS ΤΑΛΩΣ     Running post-transaction hooks...     T+00:09 │ ↑↓    Select entry            │
+3124f316 │ │  ⏻ Arming Conditio…                                            │ Enter Choose                  │
+8d74663b │ │  ⏻ Reloading syste…                                            │ Bksp  Undo entry              │
+d8f0ec7f │ │  ⊞ Updating module…                                            │ F2    Language                │
+c783638f │ │  ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │ F5    Full demo               │
+83d72c74 │ │  ─────────●────  4/7                                           │ F9    Defaults                │
+1bfc293a │ │  ◈ Updating initra…                                            │ F10   Save & Exit             │
+1820d375 │ │    ΑΡΧΗ initramfs · linux 7.3.8-arch1-1  ─•───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== arcade marked · 100x40, 0 wraps
+d68d 29f5 ce34 cf48 37ea 78a0 c41b 11ee 424a a07c e845 6c75
+af4e740e   F2 Auto · English                      yayx Setup Utility
+8111ed63    Themes   Cycle   Features   Info   Save & Exit
+003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+89a85d68 │ Update theme                                         [mohawk-ii] │ Arcade: a pixel yak eats      │
+1f16b66d │                                                                  │ your packages. Segfault,      │
+8be9208f │  • mohawk-ii      ⠦⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄    3%    │ Race, Leak and Deadlock get   │
+4f3f3c32 │  · mohawk         ▕─────▸· · · · · · · · · · · · · · · ·▏  15%   │ in its way until it finds     │
+d9deb359 │▎ · arcade         [━━━━━━━━━Y ●▪  ▪  ▪  ▪● ▪  ▪ ж▪  ▪  ▪]  26%   │ the coffee. Combo +200 to     │
+13e11a3f │  · railgun        ▕━═━━━━═━━━━═━━▏┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄▏  38%   │ +3200                         │
+9f25be2b │  · katana         ⟨━━━━━━━━━━━━━━▰▰▰╱░──▫──▫──▫──▫──▫──▫⟩  50%   │                               │
+75236cb5 │  · boss-hp        ┃██████████████▓▒░····················┃  62%   │ Classic series                │
+8b5a0f05 │  · matrix         ⟦ｸｻｾﾁﾄﾇ0ｲｵｸｻｾﾁﾄﾇ0ｲｵｸｻｾﾁﾄﾇ0ｲｵ⠂⠄⠈⠐⠠⠁⠂⠄⠈⠐⟧  74%   │ Enter or click selects it.    │
+ec3525ee │  · synchro        ▕⠔⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉┃⠒⢄⣀⣀▏  86%   │                               │
+3049f54e │  · thermoptik     ▕━░▒▒━░░░░░▓░░▒▒━━░░░░░━━▒░░━━━░━░░▒◉·▏  97%   │                               │
+fcd28050 │  · konsens        ▕━━━━━━━━━━┃━━━━━━━━━┃━━━━━━━━━ Κ Λ Α ▏ 100%   │                               │
+9c198534 │  · nachleuchten   ▕╍━━━╍━━━╍━━━╍━━━╍━━━╍━━━╍━━━╍━━━╍━━━✦▏ 100%   │                               │
+97d84e6a │  · random         ▕━▸┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄▏   4%   │                               │
+8035fd83 │                                                                  │                               │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+e10ee799 │ ▲ WARN warning: /etc/pacman.conf installed as /etc/pacman.conf.p │                               │
+7cc5cc70 │ ( 4/11) upgrading mesa                [═════ +3200 ★ ═════] 100% │                               │
+ce0099b6 │ ( 5/11) upgrading hyprland            [═════ +3200 ★ ═════] 100% │                               │
+1befa565 │ ( 6/11) upgrading apparmor            [═════ +3200 ★ ═════] 100% │                               │
+20bceb4b │ ( 7/11) upgrading libxkbcommon        [═════ +3200 ★ ═════] 100% │                               │
+17727106 │ ( 8/11) upgrading python-filelock     [═════ +3200 ★ ═════] 100% │                               │
+9b36c2f6 │ ( 9/11) upgrading kitty               [═════ +3200 ★ ═════] 100% │                               │
+5cf9065e │ Optional dependencies for kitty                                  │                               │
+2770f30f │     imagemagick: viewing images with icat [installed]            │                               │
+25e8820a │ (10/11) upgrading zig                 [═════ +3200 ★ ═════] 100% ├───────────────────────────────┤
+f0cf7498 │ (11/11) upgrading tmux                [═════ +3200 ★ ═════] 100% │ →←    Select tab              │
+79fc839f │ 🔒 [HOOKS] Running post-transaction hooks...                     │ ↑↓    Select entry            │
+dda5ab0c │    ⏻ Arming Conditio…                                            │ Enter Choose                  │
+7710f651 │    ⏻ Reloading syste…                                            │ Bksp  Undo entry              │
+d60d086b │    ⊞ Updating module…                                            │ F2    Language                │
+765445e8 │    ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │ F5    Full demo               │
+d1d4d924 │    • • • • • · ·  4/7                                            │ F9    Defaults                │
+fd6ae2d3 │    ◈ Updating initra…                                            │ F10   Save & Exit             │
+0a1fb734 │      ΑΡΧΗ initramfs · building  •───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00:00     │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== arcade chosen · 100x40, 0 wraps
+9dbd
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+8111ed63    Themes   Cycle   Features   Info   Save & Exit
+003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+802144a6 │ Update theme                                            [arcade] │ Arcade: a pixel yak eats      │
+1f16b66d │                                                                  │ your packages. Segfault,      │
+e39e4d73 │  · mohawk-ii      ⠮⠮⠮⠮⠮⠮⠾⠶⠶⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄   26%    │ Race, Leak and Deadlock get   │
+feefe70f │  · mohawk         ▕──────────────▸· · · · · · · · · · · ▏  38%   │ in its way until it finds     │
+bcc45f2b │▎ • arcade         [━━━━━━━━━━━━━━━━━━Y  ▪● ▪  ▪ ж▪  ▪  ▪]  50%   │ the coffee. Combo +200 to     │
+5cabb8d1 │  · railgun        ▕━━━━═━━━━═━━━━═━━━━═━━◈┄┄┄·┄┄┄┄┄·┄┄┄┄▏  62%   │ +3200                         │
+f4a57080 │  · katana         ⟨━━━━━━━━━━━━━━━━━━━━━━━▰▰▰⟩░──▫──▫──▫⟩  74%   │                               │
+88379c78 │  · boss-hp        ┃█████▓▒░·····························┃  86%   │ Classic series                │
+781dcfa5 │  · matrix         ⟦ｳｶｹｼｿﾂﾅﾈ1ｳｶｹｼｿﾂﾅﾈ1ｳｶｹｼｿﾂﾅﾈ1ｳｶｹｼｿﾂﾅﾈ1⠄⟧  97%   │                               │
+84572fb2 │  · synchro        ▕⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠢⢄⣀⡠⠔⠊⠉⠑⠤⣀⣀⠤⠒⠉⠉⠢⢄▏ 100%   │ F10 saves the selection.      │
+0161e195 │  · thermoptik     ▕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◉▏ 100%   │                               │
+df324a86 │  · konsens        ▕━╌╌╌╌╌╌╌╌╌┆╌╌╌╌╌╌╌╌╌┆╌╌╌╌╌╌╌╌╌ Κ Λ Α ▏   4%   │                               │
+c0423935 │  · nachleuchten   ▕━━═━━━▶─      ──       ──       ──   ▏  16%   │                               │
+b83e32d5 │  · random         ▕━━━━═━━━━◈┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄▏  27%   │                               │
+8035fd83 │                                                                  │                               │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+e10ee799 │ ▲ WARN warning: /etc/pacman.conf installed as /etc/pacman.conf.p │                               │
+7cc5cc70 │ ( 4/11) upgrading mesa                [═════ +3200 ★ ═════] 100% │                               │
+ce0099b6 │ ( 5/11) upgrading hyprland            [═════ +3200 ★ ═════] 100% │                               │
+1befa565 │ ( 6/11) upgrading apparmor            [═════ +3200 ★ ═════] 100% │                               │
+20bceb4b │ ( 7/11) upgrading libxkbcommon        [═════ +3200 ★ ═════] 100% │                               │
+17727106 │ ( 8/11) upgrading python-filelock     [═════ +3200 ★ ═════] 100% │                               │
+9b36c2f6 │ ( 9/11) upgrading kitty               [═════ +3200 ★ ═════] 100% │                               │
+5cf9065e │ Optional dependencies for kitty                                  │                               │
+2770f30f │     imagemagick: viewing images with icat [installed]            │                               │
+25e8820a │ (10/11) upgrading zig                 [═════ +3200 ★ ═════] 100% ├───────────────────────────────┤
+f0cf7498 │ (11/11) upgrading tmux                [═════ +3200 ★ ═════] 100% │ →←    Select tab              │
+79fc839f │ 🔒 [HOOKS] Running post-transaction hooks...                     │ ↑↓    Select entry            │
+dda5ab0c │    ⏻ Arming Conditio…                                            │ Enter Choose                  │
+f31e1c8b │    ⏻ Reloading syste…                                            │ Bksp  Undo entry              │
+d60d086b │    ⊞ Updating module…                                            │ F2    Language                │
+765445e8 │    ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │ F5    Full demo               │
+ad227a1b │    • • • • • · ·  4/7                                            │ F9    Defaults                │
+4b124c60 │    ◈ Updating initra… · 1 s                                      │ F10   Save & Exit             │
+39a21c6a │      ΑΡΧΗ initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈┈┈┈┈┈───•──  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== cycle · 100x40, 0 wraps
+9e22 f1fb
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+f3004063    Themes   Cycle   Features   Info   Save & Exit
+c676e9fe ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+e7230a1b │ Cycle framing                                                    │ Every update becomes a        │
+9d12350d │                                                                  │ cycle: title card with        │
+0cb321fe │▎──• Cycle framing      on                                        │ counter and system            │
+7173d8e7 │     Next cycle         ΚΥΚΛΟΣ Α                                  │ telemetry, phase divider      │
+e6df155e │     Applies to         Update · Install · Remove · Search        │ (lead-in / engage) and a      │
+7ee3fa13 │                                                                  │ forecast with totals,         │
+1fdc6459 │ Preview ──────────────────────────────────────────────────────── │ runtime, reboot hint and      │
+fab03c46 │   ▍CYCLE 01 · DEMO ────────────────────────────────────── 18:30  │ .pacnew files.                │
+76a86529 │   ΚΥΚΛΟΣ Α  ΦΟΙΝΙΞ                                               │                               │
+2d40e4e5 │   System upgrade                                                 │ Kanji themes keep their       │
+ba4ef56d │   “The mirrors whisper — the kernel listens.”                    │ anime episodes. Queries,      │
+61a87220 │   ──────────────────────────────────────────────────── yay -Syu  │ pipes and scripts stay        │
+993ff901 │                                                                  │ untouched.                    │
+8035fd83 │                                                                  │                               │
+9f3cc0ee │                                                                  │ Enter toggles it.             │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== cycle off · 100x40, 0 wraps
+f622
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+f3004063    Themes   Cycle   Features   Info   Save & Exit
+43d646d2 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+e7230a1b │ Cycle framing                                                    │ Every update becomes a        │
+9d12350d │                                                                  │ cycle: title card with        │
+c23c0936 │▎•── Cycle framing      off                                       │ counter and system            │
+7173d8e7 │     Next cycle         ΚΥΚΛΟΣ Α                                  │ telemetry, phase divider      │
+e6df155e │     Applies to         Update · Install · Remove · Search        │ (lead-in / engage) and a      │
+7ee3fa13 │                                                                  │ forecast with totals,         │
+1fdc6459 │ Preview ──────────────────────────────────────────────────────── │ runtime, reboot hint and      │
+e41aa603 │                                                                  │ .pacnew files.                │
+d624026b │ Off: updates run without title card, divider and forecast.       │                               │
+357504a9 │                                                                  │ Kanji themes keep their       │
+6fcf61c2 │                                                                  │ anime episodes. Queries,      │
+def35188 │                                                                  │ pipes and scripts stay        │
+993ff901 │                                                                  │ untouched.                    │
+8035fd83 │                                                                  │                               │
+9f3cc0ee │                                                                  │ Enter toggles it.             │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+1e27a94b │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== features · 100x40, 0 wraps
+692e
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+a948a8e9    Themes   Cycle   Features   Info   Save & Exit
+9a7fe6ab ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+f48b27d0 │ Profile                                               [Standard] │ Profile Quiet: headers and    │
+60bbfdfc │                                                                  │ bars only.                    │
+4bbee030 │▎ · Quiet       headers and bars only                             │                               │
+6f10209e │  • Standard    manifest, hook stage, report                      │ A profile sets all switches   │
+87f996a8 │  · Cinema      everything on, with cycle framing                 │ at once, including the        │
+13ce1545 │                                                                  │ cycle framing. Afterwards     │
+71c18bc3 │ Features                                                         │ each feature can be toggled   │
+274ea613 │ ──• Pre-upgrade manifest       on                                │ on its own.                   │
+e17ee016 │ •── Download graph             off                               │                               │
+108c33ea │ •── Installation mosaic        off                               │ Enter applies the profile.    │
+35c0065a │ ──• Hook stage                 on                                │                               │
+e3abc27a │ ──• End-of-run report          on                                │                               │
+f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
+52ff59e4 │     Pantheon icons              • off                            │                               │
+dc3e1598 │ ──• Greek names                on                                │                               │
+8035fd83 │                                                                  │                               │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+0e2792fe │  · Pre-upgrade manifest        goes off                          │                               │
+8fea46da │  · Download graph                                                │                               │
+5c2d3a43 │  · Installation mosaic                                           │                               │
+761ab887 │  · Hook stage                  goes off                          │                               │
+314e9748 │  · End-of-run report           goes off                          │                               │
+d04573c2 │  · Cycle framing                                                 │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+1e27a94b │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== features: standard · 100x40, 0 wraps
+65d2 f00d f00d f00d
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+a948a8e9    Themes   Cycle   Features   Info   Save & Exit
+2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+39f68538 │ Profile                                               [Standard] │ Profile Standard: manifest,   │
+fba91bde │                                                                  │ hook stage, report.           │
+637b3923 │  · Quiet       headers and bars only                             │                               │
+8fb5a3ba │▎ • Standard    manifest, hook stage, report                      │ A profile sets all switches   │
+87f996a8 │  · Cinema      everything on, with cycle framing                 │ at once, including the        │
+13ce1545 │                                                                  │ cycle framing. Afterwards     │
+71c18bc3 │ Features                                                         │ each feature can be toggled   │
+274ea613 │ ──• Pre-upgrade manifest       on                                │ on its own.                   │
+e17ee016 │ •── Download graph             off                               │                               │
+108c33ea │ •── Installation mosaic        off                               │ Enter applies the profile.    │
+35c0065a │ ──• Hook stage                 on                                │                               │
+e3abc27a │ ──• End-of-run report          on                                │                               │
+f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
+52ff59e4 │     Pantheon icons              • off                            │                               │
+dc3e1598 │ ──• Greek names                on                                │                               │
+8035fd83 │                                                                  │                               │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+8fcf5066 │  • Pre-upgrade manifest                                          │                               │
+8fea46da │  · Download graph                                                │                               │
+5c2d3a43 │  · Installation mosaic                                           │                               │
+26604fab │  • Hook stage                                                    │                               │
+df391a30 │  • End-of-run report                                             │                               │
+d04573c2 │  · Cycle framing                                                 │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+1e27a94b │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== features: cinema · 100x40, 0 wraps
+4c46 3767 3767 3767
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+a948a8e9    Themes   Cycle   Features   Info   Save & Exit
+2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+5a211811 │ Profile                                               [Standard] │ Profile Cinema: everything    │
+cc52aa7e │                                                                  │ on, with cycle framing.       │
+637b3923 │  · Quiet       headers and bars only                             │                               │
+6f10209e │  • Standard    manifest, hook stage, report                      │ A profile sets all switches   │
+d9435e52 │▎ · Cinema      everything on, with cycle framing                 │ at once, including the        │
+13ce1545 │                                                                  │ cycle framing. Afterwards     │
+71c18bc3 │ Features                                                         │ each feature can be toggled   │
+274ea613 │ ──• Pre-upgrade manifest       on                                │ on its own.                   │
+e17ee016 │ •── Download graph             off                               │                               │
+108c33ea │ •── Installation mosaic        off                               │ Enter applies the profile.    │
+35c0065a │ ──• Hook stage                 on                                │                               │
+e3abc27a │ ──• End-of-run report          on                                │                               │
+f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
+52ff59e4 │     Pantheon icons              • off                            │                               │
+dc3e1598 │ ──• Greek names                on                                │                               │
+8035fd83 │                                                                  │                               │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+8fcf5066 │  • Pre-upgrade manifest                                          │                               │
+24e2dddf │  • Download graph              comes on                          │                               │
+694676e0 │  • Installation mosaic         comes on                          │                               │
+26604fab │  • Hook stage                                                    │                               │
+df391a30 │  • End-of-run report                                             │                               │
+a61e2576 │  • Cycle framing               comes on                          │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+1e27a94b │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== features: manifest · 100x40, 0 wraps
+540a 3027 3027 3027
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+a948a8e9    Themes   Cycle   Features   Info   Save & Exit
+2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+0ba8b01b │ Profile                                               [Standard] │ The package list before the   │
+b7ea46d2 │                                                                  │ confirmation becomes a        │
+c2753c53 │  · Quiet       headers and bars only                             │ manifest, grouped by kernel   │
+b984695a │  • Standard    manifest, hook stage, report                      │ & boot, base system,          │
+1b70f0af │  · Cinema      everything on, with cycle framing                 │ graphics, Hyprland &          │
+b924db99 │                                                                  │ desktop, libraries,           │
+db2a18f0 │ Features                                                         │ applications and AUR. Major   │
+56fb56e7 │▎──• Pre-upgrade manifest       on                                │ version jumps stand out,      │
+b496cf3c │ •── Download graph             off                               │ small ones stay muted.        │
+d0bd1c71 │ •── Installation mosaic        off                               │ Reboot and re-login hints     │
+a3be80bf │ ──• Hook stage                 on                                │ appear before you say yes.    │
+e3abc27a │ ──• End-of-run report          on                                │                               │
+ddd717a7 │   ╰ Table                       • only on changes  · always full │ Applies to updates,           │
+e54b8ffd │     Pantheon icons              • off                            │ installs and removals.        │
+b3bf6b61 │ ──• Greek names                on                                │ Queries, pipes and scripts    │
+05de978d │                                                                  │ stay untouched.               │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+98acf9d2 │ ◈ [PLAN] MANIFEST · 11 packages · 305.01 MiB download · net 3.95 │ Enter or click toggles it.    │
+9c1677fa │    ◇ Kernel & boot · 2                                           │                               │
+30b99c9b │    │   intel-ucode      20260812-1    → 20261111-1        7.20 M │ One run without any of it:    │
+8912dd0d │    │   linux            7.3.7.arch1-1 → 7.3.8.arch1-1   140.21 M │ yayx --still                  │
+0abff715 │    ◇ Base system · 1                                             │                               │
+78dc4aa3 │    │   systemd          259.4-1       → 259.5-1           9.84 M │                               │
+4ba5eaea │    ◇ Graphics · 1                                                │                               │
+c6483282 │    │   mesa             1:26.1.0-1    → 1:26.2.0-1       42.10 M │                               │
+7ad1c492 │    ◇ Hyprland & desktop · 2                                      ├───────────────────────────────┤
+82dfce5d │    │ • hyprland         0.57.1-1      → 0.58.0-1         18.40 M │ →←    Select tab              │
+0d2d74eb │    │   kitty            0.51.1-1      → 0.51.2-1         15.90 M │ ↑↓    Select entry            │
+6bf34de8 │    ◇ Libraries · 2                                               │ Enter Choose                  │
+60274704 │    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0.31 M │ Bksp  Undo entry              │
+14f1fad7 │    │   python-filelock  4.2.2-1       → 4.2.3-1           0.03 M │ F2    Language                │
+3278d243 │    ◇ Applications & tools · 3                                    │ F5    Full demo               │
+9b834221 │    │ • apparmor         4.1.8-2       → 5.0.2-2           2.10 M │ F9    Defaults                │
+b37fdd58 │    │   tmux             3.8-1         → 3.8_a-1           0.42 M │ F10   Save & Exit             │
+31bf9c8f │    │   zig              0.17.0-1      → 0.17.1-2         68.50 M │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== features: download_graph · 100x40, 0 wraps
+c379 d98f 56a3 a332
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+a948a8e9    Themes   Cycle   Features   Info   Save & Exit
+2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+6a4624f0 │ Profile                                               [Standard] │ One overall picture instead   │
+e3132e27 │                                                                  │ of separate bars:             │
+d6dc87a9 │  · Quiet       headers and bars only                             │ throughput as a fine curve,   │
+d30300da │  • Standard    manifest, hook stage, report                      │ total progress with time      │
+cbdea695 │  · Cinema      everything on, with cycle framing                 │ left, running downloads as    │
+b0c7d439 │                                                                  │ hairlines. The curve stays    │
+fbc2a0a6 │ Features                                                         │ with a summary at the end.    │
+59434a38 │ ──• Pre-upgrade manifest       on                                │                               │
+ab040237 │▎•── Download graph             off                               │ Applies to updates,           │
+24c472dc │ •── Installation mosaic        off                               │ installs and removals.        │
+6126fb39 │ ──• Hook stage                 on                                │ Queries, pipes and scripts    │
+99d404ad │ ──• End-of-run report          on                                │ stay untouched.               │
+f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
+3ae7dac4 │     Pantheon icons              • off                            │ Enter or click toggles it.    │
+dc3e1598 │ ──• Greek names                on                                │                               │
+b83ad5ed │                                                                  │ One run without any of it:    │
+51f699e4 │ Preview ──────────────────────────────────────────────────────── │ yayx --still                  │
+27f7397f │ Off. This is how it would look when on:                          │                               │
+caab580b │ ⬇ [FETCH] Retrieving packages...                                 │                               │
+532e5aaf │    ╭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀                             │                               │
+e4be1e97 │    ╰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⣤⣤⣤⣤⣤⣤⣄⣀⣀⣀⣀⣀⣀⡀⣀⣀⣀                             │                               │
+c9dd289c │    ✓ 8 packages · 304.2 MiB in 00:02 · Ø 124.2 MiB/s · peak 293. │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== features: install_mosaic · 100x40, 0 wraps
+d038 ae73 0fba f3c4
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+a948a8e9    Themes   Cycle   Features   Info   Save & Exit
+2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+d242190b │ Profile                                               [Standard] │ Each package is a dot in      │
+9bd9a909 │                                                                  │ the grid. It lights up        │
+8524e103 │  · Quiet       headers and bars only                             │ while being processed and     │
+4d6283b0 │  • Standard    manifest, hook stage, report                      │ glows on. In the theme        │
+60fc07d4 │  · Cinema      everything on, with cycle framing                 │ mohawk-ii the packages        │
+28c16026 │                                                                  │ forge the Λ blade instead.    │
+7de8949f │ Features                                                         │ Messages such as .pacnew      │
+ac23d473 │ ──• Pre-upgrade manifest       on                                │ appear above as usual.        │
+e17ee016 │ •── Download graph             off                               │                               │
+9fe689fb │▎•── Installation mosaic        off                               │ Applies to updates,           │
+7ae05e99 │ ──• Hook stage                 on                                │ installs and removals.        │
+994fb319 │ ──• End-of-run report          on                                │ Queries, pipes and scripts    │
+4a54e40a │   ╰ Table                       • only on changes  · always full │ stay untouched.               │
+52ff59e4 │     Pantheon icons              • off                            │                               │
+d91a8b48 │ ──• Greek names                on                                │ Enter or click toggles it.    │
+8035fd83 │                                                                  │                               │
+f01de3ff │ Preview ──────────────────────────────────────────────────────── │ One run without any of it:    │
+61f7c87a │ Off. This is how it would look when on:                          │ yayx --still                  │
+d2bf560f │    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0.31 M │                               │
+31490540 │    │   python-filelock  4.2.2-1       → 4.2.3-1           0.03 M │                               │
+a82336bf │    ◇ Applications & tools · 3                                    │                               │
+c582ccfb │    │ • apparmor         4.1.8-2       → 5.0.2-2           2.10 M │                               │
+7dad9d20 │    │   tmux             3.8-1         → 3.8_a-1           0.42 M │                               │
+d4840645 │    │   zig              0.17.0-1      → 0.17.1-2         68.50 M │                               │
+d2efa815 │    ────────────────────────────────────────────────              │                               │
+483d3ca2 │    ▍ ⏻ Reboot recommended afterwards: new kernel (linux)         ├───────────────────────────────┤
+175e7edf │    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)        │ →←    Select tab              │
+1185586c │    ▍ • 2 major updates                                           │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b2c0db3e │ ⚙ [INSTALL] Processing package changes...                        │ Bksp  Undo entry              │
+31ad3fa3 │ ▲ WARN warning: /etc/pacman.conf installed as /etc/pacman.conf.p │ F2    Language                │
+a93f3fe0 │ Optional dependencies for kitty                                  │ F5    Full demo               │
+dc452dbf │     imagemagick: viewing images with icat [installed]            │ F9    Defaults                │
+d98b12f0 │    • • • • ◆ ◆ • • • • •                                         │ F10   Save & Exit             │
+3bd3271f │    ✓ 11 of 11 packages in 00:03 · 11 upgraded                    │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== features: hook_stage · 100x40, 0 wraps
+9502 4717 d7c8 a9e8
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+a948a8e9    Themes   Cycle   Features   Info   Save & Exit
+2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+8dceb60e │ Profile                                               [Standard] │ Every hook with icon and      │
+06e86773 │                                                                  │ status. Small scenes for      │
+18ec6685 │  · Quiet       headers and bars only                             │ the initramfs build           │
+bcea80d3 │  • Standard    manifest, hook stage, report                      │ (progress estimated from      │
+255b5fe8 │  · Cinema      everything on, with cycle framing                 │ earlier runs in               │
+8c29927e │                                                                  │ pacman.log), the Secure       │
+8cacdbab │ Features                                                         │ Boot seal, snapper            │
+26b16e22 │ ──• Pre-upgrade manifest       on                                │ snapshots and DKMS modules.   │
+e17ee016 │ •── Download graph             off                               │                               │
+c79c41b4 │ •── Installation mosaic        off                               │ Applies to updates,           │
+ae9a6596 │▎──• Hook stage                 on                                │ installs and removals.        │
+994fb319 │ ──• End-of-run report          on                                │ Queries, pipes and scripts    │
+4a54e40a │   ╰ Table                       • only on changes  · always full │ stay untouched.               │
+52ff59e4 │     Pantheon icons              • off                            │                               │
+d91a8b48 │ ──• Greek names                on                                │ Enter or click toggles it.    │
+8035fd83 │                                                                  │                               │
+f01de3ff │ Preview ──────────────────────────────────────────────────────── │ One run without any of it:    │
+9bc96d94 │ 🔒 [HOOKS] Running post-transaction hooks...                     │ yayx --still                  │
+668a0904 │    ⏻ Arming Conditio…                                            │                               │
+8f9da23b │    ⏻ Reloading syste…                                            │                               │
+c410e8e3 │    ⊞ Updating module…                                            │                               │
+6add642f │    ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │                               │
+f3b529ba │    • • • • • · ·  4/7                                            │                               │
+cccdb5ca │    ◈ Updating initra… · 2 s                                      │                               │
+f518ede7 │      ΑΡΧΗ initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈───•───┈┈┈┈  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== features: report · 100x40, 0 wraps
+c631 590c 590c 590c
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+a948a8e9    Themes   Cycle   Features   Info   Save & Exit
+2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+27fe8439 │ Profile                                               [Standard] │ yay's side notes (not in      │
+1385b399 │                                                                  │ the AUR, no maintainer,       │
+29720a87 │  · Quiet       headers and bars only                             │ flagged out of date, newer    │
+5508aee5 │  • Standard    manifest, hook stage, report                      │ locally) are collected at     │
+8ee17c76 │  · Cinema      everything on, with cycle framing                 │ the end in the REPORT         │
+c7eb9d79 │                                                                  │ table, plus unneeded          │
+48d71997 │ Features                                                         │ packages, pending .pacnew     │
+10b9736c │ ──• Pre-upgrade manifest       on                                │ files and a full AUR cache.   │
+3626533d │ •── Download graph             off                               │ A memory marks new findings   │
+7d582f08 │ •── Installation mosaic        off                               │ and strikes out resolved      │
+85a0761e │ ──• Hook stage                 on                                │ ones once, AGE shows how      │
+2e8460be │▎──• End-of-run report          on                                │ long a finding has been       │
+c0d831fa │   ╰ Table                       • only on changes  · always full │ known. If nothing happened,   │
+3aeedb84 │     Pantheon icons              • off                            │ a single line remains (full   │
+5f4c4c99 │ ──• Greek names                on                                │ table: yayx --report). The    │
+107989c7 │                                                                  │ table never runs anything     │
+30b3ca5c │ Preview ──────────────────────────────────────────────────────── │ itself.                       │
+0af9ec2e │ ╭─ REPORT ΑΡΓΟΣ · 1.7 GiB reclaimable ─────────────────────╮     │                               │
+43f3832e │ │   PACKAGE               STATUS              ACTION   AGE │     │ Applies to updates,           │
+c6ce65ec │ │   ───────────────────── ─────────────────── ──────── ─── │     │ installs and removals.        │
+e264cddb │ │ ↓ rust, spdlog, chrpath unneeded, 439.0 MiB yay -Yc  new │     │ Queries, pipes and scripts    │
+abb40638 │ │ ↓ ~/.cache/yay          1.3 GiB of builds   yay -Sca 5 d │     │ stay untouched.               │
+e2997f76 │ │ ✓ antigravity-cli       flagged out of date resolved 4 d │     │                               │
+ce57b82f │ ╰─ ↓ clean up  ✓ resolved ─────────────────────────────────╯     │ Enter or click toggles it.    │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== features: table · 100x40, 0 wraps
+da57 6ffe 6ffe 6ffe
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+a948a8e9    Themes   Cycle   Features   Info   Save & Exit
+2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+24f04ae6 │ Profile                                               [Standard] │ Only on changes (default):    │
+a64b492b │                                                                  │ the full table appears when   │
+f34206a8 │  · Quiet       headers and bars only                             │ a finding is new or has       │
+ef2a0495 │  • Standard    manifest, hook stage, report                      │ been resolved. Otherwise      │
+00839756 │  · Cinema      everything on, with cycle framing                 │ only the quiet line is        │
+74b477fc │                                                                  │ shown at the end. Always      │
+73cf8df7 │ Features                                                         │ full: the whole table after   │
+965dcb1c │ ──• Pre-upgrade manifest       on                                │ every update, even without    │
+1d964429 │ •── Download graph             off                               │ changes. The full table is    │
+9cabc0b7 │ •── Installation mosaic        off                               │ available any time with       │
+04d94e0b │ ──• Hook stage                 on                                │ yayx --report.                │
+e3abc27a │ ──• End-of-run report          on                                │                               │
+2ae819ea │▎  ╰ Table                       • only on changes  · always full │ Enter or click toggles it.    │
+52ff59e4 │     Pantheon icons              • off                            │                               │
+dc3e1598 │ ──• Greek names                on                                │                               │
+8035fd83 │                                                                  │                               │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+5ec10636 │ If nothing is new or resolved, only this line remains:           │                               │
+8035fd83 │                                                                  │                               │
+80382b7a │ ╶─ REPORT ΑΡΓΟΣ ─ quiet · 3 known notes · ↓ 2 to clean up (1.7 G │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== features: icons · 100x40, 0 wraps
+cabd 7036 7036 7036
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+a948a8e9    Themes   Cycle   Features   Info   Save & Exit
+2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+7b2b8bf2 │ Profile                                               [Standard] │ Small drawings from Greek     │
+fc5aac2c │                                                                  │ mythology in front of the     │
+a868164f │  · Quiet       headers and bars only                             │ phases: herald's staff,       │
+2e368e8b │  • Standard    manifest, hook stage, report                      │ hearth fire, anvil.           │
+3245c1da │  · Cinema      everything on, with cycle framing                 │ Athena's owl sits at the      │
+909e130c │                                                                  │ report: awake when there      │
+5a81b7ed │ Features                                                         │ are new findings, dozing      │
+53840990 │ ──• Pre-upgrade manifest       on                                │ otherwise.                    │
+e17ee016 │ •── Download graph             off                               │                               │
+4cf1987d │ •── Installation mosaic        off                               │ Only in the mohawk theme      │
+664fb4be │ ──• Hook stage                 on                                │ and only in Kitty. Profiles   │
+73faacfe │ ──• End-of-run report          on                                │ leave this setting alone.     │
+f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
+1c448908 │▎    Pantheon icons              • off                            │ Enter cycles, a click         │
+511ca8f5 │ ──• Greek names                on                                │ selects directly.             │
+8035fd83 │                                                                  │                               │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+bd7a4d08 │ Icons are only available in Kitty.                               │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== features: greek · 100x40, 0 wraps
+1835 2622 2622 2622
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+a948a8e9    Themes   Cycle   Features   Info   Save & Exit
+2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+3d3c41ab │ Profile                                               [Standard] │ Greek deity names behind      │
+cf1d6032 │                                                                  │ phases and tables (INSTALL    │
+a3939599 │  · Quiet       headers and bars only                             │ ΕΣΤΙΑ, HOOKS ΤΑΛΩΣ, REPORT    │
+e8adf948 │  • Standard    manifest, hook stage, report                      │ ΑΡΓΟΣ, CASE ΜΙΝΩΣ) and in     │
+beb9afea │  · Cinema      everything on, with cycle framing                 │ the cycle framing.            │
+8035fd83 │                                                                  │                               │
+0879407e │ Features                                                         │ When off, only the plain      │
+cc8d883f │ ──• Pre-upgrade manifest       on                                │ tags remain. The three        │
+69cc43a0 │ •── Download graph             off                               │ kanji themes keep their       │
+f0af5a5d │ •── Installation mosaic        off                               │ Japanese characters.          │
+6bcf9bd8 │ ──• Hook stage                 on                                │ Profiles leave this setting   │
+359d1ed9 │ ──• End-of-run report          on                                │ alone.                        │
+f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
+3ae7dac4 │     Pantheon icons              • off                            │ Enter or click toggles it.    │
+0e57a983 │▎──• Greek names                on                                │                               │
+8035fd83 │                                                                  │                               │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+210a0542 │ On: deity names on phases & tables.                              │                               │
+7624c4ce │ Phases in mohawk/konsens; here on REPORT/CASE/hooks.             │                               │
+ae78213f │ ──╴ SYNC ΙΡΙΣ      Synchronizing package databases...            │                               │
+47694348 │ ──╴ INSTALL ΕΣΤΙΑ  Processing package changes...                 │                               │
+de6595ad │ ──╴ HOOKS ΤΑΛΩΣ    Running post-transaction hooks...             │                               │
+80382b7a │ ╶─ REPORT ΑΡΓΟΣ ─ quiet · 3 known notes · ↓ 2 to clean up (1.7 G │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== greek names off · 100x40, 0 wraps
+3953
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+a948a8e9    Themes   Cycle   Features   Info   Save & Exit
+2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+3d3c41ab │ Profile                                               [Standard] │ Greek deity names behind      │
+cf1d6032 │                                                                  │ phases and tables (INSTALL    │
+a3939599 │  · Quiet       headers and bars only                             │ ΕΣΤΙΑ, HOOKS ΤΑΛΩΣ, REPORT    │
+e8adf948 │  • Standard    manifest, hook stage, report                      │ ΑΡΓΟΣ, CASE ΜΙΝΩΣ) and in     │
+beb9afea │  · Cinema      everything on, with cycle framing                 │ the cycle framing.            │
+8035fd83 │                                                                  │                               │
+0879407e │ Features                                                         │ When off, only the plain      │
+cc8d883f │ ──• Pre-upgrade manifest       on                                │ tags remain. The three        │
+69cc43a0 │ •── Download graph             off                               │ kanji themes keep their       │
+f0af5a5d │ •── Installation mosaic        off                               │ Japanese characters.          │
+6bcf9bd8 │ ──• Hook stage                 on                                │ Profiles leave this setting   │
+359d1ed9 │ ──• End-of-run report          on                                │ alone.                        │
+f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
+3ae7dac4 │     Pantheon icons              • off                            │ Enter or click toggles it.    │
+875b403e │▎•── Greek names                off                               │                               │
+8035fd83 │                                                                  │                               │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+71377cd8 │ Off: plain tags without Greek names.                             │                               │
+7624c4ce │ Phases in mohawk/konsens; here on REPORT/CASE/hooks.             │                               │
+3970bb93 │ ──╴ SYNC    Synchronizing package databases...                   │                               │
+804cb4ed │ ──╴ INSTALL Processing package changes...                        │                               │
+67268622 │ ──╴ HOOKS   Running post-transaction hooks...                    │                               │
+78d6eb79 │ ╶─ REPORT ─ quiet · 3 known notes · ↓ 2 to clean up (1.7 GiB) ·  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+1e27a94b │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== quiet · 100x40, 0 wraps
+7042
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+a948a8e9    Themes   Cycle   Features   Info   Save & Exit
+2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+b02c30da │ Profile                                                  [Quiet] │ Profile Quiet: headers and    │
+60bbfdfc │                                                                  │ bars only.                    │
+0cde9b5c │▎ • Quiet       headers and bars only                             │                               │
+12ac3038 │  · Standard    manifest, hook stage, report                      │ A profile sets all switches   │
+87f996a8 │  · Cinema      everything on, with cycle framing                 │ at once, including the        │
+13ce1545 │                                                                  │ cycle framing. Afterwards     │
+71c18bc3 │ Features                                                         │ each feature can be toggled   │
+d1a9b98f │·•── Pre-upgrade manifest       off                               │ on its own.                   │
+e17ee016 │ •── Download graph             off                               │                               │
+108c33ea │ •── Installation mosaic        off                               │ Enter applies the profile.    │
+d4079f13 │·•── Hook stage                 off                               │                               │
+163e5ced │·•── End-of-run report          off                               │                               │
+7b818dc7 │   ╰ Table                       • only on changes  · always full │                               │
+52ff59e4 │     Pantheon icons              • off                            │                               │
+201b530e │·•── Greek names                off                               │                               │
+8035fd83 │                                                                  │                               │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+261fc4b4 │  · Pre-upgrade manifest                                          │                               │
+8fea46da │  · Download graph                                                │                               │
+5c2d3a43 │  · Installation mosaic                                           │                               │
+d17253ee │  · Hook stage                                                    │                               │
+1ece8dab │  · End-of-run report                                             │                               │
+d04573c2 │  · Cycle framing                                                 │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+1e27a94b │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== info · 100x40, 0 wraps
+fa0c
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+a29c01dd    Themes   Cycle   Features   Info   Save & Exit
+6f0248b9 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+d2104bcc │ This machine                                                     │ The report as it was after    │
+51010ace │                                                                  │ the last run, from memory.    │
+1730ef1f │                                                                  │ yay does not start for it.    │
+033a36eb │▎Report               none yet  Enter opens                       │                               │
+7b572c17 │ Case study           nothing noted yet                           │ The line above shows the      │
+d611cd6b │ Fallback to yay      never needed                                │ updates of the last 30        │
+b4417ea4 │                                                                  │ days, today at the right.     │
+4ec7a297 │ yayx                 0.1.0-dev                                   │                               │
+1aa6c379 │ yay                  unknown                                     │ MOHAWK pink and cyan come     │
+0401ce1d │ Terminal             unknown                                     │ from Mohawk.qml. If they      │
+1489d1d5 │ Kitty graphics       off (Unicode mode)                          │ change there, the mohawk      │
+6a3ba816 │ Setup font           default font                                │ theme follows.                │
+4d8953da │ Configuration        unknown                                     │                               │
+f3e14a09 │ Colors               ■ ■ ■ ■ ■ ICHOR   ■ ■ MOHAWK                │                               │
+8035fd83 │                                                                  │                               │
+2bbd85cd │ Saved                                                            │                               │
+8035fd83 │                                                                  │                               │
+a2074ad5 │ Update theme         mohawk-ii · Cycle framing on                │                               │
+8ff4d9ae │ Pantheon icons       off · Greek names on                        │                               │
+dbf47ff7 │ Features             Manifest, Hooks, Report                     │                               │
+ffe35710 │ Language             Auto · English                              │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== save and exit · 100x40, 0 wraps
+296d
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+0973d05f    Themes   Cycle   Features   Info   Save & Exit
+0eba022f ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+34a65651 │ Save & Exit                                                      │ Saves theme, language,        │
+fbe7bdc6 │                                                                  │ cycle framing and features    │
+a975cf10 │▎Save changes and exit                                            │ and closes the setup.         │
+d731a64b │ Discard changes and exit                                         │                               │
+6dc645ae │ Save changes                                                     │                               │
+764c7d73 │ Load defaults                                                    │                               │
+8035fd83 │                                                                  │                               │
+f62d2c1d │ Changes ──────────────────────────────────────────────────────── │                               │
+cb9039a0 │ Update theme           mohawk-ii → arcade                        │                               │
+a5bf16cb │ Pre-upgrade manifest   on → off                                  │                               │
+02814554 │ Hook stage             on → off                                  │                               │
+99a1a78a │ End-of-run report      on → off                                  │                               │
+586885cb │ Cycle framing          on → off                                  │                               │
+5658fca9 │ Greek names            on → off                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== question · 100x40, 0 wraps
+bcc7
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+0973d05f    Themes   Cycle   Features   Info   Save & Exit
+0eba022f ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+34a65651 │ Save & Exit                                                      │ Saves theme, language,        │
+fbe7bdc6 │                                                                  │ cycle framing and features    │
+a975cf10 │▎Save changes and exit                                            │ and closes the setup.         │
+d731a64b │ Discard changes and exit                                         │                               │
+6dc645ae │ Save changes                                                     │                               │
+764c7d73 │ Load defaults                                                    │                               │
+8035fd83 │                                                                  │                               │
+f62d2c1d │ Changes ──────────────────────────────────────────────────────── │                               │
+cb9039a0 │ Update theme           mohawk-ii → arcade                        │                               │
+a5bf16cb │ Pre-upgrade manifest   on → off                                  │                               │
+05db18ca │ Hook stage             ╭─ Save & Exit ─────────────────────────────────╮                         │
+fbb0b45d │ End-of-run report      │                                               │                         │
+4e59e7eb │ Cycle framing          │  Save configuration and exit?                 │                         │
+c127ea72 │ Greek names            │                                               │                         │
+620a08da │                        │  Update theme           mohawk-ii → arcade    │                         │
+bb4a0ab4 │                        │  Pre-upgrade manifest   on → off              │                         │
+fa90b24a │                        │  Hook stage             on → off              │                         │
+9f996a4c │                        │  End-of-run report      on → off              │                         │
+4eec5425 │                        │  Cycle framing          on → off              │                         │
+6654887a │                        │  Greek names            on → off              │                         │
+59e25225 │                        │                                               │                         │
+d80ee8f8 │                        │               [ Yes ]    [ No ]               │                         │
+058b1340 │                        ╰───────────────────────────────────────────────╯                         │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== defaults? · 100x40, 0 wraps
+7276
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+0973d05f    Themes   Cycle   Features   Info   Save & Exit
+39f4a0d2 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+34a65651 │ Save & Exit                                                      │ Saves theme, language,        │
+fbe7bdc6 │                                                                  │ cycle framing and features    │
+a975cf10 │▎Save changes and exit                                            │ and closes the setup.         │
+d731a64b │ Discard changes and exit                                         │                               │
+6dc645ae │ Save changes                                                     │                               │
+764c7d73 │ Load defaults                                                    │                               │
+8035fd83 │                                                                  │                               │
+f62d2c1d │ Changes ──────────────────────────────────────────────────────── │                               │
+cb9039a0 │ Update theme           mohawk-ii → arcade                        │                               │
+a5bf16cb │ Pre-upgrade manifest   on → off                                  │                               │
+02814554 │ Hook stage             on → off                                  │                               │
+7776555f │ End-of-run report      ╭─ Defaults ────────────────────────────────────╮                         │
+30ca346f │ Cycle framing          │                                               │                         │
+fb6d1322 │ Greek names            │  Load defaults?                               │                         │
+59e25225 │                        │                                               │                         │
+4854f388 │                        │  Update theme           arcade → mohawk-ii    │                         │
+8fe8cd50 │                        │  Pre-upgrade manifest   off → on              │                         │
+776d4369 │                        │  Hook stage             off → on              │                         │
+94016206 │                        │  End-of-run report      off → on              │                         │
+7296bcf1 │                        │  Greek names            off → on              │                         │
+59e25225 │                        │                                               │                         │
+d80ee8f8 │                        │               [ Yes ]    [ No ]               │                         │
+058b1340 │                        ╰───────────────────────────────────────────────╯                         │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+2df1e20a                       Version 0.1.0-dev · Copyright (C) 2026 Mausmann Systems
+
+== saved, half a second later · 100x40, 0 wraps
+fc9e cf3d
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+01de9cbd                   [━━━━━━━━━━━━━━━━━━━━━━━━━Y ▪  ▪  ▪● ▪  ▪  ▪ ӂ▪  ▪  ▪  ▪ ]  45%
+e2bde459
+bb3739be                                         Configuration saved
+1fa39bd0                                            arcade · none
+e2bde459
+9ec36604                             No reboot needed. The next yay runs with it.
+
+== saved · 100x40, 0 wraps
+fc6e ae6b e2ab 86d2 86d2 86d2
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+c1f3754b                   [════════════════════════ +800 ★ ════════════════════════] 100%
+e2bde459
+bb3739be                                         Configuration saved
+1fa39bd0                                            arcade · none
+e2bde459
+9ec36604                             No reboot needed. The next yay runs with it.

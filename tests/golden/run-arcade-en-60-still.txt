@@ -1,0 +1,122 @@
+== yay -Syu · 60x20, 21 wraps
+650a dbd8 3cff 8b7d ea84 e8d2 a737 3e71 589a 8ae3 af5e 6c39 58bd f151 637d 419e 2771 f529 b584 4545 9453 7621 f531 6f0b
+8828 110f 3195 c37c 5c32 ea11 07be 44a9 a2f8 0e85 f3ee da0f 1bcb cc58 4da8 ee98 4487 2623 9867 0a66 5c83 4eac ebda da3c
+1667 9e2d 8685 4a4c 3d17 a72e 8256 4217 220c 7efe 209c 4a2d eeb9 1f79 d0f9 4936 50e4 8e61 4c6a 270a 9e4c d87d 28cc 1c4e
+2d6a b849 30e6 ea1a 2f59 81d1 436e f535 db7f eb83 71d9 9563 91dd 9a79 9129 b980 2deb ab74 4385 a47a 0d11 0b04 97af d293
+fa08 6cb5 3143 61ec edc9 f6db 4c02 ff14 a2a1 32a0 9db8 c1f0 9790 57a3 7ea5 0b70 a9d0 a0ce db22 5508 5f64 20e5 253f e55e
+371e e739 2b69 d347 4250 f118 a6fa 2e4e 6c95 c98f a431 fec7 a248 add9 5528 a1da 7751 7f19 de23 0b49 d2c4 88f0 9fbb baba
+d0ed ac33 8fe0 039e 297f f086 08fc 33e0 f371 cfd2 b2dc c98b 969f b2e3 7111 7005 2bdd 4f22 9412 dccc f455 b693 a1af 090a
+52e7 ea2d 5e23 2756 c44f 7207 1480 8190 20f3 315d d567 8604 d778 e833 b726 7ef5 a46c 43e0 5796 f75d 1fda 439e f5b9 c168
+0f49 8e0a be05 59ee 1759 3c0b 33bd 5d73 b2c1 3245 3da4 d025 8d19 1f6d a1e0 95e6 7c4a 89db 6d48 b77a 8115 d156 d4bc 13e1
+8e90 ea02 9af1 6ce0 1fa3 88ed 3c5d 810b dbb5 027d 3058 2135 0280 0010 1c14 c850 9aed 6bdf 0dbb 7591 9c77 0e43 bab4 486a
+a4cd 0b20 6cd8 95ba 272e b96e 93b0 5482 16af 5834 fbbc 45a5 384f 60b1 0a64 3627 57b2 0e44 d080 9f2d 02ca 875a f72e 568b
+7305 43fe 129e 382f a027 26a6 fb75 0cfe 878d cebb 0b54 aa42 4e3f b91d b1fd b5bb c80e 3ff8 97fc 8cd2 40bf 48e4 4786 43b3
+5578 c6bf 2ebb fe50 2ad4 dbea 63ad cb51 403d 38e7 93aa 49b9 2fa9 481a 38a8 9078 f72d 3b1d 6274 dace fd20 f590 89b9 281d
+b32c e84b 5f3f a15d 31d5 eb97 5485 53e5 2cc4 fddb 8aa8 0e07 c093 07a7 2c5b 512d 9a4e 2c7b b897 13a5 7505 d2ab 264b 8efb
+8ea8 93ce 3a7d 6c1a de76 2599 202d 7220 7034 0d1d a5d9 b8e3 adc1 8f6e 6c1e ab2a 213d 97ff 27f3
+95e79a44 ╭─ ▒▒ ▒▒▒▒▒▒▒▒ Λ YAYX │ arcade │ 16px-KITTY │ yay -Syu
+a173a7f7 ◈ [SYNC] Synchronizing package databases...
+3fc6df98  core       842.1 KiB  38.4 MiB/s 00:00 [═══ +200 ═▒▒] 100%
+ba655dd2  extra      842.1 KiB  38.4 MiB/s 00:00 [═══ +400 ═▒▒] 100%
+ebf4fa81  multilib   842.1 KiB  38.4 MiB/s 00:00 [═══ +800 ═▒▒] 100%
+ab2ef82d  -> quickshell: local (0.3.2-1.1) is newer than extra (0.3.2
+6c0eb99e -1)
+bdb3a6fd ⚡ [UPGRADE] Searching AUR for updates...
+605d40b7  -> Flagged Out Of Date AUR Packages: makemkv  libretro-mrbo
+eeda3935 om-git
+52bf9692 ⚡ [UPGRADE] Starting full system upgrade...
+4b30cc52 resolving dependencies...
+d218cf5a looking for conflicting packages...
+e2bde459
+89d0a2db Package (11)           Old Version    New Version    Net Cha
+c4cb67e8 nge  Download Size
+e2bde459
+f5c9f54f core/linux             7.3.7.arch1-1  7.3.8.arch1-1    0.04
+46e37a6b MiB     140.21 MiB
+a4c94707 core/intel-ucode       20260812-1     20261111-1       0.12
+b8d32433 MiB       7.20 MiB
+6a668cc9 core/systemd           259.4-1        259.5-1          0.31
+34619ab3 MiB       9.84 MiB
+fd02bde2 extra/mesa             1:26.1.0-1     1:26.2.0-1       1.02
+74359eed MiB      42.10 MiB
+8b042187 extra/hyprland         0.57.1-1       0.58.0-1         0.48
+85680677 MiB      18.40 MiB
+5247162f extra/apparmor         4.1.8-2        5.0.2-2          0.85
+6a017b05 MiB       2.10 MiB
+2494ef47 extra/libxkbcommon     1.13.2-1       1.13.3-1         0.01
+51648d04 MiB       0.31 MiB
+60f55223 extra/python-filelock  4.2.2-1        4.2.3-1          0.00
+ca5cc41c MiB       0.03 MiB
+d3209c8e extra/kitty            0.51.1-1       0.51.2-1         0.22
+6a5b6ab2 MiB      15.90 MiB
+2b0bc048 extra/zig              0.17.0-1       0.17.1-2         0.90
+f5e7e166 MiB      68.50 MiB
+c22e6475 extra/tmux             3.8-1          3.8_a-1          0.00
+db790fb5 MiB       0.42 MiB
+e2bde459
+9ca8462e Total Download Size:                    305.01 MiB
+5a78814c Total Installed Size:                  1210.52 MiB
+2a948fbe Net Upgrade Size:                         3.95 MiB
+e2bde459
+4779427c :: Proceed with installation? [Y/n] y
+96ebc41c ⬇ [FETCH] Retrieving packages...
+bca5a125  linux-7.3…  140.2 MiB   0.0 MiB/s 00:00 [═════════▒▒] 100%
+b4ab5203  zig-0.17.…   68.5 MiB   0.0 MiB/s 00:00 [═════════▒▒] 100%
+3494768a  mesa-1:26…   42.1 MiB   0.0 MiB/s 00:00 [═════════▒▒] 100%
+f73bd051  hyprland-…   18.4 MiB   0.0 MiB/s 00:00 [═════════▒▒] 100%
+ca33dd5e  kitty-0.5…   15.9 MiB   0.0 MiB/s 00:00 [═════════▒▒] 100%
+6a4be39d  systemd-2…    9.8 MiB   0.0 MiB/s 00:00 [═════════▒▒] 100%
+23e2fb33  intel-uco…    7.2 MiB   0.0 MiB/s 00:00 [═════════▒▒] 100%
+bf04902a  apparmor-…    2.1 MiB   0.0 MiB/s 00:00 [═════════▒▒] 100%
+afb9eb32  Total (8/…  304.2 MiB   0.0 MiB/s 00:00 [═════════▒▒] 100%
+9267178e ( 1/11) checking keys in keyring         [═════════▒▒] 100%
+183dbef4 ( 2/11) checking package integrity       [═════════▒▒] 100%
+3d3ea006 ( 3/11) loading package files            [═════════▒▒] 100%
+20d179d1 ( 4/11) checking for file conflicts      [═════════▒▒] 100%
+acb0c2c7 ( 5/11) checking available disk space    [═════════▒▒] 100%
+d411180c 🔒 [HOOKS] Running pre-transaction hooks...
+11aea6e0 (1/2) Performing snapper pre snapshots for the following con
+78ba8b8e figurations...
+bbadabe3 ⚡ [AUR] root: 2431
+c49b1699 (2/2) Waiting for limine-snapper-sync to finish...
+cab82f23 ⚙ [INSTALL] Processing package changes...
+d4e457e3 ( 1/11) upgrading linux          [═════════ +3200 ═▒▒] 100%
+6b07f963 ( 2/11) upgrading intel-ucode    [═════════ +3200 ═▒▒] 100%
+46160c8b ( 3/11) upgrading systemd        [═════════ +3200 ═▒▒] 100%
+8f590a0f ▲ WARN warning: /etc/pacman.conf installed as /etc/pacman.co
+da05f18f nf.pacnew
+2f574b48 ( 4/11) upgrading mesa           [═════════ +3200 ═▒▒] 100%
+73c68346 ( 5/11) upgrading hyprland       [═════════ +3200 ═▒▒] 100%
+0a81b5ac ( 6/11) upgrading apparmor       [═════════ +3200 ═▒▒] 100%
+63084fac ( 7/11) upgrading libxkbcommon   [═════════ +3200 ═▒▒] 100%
+da69581c ( 8/11) upgrading python-filelo… [═════════ +3200 ═▒▒] 100%
+4dbf0c32 ( 9/11) upgrading kitty          [═════════ +3200 ═▒▒] 100%
+de4213f4 Optional dependencies for kitty
+d5bf406c     imagemagick: viewing images with icat [installed]
+ff3df0aa (10/11) upgrading zig            [═════════ +3200 ═▒▒] 100%
+989b7101 (11/11) upgrading tmux           [═════════ +3200 ═▒▒] 100%
+d4bc8a0a 🔒 [HOOKS] Running post-transaction hooks...
+223eb1f4 (1/7) Arming ConditionNeedsUpdate...
+8fdf3fbb (2/7) Reloading system manager configuration...
+e0e6a37c (3/7) Updating module dependencies...
+d65b7ad4 (4/7) Install DKMS modules
+b48a6d64 ⚡ [AUR] dkms install --no-depmod hid-xpadneo/v0.10.5 -k 7.3
+48242ecd .8-arch1-1
+9dc52741 ⚡ [AUR] dkms install --no-depmod msi_ec/0.13 -k 7.3.8-arch1
+65d41689 -1
+1a7e251f ⚡ [AUR] depmod 7.3.8-arch1-1
+f2f33057 (5/7) Updating initramfs...
+568929e5 Building initramfs for linux (7.3.8-arch1-1)
+a580da20 Copied: /tmp/limine-dracut.Qx81/initramfs -> /efi/7f3c/linux
+7e6c4b9f /initramfs
+f35b556a Updated: /efi/limine.conf
+1270f051 Config file BLAKE2B successfully enrolled.
+99123cb1 ✓ Signed /efi/EFI/limine/limine_x64.efi
+bb0d1eea (6/7) Signing EFI binaries...
+e51ef1c2 Generating EFI bundles....
+86e4e652 File has already been signed /efi/EFI/BOOT/BOOTX64.EFI
+9cc5088e (7/7) Performing snapper post snapshots for the following co
+10db5e9b nfigurations...
+24159b0f ⚡ [AUR] root: 2432
+0dddc3b1 ⚡ [AUR] Making package: arkhe-cli-git 0.1.r42-1 (2026-12-10
+01ade482  23:41:07)

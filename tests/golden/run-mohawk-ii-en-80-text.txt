@@ -1,0 +1,121 @@
+== yay -Syu · 80x24, 0 wraps
+2d3b 29c5 25f6 5a07 cbdd 6173 05f1 c1ac ccba cf04 d44b 6f77 97dc e117 066d f05a 15a0 c36c d706 dcda 595f bb26 7b4f 40e7
+d40f 9df1 f9da 8b7c 7114 f3f3 d16a 6ff1 d3f5 6dea 4440 6d6e a556 2499 310f 3cac ef7d bb74 89d5 7631 49fc a0af af27 254f
+fe26 effa 9d68 88fc 594e 1ab5 80e3 2540 bbdc 08e0 7891 80d5 84e2 09f0 3481 ae84 9f6b 9f6b fd83 043e 9755 f432 39f4 b263
+f839 fc27 2a9f c129 9fc3 8171 c914 40bb c9ed 2161 e678 73d0 3c01 81a7 f950 42c3 2022 6e0f c986 fda9 9482 8f0d a760 c1ca
+345f f757 40d2 e0e7 65f6 ed2c 2aa9 bbda ac07 48e0 547a 04a4 0be0 f370 efce 1d1f 8a4f be8b 615a 29a7 bf53 9e6a 48f2 6405
+3463 a505 641b 3516 2cbf 0d53 6325 7b01 50ed 91bd 3dca 72fa 687d ed89 dfaa 8162 f286 5aa0 8fb3 8b46 ddc5 276a 7174 5979
+d982 aaff 1d4d 4be9 b1e1 4818 3e76 c362 c97c ecc4 c476 0e26 4233 1afa aed8 7791 83af be34 f03c ced6 deb5 7ec5 2700 0244
+dfa0 b6f7 1398 af32 3eed 9a4a e208 e964 7e8c d06c baf1 877b bac2 52ae c25b ba0f 9824 d7ce 8938 764e a537 7e14 00ec e932
+4cdc 92dc 9c67 d076 078a ea5d bb40 fe8e 7cff 9080 927c 3dd4 f4bb 03c6 285f 47b6 8103 16bb 4041 6610 eb57 94b4 f95e d268
+8b17 3e4b 3834 6050 efa6 61e4 3e8f 15f5 1b86 e37d 2dbe 7655 3b9e 9ca8 c085 f2f0 3bcf 469f 5964 2d1d 5be6 2ea4 d9ea b579
+fc1a fc7b 424e edd6 039c c975 2e29 eb9d 3741 6a9f 16c7 7fc7 961d e102 c716 e51d 5c28 a846 4fcf ff03 6522 b136 feb7 a005
+58dc dd25 b1e6 c69b 896f 93f1 132c a9eb 3c85 f76b 499b a8f8 e6a6 923e a949 c2f9 ec55 1157 9f6b f38b 99e9 79bb 7c1f 6e3a
+fe81 ff9b 737f 1b9f 0657 539f 6038 64f9 216f c095 ae52 4621 3203 a5fc 1f7a e1a0 490c d8ff 5c54 940c 7a40 8e5b fd4e 561c
+41db eddc ffca 9815 c940 2b30 9887 2eba 7f50 75a2 75a2 9f04 9f04 ba15 ba15 0ec3 0ec3 3a69 9904 6707 766e c5ba e854 3ee0
+eb10 fb03 5002 910c 0212 4c16 0b8c 0cbe 9757 13d9 a9b0 91c4 8917 554c 5783 b422 521f 2607 dc81
+e2bde459
+9a57888b Λ  yay -Syu               arch · Atlas 14 HX AI · 7.3.7-arch1-1 · 1700 packages
+296a052a │  ⣀⣶⣀⣀⣀⣶⣀⣀⣀⣤⣀⣶⣀⣀⣀⣀⣀⣶⣀⣶⣀⣀⣀⣶⣀⣀⣶⣀⣿⣀  30 days · last yesterday, 5 packages
+a7139647 │
+5131fde6 ◇  SYNC     Synchronizing package databases...                          T+00:00
+6507a890 │  core               842.1 KiB  38.4 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+335784f9 │  extra              842.1 KiB  38.4 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+ff5b0d4c │  multilib           842.1 KiB  38.4 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+a7139647 │
+7559b7c9 ◇  UPGRADE  Searching AUR for updates...                                T+00:04
+fddaf912 │           Starting full system upgrade...
+750574a6 │           resolving dependencies...
+93bdee8e │           looking for conflicting packages...
+a7139647 │
+e695e386 ◇  PLAN     11 packages · 305.01 MiB download · net 3.95 MiB            T+00:05
+a7139647 │
+31377a0a │  Kernel & boot
+f5bafba6 │    intel-ucode      20260812-1    → 20261111-1     ───             7.20 MiB
+307a4063 │    linux            7.3.7.arch1-1 → 7.3.8.arch1-1  ───────────── 140.21 MiB
+a7139647 │
+4eedecbc │  Base system
+814ac819 │    systemd          259.4-1       → 259.5-1        ───╴            9.84 MiB
+a7139647 │
+4cdaf7ac │  Graphics
+13b73ce3 │    mesa             1:26.1.0-1    → 1:26.2.0-1     ───────        42.10 MiB
+a7139647 │
+6849e4e8 │  Hyprland & desktop
+f8a4a95b │  ◆ hyprland         0.57.1-1      → 0.58.0-1       ────╴          18.40 MiB
+214d1031 │    kitty            0.51.1-1      → 0.51.2-1       ────╴          15.90 MiB
+a7139647 │
+a1632496 │  Libraries
+e2aa0ea0 │    libxkbcommon     1.13.2-1      → 1.13.3-1       ╴               0.31 MiB
+ba8bd27b │    python-filelock  4.2.2-1       → 4.2.3-1        ╴               0.03 MiB
+a7139647 │
+3c545ce8 │  Applications & tools
+bca4252a │  ◆ apparmor         4.1.8-2       → 5.0.2-2        ─╴              2.10 MiB
+142a2fe5 │    tmux             3.8-1         → 3.8_a-1        ╴               0.42 MiB
+368e2d5b │    zig              0.17.0-1      → 0.17.1-2       ─────────      68.50 MiB
+a7139647 │
+db5ab6d7 │  ⏻ Reboot afterwards    linux
+7e5b4f65 │  ↪ Re-login afterwards  hyprland
+4bb8ff7a │  ◆ 2 major updates      hyprland, apparmor
+a7139647 │
+bfce8ed4 ◆  ASK      Proceed with installation? [Y/n] y
+a7139647 │
+49e11e0a ◇  FETCH    Retrieving packages...                                      T+00:06
+a7139647 │
+329a5d90 │  ⢝⢝⢝⢝⢝⢝⢝⢝⢝⢝⢝⢝⢝⢝⢝⢝⢝⢝⢝⢝⢝⢝⢝⢕                         Ø 60.8 MiB/s
+8a09ad11 │  ⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⢅                        Peak 295.9 MiB/s
+af7be0c1 │  ⠕⠅⠕⠅⠕⠅⠕⠅⠕⠅⠕⠅⠕⠅⠕⠅⠕⠅⠕⠅⠕⠅⠕⠅⢝⢝⢝⢝⢝⢝⢆  ⢀⣀⣀⣀⣀
+e1e6c7e6 │  ⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠕⢕⠕⢕⠕⢕⢝⢝⢝⢕⢝⢕⢝⢕⢕⢖⢦⣀⣀⣀⣀⣀⣀
+67aa48fe │  ───────────────────────────────────────────────  ✓ 304.2 MiB
+4d2c724c │  ⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⢕⠕⠑⠑⠑⠕⠕⠕⠕⠑⠑⠁⠁⠁⠁⠁⠁⠁  8 packages in 00:05
+622d330e │  ⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁⠅⠁
+a7139647 │
+27040380 ◇  VERIFY   Checking packages …                                         T+00:11
+60a9dfe8 │  ✓ Keys   ✓ Integrity   ✓ Files   ✓ Conflicts   ✓ Disk space
+a7139647 │
+9472ca67 ◇  HOOKS    Running pre-transaction hooks...                            T+00:15
+d65eeb99 │  ◎ Performing snapper pre sna…  Snapshot #2431 root
+182725a4 │  ◎ Waiting for limine-snapper…
+173fccf1 │  ✓ 2 pre hooks in 1 s
+a7139647 │
+0ea7f139 ◇  INSTALL  Processing package changes...                               T+00:16
+94696640 ▲  WARN     warning: /etc/pacman.conf installed as /etc/pacman.conf.pacnew
+851ac0d7 │           Optional dependencies for kitty
+dd6c40f1 │             imagemagick: viewing images with icat [installed]
+a7139647 │
+0aa03465 │             ⢠⡄               ⢀⠔⡇  ⢀⠔⡇    ⢀⠎ ⢀⠔⡇  ⢀⠔⡇
+5c0a639f │            ⣰⢽⠝⢄                ⡇    ⡇   ⢠⠃    ⡇    ⡇
+830f1147 │           ⣰⢝⢽⠕⠍⢆             ⢀⣀⣇⣀ ⢀⣀⣇⣀ ⡰⠁   ⢀⣀⣇⣀ ⢀⣀⣇⣀
+b6e5f484 │          ⠰⣵⢝⢵⠕⠅⠝⢆
+ef05e3dc │         ⣰⢝⢖⢝⢕⠅⠅⠅⠍⢆           ✓ 11 upgraded in 00:08
+42443149 │        ⣰⢕⢝⢕⢝⢕⡅⠅⠅⠅⠍⢆          ◆ hyprland         0.57.1-1 → 0.58.0-1
+345e5ad7 │       ⣜⠕⢕⠕⢕⡵⠁⠈⢇⠅⠅⠅⠍⢦         ◆ apparmor         4.1.8-2 → 5.0.2-2
+153726ad │      ⡜⢕⣕⣵⢷⠟    ⠣⡅⠅⠅⢕⡃
+e981b14f │    ⢀⣼⡷⢟⠝⢥⠋      ⠑⡅⠅⠁⠍⠣⡀
+eabfdb98 │   ⢀⠞⣅⠵⠓⠉⠁        ⠈⠉⠓⠥⣁⠵⡀
+d09bd470 │   ⠞⠉                  ⠉⠳
+a7139647 │
+50d2b11a ◇  HOOKS    Running post-transaction hooks...                           T+00:24
+e0c978d0 │  ⏻ Arming ConditionNeedsUpdate
+b87315e8 │  ⏻ Reloading system manager c…
+7f37cc53 │  ⊞ Updating module dependenci…
+74f55c03 │  ⊞ Install DKMS modules         hid-xpadneo, msi_ec → 7.3.8-arch1-1
+e43ed891 │  ◈ Updating initramfs           linux 7.3.8-arch1-1 · ◉ sealed · 3 s
+42dca89e │  ⊙ Signing EFI binaries         ◉ sealed
+82994515 │  ◎ Performing snapper post sn…  Snapshot #2432 root
+a4e6421a │  ✓ 7 hooks in 6 s
+a7139647 │
+12f33bac ◇  AUR      Making package: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)
+a7139647 │
+76c14470 ╰──● 00:30 · 11 packages
+e2bde459
+737f7898 ╭─ REPORT · 1.7 GiB reclaimable ──────────────────────────────────────────────╮
+ca7f23a3 │   PACKAGE               STATUS                          ACTION          AGE │
+c9d01d1e │   ───────────────────── ─────────────────────────────── ─────────────── ─── │
+f637067b │ ! /etc/pacman.conf      .pacnew pending                 sudo pacdiff        │
+90b4ba8e │ ↓ rust, spdlog, chrpath unneeded, 439.0 MiB             yay -Yc         new │
+561e8462 │ ↓ ~/.cache/yay          1.3 GiB of builds               yay -Sca        5 d │
+c18b6d0f │ ○ makemkv               flagged out of date             wait                │
+cd189851 │ · quickshell            local 0.3.2-1.1 > extra 0.3.2-1 resolves itself     │
+fa19d9c8 │ · libretro-mrboom-git   flagged out of date             fine for -git       │
+508343b9 │ ✓ antigravity-cli       flagged out of date             resolved        4 d │
+65de8bd9 ╰─ ! check  ↓ clean up  ○ wait  · info  ✓ resolved ───────────────────────────╯

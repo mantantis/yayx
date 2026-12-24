@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build & unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Zig 0.17.1
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+
+      - name: Run unit tests
+        run: zig build test --summary all
+
+      - name: Build binary (ReleaseSafe)
+        run: zig build
+
+      - name: Compare everything it draws with the golden pictures
+        run: zig build golden
+
+      - name: Break the drawing on purpose
+        run: |
+          zig build tools
+          python3 tools/pty_test.py zig-out/bin/ptytest
+
+      - name: Try every option with stand-ins for yay and friends
+        run: python3 tools/run_test.py zig-out/bin/yayx
+
+      - name: Walk through the setup
+        run: python3 tools/setup_test.py zig-out/bin/yayx
+
+      - name: Smoke check & binary size budget
+        run: |
+          ./zig-out/bin/yayx --yayx-version
+          ./zig-out/bin/yayx --yayx-help >/dev/null
+          LANG=de_DE.UTF-8 ./zig-out/bin/yayx --yayx-help | grep -q "Aufruf:"
+          ./zig-out/bin/yayx --lang en --themes | grep -q "mohawk-ii"
+          ./zig-out/bin/yayx --lang en --demo --profile cinema | grep -q "upgraded in"
+          themes=$(./zig-out/bin/yayx --lang en --themes | sed 's/●/ /' | awk '{print $1}')
+          for t in $themes; do
+            KITTY_WINDOW_ID=1 ./zig-out/bin/yayx --lang en --demo --profile cinema --theme "$t" > "/tmp/demo-$t" &
+          done
+          wait
+          for t in $themes; do grep -aq "upgraded" "/tmp/demo-$t" || { echo "::error::theme $t"; exit 1; }; done
+          cp zig-out/bin/yayx /tmp/yayx-stripped
+          strip /tmp/yayx-stripped
+          size=$(stat -c %s /tmp/yayx-stripped)
+          echo "Stripped binary size: $size bytes ($((size / 1024)) KiB)"
+          if [ "$size" -gt 2097152 ]; then
+            echo "::error::Stripped binary exceeds 2 MiB budget ($size bytes)"
+            exit 1
+          fi

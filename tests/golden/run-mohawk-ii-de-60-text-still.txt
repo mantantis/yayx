@@ -1,0 +1,133 @@
+== yay -Syu · 60x20, 22 wraps
+cf3d 2509 5629 a534 8ed4 f21a 138b 27f3 3766 f88c cf99 953e 8667 48a3 a3db c8e7 bbfc 3a60 d88e 7909 b4cf a0c2 ec88 d35a
+d886 1e05 3cc1 2167 92b7 a4bf 5521 c7c8 35c7 7d0b efe1 f839 6229 0d38 3900 fa9c f2fd 49fc cece a538 ae07 4ed6 19ff aec6
+7e90 9853 35bd 406f 76ee 501e 0f78 d9fb 6c0b 0f4c 1325 7b76 3145 4584 be5a 9011 ad17 81cc b759 dc17 3ab4 4611 86ef 8015
+f008 e0d9 53c6 c18d 2267 250e dd68 533a a55d 8621 1b14 db4f 9045 d123 05a2 abcf 62a2 545d 93bb bf0f 65de bb71 e4c0 58d8
+ee32 48e2 4406 6317 f017 9794 306d 974e ab1e 8e0d 0bc7 b1c6 d393 7667 aabe 9218 ce92 8cd8 ae7b 9910 58d6 114d ff31 a958
+36e4 c528 ad52 17cf 842f cd17 04f1 73c1 c1e8 7dd4 d3e9 71e2 661c 4ddb 3a30 7fa0 f014 2d36 4683 838d 8038 b109 b700 b604
+7bdd 4772 4203 1430 ff41 acc4 4981 6613 9d7c 31b4 9bca 376d 85e9 b036 7635 8670 5f4b 7a21 8033 7134 b789 82aa 5d73 83dd
+8ef1 a3a9 c483 ce2d 93f4 d4c7 f1dc 06bb f1fc ed8c c8f6 f4e8 a5b8 dbdc e954 646e 0572 6a50 dd34 60b7 c647 5c6d d9fd b44a
+fc5d 27cb ccc8 a83a 089c 3689 c0dd 7229 71f8 7946 9137 8fc1 fcf4 f057 538d 91fb db92 f9f9 087b b6e1 6a1e 01a8 1705 68ef
+61e9 a6c5 0da5 de94 8702 d4c8 adef 0cd2 d04b 4d2a 6c92 352c 8108 8be3 2bc3 bebc c566 0e4f e57c f2af 4439 914e 585a 2e32
+ece3 7f33 8ff4 f867 fd8d 7ed6 ffe8 0c3c d932 65fe 1a17 4eda 70fd 400d ecdb af4c 1f72 01f6 6e3d 8763 a085 44c3 2094 957c
+dc34 c33c 5088 7a07 2fa7 8ea0 5a25 337b cf05 68f6 754b 4e71 5824 2f21 7253 79e7 d0f0 cb47 ca4d ee44 4f55 fe7f cc1f f6f3
+122f c8be 05b1 bb3d 1678 0f40 c97c 377b 794d f48e 4961 b40b cf68 a08d be18 f96f 029e f231 98ed ddef b583 23de d116 2448
+200a 9af7 3ab0 ae7b 5f19 50c8 75e2 6b6b bba7 9483 483d 8286 6915 2348 ad22 61a5 07bb e0c5 378a e511 03a4 19d7 058c c2bf
+3cc2 63ff 149f 7e56 fac9 341c 68a2 4062 8397 e1c1 ddc8 3f35 abd8 4dcd 2178 fb59 6eaa 9bb2 2323
+758d126d Λ  yay -Syu
+a7139647 │
+a5252edb ◇  SYNC ΙΡΙΣ       Paketdatenbanken werden synchronisiert …
+c620b126 │  core     842,1 KiB  38,4 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+19541374 │  extra    842,1 KiB  38,4 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+57bd7657 │  multilib 842,1 KiB  38,4 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+ab2ef82d  -> quickshell: local (0.3.2-1.1) is newer than extra (0.3.2
+6c0eb99e -1)
+a7139647 │
+79ef6e86 ◇  UPGRADE ΦΟΙΝΙΞ  Durchsuche AUR nach Updates...   T+00:04
+d9ff6f4b  -> Als nicht aktuell markierte AUR-Pakete: makemkv  libretr
+8f7686fc o-mrboom-git
+25349522 │                  Vollständige Systemaktualisierung wird ge
+9ce42f35 startet …
+ad335a5a │                  Abhängigkeiten werden aufgelöst …
+48c77e64 Nach in Konflikt stehenden Paketen wird gesucht …
+a7139647 │
+234492b5 Paket (11)             Alte Version   Neue Version   Netto-V
+5be7d13c eränderung  Größe des Downloads
+a7139647 │
+0e8ef801 core/linux             7.3.7.arch1-1  7.3.8.arch1-1
+803ed8cc   0,04 MiB           140,21 MiB
+f41209d5 core/intel-ucode       20260812-1     20261111-1
+7fbe2d14   0,12 MiB             7,20 MiB
+d876c431 core/systemd           259.4-1        259.5-1
+5db8a814   0,31 MiB             9,84 MiB
+ca8246d7 extra/mesa             1:26.1.0-1     1:26.2.0-1
+dc4450d2   1,02 MiB            42,10 MiB
+01ab9000 extra/hyprland         0.57.1-1       0.58.0-1
+ced47731   0,48 MiB            18,40 MiB
+85bebfe4 extra/apparmor         4.1.8-2        5.0.2-2
+70ef7071   0,85 MiB             2,10 MiB
+770b1408 extra/libxkbcommon     1.13.2-1       1.13.3-1
+4cab5e81   0,01 MiB             0,31 MiB
+eb69edf3 extra/python-filelock  4.2.2-1        4.2.3-1
+e8802fed   0,00 MiB             0,03 MiB
+9e04cffc extra/kitty            0.51.1-1       0.51.2-1
+a46bab76   0,22 MiB            15,90 MiB
+a1fd26d4 extra/zig              0.17.0-1       0.17.1-2
+2057ade5   0,90 MiB            68,50 MiB
+0424c4d6 extra/tmux             3.8-1          3.8_a-1
+e21c0cb2   0,00 MiB             0,42 MiB
+a7139647 │
+2517df75 Gesamtgröße des Downloads:              305,01 MiB
+1775fbc9 Gesamtgröße der installierten Pakete:  1210,52 MiB
+4d79c78a Größendifferenz der Aktualisierung:       3,95 MiB
+a7139647 │
+7a655d51 ◆  ASK ΠΥΘΙΑ       Installation fortsetzen? [J/n] j
+a7139647 │
+0da135a2 ◇  FETCH ΕΡΜΗΣ     Pakete werden empfangen …        T+00:06
+fbce6e9f  linux-7.3…  140,2 MiB   0,0 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+d8251e19 │  zig-0.17.… 68,5 MiB   0,0 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+a44c2ff0 │  mesa-1:26… 42,1 MiB   0,0 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+e985c93e │  hyprland-… 18,4 MiB   0,0 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+a4395e49 │  kitty-0.5… 15,9 MiB   0,0 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+26058b49 │  systemd-2…  9,8 MiB   0,0 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+eb535997 │  intel-uco…  7,2 MiB   0,0 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+8b4c0ae9 │  apparmor-…  2,1 MiB   0,0 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+ebf79cd0  Gesamt (8…  304,2 MiB   0,0 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+d3d35d16 ( 1/11) Schlüssel im Schlüsselbund werd…  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+fe836486 ( 2/11) Paket-Integrität wird überprüft   ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+71d5edd4 ( 3/11) Paket-Dateien werden geladen      ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+f014eeb7 ( 4/11) Auf Dateikonflikte wird geprüft   ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+91d1deb8 ( 5/11) Verfügbarer Festplattenspeicher…  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+a7139647 │
+538685b5 ◇  HOOKS ΤΑΛΩΣ     Pre-transaction-Hooks werden gestartet …
+11aea6e0 (1/2) Performing snapper pre snapshots for the following con
+78ba8b8e figurations...
+a7139647 │
+ff11a6e4 ◇  AUR ΗΦΑΙΣΤΟΣ    root: 2431                       T+00:15
+c49b1699 (2/2) Waiting for limine-snapper-sync to finish...
+a7139647 │
+71c309a4 ◇  INSTALL ΕΣΤΙΑ   Paketänderungen werden verarbeitet …
+894bed81 ( 1/11) Aktualisiert wird linux           ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+61745194 ( 2/11) Aktualisiert wird intel-ucode     ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+c2d77707 ( 3/11) Aktualisiert wird systemd         ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+0a462872 ▲  WARN ΚΑΣΣΑΝΔΡΑ  Warnung: /etc/pacman.conf wurde als /etc/
+7c0b81b5 pacman.conf.pacnew installiert
+05c16310 ( 4/11) Aktualisiert wird mesa            ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+123f4a60 ( 5/11) Aktualisiert wird hyprland        ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+9fe3ed73 ( 6/11) Aktualisiert wird apparmor        ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+66a5b897 ( 7/11) Aktualisiert wird libxkbcommon    ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+22c6dd69 ( 8/11) Aktualisiert wird python-filelo…  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+3875dc44 ( 9/11) Aktualisiert wird kitty           ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+00a6472c │                  Optionale Abhängigkeiten für kitty
+fb3f3b71     imagemagick: Bilder mit icat anzeigen [installiert]
+4ee7873f (10/11) Aktualisiert wird zig             ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+1a3c6c30 (11/11) Aktualisiert wird tmux            ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
+a7139647 │
+8ed3a6f9 ◇  HOOKS ΤΑΛΩΣ     Post-transaction-Hooks werden gestartet …
+223eb1f4 (1/7) Arming ConditionNeedsUpdate...
+8fdf3fbb (2/7) Reloading system manager configuration...
+e0e6a37c (3/7) Updating module dependencies...
+d65b7ad4 (4/7) Install DKMS modules
+a7139647 │
+bc6aa630 ◇  AUR ΗΦΑΙΣΤΟΣ    dkms install --no-depmod hid-xpadneo/v0.1
+d47ea275 0.5 -k 7.3.8-arch1-1
+e6428557 │                  dkms install --no-depmod msi_ec/0.13 -k 7
+89eb1840 .3.8-arch1-1
+65d5324f │                  depmod 7.3.8-arch1-1
+f2f33057 (5/7) Updating initramfs...
+568929e5 Building initramfs for linux (7.3.8-arch1-1)
+a580da20 Copied: /tmp/limine-dracut.Qx81/initramfs -> /efi/7f3c/linux
+7e6c4b9f /initramfs
+f35b556a Updated: /efi/limine.conf
+1270f051 Config file BLAKE2B successfully enrolled.
+99123cb1 ✓ Signed /efi/EFI/limine/limine_x64.efi
+bb0d1eea (6/7) Signing EFI binaries...
+e51ef1c2 Generating EFI bundles....
+86e4e652 File has already been signed /efi/EFI/BOOT/BOOTX64.EFI
+9cc5088e (7/7) Performing snapper post snapshots for the following co
+10db5e9b nfigurations...
+5e2111f8 │                  root: 2432
+47f40107 │                  Erstelle Paket: arkhe-cli-git 0.1.r42-1 (
+1812de14 2026-12-10 23:41:07)
+a7139647 │
+5de6015b ╰──● 00:30 · 11 Pakete

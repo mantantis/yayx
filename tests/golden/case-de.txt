@@ -1,0 +1,210 @@
+== --case  → 0 · 120x10, 0 wraps
+37c4cf62 ╭─ CASE ΜΙΝΩΣ · 6 Fälle · Spuren seit 20.11. ──────────────────────────╮
+50351545 │   PACKAGE     CRASHES            LEAD                 VERDICT        │
+6e0e2f8d │   ─────────── ────────────────── ──────────────────── ────────────── │
+7a10030c │ ! quickshell  3×, zuletzt 18.12. quickshell, qt6-base starkes Indiz  │
+bb50122e │ ! easyeffects 4×, zuletzt 16.12. pipewire, linux      starkes Indiz  │
+f35f4d2b │ ! hyprland    2×, zuletzt 15.12. hyprland, mesa +1    starkes Indiz  │
+5551efa0 │ ✓ tool        1×, zuletzt 06.12. kein Update passt    ruht seit 14 T │
+18e4457f │ ✓ gimp-3.0    1×, zuletzt 03.12. systemd, linux       ruht seit 17 T │
+ea6dcf0c │ ✓ tmux        2×, zuletzt 28.11. tmux, systemd +1     ruht seit 22 T │
+3df6f128 ╰─ Einzelne Akte: yayx --akte <Paket oder Thema> ──────────────────────╯
+
+== --case sound → 0 · 120x18, 0 wraps
+5dd43d95 ╭─ CASE ΜΙΝΩΣ · Thema Sound · Spuren seit 20.11. · letzte 30 Tage ───────────────────────────╮
+aa55dfe0 │   DATE         PACKAGE        EVENT                         LEAD                           │
+a4e15774 │   ──────────── ────────────── ───────────────────────────── ────────────────────────────── │
+0c7af685 │ ↑ 22.11. 09:10 linux          7.3.3.arch1-1 → 7.3.4.arch1-1 vor 28 T                       │
+b96bedc6 │ ↑ 02.12. 18:20 easyeffects    8.0.3-1 → 8.0.4-1             Indiz, 8 T vor Absturz         │
+3f4de2d7 │ ↑ 08.12. 17:31 linux          7.3.4.arch1-1 → 7.3.6.arch1-1 starkes Indiz, 2 T vor Absturz │
+6eb9da3f │ ↑ 08.12. 17:31 linux-firmware 20261101-1 → 20261205-1       starkes Indiz, 2 T vor Absturz │
+6f15f49d │ ↑ 10.12. 20:15 pipewire +1    1:1.6.0-1 → 1:1.6.1-1         starkes Indiz, 2 h vor Absturz │
+dc64d4d2 │ ↑ 10.12. 20:15 wireplumber    0.5.12-1 → 0.5.13-1           starkes Indiz, 2 h vor Absturz │
+decb24eb │ ✗ 10.12. 22:01 easyeffects    Absturz SIGSEGV                                              │
+8d6be80d │ ✗ 11.12. 07:30 easyeffects    Absturz SIGSEGV                                              │
+44d1da03 │ ✗ 11.12. 21:15 easyeffects    Absturz SIGSEGV                                              │
+38fbb01f │ ✗ 16.12. 19:05 easyeffects    Absturz SIGSEGV                                              │
+a53a8243 │ ↑ 19.12. 10:02 linux          7.3.6.arch1-1 → 7.3.7.arch1-1 vor 32 h                       │
+82321506 ╰─ Starkes Indiz gegen wireplumber, libpipewire +3: 4× danach, davor 21 T ruhig ─────────────╯
+0eca8f8d   Rückweg wireplumber auf 0.5.12-1
+bc399c2e     AUR-Paket, und der alte Bau ist nicht mehr da. Bleibt der Schnappschuss oder ein Neubau aus dem alten PKGBUILD.
+e7b0f5ed     Schnappschuss #2347 entstand direkt vor diesem Update (falls snapper ihn noch hat)
+
+== --case gpu → 0 · 120x17, 0 wraps
+4ba3401d ╭─ CASE ΜΙΝΩΣ · Thema Grafik · Spuren seit 20.11. · letzte 30 Tage ───────────────────────────╮
+18cf8dbf │   DATE         PACKAGE        EVENT                         LEAD                            │
+67f2e118 │   ──────────── ────────────── ───────────────────────────── ─────────────────────────────── │
+ed50f99c │ ↑ 22.11. 09:10 linux          7.3.3.arch1-1 → 7.3.4.arch1-1 vor 28 T                        │
+f3d57821 │ ↑ 08.12. 17:31 linux          7.3.4.arch1-1 → 7.3.6.arch1-1 Indiz, 7 T vor Absturz          │
+acb494b5 │ ↑ 08.12. 17:31 linux-firmware 20261101-1 → 20261205-1       Indiz, 7 T vor Absturz          │
+3b7f22e4 │ ↑ 14.12. 21:00 mesa           1:26.0.3-1 → 1:26.1.0-1       starkes Indiz, 11 h vor Absturz │
+65bc41c0 │ ↑ 14.12. 21:00 aquamarine     0.11.0-1 → 0.11.1-1           starkes Indiz, 11 h vor Absturz │
+43ede442 │ ↑ 14.12. 21:00 hyprland       0.56.2-1 → 0.57.1-1           starkes Indiz, 11 h vor Absturz │
+ec651d11 │ ✗ 15.12. 08:10 hyprland       Absturz SIGSEGV               Hyprland                        │
+0779ee87 │ ✗ 15.12. 21:40 hyprland       Absturz SIGSEGV               Hyprland                        │
+155f074c │ ↑ 19.12. 10:02 linux          7.3.6.arch1-1 → 7.3.7.arch1-1 vor 32 h                        │
+f70f79d5 ╰─ Starkes Indiz gegen hyprland, mesa +1: 2× danach, davor 25 T ruhig ────────────────────────╯
+47591568   Rückweg hyprland auf 0.56.2-1
+1485e6d6     sudo pacman -U /var/cache/pacman/pkg/hyprland-0.56.2-1-x86_64.pkg.tar.zst
+431b6ee4     Hält bis zum nächsten Update. Länger: IgnorePkg = hyprland in /etc/pacman.conf
+35ff66ee     Schnappschuss #2355 entstand direkt vor diesem Update (falls snapper ihn noch hat)
+
+== --case desktop → 0 · 120x21, 0 wraps
+e5695259 ╭─ CASE ΜΙΝΩΣ · Thema Desktop · Spuren seit 20.11. · letzte 30 Tage ─────────────────╮
+780be141 │   DATE         PACKAGE     EVENT                   LEAD                            │
+6bbe2ee1 │   ──────────── ─────────── ─────────────────────── ─────────────────────────────── │
+da7e1b12 │ ↑ 10.12. 20:15 pipewire    1:1.6.0-1 → 1:1.6.1-1   Indiz, 4 T vor Absturz          │
+38168da8 │ ↑ 10.12. 20:15 wireplumber 0.5.12-1 → 0.5.13-1     Indiz, 4 T vor Absturz          │
+62afff2f │ ↑ 14.12. 21:00 mesa        1:26.0.3-1 → 1:26.1.0-1 starkes Indiz, 11 h vor Absturz │
+4adbf45e │ ↑ 14.12. 21:00 aquamarine  0.11.0-1 → 0.11.1-1     starkes Indiz, 11 h vor Absturz │
+464cac61 │ ↑ 14.12. 21:00 hyprland    0.56.2-1 → 0.57.1-1     starkes Indiz, 11 h vor Absturz │
+cd0edebc │ ✗ 15.12. 08:10 hyprland    Absturz SIGSEGV         Hyprland                        │
+6c8c1b60 │ ✗ 15.12. 21:40 hyprland    Absturz SIGSEGV         Hyprland                        │
+e54cf9ea │ ↑ 17.12. 19:12 qt6-base    6.10.1-1 → 6.11.0-1     starkes Indiz, 14 h vor Absturz │
+48dcf79d │ ↑ 17.12. 19:12 quickshell  0.3.1-1 → 0.3.2-1       starkes Indiz, 14 h vor Absturz │
+10b79adc │ ↑ 17.12. 19:12 kitty       0.51.0-1 → 0.51.1-1     starkes Indiz, 14 h vor Absturz │
+0796035c │ ✗ 18.12. 09:00 quickshell  Absturz SIGABRT                                         │
+0796035c │ ✗ 18.12. 09:00 quickshell  Absturz SIGABRT                                         │
+eb50c59c │ ✗ 18.12. 18:22 quickshell  Absturz SIGTRAP                                         │
+753640d1 ╰─ Starkes Indiz gegen hyprland, quickshell +4: 2× danach, davor 25 T ruhig ─────────╯
+47591568   Rückweg hyprland auf 0.56.2-1
+1485e6d6     sudo pacman -U /var/cache/pacman/pkg/hyprland-0.56.2-1-x86_64.pkg.tar.zst
+431b6ee4     Hält bis zum nächsten Update. Länger: IgnorePkg = hyprland in /etc/pacman.conf
+35ff66ee     Schnappschuss #2355 entstand direkt vor diesem Update (falls snapper ihn noch hat)
+
+== --case wifi → 0 · 120x10, 0 wraps
+28d36123 ╭─ CASE ΜΙΝΩΣ · Thema Netz · Spuren seit 20.11. · letzte 30 Tage ──────╮
+33121883 │   DATE         PACKAGE        EVENT                         LEAD     │
+88170441 │   ──────────── ────────────── ───────────────────────────── ──────── │
+72c0a74b │ ↑ 22.11. 09:10 linux          7.3.3.arch1-1 → 7.3.4.arch1-1 vor 28 T │
+0a1be73c │ ↑ 22.11. 09:10 systemd        259.2-1 → 259.3-1             vor 28 T │
+d195c6f6 │ ↑ 08.12. 17:31 linux          7.3.4.arch1-1 → 7.3.6.arch1-1 vor 12 T │
+9b5ae275 │ ↑ 08.12. 17:31 linux-firmware 20261101-1 → 20261205-1       vor 12 T │
+403518d5 │ ↑ 08.12. 17:31 networkmanager 1.56.0-1 → 1.56.1-1           vor 12 T │
+3905d7db │ ↑ 19.12. 10:02 linux          7.3.6.arch1-1 → 7.3.7.arch1-1 vor 32 h │
+d8d748f5 ╰─ Kein Absturz seit 20.11. ───────────────────────────────────────────╯
+
+== --case boot → 0 · 120x10, 0 wraps
+518d44cc ╭─ CASE ΜΙΝΩΣ · Thema Boot · Spuren seit 20.11. · letzte 30 Tage ──────╮
+33121883 │   DATE         PACKAGE        EVENT                         LEAD     │
+88170441 │   ──────────── ────────────── ───────────────────────────── ──────── │
+72c0a74b │ ↑ 22.11. 09:10 linux          7.3.3.arch1-1 → 7.3.4.arch1-1 vor 28 T │
+0a1be73c │ ↑ 22.11. 09:10 systemd        259.2-1 → 259.3-1             vor 28 T │
+d195c6f6 │ ↑ 08.12. 17:31 linux          7.3.4.arch1-1 → 7.3.6.arch1-1 vor 12 T │
+9b5ae275 │ ↑ 08.12. 17:31 linux-firmware 20261101-1 → 20261205-1       vor 12 T │
+3905d7db │ ↑ 19.12. 10:02 linux          7.3.6.arch1-1 → 7.3.7.arch1-1 vor 32 h │
+2de3e54a │ ↑ 19.12. 10:02 btrfs-progs    6.17-1 → 6.17.1-1             vor 32 h │
+d8d748f5 ╰─ Kein Absturz seit 20.11. ───────────────────────────────────────────╯
+
+== --case easyeffects → 0 · 120x15, 0 wraps
+d7d92285 ╭─ CASE ΜΙΝΩΣ · easyeffects · Spuren seit 20.11. ─────────────────────────────────────────╮
+bc4e3da8 │   DATE         PACKAGE     EVENT                         LEAD                           │
+2345071d │   ──────────── ─────────── ───────────────────────────── ────────────────────────────── │
+4efb4f34 │ ↑ 02.12. 18:20 gsl         2.8-1 → 2.9-1                 Indiz, 8 T vor Absturz         │
+1e156e31 │ ↑ 02.12. 18:20 easyeffects 8.0.3-1 → 8.0.4-1             Indiz, 8 T vor Absturz         │
+389f037c │ ↑ 08.12. 17:31 linux       7.3.4.arch1-1 → 7.3.6.arch1-1 starkes Indiz, 2 T vor Absturz │
+a846f365 │ ↑ 10.12. 20:15 pipewire    1:1.6.0-1 → 1:1.6.1-1         starkes Indiz, 2 h vor Absturz │
+a5381709 │ ✗ 10.12. 22:01 easyeffects Absturz SIGSEGV                                              │
+13813217 │ ✗ 11.12. 07:30 easyeffects Absturz SIGSEGV                                              │
+9e517ee8 │ ✗ 11.12. 21:15 easyeffects Absturz SIGSEGV                                              │
+520954ab │ ✗ 16.12. 19:05 easyeffects Absturz SIGSEGV                                              │
+606e9d75 ╰─ Starkes Indiz gegen pipewire, linux: 4× danach, davor 21 T ruhig ──────────────────────╯
+3c2d4af9   Rückweg pipewire auf 1:1.6.0-1
+484ff904     Nicht einzeln zurückdrehen: 5 Pakete hängen daran, sicherer ist der ganze Stand.
+e7b0f5ed     Schnappschuss #2347 entstand direkt vor diesem Update (falls snapper ihn noch hat)
+
+== --case quickshell → 0 · 120x16, 0 wraps
+e1038aad ╭─ CASE ΜΙΝΩΣ · quickshell · Spuren seit 20.11. ──────────────────────────────────────────╮
+37dec130 │   DATE         PACKAGE    EVENT                         LEAD                            │
+342e344d │   ──────────── ────────── ───────────────────────────── ─────────────────────────────── │
+bb4dbf54 │ ↑ 08.12. 17:31 linux      7.3.4.arch1-1 → 7.3.6.arch1-1 Indiz, 10 T vor Absturz         │
+6452d349 │ ↑ 10.12. 20:15 pipewire   1:1.6.0-1 → 1:1.6.1-1         Indiz, 8 T vor Absturz          │
+590e554d │ ↑ 14.12. 21:00 mesa       1:26.0.3-1 → 1:26.1.0-1       Indiz, 3 T vor Absturz          │
+334016cf │ ↑ 17.12. 19:12 qt6-base   6.10.1-1 → 6.11.0-1           starkes Indiz, 14 h vor Absturz │
+e3de28b1 │ ↑ 17.12. 19:12 quickshell 0.3.1-1 → 0.3.2-1             starkes Indiz, 14 h vor Absturz │
+eb271e1f │ ✗ 18.12. 09:00 quickshell Absturz SIGABRT                                               │
+eb271e1f │ ✗ 18.12. 09:00 quickshell Absturz SIGABRT                                               │
+81dc3181 │ ✗ 18.12. 18:22 quickshell Absturz SIGTRAP                                               │
+23a820d1 ╰─ Starkes Indiz gegen quickshell, qt6-base: 3× danach, davor 28 T ruhig ─────────────────╯
+bc751d71   Rückweg quickshell auf 0.3.1-1
+77c56380     sudo pacman -U /var/cache/pacman/pkg/quickshell-0.3.1-1-x86_64.pkg.tar.zst
+096cca2b     Hält bis zum nächsten Update. Länger: IgnorePkg = quickshell in /etc/pacman.conf
+4898b8f3     Schnappschuss #2361 entstand direkt vor diesem Update (falls snapper ihn noch hat)
+
+== --case hyprland → 0 · 120x14, 0 wraps
+5ff09c83 ╭─ CASE ΜΙΝΩΣ · hyprland · Spuren seit 20.11. ────────────────────────────────────────────╮
+37dec130 │   DATE         PACKAGE    EVENT                         LEAD                            │
+342e344d │   ──────────── ────────── ───────────────────────────── ─────────────────────────────── │
+e059b1bf │ ↑ 08.12. 17:31 linux      7.3.4.arch1-1 → 7.3.6.arch1-1 Indiz, 7 T vor Absturz          │
+bc573107 │ ↑ 14.12. 21:00 mesa       1:26.0.3-1 → 1:26.1.0-1       starkes Indiz, 11 h vor Absturz │
+c3a409b7 │ ↑ 14.12. 21:00 aquamarine 0.11.0-1 → 0.11.1-1           starkes Indiz, 11 h vor Absturz │
+019e6029 │ ↑ 14.12. 21:00 hyprland   0.56.2-1 → 0.57.1-1           starkes Indiz, 11 h vor Absturz │
+649f4e2b │ ✗ 15.12. 08:10 hyprland   Absturz SIGSEGV               Hyprland                        │
+89e69314 │ ✗ 15.12. 21:40 hyprland   Absturz SIGSEGV               Hyprland                        │
+37db41e0 ╰─ Starkes Indiz gegen hyprland, mesa +1: 2× danach, davor 25 T ruhig ────────────────────╯
+47591568   Rückweg hyprland auf 0.56.2-1
+1485e6d6     sudo pacman -U /var/cache/pacman/pkg/hyprland-0.56.2-1-x86_64.pkg.tar.zst
+431b6ee4     Hält bis zum nächsten Update. Länger: IgnorePkg = hyprland in /etc/pacman.conf
+35ff66ee     Schnappschuss #2355 entstand direkt vor diesem Update (falls snapper ihn noch hat)
+
+== --case tmux → 0 · 120x11, 0 wraps
+0c188d06 ╭─ CASE ΜΙΝΩΣ · tmux · Spuren seit 20.11. ─────────────────────────────────────╮
+c6cf7500 │   DATE         PACKAGE EVENT                         LEAD                    │
+f2f88ba0 │   ──────────── ─────── ───────────────────────────── ─────────────────────── │
+449abfda │ ↑ 22.11. 09:10 linux   7.3.3.arch1-1 → 7.3.4.arch1-1 Indiz, 5 T vor Absturz  │
+096d385f │ ↑ 22.11. 09:10 systemd 259.2-1 → 259.3-1             Indiz, 5 T vor Absturz  │
+991f58e7 │ ↑ 26.11. 19:42 tmux    3.7_b-1 → 3.8-1               Indiz, 14 h vor Absturz │
+4d390a2b │ ✗ 27.11. 10:12 tmux    Absturz SIGSEGV                                       │
+646fb477 │ ✗ 28.11. 08:40 tmux    Absturz SIGSEGV                                       │
+9486147b │ ↑ 30.11. 20:05 tmux    3.8-1 → 3.8_a-1               vor 20 T                │
+0646b7dd ╰─ Ruht: seit 22 T kein Absturz mehr ──────────────────────────────────────────╯
+743fdd1a   Kein Rückweg nötig: tmux ist seit 30.11. schon auf 3.8_a-1, seitdem kein Absturz mehr.
+
+== --case linux → 0 · 120x10, 0 wraps
+b10febf7 ╭─ CASE ΜΙΝΩΣ · linux · Spuren seit 20.11. ─────────────────────╮
+85cb9772 │   DATE         PACKAGE EVENT                         LEAD     │
+5a8cfa79 │   ──────────── ─────── ───────────────────────────── ──────── │
+822bac31 │ ↑ 22.11. 09:10 linux   7.3.3.arch1-1 → 7.3.4.arch1-1 vor 28 T │
+cc873411 │ ↑ 08.12. 17:31 linux   7.3.4.arch1-1 → 7.3.6.arch1-1 vor 12 T │
+8af74afc │ ↑ 19.12. 10:02 linux   7.3.6.arch1-1 → 7.3.7.arch1-1 vor 32 h │
+cba88ec6 ╰─ Kein Absturz seit 20.11. ────────────────────────────────────╯
+c0e3fda8   Rückweg linux auf 7.3.6.arch1-1
+c8f50dc2     Nicht einzeln zurückdrehen: gehört zur Systembasis, sicherer ist der ganze Stand.
+6657cafc     Schnappschuss #2368 entstand direkt vor diesem Update (falls snapper ihn noch hat)
+
+== --case gimp → 0 · 120x5, 0 wraps
+fc706fef ╭─ CASE ΜΙΝΩΣ · gimp · Spuren seit 20.11. ─────────╮
+97395f78 │   DATE         PACKAGE EVENT            LEAD     │
+4f91a93e │   ──────────── ─────── ──────────────── ──────── │
+bf581489 │ × 05.12. 12:00 gimp    3.0.6-2 entfernt vor 15 T │
+64a90fe4 ╰─ Kein Absturz seit 20.11. ───────────────────────╯
+
+== --case pipe → 0 · 120x5, 0 wraps
+b729b2da ╭─ CASE ΜΙΝΩΣ · „pipe“ · Spuren seit 20.11. ────────────────╮
+84f9a890 │   DATE         PACKAGE     EVENT                 LEAD     │
+1d12aee4 │   ──────────── ─────────── ───────────────────── ──────── │
+cc96a925 │ ↑ 10.12. 20:15 pipewire +1 1:1.6.0-1 → 1:1.6.1-1 vor 10 T │
+6e602792 ╰─ Kein Absturz seit 20.11. ────────────────────────────────╯
+
+== --case tool → 0 · 120x5, 0 wraps
+e27a79cb ╭─ CASE ΜΙΝΩΣ · tool · Spuren seit 20.11. ───╮
+8a6efdcf │   DATE         PACKAGE EVENT          LEAD │
+39e085ef │   ──────────── ─────── ────────────── ──── │
+90a8395f │ ✗ 06.12. 11:11 tool    Absturz SIGFPE      │
+3c13a46c ╰─ Ruht: seit 14 T kein Absturz mehr ────────╯
+
+== --case no such thing → 1 · 120x1, 1 wraps
+d79f9e09 CASE ΜΙΝΩΣ „no such thing“ ist weder Paket noch Thema. Themen: sound, grafik, desktop, wlan, bluetooth, boot, strom, ein
+5fd17cd6 gabe
+
+== --case in 50 cells · 50x10, 0 wraps
+3dde99f3 ╭─ CASE ΜΙΝΩΣ · 6 Fälle · Spuren seit 20.11. ───╮
+e77405de │   PACKAGE    CRASHES    LEAD       VERDICT    │
+86267f89 │   ────────── ────────── ────────── ────────── │
+840d2298 │ ! quickshell 3×, zulet… quickshel… starkes I… │
+0cda0472 │ ! easyeffec… 4×, zulet… pipewire,… starkes I… │
+439cd206 │ ! hyprland   2×, zulet… hyprland,… starkes I… │
+25ffb19d │ ✓ tool       1×, zulet… kein Upda… ruht seit… │
+08ee5d86 │ ✓ gimp-3.0   1×, zulet… systemd, … ruht seit… │
+c7234530 │ ✓ tmux       2×, zulet… tmux, sys… ruht seit… │
+4e87e5e9 ╰─ Einzelne Akte: yayx --akte <Paket oder The… ─╯

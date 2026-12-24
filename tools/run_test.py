@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mausmann. Additional terms (GPLv3 section 7) apply, see NOTICE.md.
+"""Runs the finished program with stand-ins for yay, journalctl, pacman, fc-list and kitty.
+
+Usage: run_test.py <yayx binary>
+Where /usr/bin/yay exists, bubblewrap hides it behind the stand-in; without bubblewrap the test refuses to run."""
+import fcntl, json, os, pathlib, pty, re, select, shutil, struct, subprocess, sys, tempfile, termios, time
+from concurrent.futures import ThreadPoolExecutor
+
+BIN = os.path.abspath(sys.argv[1])
+YAY = "/usr/bin/yay"
+STAND_IN = """#!/bin/sh
+printf '%s' "$(basename "$0")" >> "$CALLS"; printf ' <%s>' "$@" >> "$CALLS"; echo >> "$CALLS"
+"""
+FAKES = {
+    "yay": 'echo ":: Synchronizing package databases..."; echo "the end"; exit ${YAY_CODE:-0}',
+    "kitty": "",
+    "fc-list": 'echo "$1"',
+    "pacman": '[ "$1" = -Qqo ] && echo owner-of-it; exit 0',
+    "journalctl": """case "$*" in
+*MESSAGE_ID*) sleep ${JOURNAL_SLEEP:-0}; echo '{"__REALTIME_TIMESTAMP":"1800000000123000","COREDUMP_EXE":"/usr/bin/true","COREDUMP_SIGNAL_NAME":"SIGSEGV"}'; echo nonsense;;
+*) echo "1790000000.5 first line";;
+esac""",
+}
+if os.path.exists(YAY) and not shutil.which("bwrap"):
+    sys.exit("run_test.py: yay is installed but bubblewrap is not; not risking a real upgrade")
+bad = 0
+
+
+def check(name, ok, info=""):
+    global bad
+    if not ok:
+        bad += 1
+        print("FAILED", name, info)
+
+
+def run(args, *, tty=True, config=None, **more):
+    """→ exit status, output, calls of the stand-ins, saved configuration, remembered crashes."""
+    with tempfile.TemporaryDirectory() as d:
+        d = pathlib.Path(d)
+        for name, body in FAKES.items():
+            f = d / "bin" / name
+            f.parent.mkdir(exist_ok=True)
+            f.write_text(STAND_IN + body + "\n")
+            f.chmod(0o755)
+        if config:
+            (d / "config/yayx").mkdir(parents=True)
+            (d / "config/yayx/config").write_text(config)
+        env = {"PATH": f"{d}/bin:/usr/bin:/bin", "HOME": str(d), "CALLS": str(d / "calls"), "TERM": "xterm-256color", "LANG": "en_US.UTF-8",
+               "XDG_CONFIG_HOME": str(d / "config"), "XDG_STATE_HOME": str(d / "state"), **more}
+        cmd = [BIN, *args]
+        if os.path.exists(YAY):
+            cmd = ["bwrap", "--dev-bind", "/", "/", "--ro-bind", str(d / "bin/yay"), YAY, "--die-with-parent", "--", *cmd]
+        out = b""
+        if tty:
+            master, slave = pty.openpty()
+            fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 100, 0, 0))
+            p = subprocess.Popen(cmd, stdin=slave, stdout=slave, stderr=slave, env=env, start_new_session=True)
+            os.close(slave)
+            end = time.time() + 30
+            while time.time() < end:
+                if select.select([master], [], [], 0.05)[0]:
+                    try:
+                        out += os.read(master, 65536)
+                    except OSError:
+                        break
+                elif p.poll() is not None:
+                    break
+                if b"Setup Utility" in out:
+                    os.write(master, b"q")
+            os.close(master)
+        else:
+            p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+            out = p.communicate(timeout=30)[0]
+        code = p.wait(10)
+        read = lambda n: (d / n).read_text() if (d / n).exists() else ""
+        crashes = read("state/yayx/crashes.json")
+        return code, re.sub(r"\x1b_G.*?\x1b\\|\x1b\[[0-9;:?]*[A-Za-z]", "", out.decode(errors="replace")), read("calls").splitlines(), read("config/yayx/config"), json.loads(crashes)["faelle"] if crashes else None
+
+
+def yays(calls):
+    return [c for c in calls if c.startswith("yay")]
+
+
+def stays_off(args, tty):
+    """These do something else, or complain; yay must not start."""
+    code, out, calls, *_ = run(args, tty=tty)
+    check(f"{args} tty={tty}: no yay", not yays(calls), calls)
+    check(f"{args} tty={tty}: says something", out.strip() or "--setup-window" in args, out)
+
+
+def passes(args, expect, tty):
+    code, out, calls, *_ = run(args, tty=tty, YAY_CODE="3")
+    check(f"{args} tty={tty}: exit status", code == 3, (code, out))
+    check(f"{args} tty={tty}: arguments", yays(calls) == ["yay" + "".join(f" <{a}>" for a in expect) if expect else "yay <>"], calls)
+
+
+def crashes(args, noted, **more):
+    code, out, calls, _, got = run(args, YAY_CODE="5", **more)
+    n = f"crashes after {args} {more}"
+    check(n + ": exit status", code == 5, (code, out))
+    check(n, (got == [{"t": 1800000000.123, "exe": "/usr/bin/true", "pkg": "owner-of-it", "sig": "SIGSEGV"}]) if noted else got is None, got)
+    check(n + ": silent", "the end" in out and "SIGSEGV" not in out and "owner" not in out, out)
+
+
+def saving():
+    code, out, calls, cfg, _ = run(["--set-theme=konsens", "--episodes", "on", "--pantheon", "aus", "--symbole", "gross"], config="download_graph = true\n")
+    check("saving", code == 0 and not yays(calls), (code, calls))
+    for line in ("theme = konsens", "cycles = true", "greek_names = false", "icons = large", "download_graph = true"):
+        check("saved: " + line, line in cfg, cfg)
+
+
+def lasting():
+    """What holds for one call is not kept."""
+    env = dict(YAYX_THEME="katana", YAYX_CYCLES="1", YAYX_PANTHEON="1", YAYX_ICONS="gross", YAYX_STILL="1")
+    *_, cfg, _ = run(["--set-lang", "de", "--theme", "railgun", "--no-banner"], config="theme = konsens\ngreek_names = false\n", **env)
+    for line in ("language = de", "theme = konsens", "cycles = false", "greek_names = false", "icons = off", "manifest = true"):
+        check("kept: " + line, line in cfg, cfg)
+
+
+def shape():
+    head = lambda *a, **e: run([*a, "-Syu"], **e)[1]
+    check("head", "yay -Syu" in head())
+    check("no head", "yay -Syu" not in head("--no-banner"), head("--no-banner"))
+    check("cycle from the environment", "NEXT" in head(YAYX_CYCLES="1").upper() or "CYCLE" in head(YAYX_CYCLES="1").upper(), head(YAYX_CYCLES="1"))
+    check("no cycle", head("--no-episode", YAYX_CYCLES="1") == head("--no-cycles"), head("--no-episode", YAYX_CYCLES="1"))
+    check("pictures", "\x1b_G" not in run(["--no-sprites", "--demo-all"], KITTY_WINDOW_ID="1")[1])
+
+
+def window():
+    code, out, calls, *_ = run(["--setup-window"], tty=False)
+    call = [c for c in calls if c.startswith("kitty")]
+    check("setup window", code == 0 and len(call) == 1 and call[0].endswith(f"<font_family=BlexMono Nerd Font Mono> <{BIN}> <--setup>") and "<--class> <yayx-setup>" in call[0], (code, out, calls))
+
+
+actions = "--setup --setup-window --themes --icons --symbole --report --lage --case --akte --chronicle --chronik --demo-all --yayx-help --yayx-version".split()
+values = "--theme --lang --profile --set-theme --set-lang --cycles --episodes --pantheon".split()
+flags = "--still --no-cycles --no-episode --no-banner --sprites --no-sprites".split()
+jobs = [(stays_off, [a], t) for a in actions for t in (True, False)]
+jobs += [(stays_off, ["--demo"], False)]
+jobs += [(stays_off, a, t) for v in values for a in ([v], [v, "nonsense"], [v + "="], [v + "=nonsense"]) for t in (True, False)]
+jobs += [(stays_off, [a + "=on"], True) for a in flags + actions]
+jobs += [(stays_off, [v, x], True) for v, x in (("--set-theme", "random"), ("--set-lang", "de"), ("--cycles", "off"), ("--episodes", "an"), ("--pantheon", "on"), ("--icons", "owl"), ("--symbole", "nonsense"))]
+jobs += [(passes, [f, "-Qu"], ["-Qu"], t) for f in flags + ["--theme=konsens", "--lang=de", "--profile=kino"] for t in (True, False)]
+jobs += [(passes, a, a, t) for a in ([], ["-Qu", "--quiet"], ["-S", "x", "--answerclean=None", "--noconfirm"]) for t in (True, False)]
+jobs += [(crashes, a, True) for a in ([], ["-Syu"], ["-S", "x"], ["-Rns", "x"], ["--still", "-Syu"])]
+jobs += [(crashes, a, False) for a in (["-Qu"], ["-Ss", "x"], ["-Sc"])]
+jobs += [(saving,), (lasting,), (shape,), (window,)]
+with ThreadPoolExecutor(8) as pool:
+    for f in [pool.submit(*j) for j in jobs]:
+        f.result()
+print(f"{len(jobs)} checks of the program,", f"{bad} failures" if bad else "all fine")
+sys.exit(bad > 0)

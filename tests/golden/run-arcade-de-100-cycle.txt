@@ -1,0 +1,110 @@
+== yay -Syu · 100x40, 0 wraps
+948a ed40 b46e 16d9 59ec 550d 41cd 2299 9317 999a b79b 42e2 294d f34b 36d0 88b6 f375 3afd 9f13 7522 5f86 2b1d d690 33f4
+2e8b d8a2 b963 c05b 106b 4f14 88b8 a2a9 9543 fb76 f207 5f02 45b7 a21e 2f6c c8dc 8986 597b 1a0a 640b 9f1a b8e4 2253 6889
+b872 3f06 4cac 5ccd 2344 d9e8 c792 9339 591c 5e1f 1ecf 5e40 5a6a ceae 9cd3 7b68 fd8d fd8d 0b19 9f14 7dc6 1515 c5a7 001c
+d183 991b 53f5 566c 8e12 72f6 d7c3 bdc9 dac1 0ba1 8a7c 55f4 d0f1 d444 9b42 92ec cf99 2012 149b 457f b6a5 2d45 92ec cc68
+f7dd fde4 1eb0 d874 a3f8 2e1e c07c f4a3 d3f8 924f 4053 26b8 dbd2 fc44 bfc1 63f1 48aa 5b02 6cac 08d5 8755 653e b372 bd2d
+2f41 e94e 4bca 2e07 3796 c633 1b86 0029 0cd5 693b 3fc9 64ae 8595 f49a ce53 52e6 1614 7e5c 8296 5dd9 da34 deb8 1bd0 aced
+4ea9 3ad4 04e2 09ed 8279 0fc7 cd39 bbf5 5281 304a 7404 3b6e a53f bbf1 1080 b3ed d49e 6b2a 0908 5210 76af c7f4 16f3 d939
+2804 4fde 40a8 b3a5 6edd c227 f4b8 863b b5a6 adeb 2f80 2af8 2bdf 1ec9 397a d39c 7eb5 be56 abfd 989a 3d30 33cf a908 993d
+e62d 80e1 44ff a87e 3e9d 0c6b 18b2 fd8a 2fbb 73a4 2a64 b716 ad2e 8775 26e1 868f 2446 80f7 45ab 79df 9296 8a78 b442 7f78
+0bb8 2a1d e87c 8a2e d18f 3fd0 fbc4 7015 9ecd 94ad 6e01 f3ae e33a a041 a4dc 4665 ae1e 7334 b605 e3be 4815 4f07 f59e c9cb
+f10c 643f 3268 36ff 5838 b4d2 1963 eb5a a5ff eb77 ebf5 a27c 1496 7b85 84e2 6ed1 3c4a a090 c0be c6ab 6c73 e664 4262 dd0a
+ad8a 4d09 e131 247f c0a9 b501 1ff8 f342 3a6a 077c 062c 37b1 c078 0d71 8741 8cb4 1afc 5e51 2e08 e1f1 ec11 c941 f96c 0acc
+f3c8 0bc4 67fe 2e2d ebcb 38de 4120 78de 6937 6ee9 ac56 a664 0a24 2d1a 0346 a9cc af19 9247 64c8 f482 1b26 e34d f270 81c1
+bfc0 b56c df82 7953 a542 a597 c004 9e47 d1a6 5253 5253 7113 7113 7fa9 7fa9 c1de c1de 2d85 90d0 ea08 7ec2 70e1 e14c 7665
+3a26 828e e15f 8557 a2fd 07ad 16d2 b7a7 7bcd fe14 09a1 f9d2 c57d bf66 455f 5c80 ee7b a24a cada
+e2bde459
+ad2951af   ▍ZYKLUS 26 ──────────────────────────────────────────── ARCH 7.3.7 · 18:30
+16bde75c   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒
+b2e3546d   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒
+89c4ae64   Systemaktualisierung
+39f6dcac   „Alle Signaturen im grünen Bereich. Noch.“
+c0b28463   ───────────────────────────────────────────────────────────────── yay -Syu
+e2bde459
+151673c9 ◈ [SYNC] Paketdatenbanken werden synchronisiert …
+d55945a4  core                 842,1 KiB  38,4 MiB/s 00:00 [═══════════════════════════════ +200 ═▒▒] 100%
+7e7f94f0  extra                842,1 KiB  38,4 MiB/s 00:00 [═══════════════════════════════ +400 ═▒▒] 100%
+5064eb99  multilib             842,1 KiB  38,4 MiB/s 00:00 [═══════════════════════════════ +800 ═▒▒] 100%
+dd4485fc ⚡ [UPGRADE] Durchsuche AUR nach Updates...
+36b8f86f ⚡ [UPGRADE] Vollständige Systemaktualisierung wird gestartet …
+81c699a4 Abhängigkeiten werden aufgelöst …
+48c77e64 Nach in Konflikt stehenden Paketen wird gesucht …
+e2bde459
+1199cde6 ◈ [PLAN] MANIFEST · 11 Pakete · 305,01 MiB Download · netto 3,95 MiB
+8ab27261    ◇ Kernel & Boot · 2
+34cfc6cf    │   intel-ucode      20260812-1    → 20261111-1        7,20 MiB
+d57faa8e    │   linux            7.3.7.arch1-1 → 7.3.8.arch1-1   140,21 MiB
+604a22a7    ◇ Systembasis · 1
+127f3564    │   systemd          259.4-1       → 259.5-1           9,84 MiB
+649a54d5    ◇ Grafik · 1
+65fc71db    │   mesa             1:26.1.0-1    → 1:26.2.0-1       42,10 MiB
+ffa76af7    ◇ Hyprland & Desktop · 2
+ae1d71bd    │ • hyprland         0.57.1-1      → 0.58.0-1         18,40 MiB
+edaa7c44    │   kitty            0.51.1-1      → 0.51.2-1         15,90 MiB
+9cfbfbcb    ◇ Bibliotheken · 2
+8bf4d66f    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0,31 MiB
+be5bc286    │   python-filelock  4.2.2-1       → 4.2.3-1           0,03 MiB
+71313ed6    ◇ Anwendungen & Werkzeuge · 3
+82932970    │ • apparmor         4.1.8-2       → 5.0.2-2           2,10 MiB
+98e8b551    │   tmux             3.8-1         → 3.8_a-1           0,42 MiB
+93a369ff    │   zig              0.17.0-1      → 0.17.1-2         68,50 MiB
+dc913bb5    ────────────────────────────────────────────────
+8d5199d5    ▍ ⏻ Danach Neustart empfohlen: neuer Kernel (linux)
+c7bc4120    ▍ ↪ Danach neu anmelden: Hyprland-Stack (hyprland)
+d27a07aa    ▍ • 2 große Versionssprünge
+e2bde459
+7dee7afd :: Installation fortsetzen? [J/n] j
+a6d718bd ⬇ [FETCH] Pakete werden empfangen …
+ac185c10    ╭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+464a6c3a    ╰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⣤⣤⣤⣤⣤⣤⣤⣤⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡀⣀⣀⣀⣀⣀
+826ae782    ✓ 8 Pakete · 304,2 MiB in 00:05 · Ø 60,8 MiB/s · Spitze 295,9 MiB/s
+68d57a9a ( 1/11) Schlüssel im Schlüsselbund werden geprüft      [═══════════════════════════ +1600 ═▒▒] 100%
+afb177da ( 2/11) Paket-Integrität wird überprüft                [═══════════════════════════ +3200 ═▒▒] 100%
+c6e0c28c ( 3/11) Paket-Dateien werden geladen                   [═══════════════════════════ +3200 ═▒▒] 100%
+9cf3f810 ( 4/11) Auf Dateikonflikte wird geprüft                [═══════════════════════════ +3200 ═▒▒] 100%
+517bda5a ( 5/11) Verfügbarer Festplattenspeicher wird ermittelt [═══════════════════════════ +3200 ═▒▒] 100%
+17e96afe 🔒 [HOOKS] Pre-transaction-Hooks werden gestartet …
+1d57d6bd    ◎ Performing snapper pre snapshots fo…  Schnappschuss #2431 root
+c9eb716a    ◎ Waiting for limine-snapper-sync to …
+93ea88d4    ✓ 2 Pre-Hooks in 1 s
+e2bde459
+6fe3e64f   ──────────╴ VORLAUF  ▒▒ ▒▒▒▒▒▒▒▒  EINGRIFF ╶──────────
+e2bde459
+3eb3480f ⚙ [INSTALL] Paketänderungen werden verarbeitet …
+20a3d87c ▲ WARN Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
+bc57c4ef Optionale Abhängigkeiten für kitty
+fb3f3b71     imagemagick: Bilder mit icat anzeigen [installiert]
+8ef38193    • • • • ◆ ◆ • • • • •
+22ad8e81    ✓ 11 von 11 Paketen in 00:08 · 11 aktualisiert
+3887e886 🔒 [HOOKS] Post-transaction-Hooks werden gestartet …
+dba8740e    ⏻ Arming ConditionNeedsUpdate
+ae6d0b39    ⏻ Reloading system manager configurat…
+f1df047d    ⊞ Updating module dependencies
+e711a6a5    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.3.8-arch1-1
+79878bb2    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ▒▒▒▒ ◉ versiegelt · 3 s
+9bde8a23    ⊙ Signing EFI binaries                  ▒▒▒▒ ◉ versiegelt
+77a12a07    ◎ Performing snapper post snapshots f…  Schnappschuss #2432 root
+4bc215d0    ✓ 7 Hooks in 6 s
+c3bf04cc ⚡ [AUR] Erstelle Paket: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)
+aefc8336 ╭─ REPORT ΑΡΓΟΣ · 1,7 GiB frei machbar ─────────────────────────────────────╮
+80986a5d │   PACKAGE               STATUS                          ACTION        AGE │
+e34ada8e │   ───────────────────── ─────────────────────────────── ───────────── ─── │
+2208a82a │ ! /etc/pacman.conf      .pacnew wartet                  sudo pacdiff      │
+4291d5f7 │ ↓ rust, spdlog, chrpath überflüssig, 439,0 MiB          yay -Yc       neu │
+f3981620 │ ↓ ~/.cache/yay          1,3 GiB Bauten                  yay -Sca      5 T │
+b07a8988 │ ○ makemkv               als veraltet markiert           abwarten          │
+1539999b │ · quickshell            lokal 0.3.2-1.1 > extra 0.3.2-1 erledigt sich     │
+587126cb │ · libretro-mrboom-git   als veraltet markiert           bei -git egal     │
+dfe14a58 │ ✓ antigravity-cli       als veraltet markiert           erledigt      4 T │
+7e290c06 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info  ✓ erledigt ───────────────────╯
+e2bde459
+9b04fc47   ▒▒▒▒▒▒▒  PROGNOSE
+5faf0702   ⏻ Neuer Kernel (linux): Neustart empfohlen.
+9ee30a64   ↪ Hyprland-Stack frisch (hyprland): bei Gelegenheit neu anmelden.
+5b22ed4a   ! 1 .pacnew-Datei wartet auf dich: /etc/pacman.conf
+5afb450d   ▸ Bilanz: 11 aktualisiert · Laufzeit 30,6 s.
+e2bde459
+922175c8     ▒▒▒▒▒▒▒▒▒▒▒
+99873875     ▒▒▒▒▒▒▒▒▒▒▒
+e9089867   ────────────────────────────────────

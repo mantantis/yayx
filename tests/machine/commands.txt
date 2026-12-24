@@ -1,0 +1,132 @@
+What the programs of the machine in the golden pictures answer. All of it is made up.
+
+$ journalctl -q --system -o short-unix --no-pager -n +1
+1795154400.000000 arch kernel: Linux version 7.3.3-arch1-1
+$ journalctl -q --user -o short-unix --no-pager -n +1
+1795154460.000000 arch systemd[700]: Reached target Basic System.
+$ journalctl -q MESSAGE_ID=fc2e22bc6ee647b6b90729ab34a250b1 -o json --no-pager --output-fields=COREDUMP_EXE,COREDUMP_COMM,COREDUMP_SIGNAL_NAME
+{"__REALTIME_TIMESTAMP":"1795774323123000","COREDUMP_EXE":"/usr/bin/tmux","COREDUMP_SIGNAL_NAME":"SIGSEGV"}
+{"__REALTIME_TIMESTAMP":"1795855211123000","COREDUMP_EXE":"/usr/bin/tmux","COREDUMP_SIGNAL_NAME":"SIGSEGV"}
+{"__REALTIME_TIMESTAMP":"1796310000123000","COREDUMP_EXE":"/usr/bin/gimp-3.0","COREDUMP_SIGNAL_NAME":"SIGABRT"}
+{"__REALTIME_TIMESTAMP":"1796555471123000","COREDUMP_EXE":"/home/you/bin/tool","COREDUMP_SIGNAL_NAME":"SIGFPE"}
+{"__REALTIME_TIMESTAMP":"1796940069123000","COREDUMP_EXE":"/usr/bin/easyeffects","COREDUMP_SIGNAL_NAME":"SIGSEGV"}
+{"__REALTIME_TIMESTAMP":"1796974200123000","COREDUMP_EXE":"/usr/bin/easyeffects","COREDUMP_SIGNAL_NAME":"SIGSEGV"}
+{"__REALTIME_TIMESTAMP":"1797023742123000","COREDUMP_EXE":"/usr/bin/easyeffects","COREDUMP_SIGNAL_NAME":"SIGSEGV"}
+{"__REALTIME_TIMESTAMP":"1797322200123000","COREDUMP_EXE":"/usr/bin/Hyprland","COREDUMP_SIGNAL_NAME":"SIGSEGV"}
+{"__REALTIME_TIMESTAMP":"1797370830123000","COREDUMP_EXE":"/usr/bin/Hyprland","COREDUMP_SIGNAL_NAME":"SIGSEGV"}
+{"__REALTIME_TIMESTAMP":"1797447900123000","COREDUMP_EXE":"/usr/bin/easyeffects","COREDUMP_SIGNAL_NAME":"SIGSEGV"}
+{"__REALTIME_TIMESTAMP":"1797584401123000","COREDUMP_EXE":"/usr/bin/quickshell","COREDUMP_SIGNAL_NAME":"SIGABRT"}
+{"__REALTIME_TIMESTAMP":"1797584444123000","COREDUMP_EXE":"/usr/bin/quickshell","COREDUMP_SIGNAL_NAME":"SIGABRT"}
+{"__REALTIME_TIMESTAMP":"1797618130123000","COREDUMP_EXE":"/usr/bin/quickshell","COREDUMP_SIGNAL_NAME":"SIGTRAP"}
+$ pacman -Q
+aquamarine 0.11.1-1
+btrfs-progs 6.17.1-1
+curl 8.17.0-2
+dracut 109-1
+easyeffects 8.0.4-1
+fd 10.4.0-1
+glibc 2.42-3
+gsl 2.9-1
+hyprland 0.57.1-1
+kitty 0.51.1-1
+krita 5.3.0-1
+libpipewire 1:1.6.1-1
+limine 10.3.0-1
+linux 7.3.7.arch1-1
+linux-firmware 20261205-1
+mesa 1:26.1.0-1
+networkmanager 1.56.1-1
+pipewire 1:1.6.1-1
+python 3.14.2-1
+qt6-base 6.11.0-1
+quickshell 0.3.2-1
+ripgrep 15.2.0-1
+snap-pac 3.0.1-3
+systemd 259.3-1
+tmux 3.8_a-1
+wireplumber 0.5.13-1
+zig 0.17.0-1
+$ pacman -Qqo -- /usr/bin/tmux
+tmux
+$ pacman -Qqo -- /usr/bin/easyeffects
+easyeffects
+$ pacman -Qqo -- /usr/bin/Hyprland
+hyprland
+$ pacman -Qqo -- /usr/bin/quickshell
+quickshell
+$ pactree -l -d 1 easyeffects
+easyeffects
+gsl
+pipewire
+qt6-base
+libspeexdsp.so=1-64
+$ pactree -l -d 1 quickshell
+quickshell
+qt6-base
+mesa
+pipewire
+$ pactree -l -d 1 hyprland
+hyprland
+aquamarine
+mesa
+$ pacman -Qi hyprland
+Name            : hyprland
+Version         : 1-1
+Required By     : None
+Installed Size  : 4.20 MiB
+Install Reason  : Explicitly installed
+$ pacman -Qi quickshell
+Name            : quickshell
+Version         : 1-1
+Required By     : None
+Installed Size  : 4.20 MiB
+Install Reason  : Explicitly installed
+$ pacman -Qi wireplumber
+Name            : wireplumber
+Version         : 1-1
+Required By     : pipewire-session
+Installed Size  : 4.20 MiB
+Install Reason  : Explicitly installed
+$ pacman -Qi pipewire
+Name            : pipewire
+Version         : 1-1
+Required By     : easyeffects  hyprland  quickshell
+                  wireplumber  krita
+Installed Size  : 4.20 MiB
+Install Reason  : Explicitly installed
+$ pacman -Qi linux
+Name            : linux
+Version         : 1-1
+Required By     : None
+Installed Size  : 4.20 MiB
+Install Reason  : Explicitly installed
+$ pacman -Qi tmux
+Name            : tmux
+Version         : 1-1
+Required By     : None
+Installed Size  : 4.20 MiB
+Install Reason  : Explicitly installed
+$ pacman -Qi easyeffects
+Name            : easyeffects
+Version         : 1-1
+Required By     : None
+Installed Size  : 4.20 MiB
+Install Reason  : Explicitly installed
+$ pacdiff -o
+/etc/pacman.conf.pacnew
+/etc/locale.gen.pacsave
+$ pacman -Qdtq
+rust
+spdlog
+$ pacman -Qi rust spdlog
+Name            : rust
+Required By     : None
+Installed Size  : 436.90 MiB
+
+Name            : spdlog
+Required By     : None
+Installed Size  : 2.10 MiB
+$ systemctl is-enabled paccache.timer
+disabled
+$ pacman -Qmq wireplumber
+wireplumber

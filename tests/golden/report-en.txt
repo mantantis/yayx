@@ -1,0 +1,101 @@
+== --report before the first run · 100x1, 0 wraps
+3fd2fe03 REPORT ΑΡΓΟΣ No report saved yet. The next upgrade creates one.
+
+== an upgrade with news · 100x40, 0 wraps
+cce51319 ╭─ REPORT ΑΡΓΟΣ · 439.0 MiB reclaimable ─────────────────────────────────────╮
+ad19e841 │   PACKAGE             STATUS                          ACTION          AGE  │
+945822e5 │   ─────────────────── ─────────────────────────────── ─────────────── ──── │
+42dc1bf3 │ ! /etc/pacman.conf    .pacnew pending                 sudo pacdiff    new  │
+76056941 │ ! /etc/locale.gen     .pacsave pending                sudo pacdiff    new  │
+20368f12 │ ↓ rust, spdlog        unneeded, 439.0 MiB             yay -Yc         new  │
+54ee35da │ ○ makemkv             flagged out of date             wait            new  │
+2ae677a8 │ · libretro-mrboom-git flagged out of date             fine for -git   new  │
+79ac2cbc │ · quickshell          local 0.3.2-1.1 > extra 0.3.2-1 resolves itself 2 mo │
+f7f941d1 │ ✓ gone-thing          flagged out of date             resolved        7 wk │
+aa5815d5 │ ✓ /etc/none           .pacnew pending                 resolved        2 wk │
+42c4c518 ╰─ ! check  ↓ clean up  ○ wait  · info  ✓ resolved ──────────────────────────╯
+
+== a query · 100x40, 0 wraps
+a6fa081d ╭─ REPORT ΑΡΓΟΣ ────────────────────────────────────────────────────────╮
+46a909b6 │   PACKAGE             STATUS                          ACTION          │
+b8a9b9ef │   ─────────────────── ─────────────────────────────── ─────────────── │
+210f7b0a │ ! /etc/pacman.conf    .pacnew pending                 sudo pacdiff    │
+61bf3d1d │ ○ makemkv             flagged out of date             wait            │
+e031001f │ · quickshell          local 0.3.2-1.1 > extra 0.3.2-1 resolves itself │
+b3ee8be5 │ · libretro-mrboom-git flagged out of date             fine for -git   │
+2f60d414 ╰─ ! check  ○ wait  · info ─────────────────────────────────────────────╯
+
+== an upgrade without news · 100x40, 0 wraps
+90217d6a ╶─ REPORT ΑΡΓΟΣ ─ quiet · 6 known notes · ! 2 to check · ↓ 1 to clean up (439.0 MiB) · table: yayx
+
+== --report, mohawk-ii · 50x10, 0 wraps
+90efd808 ╭─ REPORT ΑΡΓΟΣ · as of 12/20 18:30 ────────────╮
+9ff93b7d │   PACKAGE     STATUS       ACTION       AGE   │
+22ea23f0 │   ─────────── ──────────── ──────────── ───── │
+84e79fab │ ! /etc/pacma… .pacnew pen… sudo pacdiff today │
+14464397 │ ! /etc/local… .pacsave pe… sudo pacdiff today │
+6cd80547 │ ↓ rust, spdl… unneeded, 4… yay -Yc      10 d  │
+6f730a0a │ ○ makemkv     flagged out… wait         today │
+c0c28e3b │ · quickshell  local 0.3.2… resolves it… 2 mo  │
+7bebe69f │ · libretro-m… flagged out… fine for -g… today │
+77b5ac59 ╰─ ! check  ↓ clean up  ○ wait  · info ─────────╯
+
+== --report, synchro · 50x10, 0 wraps
+70c44eea ╭─ REPORT 状況 · as of 12/20 18:30 ─────────────╮
+9d1cc67e │   PACKAGE     STATUS       ACTION       AGE   │
+e7d574bc │   ─────────── ──────────── ──────────── ───── │
+189a68a2 │ ! /etc/pacma… .pacnew pen… sudo pacdiff today │
+71c05be3 │ ! /etc/local… .pacsave pe… sudo pacdiff today │
+e2e55f8a │ ↓ rust, spdl… unneeded, 4… yay -Yc      10 d  │
+f516ada9 │ ○ makemkv     flagged out… wait         today │
+293425a9 │ · quickshell  local 0.3.2… resolves it… 2 mo  │
+fe9d5e82 │ · libretro-m… flagged out… fine for -g… today │
+e0e1d7d4 ╰─ ! check  ↓ clean up  ○ wait  · info ─────────╯
+
+== --report, mohawk-ii · 78x10, 0 wraps
+dfb25735 ╭─ REPORT ΑΡΓΟΣ · as of 12/20 18:30 · 439.0 MiB reclaimable ────────────────╮
+e610c69f │   PACKAGE             STATUS                        ACTION          AGE   │
+0e39abfc │   ─────────────────── ───────────────────────────── ─────────────── ───── │
+ecedae55 │ ! /etc/pacman.conf    .pacnew pending               sudo pacdiff    today │
+bea3bfd5 │ ! /etc/locale.gen     .pacsave pending              sudo pacdiff    today │
+395d12ef │ ↓ rust, spdlog        unneeded, 439.0 MiB           yay -Yc         10 d  │
+06fbe768 │ ○ makemkv             flagged out of date           wait            today │
+cc1cfa9a │ · quickshell          local 0.3.2-1.1 > extra 0.3.… resolves itself 2 mo  │
+f7af60e6 │ · libretro-mrboom-git flagged out of date           fine for -git   today │
+10c69641 ╰─ ! check  ↓ clean up  ○ wait  · info ─────────────────────────────────────╯
+
+== --report, synchro · 78x10, 0 wraps
+047ab3b9 ╭─ REPORT 状況 · as of 12/20 18:30 · 439.0 MiB reclaimable ─────────────────╮
+2d50d140 │   PACKAGE             STATUS                        ACTION          AGE   │
+74619834 │   ─────────────────── ───────────────────────────── ─────────────── ───── │
+bc3ae08f │ ! /etc/pacman.conf    .pacnew pending               sudo pacdiff    today │
+18652136 │ ! /etc/locale.gen     .pacsave pending              sudo pacdiff    today │
+f8556172 │ ↓ rust, spdlog        unneeded, 439.0 MiB           yay -Yc         10 d  │
+f94652bf │ ○ makemkv             flagged out of date           wait            today │
+f1b934f9 │ · quickshell          local 0.3.2-1.1 > extra 0.3.… resolves itself 2 mo  │
+dbcaf9fa │ · libretro-mrboom-git flagged out of date           fine for -git   today │
+15281ba2 ╰─ ! check  ↓ clean up  ○ wait  · info ─────────────────────────────────────╯
+
+== --report, mohawk-ii · 140x10, 0 wraps
+e4001dcc ╭─ REPORT ΑΡΓΟΣ · as of 12/20 18:30 · 439.0 MiB reclaimable ──────────────────╮
+4c4e1533 │   PACKAGE             STATUS                          ACTION          AGE   │
+a1395e40 │   ─────────────────── ─────────────────────────────── ─────────────── ───── │
+8cc7eb4a │ ! /etc/pacman.conf    .pacnew pending                 sudo pacdiff    today │
+1b5799a5 │ ! /etc/locale.gen     .pacsave pending                sudo pacdiff    today │
+bc77102a │ ↓ rust, spdlog        unneeded, 439.0 MiB             yay -Yc         10 d  │
+aaa0fe8a │ ○ makemkv             flagged out of date             wait            today │
+9dde4584 │ · quickshell          local 0.3.2-1.1 > extra 0.3.2-1 resolves itself 2 mo  │
+8ee770aa │ · libretro-mrboom-git flagged out of date             fine for -git   today │
+c3315f3c ╰─ ! check  ↓ clean up  ○ wait  · info ───────────────────────────────────────╯
+
+== --report, synchro · 140x10, 0 wraps
+fc5f8d52 ╭─ REPORT 状況 · as of 12/20 18:30 · 439.0 MiB reclaimable ───────────────────╮
+e7f5cfef │   PACKAGE             STATUS                          ACTION          AGE   │
+58321c56 │   ─────────────────── ─────────────────────────────── ─────────────── ───── │
+761c2ccf │ ! /etc/pacman.conf    .pacnew pending                 sudo pacdiff    today │
+3026877d │ ! /etc/locale.gen     .pacsave pending                sudo pacdiff    today │
+2543588d │ ↓ rust, spdlog        unneeded, 439.0 MiB             yay -Yc         10 d  │
+312ffd5e │ ○ makemkv             flagged out of date             wait            today │
+abe84c77 │ · quickshell          local 0.3.2-1.1 > extra 0.3.2-1 resolves itself 2 mo  │
+4a26ab8d │ · libretro-mrboom-git flagged out of date             fine for -git   today │
+5f04ab8d ╰─ ! check  ↓ clean up  ○ wait  · info ───────────────────────────────────────╯

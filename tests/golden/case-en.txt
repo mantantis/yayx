@@ -1,0 +1,213 @@
+== --case  → 0 · 84x10, 0 wraps
+9e92ce42 ╭─ CASE ΜΙΝΩΣ · 6 cases · traces since Nov 20 ──────────────────────╮
+36af15ff │   PACKAGE     CRASHES         LEAD                 VERDICT        │
+4edf5591 │   ─────────── ─────────────── ──────────────────── ────────────── │
+b65f9c7c │ ! quickshell  3×, last Dec 18 quickshell, qt6-base strong lead    │
+e82b2970 │ ! easyeffects 4×, last Dec 16 pipewire, linux      strong lead    │
+0f86b439 │ ! hyprland    2×, last Dec 15 hyprland, mesa +1    strong lead    │
+b87db827 │ ✓ tool        1×, last Dec 06 no update fits       quiet for 14 d │
+a397c9c6 │ ✓ gimp-3.0    1×, last Dec 03 systemd, linux       quiet for 17 d │
+56d36879 │ ✓ tmux        2×, last Nov 28 tmux, systemd +1     quiet for 22 d │
+321f999e ╰─ Single case: yayx --case <package or topic> ─────────────────────╯
+
+== --case sound → 0 · 84x18, 1 wraps
+8212917b ╭─ CASE ΜΙΝΩΣ · Topic Sound · traces since Nov 20 · last 30 days ─────────────────╮
+69253fc3 │   DATE         PACKAGE        EVENT                    LEAD                     │
+49990578 │   ──────────── ────────────── ──────────────────────── ──────────────────────── │
+35903d60 │ ↑ Nov 22 09:10 linux          7.3.3.arch1-1 → 7.3.4.a… 28 d ago                 │
+898bacc8 │ ↑ Dec 02 18:20 easyeffects    8.0.3-1 → 8.0.4-1        lead, 8 d before crash   │
+2efae81a │ ↑ Dec 08 17:31 linux          7.3.4.arch1-1 → 7.3.6.a… strong lead, 2 d before… │
+1f50f06f │ ↑ Dec 08 17:31 linux-firmware 20261101-1 → 20261205-1  strong lead, 2 d before… │
+2081eef3 │ ↑ Dec 10 20:15 pipewire +1    1:1.6.0-1 → 1:1.6.1-1    strong lead, 2 h before… │
+b29b3892 │ ↑ Dec 10 20:15 wireplumber    0.5.12-1 → 0.5.13-1      strong lead, 2 h before… │
+45d2c124 │ ✗ Dec 10 22:01 easyeffects    crash SIGSEGV                                     │
+e03f2d04 │ ✗ Dec 11 07:30 easyeffects    crash SIGSEGV                                     │
+bde19ff5 │ ✗ Dec 11 21:15 easyeffects    crash SIGSEGV                                     │
+2251ee6b │ ✗ Dec 16 19:05 easyeffects    crash SIGSEGV                                     │
+cb0eb0c8 │ ↑ Dec 19 10:02 linux          7.3.6.arch1-1 → 7.3.7.a… 32 h ago                 │
+ddf26479 ╰─ Strong lead against wireplumber, libpipewire +3: 4× afterwards, before that … ─╯
+6a43770b   Roll back wireplumber to 0.5.12-1
+426b6a44     AUR package, and the old build is gone. That leaves the snapshot or a rebuild fr
+b2fb5cb3 om the old PKGBUILD.
+01a6d526     Snapshot #2347 was taken right before this update (if snapper still has it)
+
+== --case gpu → 0 · 84x17, 0 wraps
+bd3994cd ╭─ CASE ΜΙΝΩΣ · Topic Graphics · traces since Nov 20 · last 30 days ──────────────╮
+69253fc3 │   DATE         PACKAGE        EVENT                    LEAD                     │
+49990578 │   ──────────── ────────────── ──────────────────────── ──────────────────────── │
+35903d60 │ ↑ Nov 22 09:10 linux          7.3.3.arch1-1 → 7.3.4.a… 28 d ago                 │
+a59cef0c │ ↑ Dec 08 17:31 linux          7.3.4.arch1-1 → 7.3.6.a… lead, 7 d before crash   │
+a217ce86 │ ↑ Dec 08 17:31 linux-firmware 20261101-1 → 20261205-1  lead, 7 d before crash   │
+d679513e │ ↑ Dec 14 21:00 mesa           1:26.0.3-1 → 1:26.1.0-1  strong lead, 11 h befor… │
+475196a9 │ ↑ Dec 14 21:00 aquamarine     0.11.0-1 → 0.11.1-1      strong lead, 11 h befor… │
+83107b8e │ ↑ Dec 14 21:00 hyprland       0.56.2-1 → 0.57.1-1      strong lead, 11 h befor… │
+90ca7c04 │ ✗ Dec 15 08:10 hyprland       crash SIGSEGV            Hyprland                 │
+03727941 │ ✗ Dec 15 21:40 hyprland       crash SIGSEGV            Hyprland                 │
+cb0eb0c8 │ ↑ Dec 19 10:02 linux          7.3.6.arch1-1 → 7.3.7.a… 32 h ago                 │
+42a62ee6 ╰─ Strong lead against hyprland, mesa +1: 2× afterwards, before that 25 d quiet ──╯
+2099d36e   Roll back hyprland to 0.56.2-1
+1485e6d6     sudo pacman -U /var/cache/pacman/pkg/hyprland-0.56.2-1-x86_64.pkg.tar.zst
+be2c4528     Lasts until the next update. Longer: IgnorePkg = hyprland in /etc/pacman.conf
+20432691     Snapshot #2355 was taken right before this update (if snapper still has it)
+
+== --case desktop → 0 · 84x21, 0 wraps
+9aaeeb54 ╭─ CASE ΜΙΝΩΣ · Topic Desktop · traces since Nov 20 · last 30 days ───────────────╮
+0feec5a9 │   DATE         PACKAGE     EVENT                   LEAD                         │
+54148c64 │   ──────────── ─────────── ─────────────────────── ──────────────────────────── │
+312036d7 │ ↑ Dec 10 20:15 pipewire    1:1.6.0-1 → 1:1.6.1-1   lead, 4 d before crash       │
+145ffa6c │ ↑ Dec 10 20:15 wireplumber 0.5.12-1 → 0.5.13-1     lead, 4 d before crash       │
+2e811846 │ ↑ Dec 14 21:00 mesa        1:26.0.3-1 → 1:26.1.0-1 strong lead, 11 h before cr… │
+84ef46e8 │ ↑ Dec 14 21:00 aquamarine  0.11.0-1 → 0.11.1-1     strong lead, 11 h before cr… │
+df309c39 │ ↑ Dec 14 21:00 hyprland    0.56.2-1 → 0.57.1-1     strong lead, 11 h before cr… │
+9813c296 │ ✗ Dec 15 08:10 hyprland    crash SIGSEGV           Hyprland                     │
+5757b71c │ ✗ Dec 15 21:40 hyprland    crash SIGSEGV           Hyprland                     │
+528547cd │ ↑ Dec 17 19:12 qt6-base    6.10.1-1 → 6.11.0-1     strong lead, 14 h before cr… │
+fc8ac0fe │ ↑ Dec 17 19:12 quickshell  0.3.1-1 → 0.3.2-1       strong lead, 14 h before cr… │
+5f0f5b15 │ ↑ Dec 17 19:12 kitty       0.51.0-1 → 0.51.1-1     strong lead, 14 h before cr… │
+7a80a5c5 │ ✗ Dec 18 09:00 quickshell  crash SIGABRT                                        │
+7a80a5c5 │ ✗ Dec 18 09:00 quickshell  crash SIGABRT                                        │
+4adefbb2 │ ✗ Dec 18 18:22 quickshell  crash SIGTRAP                                        │
+b2b909fd ╰─ Strong lead against hyprland, quickshell +4: 2× afterwards, before that 25 d… ─╯
+2099d36e   Roll back hyprland to 0.56.2-1
+1485e6d6     sudo pacman -U /var/cache/pacman/pkg/hyprland-0.56.2-1-x86_64.pkg.tar.zst
+be2c4528     Lasts until the next update. Longer: IgnorePkg = hyprland in /etc/pacman.conf
+20432691     Snapshot #2355 was taken right before this update (if snapper still has it)
+
+== --case wifi → 0 · 84x10, 0 wraps
+455d27ab ╭─ CASE ΜΙΝΩΣ · Topic Network · traces since Nov 20 · last 30 days ────╮
+33121883 │   DATE         PACKAGE        EVENT                         LEAD     │
+88170441 │   ──────────── ────────────── ───────────────────────────── ──────── │
+8a28ad6b │ ↑ Nov 22 09:10 linux          7.3.3.arch1-1 → 7.3.4.arch1-1 28 d ago │
+8fcd46a0 │ ↑ Nov 22 09:10 systemd        259.2-1 → 259.3-1             28 d ago │
+6c63e145 │ ↑ Dec 08 17:31 linux          7.3.4.arch1-1 → 7.3.6.arch1-1 12 d ago │
+bc1a0299 │ ↑ Dec 08 17:31 linux-firmware 20261101-1 → 20261205-1       12 d ago │
+135c1fda │ ↑ Dec 08 17:31 networkmanager 1.56.0-1 → 1.56.1-1           12 d ago │
+bc3a8318 │ ↑ Dec 19 10:02 linux          7.3.6.arch1-1 → 7.3.7.arch1-1 32 h ago │
+47528b98 ╰─ No crash since Nov 20 ──────────────────────────────────────────────╯
+
+== --case boot → 0 · 84x10, 0 wraps
+f05f5378 ╭─ CASE ΜΙΝΩΣ · Topic Boot · traces since Nov 20 · last 30 days ───────╮
+33121883 │   DATE         PACKAGE        EVENT                         LEAD     │
+88170441 │   ──────────── ────────────── ───────────────────────────── ──────── │
+8a28ad6b │ ↑ Nov 22 09:10 linux          7.3.3.arch1-1 → 7.3.4.arch1-1 28 d ago │
+8fcd46a0 │ ↑ Nov 22 09:10 systemd        259.2-1 → 259.3-1             28 d ago │
+6c63e145 │ ↑ Dec 08 17:31 linux          7.3.4.arch1-1 → 7.3.6.arch1-1 12 d ago │
+bc1a0299 │ ↑ Dec 08 17:31 linux-firmware 20261101-1 → 20261205-1       12 d ago │
+bc3a8318 │ ↑ Dec 19 10:02 linux          7.3.6.arch1-1 → 7.3.7.arch1-1 32 h ago │
+4f2179ff │ ↑ Dec 19 10:02 btrfs-progs    6.17-1 → 6.17.1-1             32 h ago │
+47528b98 ╰─ No crash since Nov 20 ──────────────────────────────────────────────╯
+
+== --case easyeffects → 0 · 84x15, 1 wraps
+d117d75d ╭─ CASE ΜΙΝΩΣ · easyeffects · traces since Nov 20 ────────────────────────────────╮
+4400becb │   DATE         PACKAGE     EVENT                     LEAD                       │
+d67454a9 │   ──────────── ─────────── ───────────────────────── ────────────────────────── │
+9b5e6b8f │ ↑ Dec 02 18:20 gsl         2.8-1 → 2.9-1             lead, 8 d before crash     │
+ef2c1f08 │ ↑ Dec 02 18:20 easyeffects 8.0.3-1 → 8.0.4-1         lead, 8 d before crash     │
+ac1ec105 │ ↑ Dec 08 17:31 linux       7.3.4.arch1-1 → 7.3.6.ar… strong lead, 2 d before c… │
+f5a5139e │ ↑ Dec 10 20:15 pipewire    1:1.6.0-1 → 1:1.6.1-1     strong lead, 2 h before c… │
+c38d33ef │ ✗ Dec 10 22:01 easyeffects crash SIGSEGV                                        │
+36110906 │ ✗ Dec 11 07:30 easyeffects crash SIGSEGV                                        │
+0696adaa │ ✗ Dec 11 21:15 easyeffects crash SIGSEGV                                        │
+e54d0870 │ ✗ Dec 16 19:05 easyeffects crash SIGSEGV                                        │
+d1d5923c ╰─ Strong lead against pipewire, linux: 4× afterwards, before that 21 d quiet ────╯
+d656216d   Roll back pipewire to 1:1.6.0-1
+e674571a     Do not roll back on its own: 5 packages depend on it, restoring the whole state
+38393a18 is safer.
+01a6d526     Snapshot #2347 was taken right before this update (if snapper still has it)
+
+== --case quickshell → 0 · 84x16, 0 wraps
+3fff1938 ╭─ CASE ΜΙΝΩΣ · quickshell · traces since Nov 20 ─────────────────────────────────╮
+b7ec1dea │   DATE         PACKAGE    EVENT                      LEAD                       │
+721b4415 │   ──────────── ────────── ────────────────────────── ────────────────────────── │
+e5096756 │ ↑ Dec 08 17:31 linux      7.3.4.arch1-1 → 7.3.6.arc… lead, 10 d before crash    │
+96b79a85 │ ↑ Dec 10 20:15 pipewire   1:1.6.0-1 → 1:1.6.1-1      lead, 8 d before crash     │
+be810c42 │ ↑ Dec 14 21:00 mesa       1:26.0.3-1 → 1:26.1.0-1    lead, 3 d before crash     │
+48c0235b │ ↑ Dec 17 19:12 qt6-base   6.10.1-1 → 6.11.0-1        strong lead, 14 h before … │
+d82edb5f │ ↑ Dec 17 19:12 quickshell 0.3.1-1 → 0.3.2-1          strong lead, 14 h before … │
+597f8baa │ ✗ Dec 18 09:00 quickshell crash SIGABRT                                         │
+597f8baa │ ✗ Dec 18 09:00 quickshell crash SIGABRT                                         │
+e7b6945a │ ✗ Dec 18 18:22 quickshell crash SIGTRAP                                         │
+7f04e9f0 ╰─ Strong lead against quickshell, qt6-base: 3× afterwards, before that 28 d qu… ─╯
+8c864056   Roll back quickshell to 0.3.1-1
+77c56380     sudo pacman -U /var/cache/pacman/pkg/quickshell-0.3.1-1-x86_64.pkg.tar.zst
+cbe2a593     Lasts until the next update. Longer: IgnorePkg = quickshell in /etc/pacman.conf
+5e7a3364     Snapshot #2361 was taken right before this update (if snapper still has it)
+
+== --case hyprland → 0 · 84x14, 0 wraps
+51aeffc0 ╭─ CASE ΜΙΝΩΣ · hyprland · traces since Nov 20 ───────────────────────────────────╮
+b7ec1dea │   DATE         PACKAGE    EVENT                      LEAD                       │
+721b4415 │   ──────────── ────────── ────────────────────────── ────────────────────────── │
+bf7c98fb │ ↑ Dec 08 17:31 linux      7.3.4.arch1-1 → 7.3.6.arc… lead, 7 d before crash     │
+65f08085 │ ↑ Dec 14 21:00 mesa       1:26.0.3-1 → 1:26.1.0-1    strong lead, 11 h before … │
+359fe7ae │ ↑ Dec 14 21:00 aquamarine 0.11.0-1 → 0.11.1-1        strong lead, 11 h before … │
+bc73b22b │ ↑ Dec 14 21:00 hyprland   0.56.2-1 → 0.57.1-1        strong lead, 11 h before … │
+7708cee6 │ ✗ Dec 15 08:10 hyprland   crash SIGSEGV              Hyprland                   │
+0ea869e9 │ ✗ Dec 15 21:40 hyprland   crash SIGSEGV              Hyprland                   │
+42a62ee6 ╰─ Strong lead against hyprland, mesa +1: 2× afterwards, before that 25 d quiet ──╯
+2099d36e   Roll back hyprland to 0.56.2-1
+1485e6d6     sudo pacman -U /var/cache/pacman/pkg/hyprland-0.56.2-1-x86_64.pkg.tar.zst
+be2c4528     Lasts until the next update. Longer: IgnorePkg = hyprland in /etc/pacman.conf
+20432691     Snapshot #2355 was taken right before this update (if snapper still has it)
+
+== --case tmux → 0 · 84x11, 0 wraps
+fc57c079 ╭─ CASE ΜΙΝΩΣ · tmux · traces since Nov 20 ────────────────────────────────────╮
+c6cf7500 │   DATE         PACKAGE EVENT                         LEAD                    │
+f2f88ba0 │   ──────────── ─────── ───────────────────────────── ─────────────────────── │
+982c4037 │ ↑ Nov 22 09:10 linux   7.3.3.arch1-1 → 7.3.4.arch1-1 lead, 5 d before crash  │
+5beb0c9a │ ↑ Nov 22 09:10 systemd 259.2-1 → 259.3-1             lead, 5 d before crash  │
+9f4a7309 │ ↑ Nov 26 19:42 tmux    3.7_b-1 → 3.8-1               lead, 14 h before crash │
+14bd72d3 │ ✗ Nov 27 10:12 tmux    crash SIGSEGV                                         │
+cdf2d7da │ ✗ Nov 28 08:40 tmux    crash SIGSEGV                                         │
+53769e07 │ ↑ Nov 30 20:05 tmux    3.8-1 → 3.8_a-1               20 d ago                │
+eca77d03 ╰─ Quiet: no crash for 22 d ───────────────────────────────────────────────────╯
+fa65e84e   No rollback needed: tmux was updated on Nov 30 to 3.8_a-1, no crash since.
+
+== --case linux → 0 · 84x10, 1 wraps
+6a8653a9 ╭─ CASE ΜΙΝΩΣ · linux · traces since Nov 20 ────────────────────╮
+85cb9772 │   DATE         PACKAGE EVENT                         LEAD     │
+5a8cfa79 │   ──────────── ─────── ───────────────────────────── ──────── │
+caca2eeb │ ↑ Nov 22 09:10 linux   7.3.3.arch1-1 → 7.3.4.arch1-1 28 d ago │
+3083b9c6 │ ↑ Dec 08 17:31 linux   7.3.4.arch1-1 → 7.3.6.arch1-1 12 d ago │
+78634fe9 │ ↑ Dec 19 10:02 linux   7.3.6.arch1-1 → 7.3.7.arch1-1 32 h ago │
+93fdb990 ╰─ No crash since Nov 20 ───────────────────────────────────────╯
+5f2f47fd   Roll back linux to 7.3.6.arch1-1
+8559645b     Do not roll back on its own: part of the base system, restoring the whole state
+38393a18 is safer.
+e96dcfb4     Snapshot #2368 was taken right before this update (if snapper still has it)
+
+== --case gimp → 0 · 84x5, 0 wraps
+8226ad96 ╭─ CASE ΜΙΝΩΣ · gimp · traces since Nov 20 ───────╮
+80077213 │   DATE         PACKAGE EVENT           LEAD     │
+8fcc0ea2 │   ──────────── ─────── ─────────────── ──────── │
+ebf2d7e4 │ × Dec 05 12:00 gimp    3.0.6-2 removed 15 d ago │
+afa37fb0 ╰─ No crash since Nov 20 ─────────────────────────╯
+
+== --case pipe → 0 · 84x5, 0 wraps
+c7c7aac4 ╭─ CASE ΜΙΝΩΣ · “pipe” · traces since Nov 20 ───────────────╮
+84f9a890 │   DATE         PACKAGE     EVENT                 LEAD     │
+1d12aee4 │   ──────────── ─────────── ───────────────────── ──────── │
+73ec9665 │ ↑ Dec 10 20:15 pipewire +1 1:1.6.0-1 → 1:1.6.1-1 10 d ago │
+c627f064 ╰─ No crash since Nov 20 ───────────────────────────────────╯
+
+== --case tool → 0 · 84x5, 0 wraps
+ba57e379 ╭─ CASE ΜΙΝΩΣ · tool ──────────────────────╮
+06a86e97 │   DATE         PACKAGE EVENT        LEAD │
+beb35740 │   ──────────── ─────── ──────────── ──── │
+971141ca │ ✗ Dec 06 11:11 tool    crash SIGFPE      │
+7633915c ╰─ Quiet: no crash for 14 d ───────────────╯
+
+== --case no such thing → 1 · 84x1, 1 wraps
+8a9851bd CASE ΜΙΝΩΣ “no such thing” is neither a package nor a topic. Topics: sound, graphics
+d42906fe , desktop, network, bluetooth, boot, power, input
+
+== --case in 50 cells · 50x10, 0 wraps
+9c1da7bc ╭─ CASE ΜΙΝΩΣ · 6 cases · traces since Nov 20 ──╮
+e77405de │   PACKAGE    CRASHES    LEAD       VERDICT    │
+86267f89 │   ────────── ────────── ────────── ────────── │
+3f54ccad │ ! quickshell 3×, last … quickshel… strong le… │
+8199f6ed │ ! easyeffec… 4×, last … pipewire,… strong le… │
+7ed4cced │ ! hyprland   2×, last … hyprland,… strong le… │
+b61678d2 │ ✓ tool       1×, last … no update… quiet for… │
+42975c3c │ ✓ gimp-3.0   1×, last … systemd, … quiet for… │
+414f406e │ ✓ tmux       2×, last … tmux, sys… quiet for… │
+ce36850e ╰─ Single case: yayx --case <package or topic> ─╯

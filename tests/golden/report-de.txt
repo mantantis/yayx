@@ -1,0 +1,101 @@
+== --report before the first run · 100x1, 0 wraps
+790616c8 REPORT ΑΡΓΟΣ Noch kein Lagebericht gespeichert. Er entsteht beim nächsten Update.
+
+== an upgrade with news · 100x40, 0 wraps
+279f9efe ╭─ REPORT ΑΡΓΟΣ · 439,0 MiB frei machbar ───────────────────────────────────╮
+17f6cb2c │   PACKAGE             STATUS                          ACTION        AGE   │
+24a3e792 │   ─────────────────── ─────────────────────────────── ───────────── ───── │
+3f2a6f11 │ ! /etc/pacman.conf    .pacnew wartet                  sudo pacdiff  neu   │
+115b2119 │ ! /etc/locale.gen     .pacsave wartet                 sudo pacdiff  neu   │
+0d8ed0fb │ ↓ rust, spdlog        überflüssig, 439,0 MiB          yay -Yc       neu   │
+23bfd084 │ ○ makemkv             als veraltet markiert           abwarten      neu   │
+7e868ce4 │ · libretro-mrboom-git als veraltet markiert           bei -git egal neu   │
+eec16c09 │ · quickshell          lokal 0.3.2-1.1 > extra 0.3.2-1 erledigt sich 2 Mon │
+5aff2282 │ ✓ gone-thing          als veraltet markiert           erledigt      7 Wo  │
+5a783099 │ ✓ /etc/none           .pacnew wartet                  erledigt      2 Wo  │
+2fe16bb6 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info  ✓ erledigt ───────────────────╯
+
+== a query · 100x40, 0 wraps
+ca70a1b3 ╭─ REPORT ΑΡΓΟΣ ──────────────────────────────────────────────────────╮
+fe6daaf5 │   PACKAGE             STATUS                          ACTION        │
+f106bdfa │   ─────────────────── ─────────────────────────────── ───────────── │
+c0ff49f5 │ ! /etc/pacman.conf    .pacnew wartet                  sudo pacdiff  │
+f3052bc1 │ ○ makemkv             als veraltet markiert           abwarten      │
+051a030c │ · quickshell          lokal 0.3.2-1.1 > extra 0.3.2-1 erledigt sich │
+347d5e4d │ · libretro-mrboom-git als veraltet markiert           bei -git egal │
+1d30468d ╰─ ! prüfen  ○ abwarten  · Info ──────────────────────────────────────╯
+
+== an upgrade without news · 100x40, 0 wraps
+7e783b86 ╶─ REPORT ΑΡΓΟΣ ─ ruhig · 6 bekannte Hinweise · ! 2 prüfen · ↓ 1 aufräumen (439,0 MiB) · Tafel: yay
+
+== --report, mohawk-ii · 50x10, 0 wraps
+ce680a10 ╭─ REPORT ΑΡΓΟΣ · Stand 20.12. 18:30 ───────────╮
+9ff93b7d │   PACKAGE     STATUS       ACTION       AGE   │
+22ea23f0 │   ─────────── ──────────── ──────────── ───── │
+06fdd297 │ ! /etc/pacma… .pacnew war… sudo pacdiff heute │
+726de159 │ ! /etc/local… .pacsave wa… sudo pacdiff heute │
+01dbe24d │ ↓ rust, spdl… überflüssig… yay -Yc      10 T  │
+3e01f067 │ ○ makemkv     als veralte… abwarten     heute │
+9bc6e1b1 │ · quickshell  lokal 0.3.2… erledigt si… 2 Mon │
+08c09d09 │ · libretro-m… als veralte… bei -git eg… heute │
+5f4b91e7 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info ───╯
+
+== --report, synchro · 50x10, 0 wraps
+ef9e1737 ╭─ REPORT 状況 · Stand 20.12. 18:30 ────────────╮
+9d1cc67e │   PACKAGE     STATUS       ACTION       AGE   │
+e7d574bc │   ─────────── ──────────── ──────────── ───── │
+9704d215 │ ! /etc/pacma… .pacnew war… sudo pacdiff heute │
+dc32bb13 │ ! /etc/local… .pacsave wa… sudo pacdiff heute │
+f5e97f6e │ ↓ rust, spdl… überflüssig… yay -Yc      10 T  │
+8149acf7 │ ○ makemkv     als veralte… abwarten     heute │
+aa4bec7f │ · quickshell  lokal 0.3.2… erledigt si… 2 Mon │
+034eb2cf │ · libretro-m… als veralte… bei -git eg… heute │
+9427da2c ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info ───╯
+
+== --report, mohawk-ii · 78x10, 0 wraps
+b009a54d ╭─ REPORT ΑΡΓΟΣ · Stand 20.12. 18:30 · 439,0 MiB frei machbar ──────────────╮
+17f6cb2c │   PACKAGE             STATUS                          ACTION        AGE   │
+24a3e792 │   ─────────────────── ─────────────────────────────── ───────────── ───── │
+8b313ed7 │ ! /etc/pacman.conf    .pacnew wartet                  sudo pacdiff  heute │
+033c23de │ ! /etc/locale.gen     .pacsave wartet                 sudo pacdiff  heute │
+d8e290aa │ ↓ rust, spdlog        überflüssig, 439,0 MiB          yay -Yc       10 T  │
+d1bf6e2f │ ○ makemkv             als veraltet markiert           abwarten      heute │
+3b98fee6 │ · quickshell          lokal 0.3.2-1.1 > extra 0.3.2-1 erledigt sich 2 Mon │
+e8057d68 │ · libretro-mrboom-git als veraltet markiert           bei -git egal heute │
+8661d604 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info ───────────────────────────────╯
+
+== --report, synchro · 78x10, 0 wraps
+0c1ef337 ╭─ REPORT 状況 · Stand 20.12. 18:30 · 439,0 MiB frei machbar ───────────────╮
+9c8a66f5 │   PACKAGE             STATUS                          ACTION        AGE   │
+8f74e8ac │   ─────────────────── ─────────────────────────────── ───────────── ───── │
+2eec8dce │ ! /etc/pacman.conf    .pacnew wartet                  sudo pacdiff  heute │
+42b082da │ ! /etc/locale.gen     .pacsave wartet                 sudo pacdiff  heute │
+1e6dafa2 │ ↓ rust, spdlog        überflüssig, 439,0 MiB          yay -Yc       10 T  │
+4eecdc58 │ ○ makemkv             als veraltet markiert           abwarten      heute │
+0534f9b0 │ · quickshell          lokal 0.3.2-1.1 > extra 0.3.2-1 erledigt sich 2 Mon │
+67534d92 │ · libretro-mrboom-git als veraltet markiert           bei -git egal heute │
+d2330859 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info ───────────────────────────────╯
+
+== --report, mohawk-ii · 140x10, 0 wraps
+b009a54d ╭─ REPORT ΑΡΓΟΣ · Stand 20.12. 18:30 · 439,0 MiB frei machbar ──────────────╮
+17f6cb2c │   PACKAGE             STATUS                          ACTION        AGE   │
+24a3e792 │   ─────────────────── ─────────────────────────────── ───────────── ───── │
+8b313ed7 │ ! /etc/pacman.conf    .pacnew wartet                  sudo pacdiff  heute │
+033c23de │ ! /etc/locale.gen     .pacsave wartet                 sudo pacdiff  heute │
+d8e290aa │ ↓ rust, spdlog        überflüssig, 439,0 MiB          yay -Yc       10 T  │
+d1bf6e2f │ ○ makemkv             als veraltet markiert           abwarten      heute │
+3b98fee6 │ · quickshell          lokal 0.3.2-1.1 > extra 0.3.2-1 erledigt sich 2 Mon │
+e8057d68 │ · libretro-mrboom-git als veraltet markiert           bei -git egal heute │
+8661d604 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info ───────────────────────────────╯
+
+== --report, synchro · 140x10, 0 wraps
+0c1ef337 ╭─ REPORT 状況 · Stand 20.12. 18:30 · 439,0 MiB frei machbar ───────────────╮
+9c8a66f5 │   PACKAGE             STATUS                          ACTION        AGE   │
+8f74e8ac │   ─────────────────── ─────────────────────────────── ───────────── ───── │
+2eec8dce │ ! /etc/pacman.conf    .pacnew wartet                  sudo pacdiff  heute │
+42b082da │ ! /etc/locale.gen     .pacsave wartet                 sudo pacdiff  heute │
+1e6dafa2 │ ↓ rust, spdlog        überflüssig, 439,0 MiB          yay -Yc       10 T  │
+4eecdc58 │ ○ makemkv             als veraltet markiert           abwarten      heute │
+0534f9b0 │ · quickshell          lokal 0.3.2-1.1 > extra 0.3.2-1 erledigt sich 2 Mon │
+67534d92 │ · libretro-mrboom-git als veraltet markiert           bei -git egal heute │
+d2330859 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info ───────────────────────────────╯
