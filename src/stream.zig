@@ -1,0 +1,818 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mausmann. Additional terms (GPLv3 section 7) apply, see NOTICE.md.
+
+//! Turns yay's output into the drawing of a theme while it runs.
+//!
+//! Input arrives in arbitrary pieces; output is a string to write to the
+//! terminal. Lines nobody recognizes pass through byte for byte. The clock is a
+//! parameter, so tests and the golden pictures run a whole update in milliseconds.
+
+const std = @import("std");
+const Allocator = std.mem.Allocator;
+const text = @import("text.zig");
+const lines = @import("lines.zig");
+const draw = @import("draw.zig");
+const stages = @import("stages.zig");
+const kitty = @import("kitty.zig");
+const sysinfo = @import("sysinfo.zig");
+const report_mod = @import("report.zig");
+const Roles = @import("ichor.zig").Roles;
+const theme = @import("theme.zig");
+const classic = @import("classic.zig");
+const bars = @import("bars.zig");
+const cycle = @import("cycle.zig");
+const Sheet = @import("sprites.zig").Sheet;
+const Lang = @import("lang.zig").Lang;
+const Ctx = draw.Ctx;
+const Seg = stages.Seg;
+const Stage = stages.Stage;
+const Error = text.Error;
+const reset = text.reset;
+const fmt = text.fmt;
+
+pub const fps = 15;
+/// How long a piece without line end may wait inside a stage before it counts as a question.
+const prompt_grace = 0.35;
+
+pub const Features = struct {
+    manifest: bool = true,
+    download: bool = true,
+    forge: bool = true,
+    hooks: bool = true,
+
+    pub fn any(f: Features) bool {
+        return f.manifest or f.download or f.forge or f.hooks;
+    }
+};
+
+pub const Options = struct {
+    theme: theme.Theme = .mohawk_ii,
+    roles: Roles = .{},
+    palette: theme.Palette = .{},
+    /// Pictures of the classic themes and of the cycle framing, in Kitty.
+    sheet: ?*Sheet = null,
+    icons: @import("config.zig").Icons = .off,
+    /// Marks the start of the installation; title and forecast are up to the caller.
+    cycles: bool = false,
+    lang: Lang = .en,
+    greek: bool = true,
+    features: Features = .{},
+    cols: usize = 100,
+    rows: usize = 30,
+    now: f64 = 0,
+    sys: ?*sysinfo.Sys = null,
+    /// Collects yay's side notes for a report at the end; null lets them pass.
+    report: ?report_mod.End = null,
+    /// Clickable names in the report.
+    links: bool = false,
+    /// Sees every segment before it is drawn. Tests use it to fail on purpose.
+    probe: ?*const fn ([]const u8) Error!void = null,
+};
+
+const Plan = struct {
+    head: lines.TableHead,
+    raw: text.Buf = .empty,
+    rows: std.ArrayList(lines.Row) = .empty,
+    download: []const u8 = "",
+    net: []const u8 = "",
+    summed: bool = false,
+};
+
+pub const Stream = struct {
+    gpa: Allocator,
+    /// Lives until the end of the run.
+    keep: std.heap.ArenaAllocator,
+    /// Lives until the next call.
+    tmp: std.heap.ArenaAllocator,
+    o: Options,
+    px: ?*kitty.Pixels,
+    forms: draw.Forms,
+    kit: theme.Kit,
+    run: stages.Run,
+    out: text.Buf = .empty,
+    pending: text.Buf = .empty,
+    pending_at: f64 = 0,
+    /// Beginning of a UTF-8 character whose rest has not arrived yet.
+    carry: [4]u8 = undefined,
+    carried: usize = 0,
+    /// What earlier calls held back; valid even when the current one breaks off halfway.
+    held_plan: []const u8 = "",
+    held_notes: []const []const u8 = &.{},
+    held_report: []const u8 = "",
+    notes: report_mod.Notes = .{},
+    plan: ?Plan = null,
+    stage: ?Stage = null,
+    drawn: usize = 0,
+    last_draw: f64 = 0,
+    dirty: bool = false,
+    ticks: usize = 0,
+    t0: f64,
+    now: f64,
+    phase: ?lines.Phase = null,
+    detail: bool = false,
+    blank: bool = false,
+    /// The transition of the cycle framing has been shown.
+    parted: bool = false,
+    pacnew: []const []const u8 = &.{},
+    /// Drawing failed; whoever draws after the run should not.
+    broken: bool = false,
+
+    pub fn create(gpa: Allocator, px: ?*kitty.Pixels, o: Options) Error!*Stream {
+        const s = try gpa.create(Stream);
+        s.* = .{
+            .gpa = gpa,
+            .keep = .init(gpa),
+            .tmp = .init(gpa),
+            .o = o,
+            .px = px,
+            .forms = .{ .gpa = gpa },
+            .kit = .init(gpa, o.theme, o.palette, o.roles, o.sheet, o.greek, o.icons),
+            .run = undefined,
+            .t0 = o.now,
+            .now = o.now,
+        };
+        s.run = .{ .gpa = gpa, .keep = s.keep.allocator(), .sys = o.sys };
+        return s;
+    }
+
+    pub fn destroy(s: *Stream) void {
+        if (s.stage) |*st| st.deinit();
+        s.forms.deinit();
+        s.kit.deinit();
+        s.out.deinit(s.gpa);
+        s.pending.deinit(s.gpa);
+        s.keep.deinit();
+        s.tmp.deinit();
+        s.gpa.destroy(s);
+    }
+
+    pub fn resize(s: *Stream, cols: usize, rows: usize, cell: ?kitty.Cell) void {
+        s.o.cols = @max(20, cols);
+        s.o.rows = @max(4, rows);
+        if (s.px) |px| px.cell = cell orelse px.cell;
+    }
+
+    /// Milliseconds the caller may wait for new data before the next `tick`.
+    pub fn patience(s: *const Stream) c_int {
+        if (s.pending.items.len > 0) return 15;
+        return if (s.stage != null) 1000 / fps else 100;
+    }
+
+    pub fn ctx(s: *Stream) Ctx {
+        return .{
+            .a = s.tmp.allocator(),
+            .c = s.o.roles,
+            .l = s.o.lang,
+            .greek = s.o.greek,
+            .px = s.px,
+            .cols = s.o.cols,
+            .rows = s.o.rows,
+            .forms = &s.forms,
+            .k = &s.kit,
+        };
+    }
+
+    fn m2(s: *const Stream) bool {
+        return s.kit.theme == .mohawk_ii;
+    }
+
+    fn begin(s: *Stream, now: f64) void {
+        s.now = now;
+        s.held_plan = if (s.plan) |p| p.raw.items else "";
+        s.held_notes = s.run.commit.items;
+        s.held_report = s.notes.raw.items;
+        s.out.clearRetainingCapacity();
+        _ = s.tmp.reset(.{ .retain_with_limit = 8 << 20 });
+    }
+
+    fn put(s: *Stream, bytes: []const u8) Error!void {
+        try s.out.appendSlice(s.gpa, bytes);
+    }
+
+    // -- entry points; each returns what to write, valid until the next call --
+
+    pub fn opening(s: *Stream, cmd: []const u8, full: bool, still: bool) Error![]const u8 {
+        s.begin(s.now);
+        const x = s.ctx();
+        try s.put(if (s.m2()) try draw.opening(x, cmd, if (full) s.o.sys else null, still) else try classic.banner(x, cmd));
+        return s.out.items;
+    }
+
+    /// Title card of a cycle, in place of `opening`.
+    pub fn title(s: *Stream, card: cycle.Card, nr: usize, cmd: []const u8, in_demo: bool) Error![]const u8 {
+        s.begin(s.now);
+        try s.put(try cycle.title(s.ctx(), card, nr, cmd, s.o.sys, in_demo));
+        return s.out.items;
+    }
+
+    /// End of a cycle, after yay's exit and the report.
+    pub fn forecast(s: *Stream, code: u8, now: f64) Error![]const u8 {
+        s.begin(now);
+        try s.put(try cycle.forecast(s.ctx(), .{ .code = code, .seconds = now - s.t0, .run = &s.run, .pacnew = s.pacnew }));
+        return s.out.items;
+    }
+
+    /// Last line of a demo in a classic theme.
+    pub fn demoDone(s: *Stream) Error![]const u8 {
+        s.begin(s.now);
+        if (!s.m2()) try s.put(try cycle.demoDone(s.ctx()));
+        return s.out.items;
+    }
+
+    pub fn feed(s: *Stream, bytes: []const u8, now: f64) Error![]const u8 {
+        s.begin(now);
+        try s.pending.ensureUnusedCapacity(s.gpa, s.carried + bytes.len);
+        s.pending.appendSliceAssumeCapacity(s.carry[0..s.carried]);
+        s.pending.appendSliceAssumeCapacity(bytes);
+        s.carried = openChar(s.pending.items);
+        const whole = s.pending.items.len - s.carried;
+        @memcpy(s.carry[0..s.carried], s.pending.items[whole..]);
+        s.pending.shrinkRetainingCapacity(whole);
+        const data = try s.tmp.allocator().dupe(u8, s.pending.items);
+        var at: usize = 0;
+        while (nextDelim(data, at)) |d| {
+            // a lone CR at the very end may still become CRLF; progress must not wait for that
+            if (d.end == data.len and std.mem.eql(u8, data[d.start..d.end], "\r") and
+                text.trim(data[at..d.start]).len > 0 and lines.bar(data[at..d.start]) == null) break;
+            try s.route(data[at..d.start], data[d.start..d.end]);
+            at = d.end;
+        }
+        var rest = data[at..];
+        if (rest.len > 0 and s.plan == null and lines.bar(try text.plain(s.tmp.allocator(), rest)) != null) {
+            try s.route(rest, "");
+            rest = "";
+        }
+        if (s.stage != null) try s.show();
+        // only now is everything drawn that `rescue` would otherwise have to show
+        s.pending.clearRetainingCapacity();
+        s.pending.appendSliceAssumeCapacity(rest);
+        if (rest.len > 0) s.pending_at = now;
+        return s.out.items;
+    }
+
+    /// No new data: release a held piece if it is a question, and keep the stage moving.
+    pub fn tick(s: *Stream, now: f64) Error![]const u8 {
+        s.begin(now);
+        if (try s.flushPending(false)) s.pending.clearRetainingCapacity();
+        if (s.stage) |st| if (s.dirty or st.animating() or s.run.commit.items.len > 0) try s.show();
+        return s.out.items;
+    }
+
+    pub fn finish(s: *Stream, now: f64) Error![]const u8 {
+        s.begin(now);
+        try s.pending.appendSlice(s.gpa, s.carry[0..s.carried]);
+        s.carried = 0;
+        if (try s.flushPending(true)) s.pending.clearRetainingCapacity();
+        try s.endPlan();
+        try s.endStage();
+        try s.closing();
+        return s.out.items;
+    }
+
+    /// Comes after `finish`, on its own because looking at the system takes a moment.
+    pub fn report(s: *Stream, now: f64) Error![]const u8 {
+        s.begin(now);
+        s.pacnew = s.notes.pacnew.items;
+        const end = s.o.report orelse return "";
+        const a = s.tmp.allocator();
+        const list = try report_mod.atEnd(.{
+            .a = a,
+            .c = s.kit.tones,
+            .l = s.o.lang,
+            .greek = s.o.greek,
+            .width = @max(40, s.o.cols -| 1),
+            .links = s.o.links,
+            .today = sysinfo.today() orelse 0,
+            .kanji = theme.kanji(s.kit.theme),
+            .owl = &s.kit,
+        }, &s.notes, end);
+        for (list) |l| {
+            try text.clip(&s.out, s.gpa, l, s.o.cols -| 1);
+            try s.put(reset ++ "\r\n");
+        }
+        s.notes = .{};
+        return s.out.items;
+    }
+
+    /// After a failure in any call: everything not shown yet, in the original.
+    /// Nothing of the failed call has reached the terminal, so nothing appears twice.
+    pub fn rescue(s: *const Stream, write: *const fn ([]const u8) void) void {
+        write("\x1b[?2026l" ++ reset ++ "\x1b[?25h");
+        if (s.stage != null or s.drawn > 0) write("\r\n");
+        for (s.held_notes) |l| {
+            write(l);
+            write(reset ++ "\r\n");
+        }
+        write(s.held_plan);
+        write(s.held_report);
+        write(s.pending.items);
+        write(s.carry[0..s.carried]);
+    }
+
+    // -- splitting ----------------------------------------------------------
+
+    /// Length of an unfinished UTF-8 character at the end.
+    fn openChar(s: []const u8) usize {
+        for (1..@min(4, s.len + 1)) |back| {
+            const b = s[s.len - back];
+            if (b & 0xC0 == 0x80) continue;
+            const n = std.unicode.utf8ByteSequenceLength(b) catch return 0;
+            return if (back < n) back else 0;
+        }
+        return 0;
+    }
+
+    const Span = struct { start: usize, end: usize };
+
+    /// Line ends, CR, cursor movement, erasing and mode switches separate segments.
+    fn nextDelim(s: []const u8, from: usize) ?Span {
+        var i = from;
+        while (i < s.len) : (i += 1) switch (s[i]) {
+            '\n' => return .{ .start = i, .end = i + 1 },
+            '\r' => return .{ .start = i, .end = if (i + 1 < s.len and s[i + 1] == '\n') i + 2 else i + 1 },
+            0x1b => {
+                if (i + 2 >= s.len or s[i + 1] != '[') continue;
+                var k = i + 2;
+                const mode = s[k] == '?';
+                if (mode) k += 1;
+                while (k < s.len and std.ascii.isDigit(s[k])) k += 1;
+                if (k >= s.len) continue;
+                if (if (mode) s[k] == 'h' or s[k] == 'l' else std.mem.indexOfScalar(u8, "ABCDEFGHJK", s[k]) != null) return .{ .start = i, .end = k + 1 };
+            },
+            else => {},
+        };
+        return null;
+    }
+
+    /// True when the held piece is done with. The caller drops it, so that a failure in here can still show it.
+    fn flushPending(s: *Stream, force: bool) Error!bool {
+        if (s.pending.items.len == 0) return false;
+        const a = s.tmp.allocator();
+        const seg = try a.dupe(u8, s.pending.items);
+        const plain = try text.plain(a, seg);
+        if (s.plan != null or s.stage != null) {
+            const hint = s.plan != null and (std.mem.indexOfScalar(u8, plain, '?') != null or lines.yesNo(plain) != null or std.mem.startsWith(u8, text.trim(plain), "::"));
+            if (!force and !hint and s.now - s.pending_at < prompt_grace) return false;
+            try s.endPlan();
+            try s.endStage();
+        }
+        if (s.o.probe) |look| try look(seg);
+        if (seg[seg.len - 1] == '\r') {
+            try s.route(seg[0 .. seg.len - 1], "\r");
+            return true;
+        }
+        if (lines.bar(plain)) |b| {
+            try s.progress(plain, b);
+            return true;
+        }
+        // a finished yes/no question becomes phase ASK, anything else stays raw
+        const t = std.mem.trimStart(u8, plain, " ");
+        if (std.mem.startsWith(u8, t, ":: ")) if (lines.yesNo(t)) |end| if (text.trim(t[end..]).len == 0 and (s.m2() or s.kit.theme == .mohawk or s.kit.theme == .konsens)) {
+            try s.header(.ASK, text.trim(t[2..end]));
+            try s.put(t[end..]);
+            return true;
+        };
+        try s.put(seg);
+        return true;
+    }
+
+    // -- routing ------------------------------------------------------------
+
+    fn route(s: *Stream, raw: []const u8, delim: []const u8) Error!void {
+        if (s.o.probe) |look| try look(raw);
+        const seg: Seg = .{ .raw = raw, .plain = try text.plain(s.tmp.allocator(), raw), .delim = delim };
+        if ((s.o.report != null or s.o.cycles) and seg.eol()) try s.notes.see(s.keep.allocator(), text.trim(seg.plain));
+        if (s.plan != null) {
+            if (try s.planTakes(seg)) return;
+            try s.endPlan();
+        }
+        if (s.stage) |*st| {
+            switch (try st.feed(s.ctx(), &s.run, seg, s.now)) {
+                .yes => {
+                    s.dirty = true;
+                    return;
+                },
+                .note => {
+                    s.dirty = true;
+                    return s.run.note(try s.captured(seg));
+                },
+                .no => try s.endStage(),
+            }
+        }
+        try s.normal(seg);
+    }
+
+    /// The styled form of a line, taken back out of the output.
+    fn captured(s: *Stream, seg: Seg) Error![]const u8 {
+        const from = s.out.items.len;
+        try s.line(seg);
+        const copy = try s.tmp.allocator().dupe(u8, s.out.items[from..]);
+        s.out.shrinkRetainingCapacity(from);
+        return copy;
+    }
+
+    fn normal(s: *Stream, seg: Seg) Error!void {
+        const t = text.trim(seg.plain);
+        const f = s.o.features;
+        if (s.o.report != null and seg.eol() and try s.notes.take(s.keep.allocator(), t, &.{ seg.raw, seg.delim })) return;
+        if (seg.eol() and f.manifest) if (lines.tableHead(std.mem.trimEnd(u8, seg.plain, " "))) |h| {
+            var p: Plan = .{ .head = h };
+            try p.raw.appendSlice(s.keep.allocator(), seg.raw);
+            try p.raw.appendSlice(s.keep.allocator(), seg.delim);
+            s.plan = p;
+            return;
+        };
+        if (f.download and s.m2()) if (lines.op(seg.plain)) |op| if (op.kind == null) {
+            try s.header(.VERIFY, s.ctx().t("Checking packages …", "Pakete werden geprüft …"));
+            try s.put("\r\n");
+            s.enter(.{ .checks = .{} });
+            _ = try s.stage.?.feed(s.ctx(), &s.run, seg, s.now);
+            s.dirty = true;
+            return;
+        };
+        try s.line(seg);
+        try s.put(seg.delim);
+        if (!seg.eol() or !std.mem.startsWith(u8, t, "::")) return;
+        const body = text.trim(t[2..]);
+        if (f.download and lines.isRetrieve(body)) {
+            s.enter(.{ .download = .init(s.gpa, s.now) });
+        } else if (f.forge and lines.isProcessing(body)) {
+            s.enter(.{ .forge = .{ .t0 = s.now } });
+        } else if (f.hooks and lines.isHooks(body)) {
+            s.enter(.{ .hooks = .{ .t0 = s.now, .pre = text.has(body, "pre-transaction") } });
+        }
+    }
+
+    fn enter(s: *Stream, st: Stage) void {
+        s.stage = st;
+        s.drawn = 0;
+        s.last_draw = s.now - 1;
+        s.dirty = true;
+    }
+
+    // -- single lines -------------------------------------------------------
+
+    fn line(s: *Stream, seg: Seg) Error!void {
+        if (lines.bar(seg.plain)) |b| {
+            if (lines.op(seg.plain)) |op| try s.run.count(op);
+            return s.progress(seg.plain, b);
+        }
+        if (!seg.eol()) return s.put(seg.raw);
+        const t = text.trim(seg.plain);
+        if (t.len == 0) {
+            s.detail = false;
+            if (s.phase == null) return s.put(seg.raw);
+            s.blank = true;
+            return s.put(try s.ctx().ridge());
+        }
+        if (lines.isNothing(t)) s.run.nothing = true;
+        if (std.mem.startsWith(u8, t, "::")) {
+            const body = text.trim(t[2..]);
+            const ask = std.mem.indexOfScalar(u8, body, '?') != null or lines.yesNo(body) != null;
+            if (ask and !s.m2()) return s.put(try classic.asked(s.ctx(), body));
+            return s.header(if (ask) .ASK else lines.phaseOf(body), body);
+        }
+        if (std.mem.startsWith(u8, t, "==>")) {
+            const body = text.trim(t[3..]);
+            return s.header(if (text.hasAny(body, &.{ "fehler", "error" })) .ERR else .AUR, body);
+        }
+        if (!s.m2() and (lines.isError(t) or lines.isWarning(t))) return s.put(try classic.alert(s.ctx(), if (lines.isError(t)) .ERR else .WARN, t));
+        if (lines.isError(t)) return s.header(.ERR, t);
+        if (lines.isWarning(t)) return s.header(.WARN, t);
+        try s.margin(seg, t);
+    }
+
+    fn clock(s: *Stream) Error![]const u8 {
+        const a = s.tmp.allocator();
+        return fmt(a, "T+{s}", .{try text.mmss(a, s.now - s.t0)});
+    }
+
+    fn header(s: *Stream, p: lines.Phase, body: []const u8) Error!void {
+        const x = s.ctx();
+        if (s.o.cycles and !s.parted and lines.isProcessing(body)) {
+            s.parted = true;
+            try s.put(try cycle.transition(x));
+        }
+        if (!s.m2()) return s.put(try classic.phaseLine(x, p, body));
+        if (p == .WARN or p == .ERR) { // interjections do not interrupt the phase
+            if (s.phase == null) s.phase = p;
+            return s.put(try draw.phaseLine(x, p, body, .{}));
+        }
+        const again = s.phase == p;
+        s.phase = p;
+        const air = !s.blank and !again;
+        s.blank = false;
+        if (air) {
+            try s.put(try x.ridge());
+            try s.put("\r\n");
+        }
+        try s.put(try draw.phaseLine(x, p, body, if (again) .{ .again = true } else .{ .clock = if (p == .ASK) "" else try s.clock(), .width = x.width() }));
+    }
+
+    /// Hangs pacman's own side notes on the ridge. Everything unknown stays as it is.
+    fn margin(s: *Stream, seg: Seg, t: []const u8) Error!void {
+        if (s.phase == null) return s.put(seg.raw);
+        s.blank = false;
+        const optional = text.startsAny(t, &.{ "optionale abhängigkeiten für", "optional dependencies for" });
+        const head = optional or text.startsAny(t, &.{
+            "abhängigkeiten werden aufgelöst",
+            "nach in konflikt",
+            "abhängigkeiten werden geprüft",
+            "resolving dependencies",
+            "looking for conflicting",
+            "checking dependencies",
+        });
+        if (!head and !(s.detail and std.mem.startsWith(u8, seg.plain, "    "))) {
+            s.detail = false;
+            return s.put(seg.raw);
+        }
+        if (optional) s.detail = true;
+        const x = s.ctx();
+        const out = try fmt(x.a, "{s}  {s}  {s}{f}{s}" ++ reset, .{
+            try x.ridge(), try text.spaces(x.a, draw.pad(x)), if (head) "" else "  ", if (head) x.c.text_dim else x.c.faint(), t,
+        });
+        try s.put(if (text.width(out) < x.cols) out else seg.raw);
+    }
+
+    /// A single progress bar in place, exactly as wide as pacman's.
+    fn progress(s: *Stream, plain: []const u8, b: lines.Bar) Error!void {
+        const x = s.ctx();
+        const before = plain[0..b.start];
+        if (!s.m2()) {
+            try s.put(try classic.barPrefix(x, before));
+            try s.put(try bars.bar(x.a, x.k, b.cells, b.pct, classic.itemKey(before)));
+            return s.put(plain[b.end..]);
+        }
+        s.ticks += 1;
+        // " core      142,1 KiB": two fill characters make room for the ridge
+        const name = if (before.len > 1 and before[0] == ' ' and before[1] != ' ') std.mem.indexOfScalarPos(u8, before, 1, ' ') else null;
+        if (s.phase != null and name != null and std.mem.startsWith(u8, before[name.?..], "   ")) {
+            try s.put(try fmt(x.a, "{s}  {f}{s} {s}" ++ reset, .{ try x.ridge(), x.c.text, before[1..name.?], try x.hl(before[name.? + 3 ..], x.c.faint(), x.c.text_dim) }));
+        } else {
+            const split = if (lines.counter(before)) |c| @intFromPtr(c.rest.ptr) - @intFromPtr(before.ptr) else 0;
+            try s.put(try fmt(x.a, "{f}{s}{f}{s}" ++ reset, .{ x.c.faint(), before[0..split], x.c.text, before[split..] }));
+        }
+        try s.put(try draw.bar(x, b.cells, b.pct, s.ticks));
+        try s.put(plain[b.end..]);
+    }
+
+    // -- package table ------------------------------------------------------
+
+    fn planTakes(s: *Stream, seg: Seg) Error!bool {
+        const p = &s.plan.?;
+        const t = text.trim(seg.plain);
+        if (!seg.eol()) return t.len == 0;
+        const k = s.keep.allocator();
+        if (t.len > 0) {
+            const plain = try k.dupe(u8, seg.plain);
+            if (lines.summary(text.trim(plain))) |sum| {
+                p.summed = true;
+                switch (sum.kind) {
+                    .download => p.download = sum.value,
+                    .net => p.net = sum.value,
+                    .other => {},
+                }
+            } else {
+                if (p.summed) return false;
+                try p.rows.append(k, lines.tableRow(std.mem.trimEnd(u8, plain, " "), p.head) orelse return false);
+            }
+        }
+        try p.raw.appendSlice(k, seg.raw);
+        try p.raw.appendSlice(k, seg.delim);
+        return true;
+    }
+
+    fn endPlan(s: *Stream) Error!void {
+        const p = s.plan orelse return;
+        s.plan = null;
+        if (p.rows.items.len == 0) return s.put(p.raw.items);
+        const k = s.keep.allocator();
+        for (p.rows.items) |r| {
+            try s.run.versions.put(k, r.name, .{ r.old, r.new });
+            if (r.new.len > 0 and lines.jump(r.old, r.new).size == .major) try s.run.majors.put(k, r.name, {});
+        }
+        if (!s.m2()) return s.block((try classic.manifest(s.ctx(), p.rows.items, p.download, p.net)).items);
+        const list = try draw.manifest(s.ctx(), p.rows.items, p.download, p.net, try s.clock());
+        try s.block(list.items[@intFromBool(s.blank)..]);
+        s.phase = .PLAN;
+        s.blank = false;
+    }
+
+    // -- drawing ------------------------------------------------------------
+
+    /// Lines that must not wrap.
+    fn block(s: *Stream, list: []const []const u8) Error!void {
+        const x = s.ctx();
+        for (list) |l| {
+            try text.clip(&s.out, s.gpa, if (s.m2()) try draw.onRidge(x, l) else l, s.o.cols -| 1);
+            try s.put(reset ++ "\r\n");
+        }
+    }
+
+    /// Prints finished lines for good and clears the way for the block.
+    fn above(s: *Stream) Error!void {
+        const x = s.ctx();
+        try s.put("\r");
+        if (s.drawn > 0) try s.put(try fmt(x.a, "\x1b[{d}A", .{s.drawn}));
+        try s.put("\x1b[J");
+        for (s.run.commit.items) |l| {
+            try s.put(if (s.m2()) try draw.onRidge(x, l) else l);
+            try s.put(reset ++ "\r\n");
+        }
+        s.run.commit.clearRetainingCapacity();
+    }
+
+    fn show(s: *Stream) Error!void {
+        const st = &(s.stage orelse return);
+        if (s.run.commit.items.len == 0 and s.now - s.last_draw < 1.0 / @as(f64, fps)) return;
+        const list = try st.frame(s.ctx(), &s.run, s.now);
+        const room = @max(3, s.o.rows -| 3);
+        const cut = list.items.len -| room;
+        try s.put("\x1b[?2026h\x1b[?25l");
+        try s.above();
+        for (list.items[0..cut]) |l| try text.clip(&s.out, s.gpa, try uploads(s.tmp.allocator(), l), 0); // images from hidden lines still have to arrive
+        try s.block(list.items[cut..]);
+        try s.put("\x1b[?2026l");
+        s.drawn = list.items.len - cut;
+        s.last_draw = s.now;
+        s.dirty = false;
+    }
+
+    fn uploads(a: Allocator, l: []const u8) Error![]const u8 {
+        var out: text.Buf = .empty;
+        var i: usize = 0;
+        while (std.mem.indexOfPos(u8, l, i, "\x1b_G")) |at| {
+            i = at + text.escLen(l[at..]);
+            try out.appendSlice(a, l[at..i]);
+        }
+        return out.items;
+    }
+
+    fn endStage(s: *Stream) Error!void {
+        var st = s.stage orelse return;
+        s.stage = null;
+        defer st.deinit();
+        const list = try st.finish(s.ctx(), &s.run, s.now);
+        try s.put("\x1b[?2026h");
+        try s.above();
+        try s.block(list.items);
+        try s.put("\x1b[?25h\x1b[?2026l");
+        s.drawn = 0;
+    }
+
+    fn closing(s: *Stream) Error!void {
+        if (s.phase == null) return;
+        s.phase = null;
+        const x = s.ctx();
+        const n = s.run.changed.count();
+        const gone = s.run.removed.count();
+        var b: text.Buf = .empty;
+        try b.appendSlice(x.a, try text.mmss(x.a, s.now - s.t0));
+        if (n > 0) try b.print(x.a, " · {d} {s}", .{ n, text.plural(n, x.t("package", "Paket"), x.t("packages", "Pakete")) });
+        if (gone > 0) try b.print(x.a, " · {d} {s}", .{ gone, x.t("removed", "entfernt") });
+        if (s.run.nothing and n + gone == 0) try b.print(x.a, " · {s}", .{x.t("nothing to do", "nichts zu tun")});
+        try s.put(try fmt(x.a, "{s}\r\n{f}╰──" ++ reset ++ "{f}●" ++ reset ++ " {s}" ++ reset ++ "\r\n\r\n", .{
+            try x.ridge(), x.c.rail, x.c.accent, try x.hl(b.items, x.c.text_dim, x.c.val()),
+        }));
+    }
+};
+
+const testing = std.testing;
+const demo = @import("demo.zig");
+
+/// Plays a tape with an artificial clock; the caller owns the result.
+fn play(pieces: []const demo.Piece, px: ?*kitty.Pixels, o: Options) ![]const u8 {
+    const s: *Stream = try .create(testing.allocator, px, o);
+    defer s.destroy();
+    var out: text.Buf = .empty;
+    errdefer out.deinit(testing.allocator);
+    var now = o.now;
+    for (pieces) |p| {
+        try out.appendSlice(testing.allocator, try s.feed(p.bytes, now));
+        const end = now + p.pause;
+        while (now < end) : (now += 1.0 / 15.0) try out.appendSlice(testing.allocator, try s.tick(now));
+    }
+    try out.appendSlice(testing.allocator, try s.finish(now));
+    return out.toOwnedSlice(testing.allocator);
+}
+
+fn expectShows(out: []const u8, words: []const []const u8) !void {
+    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer arena.deinit();
+    const plain = try text.plain(arena.allocator(), out);
+    for (words) |w| if (std.mem.indexOf(u8, plain, w) == null) {
+        std.debug.print("missing: {s}\n", .{w});
+        return error.TestUnexpectedResult;
+    };
+}
+
+test "a whole upgrade in both languages" {
+    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer arena.deinit();
+    for ([_]Lang{ .en, .de }) |l| {
+        const out = try play(try demo.tape(arena.allocator(), l, 100), null, .{ .lang = l });
+        defer testing.allocator.free(out);
+        try expectShows(out, if (l == .en)
+            &.{ "PLAN ΜΗΤΙΣ      11 packages · 305.01 MiB download", "Reboot afterwards", "8 packages in", "✓ Disk space", "2 pre hooks", "✓ 11 upgraded in", "/etc/pacman.conf.pacnew", "7 hooks", " · 11 packages" }
+        else
+            &.{ "PLAN ΜΗΤΙΣ      11 Pakete · 305,01 MiB Download", "Neustart danach", "8 Pakete in", "✓ Speicherplatz", "2 Pre-Hooks", "✓ 11 aktualisiert in", "/etc/pacman.conf.pacnew", "7 Hooks", " · 11 Pakete" });
+    }
+}
+
+test "every theme shows the whole upgrade" {
+    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer arena.deinit();
+    const tape = try demo.tape(arena.allocator(), .en, 100);
+    for (theme.Theme.all) |t| {
+        if (t == .random or t == .mohawk_ii) continue;
+        const out = try play(tape, null, .{ .theme = t, .cycles = true });
+        defer testing.allocator.free(out);
+        try expectShows(out, &.{ "MANIFEST · 11 packages · 305.01 MiB download", "Reboot recommended", "✓ 11 of 11 packages in", "11 upgraded", "7 hooks", "/etc/pacman.conf.pacnew", if (theme.kanji(t)) "END OF PART A" else "LEAD-IN" });
+    }
+}
+
+test "unknown lines keep every byte" {
+    const odd = "gcc -O2 -o x x.c\r\n+pkgrel=2\r\n\x1b[1mbold\x1b[0m \xff\xfe broken\r\n    indented\r\n";
+    const out = try play(&.{.{ .bytes = odd, .pause = 0 }}, null, .{});
+    defer testing.allocator.free(out);
+    try testing.expectEqualStrings(odd, out);
+}
+
+test "characters may arrive in halves" {
+    const line = "Schluß äöü ✓\r\n";
+    var pieces: [line.len]demo.Piece = undefined;
+    for (&pieces, 0..) |*p, i| p.* = .{ .bytes = line[i..][0..1], .pause = 0.05 };
+    const out = try play(&pieces, null, .{});
+    defer testing.allocator.free(out);
+    try testing.expectEqualStrings(line, out);
+}
+
+test "rescue shows what was held back, once" {
+    const Sink = struct {
+        var got: text.Buf = .empty;
+        fn write(b: []const u8) void {
+            got.appendSlice(testing.allocator, b) catch {};
+        }
+        fn fail(l: []const u8) Error!void {
+            if (std.mem.indexOf(u8, l, "beta") != null) return error.OutOfMemory;
+        }
+    };
+    defer Sink.got.deinit(testing.allocator);
+    const s: *Stream = try .create(testing.allocator, null, .{ .probe = &Sink.fail });
+    defer s.destroy();
+    const head = "Package (2)  Old Version  New Version  Net Change  Download Size\r\n\r\ncore/alpha   1-1          2-1            0.1 MiB        1.0 MiB\r\n";
+    const last = "core/beta    1-1          2-1            0.1 MiB        1.0 MiB\r\ntail \xc3";
+    try testing.expectEqualStrings("", try s.feed(head, 0));
+    try testing.expectError(error.OutOfMemory, s.feed(last, 0));
+    s.rescue(&Sink.write);
+    try testing.expect(std.mem.endsWith(u8, Sink.got.items, head ++ last));
+}
+
+test "damaged input in any size of window" {
+    var rnd_state: std.Random.DefaultPrng = .init(2026);
+    const rnd = rnd_state.random();
+    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer arena.deinit();
+    const themes = theme.Theme.all[0 .. theme.Theme.all.len - 1]; // the last one is `random`
+    for (0..11 * 11) |round| {
+        _ = arena.reset(.retain_capacity);
+        const a = arena.allocator();
+        const cols = rnd.intRangeAtMost(usize, 20, 230);
+        const l: Lang = if (round % 2 == 0) .en else .de;
+        var all: text.Buf = .empty;
+        for (try demo.tape(a, l, rnd.intRangeAtMost(usize, 20, 230))) |p| try all.appendSlice(a, p.bytes);
+        const bytes = all.items;
+        for (0..round * 4) |_| { // overwrite, repeat and drop pieces
+            const at = rnd.uintLessThan(usize, bytes.len - 40);
+            switch (rnd.uintLessThan(u8, 3)) {
+                0 => bytes[at] = rnd.int(u8),
+                1 => std.mem.copyForwards(u8, bytes[at..][0..20], bytes[rnd.uintLessThan(usize, bytes.len - 20)..][0..20]),
+                else => bytes[at] = "0123456789%[]()/\r\n\x1b"[rnd.uintLessThan(usize, 19)],
+            }
+        }
+        var pieces: std.ArrayList(demo.Piece) = .empty;
+        var at: usize = 0;
+        while (at < bytes.len) {
+            const n = @min(bytes.len - at, rnd.intRangeAtMost(usize, 1, 900));
+            try pieces.append(a, .{ .bytes = bytes[at..][0..n], .pause = if (rnd.uintLessThan(u8, 4) == 0) 0.4 else 0.01 });
+            at += n;
+        }
+        var px: kitty.Pixels = try .init(testing.allocator, .{}, .{ .w = rnd.intRangeAtMost(usize, 5, 20), .h = rnd.intRangeAtMost(usize, 9, 40) }, 1);
+        defer px.deinit();
+        var sheet: Sheet = try .init(testing.allocator, .{});
+        defer sheet.deinit();
+        const pixels = round % 3 == 1;
+        const on = round % 5 != 0;
+        const out = try play(pieces.items, if (pixels) &px else null, .{
+            .theme = themes[round / 11],
+            .sheet = if (pixels) &sheet else null,
+            .icons = if (round % 2 == 0) .small else .large,
+            .cycles = round % 4 < 2,
+            .lang = l,
+            .cols = cols,
+            .rows = rnd.intRangeAtMost(usize, 4, 60),
+            .features = .{ .manifest = on, .download = on, .forge = on, .hooks = on },
+        });
+        testing.allocator.free(out);
+    }
+}

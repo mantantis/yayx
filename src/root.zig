@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mausmann. Additional terms (GPLv3 section 7) apply, see NOTICE.md.
+
+//! Core modules of yayx. Everything here is self-contained and tested
+//! independently of a live terminal or `yay` binary.
+
+pub const lang = @import("lang.zig");
+pub const config = @import("config.zig");
+pub const cli = @import("cli.zig");
+pub const pty = @import("pty.zig");
+pub const setup = @import("setup.zig");
+pub const pages = @import("pages.zig");
+pub const facts = @import("facts.zig");
+pub const text = @import("text.zig");
+pub const ichor = @import("ichor.zig");
+pub const lines = @import("lines.zig");
+pub const kitty = @import("kitty.zig");
+pub const sysinfo = @import("sysinfo.zig");
+pub const theme = @import("theme.zig");
+pub const atlas = @import("atlas.zig");
+pub const sprites = @import("sprites.zig");
+pub const bars = @import("bars.zig");
+pub const classic = @import("classic.zig");
+pub const cycle = @import("cycle.zig");
+pub const draw = @import("draw.zig");
+pub const stages = @import("stages.zig");
+pub const look = @import("look.zig");
+pub const case = @import("case.zig");
+pub const report = @import("report.zig");
+pub const stream = @import("stream.zig");
+pub const demo = @import("demo.zig");
+pub const runner = @import("runner.zig");
+pub const scene = @import("scene.zig");
+
+test {
+    _ = lang;
+    _ = config;
+    _ = cli;
+    _ = text;
+    _ = ichor;
+    _ = lines;
+    _ = kitty;
+    _ = sysinfo;
+    _ = theme;
+    _ = sprites;
+    _ = bars;
+    _ = classic;
+    _ = cycle;
+    _ = draw;
+    _ = stages;
+    _ = look;
+    _ = case;
+    _ = report;
+    _ = stream;
+    _ = demo;
+    _ = runner;
+    _ = scene;
+    _ = pty;
+    _ = setup;
+}
