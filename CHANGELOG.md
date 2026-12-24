@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to yayx are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and yayx uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+Everything that will be in 0.1.0.
+
+### The run
+- Theme `mohawk-ii`, the default: manifest, download mountains, Λ blade, hook stage and update pulse in one drawing, as kitty pixels or Braille, with a palette of its own or from ICHOR.
+- Ten classic themes: `mohawk`, `arcade`, `railgun`, `katana`, `boss-hp`, `matrix`, `synchro`, `thermoptik`, `konsens`, `nachleuchten`, and `random`. Pixel sprites in kitty, text elsewhere.
+- `arcade` has a cast of its own: a yak eats the packages, Segfault, Race, Leak and Deadlock get in its way, and coffee turns them over.
+- Greek names behind the phases, pantheon icons for `mohawk`.
+- Cycle framing (`--cycles on`, or profile `cinema`): title card, transition before the installation, forecast after yay's exit.
+- Reads yay and pacman in English and German.
+
+### Around it
+- End-of-run report with a memory, after every run and with `--report`.
+- Case study `--case`: crashes against the upgrade history, by package or topic, with graded leads and a described way back. Crashes are noted after every run that changes the system, before the journal forgets them.
+- Setup `--setup`: themes, cycle, features and info, with mouse, help and live previews drawn by the same code as a real run. `--setup-window` opens it in a kitty window of its own.
+- `--demo` plays a sample upgrade and changes nothing, `--demo-all` races the bars of all themes.
+- English and German everywhere, switchable while the setup is open.
+
+### Safety
+- Failures while drawing (errors, panics, fatal signals) never reach yay: the run continues unadorned and the cause goes to `~/.local/state/yayx/error.log`.
+- Options of yayx never reach yay, not even wrong ones.
+- `SIGTERM`, `SIGHUP`, `SIGINT` and `SIGQUIT` are handed on to yay. Typed input is wiped from memory after forwarding, and yayx leaves no core dumps while yay runs.
+- `zig build golden` compares everything yayx draws, step by step, with `tests/golden`.
