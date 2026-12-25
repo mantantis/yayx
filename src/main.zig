@@ -42,19 +42,17 @@ const usage: Text = .{
     \\  --lang <auto|en|de>    Override UI language
     \\  --profile <name>       quiet | standard | cinema
     \\  --still                Headers and bars only: no manifest, stages or report
-    \\  --no-cycles, --no-episode
-    \\                         Without cycle framing
-    \\  --no-banner            Without head and cycle framing
+    \\  --no-tube              Without the picture tube
+    \\  --no-banner            Without head and picture tube
     \\  --sprites, --no-sprites
     \\                         Force pictures on or off
     \\
     \\Saved:
     \\  --set-theme <name>     Default theme
     \\  --set-lang <auto|en|de> Default UI language
-    \\  --cycles, --episodes <on|off>
-    \\                         Cycle framing
+    \\  --tube <on|off>        Picture tube before and after a run
     \\
-    \\Environment, for one call: YAYX_THEME, YAYX_CYCLES, YAYX_STILL.
+    \\Environment, for one call: YAYX_THEME, YAYX_TUBE, YAYX_STILL.
     \\YAYX_PULSE=still keeps the 30-day line from moving.
     \\
     \\Every other argument is passed straight through to /usr/bin/yay.
@@ -85,19 +83,17 @@ const usage: Text = .{
     \\  --lang <auto|en|de>    Sprache überschreiben
     \\  --profile <name>       still | standard | kino (quiet | standard | cinema)
     \\  --still                Nur Kopfzeilen und Balken: ohne Manifest, Bühnen, Lagebericht
-    \\  --no-episode, --no-cycles
-    \\                         Ohne Zyklus-Rahmen
-    \\  --no-banner            Ohne Kopf und Zyklus-Rahmen
+    \\  --no-tube              Ohne Bildröhre
+    \\  --no-banner            Ohne Kopf und Bildröhre
     \\  --sprites, --no-sprites
     \\                         Bilder erzwingen oder abschalten
     \\
     \\Dauerhaft:
     \\  --set-theme <name>     Standard-Theme
     \\  --set-lang <auto|en|de> Standard-Sprache
-    \\  --episodes, --cycles <on|off>
-    \\                         Zyklus-Rahmen
+    \\  --tube <on|off>        Bildröhre vor und nach einem Lauf
     \\
-    \\Umgebung, für einen Aufruf: YAYX_THEME, YAYX_CYCLES, YAYX_STILL.
+    \\Umgebung, für einen Aufruf: YAYX_THEME, YAYX_TUBE, YAYX_STILL.
     \\Mit YAYX_PULSE=still ruht die 30-Tage-Linie.
     \\
     \\Alle anderen Argumente gehen unverändert an /usr/bin/yay weiter.
@@ -195,7 +191,7 @@ pub fn main(init: std.process.Init) !void {
                 std.process.exit(127);
             }
             if (!yayx.pty.interactive()) std.process.exit(yayx.pty.execRaw(arena, args));
-            const card = if (run_cfg.cycles) yayx.cycle.cardFor(arena, args) catch null else null;
+            const card = if (run_cfg.tube and yayx.theme.kanji(run_cfg.theme)) yayx.episode.cardFor(arena, args) catch null else null;
             const stream = openStream(init, run_cfg, pixels, active_lang, args, parsed, card) catch null;
             const code = yayx.pty.run(arena, args, .{
                 .stream = stream,
@@ -223,7 +219,7 @@ fn saveChanges(init: std.process.Init, cfg: *config_mod.Config, parsed: yayx.cli
     const new = parsed.save;
     if (new.theme) |v| cfg.wear(v);
     if (new.language) |v| cfg.language = v;
-    if (new.cycles) |v| cfg.cycles = v;
+    if (new.tube) |v| cfg.tube = v;
     try config_mod.save(init.gpa, init.io, init.environ_map, cfg.*);
 
     const spoken: lang_mod.Setting = new.language orelse parsed.lang_override orelse cfg.language;
@@ -233,7 +229,7 @@ fn saveChanges(init: std.process.Init, cfg: *config_mod.Config, parsed: yayx.cli
     const said = [_]struct { Text, ?[]const u8 }{
         .{ .{ .en = "theme saved", .de = "Theme gespeichert" }, if (new.theme) |v| v.keyName() else null },
         .{ .{ .en = "language saved", .de = "Sprache gespeichert" }, if (new.language) |v| v.label(l) else null },
-        .{ .{ .en = "cycle framing saved", .de = "Zyklus-Rahmen gespeichert" }, if (new.cycles) |v| (if (v) on else off).in(l) else null },
+        .{ .{ .en = "picture tube saved", .de = "Bildröhre gespeichert" }, if (new.tube) |v| (if (v) on else off).in(l) else null },
     };
     var out: std.ArrayList(u8) = .empty;
     for (said) |line| if (line[1]) |value| try out.print(init.arena.allocator(), "yayx: {s}: {s}\n", .{ line[0].in(l), value });
@@ -247,7 +243,7 @@ fn forThisRun(init: std.process.Init, saved: config_mod.Config, parsed: yayx.cli
     if (parsed.profile_override) |p| cfg.applyProfile(p);
     if (parsed.still) cfg.applyProfile(.quiet);
     cfg.applyEnv(init.environ_map);
-    if (!parsed.cycles or !parsed.banner) cfg.cycles = false;
+    if (!parsed.tube or !parsed.banner) cfg.tube = false;
     return cfg;
 }
 
@@ -257,7 +253,7 @@ fn printLines(io: Io, a: std.mem.Allocator, list: []const []const u8) !void {
     for (list) |l| try writeStdout(io, try std.fmt.allocPrint(a, "{s}\n", .{if (tty) l else try yayx.text.plain(a, l)}));
 }
 
-fn openStream(init: std.process.Init, cfg: config_mod.Config, pixels: bool, l: Lang, args: []const []const u8, parsed: yayx.cli.Parsed, card: ?yayx.cycle.Card) !*yayx.stream.Stream {
+fn openStream(init: std.process.Init, cfg: config_mod.Config, pixels: bool, l: Lang, args: []const []const u8, parsed: yayx.cli.Parsed, card: ?yayx.episode.Card) !*yayx.stream.Stream {
     const full = yayx.cli.changesSystem(args) and !parsed.still and parsed.banner;
     const s = try runner.newStream(appOf(init), cfg, pixels, l, full);
     errdefer runner.closeStream(s);
@@ -275,15 +271,15 @@ fn openStream(init: std.process.Init, cfg: config_mod.Config, pixels: bool, l: L
     }
     const shown = try yayx.text.plain(init.arena.allocator(), cmd.items);
     try writeStdout(init.io, if (card) |c|
-        try s.title(c, yayx.cycle.count(init.gpa, init.io, init.environ_map, true), shown, false)
+        try s.title(c, yayx.episode.count(init.gpa, init.io, init.environ_map, true), shown, false)
     else
-        try s.opening(shown, full, runner.pulseRests(init.environ_map)));
+        try s.opening(shown, full, runner.pulseRests(init.environ_map), yayx.pty.clock()));
     return s;
 }
 
 fn race(init: std.process.Init, run_cfg: config_mod.Config, pixels: bool, l: Lang) !void {
     var cfg = run_cfg;
-    cfg.cycles = true; // for the sprites
+    cfg.theme = .arcade; // any theme with sprites will do
     const s = try runner.newStream(appOf(init), cfg, pixels, l, false);
     defer runner.closeStream(s);
     var racers: yayx.demo.Race = .init(s.kit);

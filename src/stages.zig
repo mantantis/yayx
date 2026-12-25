@@ -44,6 +44,11 @@ pub const Run = struct {
     /// Package names by operation, in the order they appeared.
     ops: std.EnumArray(lines.Kind, List) = .initFill(.empty),
     nothing: bool = false,
+    /// Databases that had nothing new, and whether anything was downloaded at all.
+    fresh: usize = 0,
+    moved: bool = false,
+    /// What the plan wanted to download, as yay puts it.
+    download: []const u8 = "",
     versions: std.StringHashMapUnmanaged([2][]const u8) = .empty,
     majors: std.StringHashMapUnmanaged(void) = .empty,
     sys: ?*sysinfo.Sys = null,

@@ -57,19 +57,19 @@ knows them by these names:
 | **Mosaic** | One dot per package, lit once it is installed. In `mohawk-ii` the packages forge the Λ blade instead. |
 | **Hook stage** | The part after “done” that takes the longest: initramfs, DKMS modules, Secure Boot signatures, snapshots. |
 | **Report** | What is left for you, with the command for it. It has a memory: news is marked, what you settled is crossed out once, and if nothing changed it is a single line. |
-| **Cycle framing** | Every upgrade as a numbered episode, with a title card before and a forecast after. Pure ceremony, off by default. |
+| **Picture tube** | The screen of 1984. It warms up over the first lines while yay is already at work, and goes dark at the end. A failed run tears the picture. Pure ceremony, off by default. |
 
 Three profiles bundle them:
 
 - **`quiet`**: heads and bars.
 - **`standard`**: the picture a theme is made for, everything but the ceremony. This is the default, and what you see on this page.
-- **`cinema`**: all of it, with opening and closing credits.
+- **`cinema`**: all of it, tube included.
 
 <details>
-<summary>The credits, for connoisseurs.</summary>
+<summary>The tube, for those who still know the smell of dust on warm glass.</summary>
 
 <p align="center">
-  <img src="assets/cinema.webp" alt="Title card and forecast of the cinema profile: cycle 01, system upgrade, then reboot, re-login and .pacnew hints with the totals" width="880">
+  <img src="assets/tube.webp" alt="The picture tube of the cinema profile: YAYX in cyan and pink scan lines, the closing line SIGNAL LOST after a failed run, and a small test card reading NO SIGNAL when there was nothing to do" width="880">
 </p>
 
 </details>
@@ -194,7 +194,7 @@ alias yay=yayx
 
 - **Settings** live in `~/.config/yayx/config`, plain `key = value`. What the report
   and the case study remember is in `~/.local/state/yayx`.
-- **For a single call** there are `YAYX_THEME`, `YAYX_CYCLES` and
+- **For a single call** there are `YAYX_THEME`, `YAYX_TUBE` and
   `YAYX_STILL`. `YAYX_PULSE=still` keeps the 30-day line in the head from moving.
 - **Languages:** yayx understands yay and pacman in English and German. In other
   languages everything still runs, with less to look at.

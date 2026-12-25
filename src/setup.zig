@@ -12,7 +12,7 @@ const Io = std.Io;
 const posix = std.posix;
 const linux = std.os.linux;
 const config = @import("config.zig");
-const cycle = @import("cycle.zig");
+const episode = @import("episode.zig");
 const demo = @import("demo.zig");
 const draw = @import("draw.zig");
 const facts = @import("facts.zig");
@@ -37,7 +37,7 @@ pub const fps = 20;
 /// Seconds without a key until only a faint sign is left on the screen.
 pub const rest_after = 180.0;
 
-pub const Tab = enum { themes, cycle, features, info, finish };
+pub const Tab = enum { themes, tube, features, info, finish };
 
 pub const Item = enum {
     quiet,
@@ -89,12 +89,12 @@ pub fn differs(a: Config, b: Config, f: Field) bool {
 }
 
 /// What a profile sets.
-const profiled = [_]Field{ .manifest, .download_graph, .install_mosaic, .hook_stage, .report, .cycles };
+const profiled = [_]Field{ .manifest, .download_graph, .install_mosaic, .hook_stage, .report, .tube };
 
 pub const Action = enum { save_exit, discard_exit, save, defaults };
 
 /// What a click on a place means.
-pub const Target = union(enum) { key: Key, tab: Tab, theme: usize, cycle, item: Item, paper: usize, action: Action, answer: bool };
+pub const Target = union(enum) { key: Key, tab: Tab, theme: usize, tube, item: Item, paper: usize, action: Action, answer: bool };
 pub const Hit = struct { y: usize, from: usize, to: usize, target: Target };
 
 pub const Mouse = struct { button: usize, x: usize, y: usize };
@@ -318,7 +318,9 @@ pub const Setup = struct {
     light: ?[2]f64 = null,
     /// Seconds since the previous frame.
     dt: f64 = 0,
-    next_cycle: usize = 1,
+    next_episode: usize = 1,
+    /// How often the tube was switched on.
+    lit: usize = 0,
     stage: ?Stage = null,
 
     pub const Act = enum { stay, quit, demo, read, save, save_exit };
@@ -428,7 +430,7 @@ pub const Setup = struct {
     pub fn entries(tab: Tab) usize {
         return switch (tab) {
             .themes => Theme.all.len,
-            .cycle => 1,
+            .tube => 1,
             .info => std.enums.values(Paper.Kind).len,
             .features => std.enums.values(Item).len,
             .finish => std.enums.values(Action).len,
@@ -457,9 +459,10 @@ pub const Setup = struct {
     fn activate(s: *Setup) void {
         switch (s.tab) {
             .themes => s.pend.wear(Theme.all[s.cursor.get(.themes)]),
-            .cycle => {
-                s.pend.cycles = !s.pend.cycles;
-                s.flipped = .{ .field = .cycles, .at = s.now };
+            .tube => {
+                s.pend.tube = !s.pend.tube;
+                s.flipped = .{ .field = .tube, .at = s.now };
+                if (s.pend.tube) s.lit += 1;
             },
             .features => {
                 const i = s.item();
@@ -488,7 +491,7 @@ pub const Setup = struct {
     pub fn undoable(s: *const Setup) bool {
         return switch (s.tab) {
             .themes => differs(s.pend, s.saved, .theme),
-            .cycle => differs(s.pend, s.saved, .cycles),
+            .tube => differs(s.pend, s.saved, .tube),
             .features => if (s.item().field()) |f| differs(s.pend, s.saved, f) else if (s.saved.profile()) |p| s.pend.profile() != p else for (profiled) |f| {
                 if (differs(s.pend, s.saved, f)) break true;
             } else false,
@@ -505,7 +508,7 @@ pub const Setup = struct {
                 if (standard) s.pend.applyProfile(.standard);
                 s.cursor.set(.themes, themeIndex(s.pend.theme));
             },
-            .cycle => s.undo(.cycles),
+            .tube => s.undo(.tube),
             .features => if (s.item().field()) |f| s.undo(f) else if (s.saved.profile()) |p| s.pend.applyProfile(p) else for (profiled) |f| s.undo(f),
             .info, .finish => {},
         }
@@ -607,7 +610,7 @@ pub const Setup = struct {
                         s.move(if (ch == '+') 1 else -1);
                         s.activate();
                     },
-                    .cycle, .features => s.activate(),
+                    .tube, .features => s.activate(),
                     else => {},
                 },
                 '1'...'5' => s.tab = @fromBackingInt(@intCast(ch - '1')),
@@ -640,7 +643,7 @@ pub const Setup = struct {
                     s.cursor.set(.themes, n);
                     s.activate();
                 },
-                .cycle => s.activate(),
+                .tube => s.activate(),
                 .item => |n| {
                     s.cursor.set(.features, @backingInt(n));
                     s.activate();
@@ -757,7 +760,7 @@ pub fn run(app: runner.App, saved: Config, sys_lang: Lang, voice: ?Lang, pixels:
     s.voice = voice;
     s.c = ichor.load(app.gpa, app.io, app.env);
     s.p = .load(app.gpa, app.io, app.env);
-    s.next_cycle = cycle.count(app.gpa, app.io, app.env, false);
+    s.next_episode = episode.count(app.gpa, app.io, app.env, false);
     s.dress();
     var pictures: ?*Pictures = if (pixels) try .open(app, &s) else null;
     defer if (pictures) |p| p.close(&s);

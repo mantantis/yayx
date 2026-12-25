@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mausmann. Additional terms (GPLv3 section 7) apply, see NOTICE.md.
 
-//! Cycle framing: a title card before the run, a transition before the
-//! installation, a forecast at the end. The kanji themes call it an episode.
+//! What frames a run in the kanji themes: a title card before it, a transition
+//! before the installation, a preview at the end. All other themes have the tube.
 
 const std = @import("std");
 const Allocator = std.mem.Allocator;
@@ -15,7 +15,6 @@ const bars = @import("bars.zig");
 const classic = @import("classic.zig");
 const draw = @import("draw.zig");
 const stages = @import("stages.zig");
-const sysinfo = @import("sysinfo.zig");
 const cli = @import("cli.zig");
 const lang = @import("lang.zig");
 const Ctx = draw.Ctx;
@@ -24,7 +23,6 @@ const Error = text.Error;
 const Buf = text.Buf;
 const Text = lang.Text;
 const lerp = text.lerp;
-const shade = text.shade;
 const fmt = text.fmt;
 const flt = text.flt;
 const reset = text.reset;
@@ -71,7 +69,7 @@ fn counterPath(env: *const std.process.Environ.Map, buf: []u8) ?[]const u8 {
     return std.fmt.bufPrint(buf, "{s}/.local/state/yayx/cycle", .{env.get("HOME") orelse return null}) catch null;
 }
 
-/// Number of the coming cycle. `keep` false only looks, for the demo.
+/// Number of the coming episode. `keep` false only looks, for the demo.
 pub fn count(gpa: Allocator, io: Io, env: *const std.process.Environ.Map, keep: bool) usize {
     var buf: [Io.Dir.max_path_bytes]u8 = undefined;
     const path = counterPath(env, &buf) orelse return 1;
@@ -128,54 +126,23 @@ fn subtitle(w: lines.Word, nr: usize) Text {
     return pool[nr % pool.len];
 }
 
-/// A hairline running from one color into the other.
-fn fade(a: Allocator, n: usize, from: Rgb, to: Rgb) Error![]const u8 {
-    if (n == 1) return fmt(a, "{f}─", .{from});
-    const span = @min(n, 28);
-    var out: Buf = .empty;
-    for (0..span) |i| try out.print(a, "{f}─", .{lerp(from, to, flt(i) / flt(@max(1, span - 1)))});
-    if (n > span) try out.print(a, "{f}{s}", .{ to, try text.repeat(a, "─", n - span) });
-    return out.items;
-}
-
-fn telemetry(a: Allocator, sys: ?*const sysinfo.Sys) Error![]const u8 {
-    const now = sysinfo.localTime() orelse return "";
-    const clock = try fmt(a, "{d:0>2}:{d:0>2}", .{ now.hour, now.minute });
-    const release = if (sys) |s| s.kernel else "";
-    const kernel = release[0 .. std.mem.indexOfScalar(u8, release, '-') orelse release.len];
-    return if (kernel.len > 0) fmt(a, "ARCH {s} · {s}", .{ kernel, clock }) else clock;
-}
-
-/// How a cycle is called: 第7話 or CYCLE 07.
+/// 第7話
 pub fn name(x: Ctx, nr: usize) Error![]const u8 {
-    if (theme.kanji(x.k.theme)) return fmt(x.a, "第{d}話", .{nr});
-    return fmt(x.a, "{s} {d:0>2}", .{ x.t("CYCLE", "ZYKLUS"), nr });
+    return fmt(x.a, "第{d}話", .{nr});
 }
 
-pub fn title(x: Ctx, card: Card, nr: usize, cmd: []const u8, sys: ?*const sysinfo.Sys, demo: bool) Error![]const u8 {
+pub fn title(x: Ctx, card: Card, nr: usize, cmd: []const u8, demo: bool) Error![]const u8 {
     const a = x.a;
     const c = x.k.tones;
-    const kanji = theme.kanji(x.k.theme);
     const big = x.k.word(card.word);
-    const ink = if (kanji) paper else c.ink;
     const cap: usize = @max(24, @min(74, x.cols -| 4));
-    const label = try fmt(a, "{s} {d:0>2}", .{ if (kanji) "EPISODE" else x.t("CYCLE", "ZYKLUS"), nr });
+    const label = try fmt(a, "EPISODE {d:0>2}", .{nr});
     const tag = if (demo) " · DEMO" else "";
     var out: Buf = .empty;
-    try out.print(a, nl ++ "  {f}▍" ++ reset ++ bold ++ "{f}{s}" ++ reset, .{ c.accent, ink, label });
+    try out.print(a, nl ++ "  {f}▍" ++ reset ++ bold ++ "{f}{s}" ++ reset, .{ c.accent, paper, label });
     if (demo) try out.print(a, "{f}{s}" ++ reset, .{ c.faint, tag });
-    try out.append(a, ' ');
     const used = label.len + text.count(tag) + 2;
-    if (kanji) {
-        try out.print(a, "{f}{s}", .{ card_gray, try text.repeat(a, "─", @max(8, @min(56, cap -| used))) });
-    } else {
-        const facts = try telemetry(a, sys);
-        const n = text.count(facts);
-        const room = cap >= used + n + 10;
-        try out.appendSlice(a, try fade(a, if (room) cap - used - n - 1 else @max(6, cap -| used), shade(c.accent, 0.72), c.frame));
-        if (room) try out.print(a, reset ++ " {s}", .{try x.hl(facts, c.faint, c.dim)});
-    }
-    try out.appendSlice(a, reset ++ nl);
+    try out.print(a, " {f}{s}" ++ reset ++ nl, .{ card_gray, try text.repeat(a, "─", @max(8, @min(56, cap -| used))) });
 
     if (big.len > 0) {
         if (x.k.sheet) |s| {
@@ -186,20 +153,16 @@ pub fn title(x: Ctx, card: Card, nr: usize, cmd: []const u8, sys: ?*const sysinf
     try out.print(a, "  " ++ bold ++ "{f}{s}" ++ reset, .{ c.accent, card.title.in(x.l) });
     if (card.names.len > 0) {
         const long = text.count(card.names) > @max(12, x.cols -| 30);
-        const cut = if (long) text.offset(card.names, @max(10, x.cols -| 31)) else card.names.len;
-        try out.print(a, "{f}: " ++ reset ++ "{f}{s}{s}" ++ reset, .{ if (kanji) card_gray else c.faint, ink, card.names[0..cut], if (long) "…" else "" });
+        const end = if (long) text.offset(card.names, @max(10, x.cols -| 31)) else card.names.len;
+        try out.print(a, "{f}: " ++ reset ++ "{f}{s}{s}" ++ reset, .{ card_gray, paper, card.names[0..end], if (long) "…" else "" });
     }
-    try out.print(a, nl ++ "  \x1b[3m{f}{s}{s}{s}" ++ reset ++ nl, .{ if (kanji) paper else c.dim, x.t("“", "„"), subtitle(card.word, nr).in(x.l), x.t("”", "“") });
+    try out.print(a, nl ++ "  \x1b[3m{f}{s}{s}{s}" ++ reset ++ nl, .{ paper, x.t("“", "„"), subtitle(card.word, nr).in(x.l), x.t("”", "“") });
     const shown = try text.fit(a, cmd, @max(8, cap -| 10));
-    const rule = try text.repeat(a, "─", @max(6, cap -| text.count(shown) -| 1));
-    if (kanji) {
-        try out.print(a, "  {f}{s}" ++ reset ++ " \x1b[2m{s}", .{ card_gray, rule, shown });
-    } else try out.print(a, "  {f}{s}" ++ reset ++ " {f}{s}", .{ c.frame, rule, c.faint, shown });
-    try out.appendSlice(a, reset ++ nl ++ nl);
+    try out.print(a, "  {f}{s}" ++ reset ++ " \x1b[2m{s}" ++ reset ++ nl ++ nl, .{ card_gray, try text.repeat(a, "─", @max(6, cap -| text.count(shown) -| 1)), shown });
     return out.items;
 }
 
-/// Number and name of the cycle in large letters, two rows high.
+/// Number and name of the episode in large letters, two rows high.
 fn lettering(a: Allocator, s: *sprites.Sheet, nr: usize, big: []const u8) Error![2][]const u8 {
     const Sprite = sprites.Sprite;
     var rows: [2]Buf = .{ .empty, .empty };
@@ -226,14 +189,8 @@ fn lettering(a: Allocator, s: *sprites.Sheet, nr: usize, big: []const u8) Error!
 
 /// Stands once before the first change to the system.
 pub fn transition(x: Ctx) Error![]const u8 {
-    const c = x.k.tones;
-    const badge = try bars.badge(x.a, x.k);
-    if (theme.kanji(x.k.theme)) return fmt(x.a, nl ++ "  {f}━━━━━━" ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset ++ "  {s}  " ++ bold ++ "{f}{s}" ++ reset ++ " {f}Installation" ++ reset ++ " {f}━━━━━━" ++ reset ++ nl ++ nl, .{
-        card_gray, paper, x.t("END OF PART A", "A-TEIL ENDE"), badge, c.accent, x.t("PART B", "B-TEIL"), paper, card_gray,
-    });
-    return fmt(x.a, nl ++ "  {s}{f}╴" ++ reset ++ " {f}{s}" ++ reset ++ "  {s}  " ++ bold ++ "{f}{s}" ++ reset ++ " {f}╶{s}" ++ reset ++ nl ++ nl, .{
-        try fade(x.a, 10, c.frame, shade(c.system, 0.85)), c.system,                  c.dim,    x.t("LEAD-IN", "VORLAUF"),                         badge,
-        c.accent,                                          x.t("ENGAGE", "EINGRIFF"), c.accent, try fade(x.a, 10, shade(c.accent, 0.85), c.frame),
+    return fmt(x.a, nl ++ "  {f}━━━━━━" ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset ++ "  {s}  " ++ bold ++ "{f}{s}" ++ reset ++ " {f}Installation" ++ reset ++ " {f}━━━━━━" ++ reset ++ nl ++ nl, .{
+        card_gray, paper, x.t("END OF PART A", "A-TEIL ENDE"), try bars.badge(x.a, x.k), x.k.tones.accent, x.t("PART B", "B-TEIL"), paper, card_gray,
     });
 }
 
@@ -251,13 +208,11 @@ fn duration(x: Ctx, sec: f64) Error![]const u8 {
 pub fn forecast(x: Ctx, r: Result) Error![]const u8 {
     const a = x.a;
     const c = x.k.tones;
-    const kanji = theme.kanji(x.k.theme);
-    const ink = if (kanji) paper else c.ink;
     var out: Buf = .empty;
-    const w = try classic.lettering(x, .PREVIEW, false, ink);
+    const w = try classic.lettering(x, .PREVIEW, false, paper);
     try out.appendSlice(a, nl ++ "  ");
     if (w.len > 0) try out.print(a, "{s}{s}{s}  ", .{ if (x.k.sheet == null) bold else "", w, if (x.k.sheet == null) reset else "" });
-    try out.print(a, bold ++ "{f}{s}" ++ reset ++ nl, .{ c.accent, if (kanji) x.t("NEXT TIME", "NÄCHSTES MAL") else x.t("FORECAST", "PROGNOSE") });
+    try out.print(a, bold ++ "{f}{s}" ++ reset ++ nl, .{ c.accent, x.t("NEXT TIME", "NÄCHSTES MAL") });
 
     const Row = struct {
         fn add(o: *Buf, al: Allocator, hue: Rgb, icon: []const u8, s: []const u8) Error!void {
@@ -267,7 +222,7 @@ pub fn forecast(x: Ctx, r: Result) Error![]const u8 {
     const before = out.items.len;
     if (r.code != 0) try Row.add(&out, a, c.failure, "✖", try fmt(a, bold ++ "{f}{s} {d}{s}", .{
         c.failure,
-        if (kanji) x.t("The episode ends unresolved (exit code", "Die Folge endet ohne Auflösung (Exit-Code") else x.t("Cycle aborted (exit code", "Zyklus abgebrochen (Exit-Code"),
+        x.t("The episode ends unresolved (exit code", "Die Folge endet ohne Auflösung (Exit-Code"),
         r.code,
         x.t("). The log above does not lie.", "). Das Protokoll oben lügt nicht."),
     }));
@@ -312,33 +267,16 @@ pub fn forecast(x: Ctx, r: Result) Error![]const u8 {
             x.t("runtime", "Laufzeit"),
             try duration(x, r.seconds),
         }), c.dim, c.val));
-    } else if (r.code == 0 and r.run.nothing) try Row.add(&out, a, c.ok, "✓", try x.hl(if (kanji)
-        x.t("Silence. The system is already up to date.", "Stille. Das System ist bereits auf dem neuesten Stand.")
-    else
-        try fmt(a, "{s} ({s})", .{ x.t("Quiet sector. The system is up to date.", "Ruhiger Sektor. Das System ist auf dem neuesten Stand."), try duration(x, r.seconds) }), c.dim, c.val));
-    if (out.items.len == before) try Row.add(&out, a, c.dim, "▸", try fmt(a, "{f}{s}", .{ c.dim, if (kanji)
-        x.t("The next update. It always comes back.", "Das nächste Update. Es kommt immer wieder.")
-    else
-        x.t("The next cycle is sure to come.", "Der nächste Zyklus kommt bestimmt.") }));
+    } else if (r.code == 0 and r.run.nothing) try Row.add(&out, a, c.ok, "✓", try x.hl(x.t("Silence. The system is already up to date.", "Stille. Das System ist bereits auf dem neuesten Stand."), c.dim, c.val));
+    if (out.items.len == before) try Row.add(&out, a, c.dim, "▸", try fmt(a, "{f}{s}", .{ c.dim, x.t("The next update. It always comes back.", "Das nächste Update. Es kommt immer wieder.") }));
 
     const end = x.k.word(.END);
-    if (end.len == 0) {
-        try out.print(a, nl ++ "  {s}" ++ reset ++ nl, .{try fade(a, 36, shade(c.accent, 0.55), c.frame)});
-    } else if (x.k.sheet) |s| {
+    if (x.k.sheet) |s| {
         const pic = try s.block(a, .{ .title_kanji = sprites.Sprite.titleKanji('終').? });
         try out.print(a, nl ++ "    {s}" ++ nl ++ "    {s}" ++ nl, .{ pic[0], pic[1] });
     } else try out.print(a, nl ++ "  {f}───" ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset ++ " {f}───" ++ reset ++ nl, .{ card_gray, paper, end, card_gray });
     try out.appendSlice(a, nl);
     return out.items;
-}
-
-/// Last line of a demo without framing.
-pub fn demoDone(x: Ctx) Error![]const u8 {
-    const c = x.k.p;
-    return fmt(x.a, bold ++ "{f}{s} [DONE]" ++ reset ++ " {f}{s}" ++ reset ++ nl ++ nl, .{
-        c.accent, try bars.trophy(x.a, x.k), c.primary,
-        x.t("Demo finished — no real packages were touched.", "Demo abgeschlossen — echte Pakete wurden nicht angefasst."),
-    });
 }
 
 const testing = std.testing;

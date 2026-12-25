@@ -18,9 +18,10 @@ const sysinfo = @import("sysinfo.zig");
 const report_mod = @import("report.zig");
 const Roles = @import("ichor.zig").Roles;
 const theme = @import("theme.zig");
+const tube = @import("tube.zig");
 const classic = @import("classic.zig");
 const bars = @import("bars.zig");
-const cycle = @import("cycle.zig");
+const episode = @import("episode.zig");
 const Sheet = @import("sprites.zig").Sheet;
 const Lang = @import("lang.zig").Lang;
 const Ctx = draw.Ctx;
@@ -49,10 +50,11 @@ pub const Options = struct {
     theme: theme.Theme = .mohawk_ii,
     roles: Roles = .{},
     palette: theme.Palette = .{},
-    /// Pictures of the classic themes and of the cycle framing, in Kitty.
+    /// Pictures of the classic themes, the episodes and the tube, in Kitty.
     sheet: ?*Sheet = null,
     /// Marks the start of the installation; title and forecast are up to the caller.
-    cycles: bool = false,
+    /// The tube before and after a run; in the kanji themes an episode around it.
+    tube: bool = false,
     lang: Lang = .en,
     features: Features = .{},
     cols: usize = 100,
@@ -157,8 +159,14 @@ pub const Stream = struct {
     /// The cursor stands behind a question, sudo's for example, and its line has no end yet.
     asking: bool = false,
     guest: Guest = .{},
-    /// The transition of the cycle framing has been shown.
+    /// The transition of an episode has been shown.
     parted: bool = false,
+    /// The tube lit up for this run, so it also goes dark.
+    lit: bool = false,
+    film: ?tube.Film = null,
+    wiped: [48]u8 = undefined,
+    /// Ctrl+C, or a no to yay's question: ending early is no failure then.
+    called_off: bool = false,
     pacnew: []const []const u8 = &.{},
     /// Drawing failed; whoever draws after the run should not.
     broken: bool = false,
@@ -196,11 +204,12 @@ pub const Stream = struct {
         s.o.cols = @max(20, cols);
         s.o.rows = @max(4, rows);
         if (s.px) |px| px.cell = cell orelse px.cell;
+        if (s.film) |*f| f.stop(); // it lies where nothing is any more
     }
 
     /// Milliseconds the caller may wait for new data before the next `tick`.
     pub fn patience(s: *const Stream) c_int {
-        if (s.pending.items.len > 0) return 15;
+        if (s.pending.items.len > 0 or s.film != null) return 15;
         return if (s.stage != null) 1000 / fps else 100;
     }
 
@@ -215,6 +224,11 @@ pub const Stream = struct {
             .forms = &s.forms,
             .k = &s.kit,
         };
+    }
+
+    /// The kanji themes tell an episode, all others have the tube.
+    fn episodes(s: *const Stream) bool {
+        return s.o.tube and theme.kanji(s.kit.theme);
     }
 
     fn m2(s: *const Stream) bool {
@@ -236,31 +250,38 @@ pub const Stream = struct {
 
     // -- entry points; each returns what to write, valid until the next call --
 
-    pub fn opening(s: *Stream, cmd: []const u8, full: bool, still: bool) Error![]const u8 {
-        s.begin(s.now);
+    pub fn opening(s: *Stream, cmd: []const u8, full: bool, still: bool, now: f64) Error![]const u8 {
+        s.begin(now);
         const x = s.ctx();
-        try s.put(if (s.m2()) try draw.opening(x, cmd, if (full) s.o.sys else null, still) else try classic.banner(x, cmd));
+        const head = if (s.m2()) try draw.opening(x, cmd, if (full) s.o.sys else null, still) else try classic.banner(x, cmd);
+        s.lit = full and s.o.tube and !s.episodes();
+        const air: usize = if (std.mem.startsWith(u8, head, "\r\n")) 2 else 0;
+        try s.put(head[0..air]);
+        // the light ends up in the line of the last 30 days, or else in the sign in front
+        const pulse = s.m2() and std.mem.count(u8, head[air..], "\r\n") > 1;
+        if (s.lit) try s.play(.on, if (pulse) .{ .cols = s.o.cols, .line = 1.8, .from = 3, .to = 3 + sysinfo.days_shown } else .{ .cols = s.o.cols, .line = 0.5, .from = 0, .to = 3 });
+        try s.put(head[air..]);
         return s.out.items;
     }
 
-    /// Title card of a cycle, in place of `opening`.
-    pub fn title(s: *Stream, card: cycle.Card, nr: usize, cmd: []const u8, in_demo: bool) Error![]const u8 {
+    /// Title card of an episode, in place of `opening`.
+    pub fn title(s: *Stream, card: episode.Card, nr: usize, cmd: []const u8, in_demo: bool) Error![]const u8 {
         s.begin(s.now);
-        try s.put(try cycle.title(s.ctx(), card, nr, cmd, s.o.sys, in_demo));
+        try s.put(try episode.title(s.ctx(), card, nr, cmd, in_demo));
         return s.out.items;
     }
 
-    /// End of a cycle, after yay's exit and the report.
+    /// End of an episode, after yay's exit and the report.
     pub fn forecast(s: *Stream, code: u8, now: f64) Error![]const u8 {
         s.begin(now);
-        try s.put(try cycle.forecast(s.ctx(), .{ .code = code, .seconds = now - s.t0, .run = &s.run, .pacnew = s.pacnew }));
+        try s.put(try episode.forecast(s.ctx(), .{ .code = code, .seconds = now - s.t0, .run = &s.run, .pacnew = s.pacnew }));
         return s.out.items;
     }
 
     /// Last line of a demo in a classic theme.
     pub fn demoDone(s: *Stream) Error![]const u8 {
         s.begin(s.now);
-        if (!s.m2()) try s.put(try cycle.demoDone(s.ctx()));
+        if (!s.m2()) try s.put(try classic.demoDone(s.ctx()));
         return s.out.items;
     }
 
@@ -292,6 +313,7 @@ pub const Stream = struct {
                 if (d.start > at) try s.route(data[at..d.start], "");
                 try s.endPlan();
                 try s.endStage();
+                try s.put(s.hush()); // no frame may slip into what the guest draws
                 try s.put(seq);
                 s.guest.see(seq);
                 at = d.end;
@@ -309,6 +331,7 @@ pub const Stream = struct {
             rest = "";
         }
         if (s.stage != null) try s.show();
+        try s.roll();
         // only now is everything drawn that `rescue` would otherwise have to show
         s.pending.clearRetainingCapacity();
         s.pending.appendSliceAssumeCapacity(rest);
@@ -321,6 +344,7 @@ pub const Stream = struct {
         s.begin(now);
         if (try s.flushPending(false)) s.pending.clearRetainingCapacity();
         if (s.stage) |st| if (s.dirty or st.animating() or s.run.commit.items.len > 0) try s.show();
+        try s.roll();
         return s.out.items;
     }
 
@@ -331,7 +355,14 @@ pub const Stream = struct {
         if (try s.flushPending(true)) s.pending.clearRetainingCapacity();
         try s.endPlan();
         try s.endStage();
-        try s.closing();
+        return s.out.items;
+    }
+
+    /// The closing line, once yay's exit status is known.
+    pub fn close(s: *Stream, code: u8, now: f64) Error![]const u8 {
+        s.begin(now);
+        if (s.o.probe) |look| try look("the curtain");
+        try s.closing(code);
         return s.out.items;
     }
 
@@ -360,7 +391,8 @@ pub const Stream = struct {
 
     /// After a failure in any call: everything not shown yet, in the original.
     /// Nothing of the failed call has reached the terminal, so nothing appears twice.
-    pub fn rescue(s: *const Stream, write: *const fn ([]const u8) void) void {
+    pub fn rescue(s: *Stream, write: *const fn ([]const u8) void) void {
+        write(s.hush());
         write("\x1b[?2026l" ++ reset ++ "\x1b[?25h");
         if (s.stage != null or s.drawn > 0) write("\r\n");
         for (s.held_notes) |l| {
@@ -371,6 +403,35 @@ pub const Stream = struct {
         write(s.held_report);
         write(s.pending.items);
         write(s.carry[0..s.carried]);
+    }
+
+    // -- the tube -----------------------------------------------------------
+
+    /// Starts a film at the cursor, if there are pictures and room for it.
+    fn play(s: *Stream, kind: tube.Kind, place: tube.Film.Place) Error!void {
+        const px = s.px orelse return;
+        var c = s.o.roles;
+        if (!s.m2()) {
+            c.accent = s.kit.p.cyan;
+            c.signal = s.kit.p.pink;
+        }
+        s.film = try .init(s.keep.allocator(), px, c, kind, place, s.o.rows, s.now);
+        if (s.film) |*f| try s.put(try f.more(s.tmp.allocator(), px, s.now, if (kind == .on) 6 else 8));
+    }
+
+    /// Hands over the next frames, and clears up after the last one.
+    fn roll(s: *Stream) Error!void {
+        const f = if (s.film) |*f| f else return;
+        if (s.asking) f.hurry();
+        if (f.over(s.now)) return s.put(s.hush());
+        try s.put(try f.more(s.tmp.allocator(), s.px.?, s.now, 2));
+    }
+
+    /// Takes the film off the screen at once. Leaves what the last call returned alone.
+    pub fn hush(s: *Stream) []const u8 {
+        const f = s.film orelse return "";
+        s.film = null;
+        return f.wipe(&s.wiped);
     }
 
     // -- splitting ----------------------------------------------------------
@@ -454,7 +515,8 @@ pub const Stream = struct {
         defer if (seg.eol()) {
             s.asking = false;
         };
-        if ((s.o.report != null or s.o.cycles) and seg.eol()) try s.notes.see(s.keep.allocator(), text.trim(seg.plain));
+        if (seg.eol() and (s.asking or lines.yesNo(seg.plain) != null)) s.called_off = lines.isNo(seg.plain);
+        if ((s.o.report != null or s.episodes()) and seg.eol()) try s.notes.see(s.keep.allocator(), text.trim(seg.plain));
         if (s.plan != null) {
             if (try s.planTakes(seg)) return;
             try s.endPlan();
@@ -539,6 +601,7 @@ pub const Stream = struct {
             return s.put(try s.ctx().ridge());
         }
         if (lines.isNothing(t)) s.run.nothing = true;
+        if (lines.isFresh(seg.plain)) s.run.fresh += 1;
         if (std.mem.startsWith(u8, t, "::")) {
             const body = text.trim(t[2..]);
             const ask = std.mem.indexOfScalar(u8, body, '?') != null or lines.yesNo(body) != null;
@@ -565,9 +628,9 @@ pub const Stream = struct {
     fn header(s: *Stream, p: lines.Phase, body: []const u8) Error!void {
         const x = s.ctx();
         if (p != .WARN and p != .ERR) s.hooking = p == .HOOKS;
-        if (s.o.cycles and !s.parted and lines.isProcessing(body)) {
+        if (s.episodes() and !s.parted and lines.isProcessing(body)) {
             s.parted = true;
-            try s.put(try cycle.transition(x));
+            try s.put(try episode.transition(x));
         }
         if (!s.m2()) return s.put(try classic.phaseLine(x, p, body));
         if (p == .WARN or p == .ERR) { // interjections do not interrupt the phase
@@ -613,6 +676,7 @@ pub const Stream = struct {
     /// A single progress bar in place, exactly as wide as pacman's.
     fn progress(s: *Stream, plain: []const u8, b: lines.Bar) Error!void {
         const x = s.ctx();
+        s.run.moved = true;
         const before = plain[0..b.start];
         if (!s.m2()) {
             try s.put(try classic.barPrefix(x, before));
@@ -662,6 +726,7 @@ pub const Stream = struct {
         const p = s.plan orelse return;
         s.plan = null;
         if (p.rows.items.len == 0) return s.put(p.raw.items);
+        s.run.download = p.download;
         const k = s.keep.allocator();
         for (p.rows.items) |r| {
             try s.run.versions.put(k, r.name, .{ r.old, r.new });
@@ -736,20 +801,57 @@ pub const Stream = struct {
         s.drawn = 0;
     }
 
-    fn closing(s: *Stream) Error!void {
-        if (s.phase == null) return;
+    /// The kernel, or else what the base system cannot swap while it runs.
+    fn rebootFor(s: *const Stream) ?[]const u8 {
+        for ([_]*const fn ([]const u8) bool{ &lines.isKernel, &lines.isCore }) |wanted|
+            for ([_]lines.Kind{ .upgrade, .install, .reinstall, .downgrade }) |k|
+                for (s.run.ops.get(k).items) |name| if (wanted(name)) return name;
+        return null;
+    }
+
+    fn closing(s: *Stream, code: u8) Error!void {
+        const lit = s.lit;
+        if (s.phase == null and !lit) return;
         s.phase = null;
+        s.lit = false;
         const x = s.ctx();
+        const c = s.kit.tones;
+        const ridge = if (s.m2()) try x.ridge() else "";
         const n = s.run.changed.count();
         const gone = s.run.removed.count();
+        const idle = s.run.nothing and n + gone == 0;
+        const lost = lit and code != 0 and !s.called_off;
         var b: text.Buf = .empty;
         try b.appendSlice(x.a, try text.mmss(x.a, s.now - s.t0));
-        if (n > 0) try b.print(x.a, " · {d} {s}", .{ n, text.plural(n, x.t("package", "Paket"), x.t("packages", "Pakete")) });
-        if (gone > 0) try b.print(x.a, " · {d} {s}", .{ gone, x.t("removed", "entfernt") });
-        if (s.run.nothing and n + gone == 0) try b.print(x.a, " · {s}", .{x.t("nothing to do", "nichts zu tun")});
-        try s.put(try fmt(x.a, "{s}\r\n{f}╰──" ++ reset ++ "{f}●" ++ reset ++ " {s}" ++ reset ++ "\r\n\r\n", .{
-            try x.ridge(), x.c.rail, x.c.accent, try x.hl(b.items, x.c.text_dim, x.c.val()),
-        }));
+        if (lost) {
+            b = .fromOwnedSlice(@constCast(try x.hl(b.items, c.dim, c.val)));
+            try b.print(x.a, " · {f}SIGNAL LOST" ++ reset ++ "{s}", .{ c.signal, try x.hl(try fmt(x.a, " · exit {d}", .{code}), c.dim, c.val) });
+        } else {
+            if (n > 0) try b.print(x.a, " · {d} {s}", .{ n, text.plural(n, x.t("package", "Paket"), x.t("packages", "Pakete")) });
+            if (gone > 0) try b.print(x.a, " · {d} {s}", .{ gone, x.t("removed", "entfernt") });
+            if (lit and n > 0 and s.run.download.len > 0) try b.print(x.a, " · {s}", .{s.run.download});
+            if (lit) if (s.rebootFor()) |name| try b.print(x.a, " · {s}: {s}", .{ x.t("reboot", "Neustart"), name });
+            if (lit and code != 0) try b.print(x.a, " · exit {d}", .{code});
+        }
+        if (s.m2()) try s.put(try fmt(x.a, "{s}\r\n", .{ridge}));
+        const card = lit and idle and code == 0 and s.px != null;
+        if (card) {
+            const q = try tube.quip(x.a, s.run.fresh > 0 and !s.run.moved, if (s.o.sys) |sys| sys.packages else 0, if (sysinfo.localTime()) |t| @intCast(t.hour) else null);
+            for (try tube.card(x.a, s.px.?, s.o.roles), [tube.card_rows][]const u8{ "", q.head, q.line, "" }, 0..) |pic, said, row| try s.put(try fmt(x.a, "{s}{s}{s}   {f}{s}" ++ reset ++ "\r\n", .{
+                ridge, try text.spaces(x.a, if (s.m2()) 2 else 3), pic, if (row == 1) c.ink else c.dim, said,
+            }));
+        } else if (idle) try b.print(x.a, " · {s}", .{x.t("nothing to do", "nichts zu tun")});
+        if (lit and !card) try s.play(if (lost) .lost else .off, .{ .cols = s.o.cols, .line = 0.5, .from = 3.5, .to = 3.5 });
+        try s.put(try fmt(x.a, "{f}╰──" ++ reset ++ "{f}●" ++ reset ++ " {s}" ++ reset, .{ c.frame, c.accent, if (lost) b.items else try x.hl(b.items, c.dim, c.val) }));
+        const rest = x.width() -| 6 -| text.width(b.items);
+        if (lit and rest > 3) if (!lost) {
+            try s.put(try fmt(x.a, " {f}{s}" ++ reset, .{ c.frame, try text.repeat(x.a, "─", rest) }));
+        } else {
+            try s.put(" ");
+            try s.put(if (s.px) |px| try tube.crack(x.a, px, s.o.roles, rest) else try tube.brokenLine(x.a, c.signal, rest));
+            try s.put(reset);
+        };
+        try s.put("\r\n\r\n");
     }
 };
 
@@ -769,6 +871,7 @@ fn play(pieces: []const demo.Piece, px: ?*kitty.Pixels, o: Options) ![]const u8 
         while (now < end) : (now += 1.0 / 15.0) try out.appendSlice(testing.allocator, try s.tick(now));
     }
     try out.appendSlice(testing.allocator, try s.finish(now));
+    try out.appendSlice(testing.allocator, try s.close(0, now));
     return out.toOwnedSlice(testing.allocator);
 }
 
@@ -801,10 +904,64 @@ test "every theme shows the whole upgrade" {
     const tape = try demo.tape(arena.allocator(), .en, 100);
     for (theme.Theme.all) |t| {
         if (t == .random or t == .mohawk_ii) continue;
-        const out = try play(tape, null, .{ .theme = t, .cycles = true });
+        const out = try play(tape, null, .{ .theme = t, .tube = true });
         defer testing.allocator.free(out);
-        try expectShows(out, &.{ "MANIFEST · 11 packages · 305.01 MiB download", "Reboot recommended", "✓ 11 of 11 packages in", "11 upgraded", "7 hooks", "/etc/pacman.conf.pacnew", if (theme.kanji(t)) "END OF PART A" else "LEAD-IN" });
+        try expectShows(out, &.{ "MANIFEST · 11 packages · 305.01 MiB download", "Reboot recommended", "✓ 11 of 11 packages in", "11 upgraded", "7 hooks", "/etc/pacman.conf.pacnew" });
+        if (theme.kanji(t)) try expectShows(out, &.{"END OF PART A"});
     }
+}
+
+/// A whole run with the tube, from the head to the last frame of the film.
+fn withTube(px: ?*kitty.Pixels, t: theme.Theme, bytes: []const u8, ctrl_c: bool, code: u8) ![]const u8 {
+    var sys: sysinfo.Sys = .{ .keep = testing.allocator, .io = testing.io, .packages = 1287 };
+    const s: *Stream = try .create(testing.allocator, px, .{ .theme = t, .tube = true, .cols = 110, .sys = &sys });
+    defer s.destroy();
+    var out: text.Buf = .empty;
+    errdefer out.deinit(testing.allocator);
+    const add = struct {
+        fn f(to: *text.Buf, more: []const u8) !void {
+            try to.appendSlice(testing.allocator, more);
+        }
+    }.f;
+    try add(&out, try s.opening("yay -Syu", true, true, 0));
+    try testing.expectEqual(px != null, s.film != null);
+    try add(&out, try s.feed(bytes, 0.1));
+    s.called_off = s.called_off or ctrl_c;
+    var now: f64 = 0.1;
+    while (s.film != null) : (now += 0.02) try add(&out, try s.tick(now));
+    try testing.expect(now < 2.5);
+    try add(&out, try s.finish(now));
+    try add(&out, try s.close(code, now));
+    while (s.film != null) : (now += 0.02) try add(&out, try s.tick(now));
+    try testing.expect(now < 5);
+    // what has begun is taken away again
+    const films = std.mem.count(u8, out.items, "C=1,z=10,");
+    try testing.expectEqual(films, std.mem.count(u8, out.items, "a=d,d=I"));
+    return out.toOwnedSlice(testing.allocator);
+}
+
+test "the tube goes dark the way the run went" {
+    var px: kitty.Pixels = try .init(testing.allocator, .{}, .{ .w = 5, .h = 11 }, 1);
+    defer px.deinit();
+    const start = ":: Synchronizing package databases...\r\n";
+    const Case = struct { bytes: []const u8, ctrl_c: bool = false, code: u8, shows: []const u8, not: []const u8 = "SIGNAL" };
+    for ([_]?*kitty.Pixels{ null, &px }) |p| for ([_]theme.Theme{ .mohawk_ii, .arcade }) |t| for ([_]Case{
+        .{ .bytes = start, .code = 0, .shows = "●", .not = "exit" },
+        .{ .bytes = start ++ "error: failed to commit transaction\r\n", .code = 1, .shows = "SIGNAL LOST · exit 1", .not = "nothing" },
+        .{ .bytes = start, .ctrl_c = true, .code = 130, .shows = "exit 130" },
+        .{ .bytes = start ++ ":: Proceed with installation? [Y/n] n\r\n", .code = 1, .shows = " · exit 1" },
+        .{ .bytes = start ++ ":: Proceed with installation? [Y/n] y\r\n", .code = 1, .shows = "SIGNAL LOST", .not = "nothing" },
+        .{ .bytes = start ++ " there is nothing to do\r\n", .code = 0, .shows = if (p == null) "nothing to do" else "1287 packages, 0 changes." },
+        .{ .bytes = start ++ " core is up to date\r\n extra is up to date\r\n there is nothing to do\r\n", .code = 0, .shows = if (p == null) "nothing to do" else "The mirrors shrug." },
+    }) |c| {
+        sysinfo.stopped = 1797791400; // in the evening the card says something else
+        defer sysinfo.stopped = null;
+        const out = try withTube(p, t, c.bytes, c.ctrl_c, c.code);
+        defer testing.allocator.free(out);
+        errdefer std.debug.print("{t}, pictures {}, {s}\n", .{ t, p != null, c.bytes });
+        try expectShows(out, &.{ "╰──●", c.shows });
+        try testing.expect(std.mem.indexOf(u8, out, c.not) == null);
+    };
 }
 
 test "what a hook prints is no AUR build" {
@@ -872,6 +1029,19 @@ test "what was held back comes before the pager" {
         try testing.expect(std.mem.indexOf(u8, out[0..at], word) != null);
         try testing.expectEqualStrings("", try s.tick(1)); // nothing is drawn over what follows
     }
+}
+
+test "the tube makes way for a pager" {
+    var px: kitty.Pixels = try .init(testing.allocator, .{}, .{ .w = 5, .h = 11 }, 1);
+    defer px.deinit();
+    const s: *Stream = try .create(testing.allocator, &px, .{ .tube = true });
+    defer s.destroy();
+    _ = try s.opening("yay -Syu", true, true, 0);
+    try testing.expect(s.film != null);
+    const out = try s.feed("\x1b[?1049h", 0.1);
+    const wiped = std.mem.indexOf(u8, out, "a=d,d=I") orelse return error.TestUnexpectedResult;
+    try testing.expect(wiped < std.mem.indexOf(u8, out, "\x1b[?1049h").?);
+    try testing.expectEqualStrings("", try s.tick(0.2));
 }
 
 test "characters may arrive in halves" {
@@ -963,7 +1133,7 @@ test "damaged input in any size of window" {
         const out = try play(pieces.items, if (pixels) &px else null, .{
             .theme = themes[round / 11],
             .sheet = if (pixels) &sheet else null,
-            .cycles = round % 4 < 2,
+            .tube = round % 4 < 2,
             .lang = l,
             .cols = cols,
             .rows = rnd.intRangeAtMost(usize, 4, 60),

@@ -1,29 +1,24 @@
 == yay -Syu · 100x40, 0 wraps
-d037 cf0f bf4c c97e 98cc 9df8 59f1 59ac 5fb7 bb1f fca4 5770 1fbf 3229 2692 e349 8beb 72d7 c036 3ba9 cc9b f7fc 5b94 1039
-a721 70e4 1a30 8a0a 0712 908b 149b 9e5d 21e1 49a4 f6c1 0a85 fe74 07f5 4fb3 f7c7 191a ef72 390d 6a85 5da9 dc3f 4b05 8c99
-5e0c e2bc 7719 1bec 9f30 550f 965b 8c2a 1698 aa51 b568 f356 4bec 3a94 8a56 4854 6b5c 6b5c 47b2 9434 527b 40e5 d5ea 4828
-61bd 3fa5 8d4b d476 81f3 6cc3 86f9 2679 04d1 f494 120b 450b db3e dc4a 8589 b3cc d18c f5c4 bdec c5f3 d75e 0100 633b bf5a
-f6b9 2de6 6235 cb09 b907 50a6 f3d3 df6e abdf f91c 5bff c45c b8e1 b9be ede7 50c9 d9d3 baae 5dc7 22f3 7683 89d3 0ed7 293c
-bc21 64b1 810d 28cd d3a4 793b 960b 349f 4e90 4336 1b60 6d41 f537 749b 6730 f03e 8b70 5a19 46b1 46fd b76a d0f0 ae93 9a64
-5607 e697 804d 1ce6 1d2d 4994 3a3e a5a2 acac 21ce cddd ce8b 728b c156 c3ed 9625 a689 b3ac 7200 ad67 c019 475b bc4b 6eb1
-abe9 a2c3 8939 d3f1 cfae 0e76 8313 b715 dfeb 6057 c06b 3fb0 f421 cf37 9826 ade7 0105 0816 2a9c 8fd4 5fa5 3303 acdb 62a5
-13a0 59a5 7ba2 8656 f9c7 6794 4a9e f727 756a 586a dbf8 383d f664 9fad 0b8e 859d 825b 5f29 e6b3 7842 15c5 b3c2 1e42 7ee7
-73b5 d1db 8667 481b 2a9e 53ce 22d3 cb37 1701 c735 2399 3629 ec29 1b15 3406 c704 a1cf 6184 7d40 707b cb1d 261f 1b7b 484f
-ca91 212c e0d5 c1e4 df46 0109 aa7e a6b1 2410 4bea 04d9 4bed 9436 aa86 8c94 396e 0c23 0db5 e71a d376 00e2 bd59 eba6 3364
-ffb5 edab 3f64 3855 75c7 d9a2 4cb3 063b 8a4c b4b2 24a0 1a73 fb53 ed6d 1308 6e85 382f 570d bf74 dac4 9adc c06a 4143 5b67
-7372 9b0c 2e1a fdff 1223 7fd5 6a90 5c92 e282 834e dcdc 83de 76b1 ebf5 24b5 0cfa 93c7 e066 4e71 5048 bdce 4622 4de7 8213
-fbdb a4fd 5bc1 2610 9e0d abfa a2a3 4848 56b5 17a3 17a3 0627 0627 ed0e ed0e f31b f31b 7281 185d 5f7d 2b97 b104 7bf1 31f0
-57e2 a058 a515 699b e538 c05a af3f bbeb 2041 2df9 afdb 8ae0 e1d3 976d d78b 3943 efc3 7c89 bfd7
-e2bde459
-ad2951af   ▍ZYKLUS 26 ──────────────────────────────────────────── ARCH 7.3.7 · 18:30
-89c4ae64   Systemaktualisierung
-19c0a902   „Abhängigkeiten aufgelöst. Weiter im Text.“
-c0b28463   ───────────────────────────────────────────────────────────────── yay -Syu
-e2bde459
+b64e af12 223b 65f6 3128 3034 3448 faac 0c93 1a34 cb91 049d 4f5f cf63 6b07 02f9 e0c6 dd39 b692 87e6 0261 3706 106d ce45
+a98e 6b9d 9137 f420 70b4 6ae0 0a8b 3662 e6db 3e91 8f33 3188 ce3d 7c0c d494 60d9 7e2e d0b9 4dcc 202b bd18 e243 7b8a 9885
+0338 ff77 4db4 b87c ef23 d593 68b8 d7eb 7b53 c8eb 57c9 c05b 6150 fb00 4e20 f6df 69a2 69a2 9daf 1b64 5b66 e230 5c1b 28a4
+f566 0b31 af6e b570 6287 dc2f 4d59 8d0f 7df7 6aa2 7720 f604 65e9 5303 2b77 4633 762c a4dd f92f 8dd2 acc7 20d1 6b3f a86c
+d379 9c1c e1a0 3920 e0c5 bbe7 42f9 99e9 05f6 e7b2 ed61 4162 a05f 9ff8 adff 4a64 7e85 b101 3d2b faea 8a77 65a2 45ac fbe5
+3c66 0565 1101 1b7e 36ab b5f4 ff96 b868 cf85 15af a330 b6c9 fefb 4298 2dd0 6764 f6d5 1f77 fca6 6806 808a e910 c189 67ed
+7440 c94b 3295 0553 1446 1b24 b2d7 44ec ae5e f2da 848b 9d96 911d f03d ee93 a327 4809 355f 6609 03c0 6e49 80d8 2af0 ecf5
+e439 b208 534d 36e5 81bc 2cf1 5630 893a 9d38 6b4c 3b47 2aad 9609 6636 056f 101c c199 78c5 0d84 f2d6 3551 cd54 2c5d 776e
+a300 405e 4245 8ca1 3ccf ec1c 133f b904 b414 6965 4d26 60ac 7e75 a735 9e04 38a4 378e a80c 7332 b294 49e9 a28f 9c44 9188
+de55 e003 5dc5 8b1e ff02 6ccb 22f2 779d e08b 35c9 5316 e4da 7d79 07b6 83c2 5be0 6079 2954 640d 178b 867b fe23 8a55 c1c9
+d418 434c 373e 7384 2d38 7364 ce71 444c dd8e 0dfc d553 7e5d 4238 ca6b 2002 17c0 542a 568e 1720 c21c 87f7 0e1d aa2d 1513
+8529 41f4 18b2 5ef7 b949 d484 0bd9 6221 6683 d087 fc00 8b1f 1087 8e52 bbf4 468c c55d 378c 32c4 8f4c 81b1 e6f3 eac0 f1d3
+54ef 6991 46b7 03bf dbfb 042e 7401 70ec e5dd 64b9 6a84 343b fa49 bd50 8acc ba0c 89c6 bb5b 8de2 bee7 f43b d977 0ed4 eecc
+5d5b c6e7 7852 792d 9aaa b490 adfb f78e 7cce cc02 cc02 8926 8926 63d3 63d3 aa3a aa3a 81bd 2113 4a99 5254 a408 4068 074f
+06b4 049f f986 8f0e 855c 1f9c 3343 353b 3af5 90a8 1b40 a366 83ba 7acf 9ed8 19eb 6f0a 123a 4649
+95e79a44 ╭─ ▒▒ ▒▒▒▒▒▒▒▒ Λ YAYX │ arcade │ 16px-KITTY │ yay -Syu
 151673c9 ◈ [SYNC] Paketdatenbanken werden synchronisiert …
-34084632  core                 842,1 KiB  38,4 MiB/s 00:00 ⟦▒▒████████████████████████████████████▒▒⟧ 100%
-c67c8ee7  extra                842,1 KiB  38,4 MiB/s 00:00 ⟦▒▒████████████████████████████████████▒▒⟧ 100%
-79887cbe  multilib             842,1 KiB  38,4 MiB/s 00:00 ⟦▒▒████████████████████████████████████▒▒⟧ 100%
+d55945a4  core                 842,1 KiB  38,4 MiB/s 00:00 [═══════════════════════════════ +200 ═▒▒] 100%
+7e7f94f0  extra                842,1 KiB  38,4 MiB/s 00:00 [═══════════════════════════════ +400 ═▒▒] 100%
+5064eb99  multilib             842,1 KiB  38,4 MiB/s 00:00 [═══════════════════════════════ +800 ═▒▒] 100%
 dd4485fc ⚡ [UPGRADE] Durchsuche AUR nach Updates...
 36b8f86f ⚡ [UPGRADE] Vollständige Systemaktualisierung wird gestartet …
 81c699a4 Abhängigkeiten werden aufgelöst …
@@ -57,18 +52,15 @@ a6d718bd ⬇ [FETCH] Pakete werden empfangen …
 ac185c10    ╭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 464a6c3a    ╰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⣤⣤⣤⣤⣤⣤⣤⣤⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡀⣀⣀⣀⣀⣀
 826ae782    ✓ 8 Pakete · 304,2 MiB in 00:05 · Ø 60,8 MiB/s · Spitze 295,9 MiB/s
-ba1c504a ( 1/11) Schlüssel im Schlüsselbund werden geprüft      ⟦▒▒█████████████████████████████████▒▒⟧ 100%
-46995c8d ( 2/11) Paket-Integrität wird überprüft                ⟦▒▒█████████████████████████████████▒▒⟧ 100%
-151504a9 ( 3/11) Paket-Dateien werden geladen                   ⟦▒▒█████████████████████████████████▒▒⟧ 100%
-9d7164aa ( 4/11) Auf Dateikonflikte wird geprüft                ⟦▒▒█████████████████████████████████▒▒⟧ 100%
-34e359c1 ( 5/11) Verfügbarer Festplattenspeicher wird ermittelt ⟦▒▒█████████████████████████████████▒▒⟧ 100%
+68d57a9a ( 1/11) Schlüssel im Schlüsselbund werden geprüft      [═══════════════════════════ +1600 ═▒▒] 100%
+afb177da ( 2/11) Paket-Integrität wird überprüft                [═══════════════════════════ +3200 ═▒▒] 100%
+c6e0c28c ( 3/11) Paket-Dateien werden geladen                   [═══════════════════════════ +3200 ═▒▒] 100%
+9cf3f810 ( 4/11) Auf Dateikonflikte wird geprüft                [═══════════════════════════ +3200 ═▒▒] 100%
+517bda5a ( 5/11) Verfügbarer Festplattenspeicher wird ermittelt [═══════════════════════════ +3200 ═▒▒] 100%
 17e96afe 🔒 [HOOKS] Pre-transaction-Hooks werden gestartet …
 1d57d6bd    ◎ Performing snapper pre snapshots fo…  Schnappschuss #2431 root
 c9eb716a    ◎ Waiting for limine-snapper-sync to …
 93ea88d4    ✓ 2 Pre-Hooks in 1 s
-e2bde459
-aa990cc1   ──────────╴ VORLAUF  ▒▒▒▒  EINGRIFF ╶──────────
-e2bde459
 3eb3480f ⚙ [INSTALL] Paketänderungen werden verarbeitet …
 20a3d87c ▲ WARN Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
 bc57c4ef Optionale Abhängigkeiten für kitty
@@ -85,6 +77,8 @@ e711a6a5    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.
 77a12a07    ◎ Performing snapper post snapshots f…  Schnappschuss #2432 root
 4bc215d0    ✓ 7 Hooks in 6 s
 c3bf04cc ⚡ [AUR] Erstelle Paket: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)
+fc3667f0 ╰──● 00:30 · 11 Pakete · 305,01 MiB · Neustart: linux ─────────────────────────────────────────────
+e2bde459
 282b0632 ╭─ REPORT · 1,7 GiB frei machbar ───────────────────────────────────────────╮
 80986a5d │   PACKAGE               STATUS                          ACTION        AGE │
 e34ada8e │   ───────────────────── ─────────────────────────────── ───────────── ─── │
@@ -96,11 +90,3 @@ b07a8988 │ ○ makemkv               als veraltet markiert           abwarten 
 587126cb │ · libretro-mrboom-git   als veraltet markiert           bei -git egal     │
 dfe14a58 │ ✓ antigravity-cli       als veraltet markiert           erledigt      4 T │
 7e290c06 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info  ✓ erledigt ───────────────────╯
-e2bde459
-9b6c8bda   PROGNOSE
-5faf0702   ⏻ Neuer Kernel (linux): Neustart empfohlen.
-9ee30a64   ↪ Hyprland-Stack frisch (hyprland): bei Gelegenheit neu anmelden.
-5b22ed4a   ! 1 .pacnew-Datei wartet auf dich: /etc/pacman.conf
-5afb450d   ▸ Bilanz: 11 aktualisiert · Laufzeit 30,6 s.
-e2bde459
-e9089867   ────────────────────────────────────

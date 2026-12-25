@@ -31,7 +31,7 @@ pub const Action = enum {
 pub const Changes = struct {
     theme: ?config.Theme = null,
     language: ?lang_mod.Setting = null,
-    cycles: ?bool = null,
+    tube: ?bool = null,
 
     pub fn any(c: Changes) bool {
         return !std.meta.eql(c, .{});
@@ -46,7 +46,7 @@ pub const Parsed = struct {
     profile_override: ?config.Profile = null,
     /// Pictures even outside Kitty, or none inside.
     pixels_override: ?bool = null,
-    cycles: bool = true,
+    tube: bool = true,
     banner: bool = true,
     still: bool = false,
     case_query: []const u8 = "",
@@ -64,9 +64,9 @@ pub const Parsed = struct {
 const Option = union(enum) {
     /// Happens instead of yay.
     action: Action,
-    flag: enum { still, no_cycles, no_banner, sprites, no_sprites },
+    flag: enum { still, no_tube, no_banner, sprites, no_sprites },
     /// Needs a value, as `--theme x` or `--theme=x`.
-    value: enum { theme, lang, profile, set_theme, set_lang, cycles },
+    value: enum { theme, lang, profile, set_theme, set_lang, tube },
 };
 
 /// Never add a name that yay or pacman knows: whatever is listed here does not reach them.
@@ -85,8 +85,7 @@ const options: std.StaticStringMap(Option) = .initComptime(.{
     .{ "--yayx-help", Option{ .action = .help } },
     .{ "--yayx-version", Option{ .action = .version } },
     .{ "--still", Option{ .flag = .still } },
-    .{ "--no-cycles", Option{ .flag = .no_cycles } },
-    .{ "--no-episode", Option{ .flag = .no_cycles } },
+    .{ "--no-tube", Option{ .flag = .no_tube } },
     .{ "--no-banner", Option{ .flag = .no_banner } },
     .{ "--sprites", Option{ .flag = .sprites } },
     .{ "--no-sprites", Option{ .flag = .no_sprites } },
@@ -95,8 +94,7 @@ const options: std.StaticStringMap(Option) = .initComptime(.{
     .{ "--profile", Option{ .value = .profile } },
     .{ "--set-theme", Option{ .value = .set_theme } },
     .{ "--set-lang", Option{ .value = .set_lang } },
-    .{ "--cycles", Option{ .value = .cycles } },
-    .{ "--episodes", Option{ .value = .cycles } },
+    .{ "--tube", Option{ .value = .tube } },
 });
 
 /// The yayx option a name misses by one letter. Two would already hit `--repo`.
@@ -208,7 +206,7 @@ pub fn parse(gpa: Allocator, argv: []const []const u8) Allocator.Error!Parsed {
             },
             .flag => |flag| switch (flag) {
                 .still => out.still = true,
-                .no_cycles => out.cycles = false,
+                .no_tube => out.tube = false,
                 .no_banner => out.banner = false,
                 .sprites => out.pixels_override = true,
                 .no_sprites => out.pixels_override = false,
@@ -222,7 +220,7 @@ pub fn parse(gpa: Allocator, argv: []const []const u8) Allocator.Error!Parsed {
                     .profile => keep(&out.profile_override, config.Profile.parse(v)),
                     .set_theme => keep(&out.save.theme, config.Theme.parse(v)),
                     .set_lang => keep(&out.save.language, lang_mod.Setting.parse(v)),
-                    .cycles => keep(&out.save.cycles, config.parseBool(v)),
+                    .tube => keep(&out.save.tube, config.parseBool(v)),
                 }) {
                     out.bad_arg = if (v.len > 0) v else a;
                     return out;
@@ -351,18 +349,18 @@ test "options of yay and pacman pass through" {
 }
 
 test "several settings are saved at once, whatever else is asked for" {
-    var a = try parse(testing.allocator, &.{ "--set-theme=konsens", "--episodes", "on", "--set-lang", "de", "--themes" });
+    var a = try parse(testing.allocator, &.{ "--set-theme=konsens", "--tube", "on", "--set-lang", "de", "--themes" });
     defer a.deinit(testing.allocator);
-    try testing.expectEqual(Changes{ .theme = .konsens, .cycles = true, .language = .de }, a.save);
+    try testing.expectEqual(Changes{ .theme = .konsens, .tube = true, .language = .de }, a.save);
     try testing.expectEqual(Action.themes, a.action);
 
     var b = try parse(testing.allocator, &.{ "--set-lang", "de" });
     defer b.deinit(testing.allocator);
     try testing.expectEqual(Action.save, b.action);
 
-    var c = try parse(testing.allocator, &.{ "--no-episode", "--no-banner", "--no-sprites", "--theme=katana", "-Syu" });
+    var c = try parse(testing.allocator, &.{ "--no-tube", "--no-banner", "--no-sprites", "--theme=katana", "-Syu" });
     defer c.deinit(testing.allocator);
-    try testing.expect(!c.cycles and !c.banner and !c.pixels_override.?);
+    try testing.expect(!c.tube and !c.banner and !c.pixels_override.?);
     try testing.expectEqual(config.Theme.katana, c.theme_override.?);
     try testing.expectEqual(Action.run_yay, c.action);
     try testing.expectEqual(1, c.yay_args.items.len);

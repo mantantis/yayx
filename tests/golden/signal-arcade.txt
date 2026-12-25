@@ -1,0 +1,51 @@
+== nothing to do · 90x24, 0 wraps
+af66 02e1
+4a732afe ╭─ Y жӝҗӂ Λ YAYX │ arcade │ unicode │ yay -Syu
+a173a7f7 ◈ [SYNC] Synchronizing package databases...
+d33cf173  core is up to date
+296acfc8  there is nothing to do
+09855683    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+3e5d89b3    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   304 Not Modified
+a3cba3b6    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   The mirrors shrug.
+0dfdc8ff    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+8b527dbd ╰──● 00:01 ──────────────────────────────────────────────────────────────────────────────
+
+== nothing to do, without pictures · 90x24, 0 wraps
+6ac8 c8de
+4a732afe ╭─ Y жӝҗӂ Λ YAYX │ arcade │ unicode │ yay -Syu
+a173a7f7 ◈ [SYNC] Synchronizing package databases...
+d33cf173  core is up to date
+296acfc8  there is nothing to do
+6406b2c0 ╰──● 00:00 · nothing to do ──────────────────────────────────────────────────────────────
+
+== failed · 90x24, 0 wraps
+4507 6215
+4a732afe ╭─ Y жӝҗӂ Λ YAYX │ arcade │ unicode │ yay -Syu
+a173a7f7 ◈ [SYNC] Synchronizing package databases...
+d33cf173  core is up to date
+065ca545  ✖ ERR  error: failed to commit transaction (conflicting files)
+01df78a4 ╰──● 00:01 · SIGNAL LOST · exit 1 ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+
+== failed, without pictures · 90x24, 0 wraps
+1dfc 56ac
+4a732afe ╭─ Y жӝҗӂ Λ YAYX │ arcade │ unicode │ yay -Syu
+a173a7f7 ◈ [SYNC] Synchronizing package databases...
+d33cf173  core is up to date
+065ca545  ✖ ERR  error: failed to commit transaction (conflicting files)
+64995a44 ╰──● 00:00 · SIGNAL LOST · exit 1 ────── ──  ─ ─── ─────  ─────   ── ──   ──    ── ── ──
+
+== called off · 90x24, 0 wraps
+476b 579c
+4a732afe ╭─ Y жӝҗӂ Λ YAYX │ arcade │ unicode │ yay -Syu
+a173a7f7 ◈ [SYNC] Synchronizing package databases...
+d33cf173  core is up to date
+194f1f3f ▸ Proceed with installation? [Y/n] n
+8029a4ef ╰──● 00:01 · exit 1 ─────────────────────────────────────────────────────────────────────
+
+== called off, without pictures · 90x24, 0 wraps
+37aa 3b26
+4a732afe ╭─ Y жӝҗӂ Λ YAYX │ arcade │ unicode │ yay -Syu
+a173a7f7 ◈ [SYNC] Synchronizing package databases...
+d33cf173  core is up to date
+194f1f3f ▸ Proceed with installation? [Y/n] n
+d93d02bd ╰──● 00:00 · exit 1 ─────────────────────────────────────────────────────────────────────

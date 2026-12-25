@@ -62,6 +62,8 @@ themselves are not part of yayx:
 - `art/fates.png`: Noto Serif, Copyright 2022 The Noto Project Authors, SIL Open Font License 1.1
 - `art/kanji.png`, `art/kanji_big.png`, `art/figures.png`: Noto Serif CJK,
   © 2017-2024 Adobe, SIL Open Font License 1.1
+- `art/no_signal.png` and the four letters in `src/tube.zig`: Anybody, Copyright 2020 The Anybody Project Authors,
+  SIL Open Font License 1.1
 - `assets/logo*`, `assets/kofi.webp`: Anybody, Copyright 2020 The Anybody Project Authors,
   Liberation Sans, © 2012 Red Hat, Inc., and Noto Sans CJK, © 2014-2021 Adobe,
   all SIL Open Font License 1.1

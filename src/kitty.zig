@@ -81,18 +81,20 @@ fn hot(px: u8, light: u8, cover: u8) u8 {
 
 pub const Cell = struct { w: usize = 16, h: usize = 35 };
 
-const Image = struct {
+pub const Image = struct {
     w: usize,
     h: usize,
     px: []u8,
+    /// PLTE and tRNS of its own, for a picture outside the colors of a run.
+    palette: ?[]const u8 = null,
 
-    fn init(a: Allocator, w: usize, h: usize) Error!Image {
+    pub fn init(a: Allocator, w: usize, h: usize) Error!Image {
         const px = try a.alloc(u8, w * h);
         @memset(px, 0);
         return .{ .w = w, .h = h, .px = px };
     }
 
-    fn at(m: Image, x: usize, y: usize) *u8 {
+    pub fn at(m: Image, x: usize, y: usize) *u8 {
         return &m.px[y * m.w + x];
     }
 
@@ -170,7 +172,7 @@ pub const Pixels = struct {
         p.gpa.free(p.window);
     }
 
-    fn chunk(a: Allocator, out: *Buf, tag: *const [4]u8, data: []const u8) Error!void {
+    pub fn chunk(a: Allocator, out: *Buf, tag: *const [4]u8, data: []const u8) Error!void {
         var n: [4]u8 = undefined;
         std.mem.writeInt(u32, &n, @intCast(data.len), .big);
         try out.appendSlice(a, &n);
@@ -190,7 +192,7 @@ pub const Pixels = struct {
         std.mem.writeInt(u32, ihdr[0..4], @intCast(m.w), .big);
         std.mem.writeInt(u32, ihdr[4..8], @intCast(m.h), .big);
         try chunk(a, &out, "IHDR", &ihdr);
-        try out.appendSlice(a, &p.palette);
+        try out.appendSlice(a, m.palette orelse &p.palette);
         try chunk(a, &out, "IDAT", body.written());
         try chunk(a, &out, "IEND", "");
         const enc = std.base64.standard.Encoder;
@@ -207,7 +209,7 @@ pub const Pixels = struct {
     }
 
     /// Transmits a picture in parts of at most 4096 bytes. `head` goes into the first one.
-    fn send(p: *Pixels, a: Allocator, out: *Buf, m: Image, head: []const u8, rest: []const u8) Error!void {
+    pub fn send(p: *Pixels, a: Allocator, out: *Buf, m: Image, head: []const u8, rest: []const u8) Error!void {
         const s = try p.png(a, m);
         var i: usize = 0;
         while (i < s.len) : (i += 4096) {
@@ -216,12 +218,12 @@ pub const Pixels = struct {
         }
     }
 
-    fn show(p: *Pixels, a: Allocator, out: *Buf, id: u32, m: Image, cols: usize, rows: usize) Error!void {
+    pub fn show(p: *Pixels, a: Allocator, out: *Buf, id: u32, m: Image, cols: usize, rows: usize) Error!void {
         try p.send(a, out, m, try text.fmt(a, "a=T,f=100,i={d},U=1,c={d},r={d},", .{ id, cols, rows }), "");
     }
 
     /// Only the first cell names row and column, Kitty counts the others itself.
-    fn place(a: Allocator, id: u32, cols: usize, rows: usize) Error![][]const u8 {
+    pub fn place(a: Allocator, id: u32, cols: usize, rows: usize) Error![][]const u8 {
         const out = try a.alloc([]const u8, rows);
         const col: Rgb = .{ .r = @intCast(id >> 16), .g = @intCast(id >> 8 & 255), .b = @intCast(id & 255) };
         for (out, 0..) |*line, r| {
@@ -234,25 +236,25 @@ pub const Pixels = struct {
         return out;
     }
 
-    fn prefix(a: Allocator, lines: [][]const u8, head: []const u8) Error![]const []const u8 {
+    pub fn prefix(a: Allocator, lines: [][]const u8, head: []const u8) Error![]const []const u8 {
         lines[0] = try std.mem.concat(a, u8, &.{ head, lines[0] });
         return lines;
     }
 
     /// Id of a picture whose content never changes: the same in every run, sent once per run.
-    fn fixedId(p: *Pixels, key: u64) u32 {
+    pub fn fixedId(p: *Pixels, key: u64) u32 {
         var id: u32 = 0x600000 | @as(u32, @truncate(key ^ p.salt)) & 0xFFFFF;
         while (p.used.get(id)) |k| : (id = 0x600000 | (id + 1) & 0xFFFFF) if (k == key) break;
         return id;
     }
 
-    fn ownId(p: *Pixels) Error!u32 {
+    pub fn ownId(p: *Pixels) Error!u32 {
         const id = p.base + 16 + p.used.count();
         try p.used.put(p.gpa, id, 0);
         return id;
     }
 
-    fn keyOf(p: *const Pixels, name: []const u8, values: anytype) u64 {
+    pub fn keyOf(p: *const Pixels, name: []const u8, values: anytype) u64 {
         var h: std.hash.Wyhash = .init(p.cell.w * 1000 + p.cell.h);
         h.update(name);
         inline for (values) |v| h.update(std.mem.asBytes(&v));

@@ -7,8 +7,8 @@
 const std = @import("std");
 const Io = std.Io;
 const config = @import("config.zig");
-const cycle = @import("cycle.zig");
 const demo = @import("demo.zig");
+const episode = @import("episode.zig");
 const ichor = @import("ichor.zig");
 const kitty = @import("kitty.zig");
 const lang = @import("lang.zig");
@@ -84,7 +84,7 @@ pub fn newStream(app: App, cfg: config.Config, pixels: bool, l: Lang, with_facts
     }
     const palette: theme.Palette = .load(app.gpa, app.io, app.env);
     var sheet: ?*sprites.Sheet = null;
-    if (px != null and (cfg.theme != .mohawk_ii or cfg.cycles)) {
+    if (px != null and cfg.theme != .mohawk_ii) {
         sheet = try arena.create(sprites.Sheet);
         sheet.?.* = try .init(app.gpa, palette);
     }
@@ -95,7 +95,7 @@ pub fn newStream(app: App, cfg: config.Config, pixels: bool, l: Lang, with_facts
         .roles = roles,
         .palette = palette,
         .sheet = sheet,
-        .cycles = cfg.cycles,
+        .tube = cfg.tube,
         .lang = l,
         .features = .{ .manifest = cfg.manifest, .download = cfg.download_graph, .forge = cfg.install_mosaic, .hooks = cfg.hook_stage },
         .cols = @max(20, window.ws.col),
@@ -126,10 +126,11 @@ pub fn playDemo(app: App, cfg: config.Config, pixels: bool, l: Lang, banner: boo
     defer closeStream(s);
     const io = app.io;
     if (s.o.report) |*r| r.extra = try report.sample(app.arena, l, sysinfo.today() orelse 0);
-    if (banner) try writeStdout(io, if (cfg.cycles)
-        try s.title((try cycle.cardFor(app.arena, &.{"-Syu"})).?, cycle.count(app.gpa, io, app.env, false), "yay -Syu", true)
+    const framed = cfg.tube and theme.kanji(s.kit.theme);
+    if (banner) try writeStdout(io, if (framed)
+        try s.title((try episode.cardFor(app.arena, &.{"-Syu"})).?, episode.count(app.gpa, io, app.env, false), "yay -Syu", true)
     else
-        try s.opening(demo.command(l), true, pulseRests(app.env)));
+        try s.opening(demo.command(l), true, pulseRests(app.env), pty.clock()));
     for (try demo.tape(app.arena, l, s.o.cols)) |piece| {
         if (piece.bytes.len > 0) try writeStdout(io, try s.feed(piece.bytes, pty.clock()));
         const end = pty.clock() + piece.pause;
@@ -144,7 +145,7 @@ pub fn playDemo(app: App, cfg: config.Config, pixels: bool, l: Lang, banner: boo
         }
     }
     try writeStdout(io, try s.finish(pty.clock()));
-    try writeStdout(io, try s.report(pty.clock()));
-    try writeStdout(io, if (cfg.cycles) try s.forecast(0, pty.clock()) else try s.demoDone());
+    try pty.curtain(s, 0, &pty.toScreen);
+    try writeStdout(io, if (framed) try s.forecast(0, pty.clock()) else try s.demoDone());
     return true;
 }

@@ -14,7 +14,7 @@ STAND_IN = """#!/bin/sh
 printf '%s' "$(basename "$0")" >> "$CALLS"; printf ' <%s>' "$@" >> "$CALLS"; echo >> "$CALLS"
 """
 FAKES = {
-    "yay": 'echo ":: Synchronizing package databases..."; echo "the end"; exit ${YAY_CODE:-0}',
+    "yay": 'echo ":: Synchronizing package databases..."; ${YAY_SAYS:+echo "$YAY_SAYS"}; echo "the end"; exit ${YAY_CODE:-0}',
     "kitty": "",
     "fc-list": 'echo "$1"',
     "pacman": '[ "$1" = -Qqo ] && echo owner-of-it; exit 0',
@@ -35,7 +35,7 @@ def check(name, ok, info=""):
         print("FAILED", name, info)
 
 
-def run(args, *, tty=True, config=None, installed=True, **more):
+def run(args, *, tty=True, config=None, installed=True, bare=True, **more):
     """→ exit status, output, calls of the stand-ins, saved configuration, remembered crashes."""
     with tempfile.TemporaryDirectory() as d:
         d = pathlib.Path(d)
@@ -76,7 +76,8 @@ def run(args, *, tty=True, config=None, installed=True, **more):
         code = p.wait(10)
         read = lambda n: (d / n).read_text() if (d / n).exists() else ""
         crashes = read("state/yayx/crashes.json")
-        return code, re.sub(r"\x1b_G.*?\x1b\\|\x1b\[[0-9;:?]*[A-Za-z]", "", out.decode(errors="replace")), read("calls").splitlines(), read("config/yayx/config"), json.loads(crashes)["crashes"] if crashes else None
+        out = out.decode(errors="replace")
+        return code, re.sub(r"\x1b_G.*?\x1b\\|\x1b\[[0-9;:?]*[A-Za-z]", "", out) if bare else out, read("calls").splitlines(), read("config/yayx/config"), json.loads(crashes)["crashes"] if crashes else None
 
 
 def yays(calls):
@@ -119,17 +120,17 @@ def slip(typed, meant):
 
 
 def saving():
-    code, out, calls, cfg, _ = run(["--set-theme=konsens", "--episodes", "on", "--set-lang", "de"], config="hook_stage = false\n")
+    code, out, calls, cfg, _ = run(["--set-theme=konsens", "--tube", "on", "--set-lang", "de"], config="hook_stage = false\n")
     check("saving", code == 0 and not yays(calls), (code, calls))
-    for line in ("theme = konsens", "cycles = true", "language = de", "hook_stage = false", "download_graph = true"):
+    for line in ("theme = konsens", "tube = true", "language = de", "hook_stage = false", "download_graph = true"):
         check("saved: " + line, line in cfg, cfg)
 
 
 def lasting():
     """What holds for one call is not kept."""
-    env = dict(YAYX_THEME="katana", YAYX_CYCLES="1", YAYX_STILL="1")
+    env = dict(YAYX_THEME="katana", YAYX_TUBE="1", YAYX_STILL="1")
     *_, cfg, _ = run(["--set-lang", "de", "--theme", "railgun", "--no-banner"], config="theme = konsens\n", **env)
-    for line in ("language = de", "theme = konsens", "cycles = false", "manifest = true"):
+    for line in ("language = de", "theme = konsens", "tube = false", "manifest = true"):
         check("kept: " + line, line in cfg, cfg)
 
 
@@ -137,8 +138,17 @@ def shape():
     head = lambda *a, **e: run([*a, "-Syu"], **e)[1]
     check("head", "yay -Syu" in head())
     check("no head", "yay -Syu" not in head("--no-banner"), head("--no-banner"))
-    check("cycle from the environment", "NEXT" in head(YAYX_CYCLES="1").upper() or "CYCLE" in head(YAYX_CYCLES="1").upper(), head(YAYX_CYCLES="1"))
-    check("no cycle", head("--no-episode", YAYX_CYCLES="1") == head("--no-cycles"), head("--no-episode", YAYX_CYCLES="1"))
+    failed = dict(YAY_CODE="1", YAYX_TUBE="1")
+    check("tube from the environment", "SIGNAL LOST · exit 1" in head(**failed), head(**failed))
+    check("no tube", "SIGNAL" not in head("--no-tube", **failed), head("--no-tube", **failed))
+    check("an episode instead", "EPISODE 01" in head("--theme=synchro", YAYX_TUBE="1") and "exit code 1" in head("--theme=synchro", **failed), head("--theme=synchro", **failed))
+    check("the name it had before", "SIGNAL LOST" in run(["-Syu"], config="cycles = true\n", YAY_CODE="1")[1])
+    raw = run(["-Syu"], bare=False, KITTY_WINDOW_ID="1", **failed)[1]
+    check("both films come and go", raw.count("C=1,z=10,") == raw.count("a=d,d=I") == 2, (raw.count("C=1,z=10,"), raw.count("a=d,d=I")))
+    told = dict(YAY_SAYS="warning: /etc/pacman.conf installed as /etc/pacman.conf.pacnew", YAYX_TUBE="1")
+    raw = run(["-Syu"], bare=False, KITTY_WINDOW_ID="1", **told)[1]
+    check("the report waits for the film", 0 < raw.rfind("a=d,d=I") < raw.find("pacdiff"), (raw.rfind("a=d,d=I"), raw.find("pacdiff")))
+    check("queries have no tube", "C=1,z=10," not in run(["-Ss", "x"], bare=False, KITTY_WINDOW_ID="1", **failed)[1])
     check("pictures", "\x1b_G" not in run(["--no-sprites", "--demo-all"], KITTY_WINDOW_ID="1")[1])
 
 
@@ -149,13 +159,13 @@ def window():
 
 
 actions = "--setup --setup-window --themes --report --lage --case --akte --chronicle --chronik --demo-all --yayx-help --yayx-version".split()
-values = "--theme --lang --profile --set-theme --set-lang --cycles --episodes".split()
-flags = "--still --no-cycles --no-episode --no-banner --sprites --no-sprites".split()
+values = "--theme --lang --profile --set-theme --set-lang --tube".split()
+flags = "--still --no-tube --no-banner --sprites --no-sprites".split()
 jobs = [(stays_off, [a], t) for a in actions for t in (True, False)]
 jobs += [(stays_off, ["--demo"], False)]
 jobs += [(stays_off, a, t) for v in values for a in ([v], [v, "nonsense"], [v + "="], [v + "=nonsense"]) for t in (True, False)]
 jobs += [(stays_off, [a + "=on"], True) for a in flags + actions]
-jobs += [(stays_off, [v, x], True) for v, x in (("--set-theme", "random"), ("--set-lang", "de"), ("--cycles", "off"), ("--episodes", "an"))]
+jobs += [(stays_off, [v, x], True) for v, x in (("--set-theme", "random"), ("--set-lang", "de"), ("--tube", "off"), ("--tube", "an"))]
 jobs += [(passes, [f, "-Qu"], ["-Qu"], t) for f in flags + ["--theme=konsens", "--lang=de", "--profile=kino"] for t in (True, False)]
 jobs += [(passes, a, a, t) for a in ([], ["-Qu", "--quiet"], ["-S", "x", "--answerclean=None", "--noconfirm"]) for t in (True, False)]
 jobs += [(crashes, a, True) for a in ([], ["-Syu"], ["-S", "x"], ["-Rns", "x"], ["--still", "-Syu"], ["-Yc"])]

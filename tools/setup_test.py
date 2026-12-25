@@ -235,9 +235,9 @@ class Session:
         shutil.rmtree(self.dir)
 
 
-TABS = {"de": ("Themes", "Zyklus", "Funktionen", "Info", "Speichern & Beenden"), "en": ("Themes", "Cycle", "Features", "Info", "Save & Exit")}
-WORDS = {"de": ("Update-Theme", "Nächster Zyklus", "Manifest vor dem", "Diese Maschine", "Änderungen verwerfen"),
-         "en": ("Update theme", "Next cycle", "Pre-upgrade manifest", "This machine", "Discard changes")}
+TABS = {"de": ("Themes", "Röhre", "Funktionen", "Info", "Speichern & Beenden"), "en": ("Themes", "Tube", "Features", "Info", "Save & Exit")}
+WORDS = {"de": ("Update-Theme", "Gilt für", "Manifest vor dem", "Diese Maschine", "Änderungen verwerfen"),
+         "en": ("Update theme", "Applies to", "Pre-upgrade manifest", "This machine", "Discard changes")}
 
 
 def sound(s):
@@ -250,7 +250,7 @@ def sound(s):
 
 def every_page(cols, rows, lang, theme):
     def go(new):
-        s = new(cols=cols, rows=rows, config=f"language = {lang}\ntheme = {theme}\ncycles = true\n")
+        s = new(cols=cols, rows=rows, config=f"language = {lang}\ntheme = {theme}\ntube = true\n")
         for i, word in enumerate(WORDS[lang]):
             s.wait(lambda: word in s.text(), f"page {i}")
             sound(s)
@@ -381,16 +381,23 @@ def features(new):
     s.wait(lambda: "[Eigene Auswahl]" in s.text(), "custom")
     s.click("immer voll")
     s.send("f10", "enter").send("x").ended()
-    for line in ("profile = custom", "download_graph = false", "install_mosaic = true", "cycles = true", "report_always_full = true"):
+    for line in ("profile = custom", "download_graph = false", "install_mosaic = true", "tube = true", "report_always_full = true"):
         assert line in s.saved(), line + "\n" + s.saved()
 
 
-def cycle(new):
+def tube(new):
     s = new(config="")
-    s.click("Zyklus")
-    assert "Aus: Updates laufen ohne" in s.text() and "ZYKLUS 01" in s.text()
+    s.click("Röhre")
+    assert "Aus: Ein Lauf beginnt" in s.text()
     s.send("+")
-    s.wait(lambda: "Aus:" not in s.text() and "yay -Syu" in s.text() and "DEMO" in s.text(), "card")
+    s.wait(lambda: "Aus:" not in s.text() and "Die Röhre braucht kitty" in s.text(), "tube")
+    s.send("esc", "j").ended()
+
+
+def episode(new):
+    s = new(config="theme = synchro\ntube = true\n")
+    s.click("Röhre")
+    s.wait(lambda: "EPISODE 01" in s.text() and "yay -Syu" in s.text() and "DEMO" in s.text() and "第1話" in s.text(), "card")
     s.send("esc", "j").ended()
 
 
@@ -451,7 +458,7 @@ def odd_input(new):
     os.write(s.master, b"\x1b")
     time.sleep(0.004)
     os.write(s.master, b"[C")  # torn on the way
-    s.wait(lambda: "Nächster Zyklus" in s.text(), "arrow in two parts")
+    s.wait(lambda: "Gilt für" in s.text(), "arrow in two parts")
     s.send("\x03").ended()
 
 
@@ -463,7 +470,7 @@ def killed(new):
 
 SIZES = ((116, 30), (100, 40), (89, 30), (60, 18), (200, 60))
 jobs = [every_page(c, r, l, t) for i, (c, r) in enumerate(SIZES) for l, t in (("de", ("mohawk-ii", "synchro", "mohawk")[i % 3]), ("en", ("arcade", "konsens", "random")[i % 3]))]
-jobs += [too_small, saving, saving_stays, discarding, not_writable, language, language_of_the_call, features, cycle, defaults, mouse, taking_back, papers, full_demo, pictures, odd_input, killed]
+jobs += [too_small, saving, saving_stays, discarding, not_writable, language, language_of_the_call, features, tube, episode, defaults, mouse, taking_back, papers, full_demo, pictures, odd_input, killed]
 
 
 def attempt(job):

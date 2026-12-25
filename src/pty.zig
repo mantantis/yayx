@@ -161,6 +161,8 @@ const Session = struct {
     before: ?posix.termios,
     o: Options,
     state: enum { drawing, rescuing, raw } = .drawing,
+    /// Raw wait status, as soon as yay is gone.
+    status: ?u32 = null,
     failed: bool = false,
 };
 var session: ?Session = null;
@@ -212,8 +214,6 @@ fn pump() u8 {
         .{ .fd = posix.STDIN_FILENO, .events = posix.POLL.IN, .revents = 0 },
     };
     var buf: [8192]u8 = undefined;
-    var status: ?u32 = null;
-
     while (true) {
         if (winch_flag.swap(false, .acq_rel)) {
             const w: Window = .get();
@@ -223,17 +223,17 @@ fn pump() u8 {
         const sig = pass_on.swap(0, .acq_rel);
         if (sig != 0) _ = std.c.kill(s.pid, @fromBackingInt(@intCast(sig)));
 
-        const wait: c_int = if (status != null) 0 else if (s.o.stream) |st| st.patience() else 100;
+        const wait: c_int = if (s.status != null) 0 else if (s.o.stream) |st| st.patience() else 100;
         const n = std.c.poll(&fds, fds.len, wait);
         if (n < 0) {
             if (posix.errno(n) == .INTR) continue;
             break;
         }
         if (n == 0) {
-            if (status != null) break; // gone, and nothing left to read
+            if (s.status != null) break; // gone, and nothing left to read
             draw(.tick, "");
             // a leftover background process may keep the terminal open for good
-            status = reap(s.pid, std.c.W.NOHANG);
+            s.status = reap(s.pid, std.c.W.NOHANG);
             continue;
         }
         if (fds[1].revents != 0) {
@@ -241,6 +241,10 @@ fn pump() u8 {
             const got = if (fds[1].revents & posix.POLL.IN != 0) posix.system.read(posix.STDIN_FILENO, &typed, typed.len) else 0;
             if (got > 0) {
                 const bytes = typed[0..@intCast(got)];
+                if (s.o.stream) |st| {
+                    toScreen(st.hush()); // whoever types wants to see what is there
+                    if (std.mem.indexOfScalar(u8, bytes, 0x03) != null) st.called_off = true;
+                }
                 writeAllFd(s.master, bytes);
                 std.crypto.secureZero(u8, bytes);
             } else if (got == 0 or posix.errno(got) != .INTR) {
@@ -255,7 +259,10 @@ fn pump() u8 {
         }
     }
     draw(.finish, "");
-    draw(.report, "");
+    // before anything else is drawn, so that a crash there still ends with yay's own status
+    if (s.status == null) s.status = reap(s.pid, 0) orelse 1 << 8;
+    const code = exitCode(s.status.?);
+    if (s.o.stream) |st| curtain(st, code, &toScreen) catch |err| fallBack(@errorName(err));
     if (s.o.stream != null or s.failed) toScreen("\x1b[0m\x1b[?25h");
     if (s.failed) {
         toScreen(switch (s.o.lang) {
@@ -268,12 +275,32 @@ fn pump() u8 {
         }
         toScreen("\r\n");
     }
-    const st = status orelse reap(s.pid, 0) orelse 1 << 8;
     if (s.before) |t| setTermios(posix.STDIN_FILENO, t) catch {};
     _ = posix.system.close(s.master);
     session = null;
-    ended = if (st & 0x7f == 0) @intCast(st >> 8 & 0xff) else @intCast(128 + (st & 0x7f));
-    return ended.?;
+    ended = code;
+    return code;
+}
+
+fn exitCode(status: u32) u8 {
+    return if (status & 0x7f == 0) @intCast(status >> 8 & 0xff) else @intCast(128 + (status & 0x7f));
+}
+
+/// What comes after yay: the closing line, the tube going dark, the report.
+/// A key ends the film but not the rest, and stays for whoever reads next.
+pub fn curtain(st: *Stream, code: u8, write: *const fn ([]const u8) void) error{OutOfMemory}!void {
+    try runOut(st, write); // yay was quicker than the tube
+    write(try st.close(code, clock()));
+    if (st.film) |*f| f.t0 = clock(); // it plays from here on
+    while (if (st.film) |f| !f.handedOver() else false) write(if (keyWithin(0)) st.hush() else try st.tick(clock()));
+    const list = try st.report(clock());
+    // the report would push the picture up the screen, so it waits
+    while (st.film) |f| if (keyWithin(8) or f.over(clock())) write(st.hush());
+    write(list);
+}
+
+fn runOut(st: *Stream, write: *const fn ([]const u8) void) error{OutOfMemory}!void {
+    while (st.film != null) write(if (keyWithin(8)) st.hush() else try st.tick(clock()));
 }
 
 fn reap(pid: posix.pid_t, flags: c_int) ?u32 {
@@ -286,14 +313,13 @@ fn reap(pid: posix.pid_t, flags: c_int) ?u32 {
     }
 }
 
-fn draw(what: enum { feed, tick, finish, report }, bytes: []const u8) void {
+fn draw(what: enum { feed, tick, finish }, bytes: []const u8) void {
     const st = session.?.o.stream orelse return toScreen(bytes);
     const now = clock();
     toScreen(switch (what) {
         .feed => st.feed(bytes, now),
         .tick => st.tick(now),
         .finish => st.finish(now),
-        .report => st.report(now),
     } catch |err| return fallBack(@errorName(err)));
 }
 
@@ -356,7 +382,7 @@ fn note(why: []const u8) void {
     writeAllFd(fd, std.fmt.bufPrint(&line, "{d} drawing failed: {s}\n", .{ ts.sec, why[0..@min(why.len, 400)] }) catch return);
 }
 
-fn toScreen(bytes: []const u8) void {
+pub fn toScreen(bytes: []const u8) void {
     writeAllFd(posix.STDOUT_FILENO, bytes);
 }
 

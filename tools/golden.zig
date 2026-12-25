@@ -366,18 +366,19 @@ const Run = struct {
     cols: usize = 100,
     rows: usize = 40,
     pixels: bool = true,
-    cycles: bool = false,
+    tube: bool = false,
     still: bool = false,
 };
 
-const Job = union(enum) { run: Run, race: bool, case: Lang, report: Lang, setup: struct { lang: Lang, cols: usize, rows: usize, pixels: bool = false } };
+const Job = union(enum) { run: Run, signal: Theme, race: bool, case: Lang, report: Lang, setup: struct { lang: Lang, cols: usize, rows: usize, pixels: bool = false } };
 
 fn nameOf(a: Allocator, j: Job) ![]const u8 {
     return switch (j) {
         .run => |r| text.fmt(a, "run-{s}-{t}-{d}{s}{s}{s}", .{
-            r.theme.keyName(),             r.lang,                         r.cols,
-            if (r.pixels) "" else "-text", if (r.cycles) "-cycle" else "", if (r.still) "-still" else "",
+            r.theme.keyName(),             r.lang,                                                                      r.cols,
+            if (r.pixels) "" else "-text", if (!r.tube) "" else if (yayx.theme.kanji(r.theme)) "-episode" else "-tube", if (r.still) "-still" else "",
         }),
+        .signal => |t| text.fmt(a, "signal-{s}", .{t.keyName()}),
         .race => |pixels| if (pixels) "race" else "race-text",
         .case => |l| text.fmt(a, "case-{t}", .{l}),
         .report => |l| text.fmt(a, "report-{t}", .{l}),
@@ -392,11 +393,12 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
     var sys = w.sys();
     var now: f64 = 1000;
     const on = !r.still;
+    const framed = r.tube and yayx.theme.kanji(r.theme);
     const st: *yayx.stream.Stream = try .create(a, if (r.pixels) &px else null, .{
         .lang = r.lang,
         .theme = r.theme,
         .sheet = if (r.pixels) &sheet else null,
-        .cycles = r.cycles,
+        .tube = r.tube,
         .features = .{ .manifest = on, .download = on, .forge = on, .hooks = on },
         .cols = r.cols,
         .rows = r.rows,
@@ -406,7 +408,7 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
         .links = true,
     });
     var t: Term = try .init(a, r.cols, r.rows);
-    try s.see(&t, if (r.cycles) try st.title((try yayx.cycle.cardFor(a, &.{"-Syu"})).?, 26, "yay -Syu", false) else try st.opening("yay -Syu", on, r.still));
+    try s.see(&t, if (framed) try st.title((try yayx.episode.cardFor(a, &.{"-Syu"})).?, 26, "yay -Syu", false) else try st.opening("yay -Syu", on, r.still, now));
     try s.next();
     for (try yayx.demo.tape(a, r.lang, r.cols)) |p| {
         if (p.bytes.len > 0) try s.see(&t, try st.feed(p.bytes, now));
@@ -414,11 +416,40 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
         while (now < end) : (now += 1.0 / 15.0) try s.see(&t, try st.tick(now));
         try s.next();
     }
-    try s.see(&t, try st.finish(now));
+    try t.feed(try st.finish(now));
+    try s.see(&t, try st.close(0, now));
     try s.see(&t, try st.report(now));
-    if (r.cycles) try s.see(&t, try st.forecast(0, now));
+    while (st.film != null) : (now += 1.0 / 15.0) try s.see(&t, try st.tick(now));
+    if (framed) try s.see(&t, try st.forecast(0, now));
     try s.next();
     try s.take("yay -Syu", &t);
+}
+
+/// The tube when a run did not go the usual way.
+fn signal(s: *Shots, w: *const World, th: Theme) !void {
+    const a = s.a;
+    const start = ":: Synchronizing package databases...\r\n core is up to date\r\n";
+    const Way = struct { what: []const u8, bytes: []const u8, code: u8 = 0 };
+    for ([_]Way{
+        .{ .what = "nothing to do", .bytes = start ++ " there is nothing to do\r\n" },
+        .{ .what = "failed", .bytes = start ++ "error: failed to commit transaction (conflicting files)\r\n", .code = 1 },
+        .{ .what = "called off", .bytes = start ++ ":: Proceed with installation? [Y/n] n\r\n", .code = 1 },
+    }) |way| for ([_]bool{ true, false }) |pixels| {
+        var px: yayx.kitty.Pixels = try .init(a, .{}, .{}, 1);
+        var sys = w.sys();
+        var now: f64 = 1000;
+        const st: *yayx.stream.Stream = try .create(a, if (pixels) &px else null, .{ .theme = th, .tube = true, .cols = 90, .rows = 24, .now = now, .sys = &sys });
+        var t: Term = try .init(a, 90, 24);
+        try s.see(&t, try st.opening("yay -Syu", true, true, now));
+        try s.see(&t, try st.feed(way.bytes, now));
+        while (st.film != null) : (now += 0.05) try s.see(&t, try st.tick(now));
+        try s.next();
+        try s.see(&t, try st.finish(now));
+        try s.see(&t, try st.close(way.code, now));
+        while (st.film != null) : (now += 0.05) try s.see(&t, try st.tick(now));
+        try s.next();
+        try s.take(try text.fmt(a, "{s}{s}", .{ way.what, if (pixels) "" else ", without pictures" }), &t);
+    };
 }
 
 fn race(s: *Shots, pixels: bool) !void {
@@ -455,6 +486,7 @@ fn reports(s: *Shots, w: *const World, l: Lang) !void {
         const st: *yayx.stream.Stream = try .create(a, null, .{ .lang = l, .cols = 100, .rows = 60, .now = 1000, .report = .{ .host = w.host(), .kind = kind } });
         for (try yayx.demo.tape(a, l, 100)) |p| _ = try st.feed(p.bytes, 1000);
         _ = try st.finish(1000);
+        _ = try st.close(0, 1000);
         var t: Term = try .init(a, 100, 40);
         try s.see(&t, try st.report(1000));
         s.step = .init(0);
@@ -481,9 +513,9 @@ fn menu(s: *Shots, l: Lang, cols: usize, rows: usize, pixels: bool) !void {
     try steps.append(a, .{ .what = "themes", .seconds = 30 });
     try steps.append(a, .{ .what = "arcade marked", .keys = &.{ .down, .down }, .seconds = 12 });
     try steps.append(a, .{ .what = "arcade chosen", .keys = &.{.enter} });
-    try steps.append(a, .{ .what = "cycle", .keys = &.{.right}, .seconds = 2 });
-    try steps.append(a, .{ .what = "cycle on", .keys = &.{.enter}, .seconds = 2 });
-    try steps.append(a, .{ .what = "cycle off", .keys = &.{.enter} });
+    try steps.append(a, .{ .what = "tube", .keys = &.{.right}, .seconds = 2 });
+    try steps.append(a, .{ .what = "tube on", .keys = &.{.enter}, .seconds = 2 });
+    try steps.append(a, .{ .what = "tube off", .keys = &.{.enter} });
     try steps.append(a, .{ .what = "features", .keys = &.{ .right, .home } });
     for (std.enums.values(yayx.setup.Item)[1..]) |i| try steps.append(a, .{ .what = try text.fmt(a, "features: {t}", .{i}), .keys = &.{.down}, .seconds = 4 });
     try steps.append(a, .{ .what = "table always full", .keys = &.{.enter} });
@@ -524,6 +556,7 @@ fn shoot(a: Allocator, io: Io, dir: []const u8, job: Job, name: []const u8) ![]c
     const w: World = try .init(a, io, dir, name);
     switch (job) {
         .run => |r| try upgrade(&s, &w, r),
+        .signal => |t| try signal(&s, &w, t),
         .race => |pixels| try race(&s, pixels),
         .case => |l| try caseStudy(&s, &w, l),
         .report => |l| try reports(&s, &w, l),
@@ -627,7 +660,7 @@ pub fn main(init: std.process.Init) !void {
 
     var all: std.ArrayList(Job) = .empty;
     for (Theme.all[0 .. Theme.all.len - 1]) |t| {
-        try all.append(a, .{ .run = .{ .theme = t, .cycles = true } });
+        try all.append(a, .{ .run = .{ .theme = t, .tube = true } });
         try all.append(a, .{ .run = .{ .theme = t, .lang = .en, .cols = 80, .rows = 24, .pixels = false } });
     }
     try all.appendSlice(a, &.{
@@ -635,6 +668,8 @@ pub fn main(init: std.process.Init) !void {
         .{ .run = .{ .theme = .mohawk_ii, .cols = 60, .rows = 20, .pixels = false, .still = true } },
         .{ .run = .{ .theme = .arcade, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .run = .{ .theme = .mohawk, .cols = 120, .rows = 50 } },
+        .{ .signal = .mohawk_ii },
+        .{ .signal = .arcade },
         .{ .race = true },
         .{ .race = false },
         .{ .case = .de },

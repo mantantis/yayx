@@ -42,7 +42,7 @@ def check(name, ok, info=""):
         print("FAILED", name, info)
 
 
-def session(kind, word, code, *, after=None, limit=20):
+def session(kind, word, code, *, after=None, limit=20, tube=False):
     """Runs the stand-in; returns output, exit status, its own log, the error log and whether the terminal was put back."""
     with tempfile.TemporaryDirectory() as d:
         script, mark, log = (os.path.join(d, n) for n in ("fake.py", "mark", "error.log"))
@@ -50,7 +50,7 @@ def session(kind, word, code, *, after=None, limit=20):
         master, slave = pty.openpty()
         fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 100, 0, 0))
         before = termios.tcgetattr(slave)
-        p = subprocess.Popen([BIN, kind, word, log, sys.executable, script, mark], stdin=slave, stdout=slave, stderr=slave, start_new_session=True)
+        p = subprocess.Popen([BIN, kind, word, log, sys.executable, script, mark], stdin=slave, stdout=slave, stderr=slave, start_new_session=True, env=os.environ | ({"TUBE": "1"} if tube else {}))
         out, end, answered = b"", time.time() + limit, False
         while time.time() < end:
             if select.select([master], [], [], 0.05)[0]:
@@ -77,9 +77,11 @@ def plain(s):
     return re.sub(r"\x1b_G.*?\x1b\\|\x1b\[[0-9;:?]*[A-Za-z]", "", s)
 
 
-def survives(kind, word):
-    out, code, mark, log, same = session(kind, word, FAKE)
-    n, t = f"{kind} at {word!r}", plain(out)
+def survives(kind, word, tube=False):
+    out, code, mark, log, same = session(kind, word, FAKE, tube=tube)
+    n, t = f"{kind} at {word!r}" + (" with the tube" if tube else ""), plain(out)
+    if tube:
+        check(n + ": no film stays", out.count("C=1,z=10,") == out.count("a=d,d=I,i=5242885") + out.count("a=d,d=I,i=5242886") > 0, (out.count("C=1,z=10,"), re.findall("a=d,d=I,i=\\d+", out)))
     check(n + ": exit status", code == 7, code)
     check(n + ": yay undisturbed", mark == "done\n", mark)
     check(n + ": terminal restored", same)
@@ -132,6 +134,7 @@ def window():
 
 
 jobs = [(survives, k, w) for k in ("error", "panic", "segv", "stack") for w in ("beta   1", "Gesamtgr", "fortsetzen", "50%", "Warnung", "Reloading")]
+jobs += [(survives, k, w, True) for k in ("error", "panic", "segv", "stack") for w in ("50%", "the curtain")] + [(survives, "none", "", True)]
 jobs += [(survives, "none", ""), (survives, "raw", ""), (survives, "late", ""), (background,), (signals,), (window,)]
 with ThreadPoolExecutor(8) as pool:
     for f in [pool.submit(*j) for j in jobs]:

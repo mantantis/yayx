@@ -1,8 +1,8 @@
 == themes · 60x18, 0 wraps
-353f c6e8 e1ae d408 2cd5 126a e9bf 2d99 e083 6c4e d638 0c89 3fcf 9bd1 69c8 1176 7dae 10e2 ef43 58e9 cfbe 35a4 2acd f5a7
-dcaa d406 93ed 0e69 e922 e512
+19c1 8131 3cbe e3df 9380 eb08 5586 ef71 35a2 9df0 36ef 7a80 2c6f c40e a402 36b6 d96c 3787 b8ba 7496 14a0 176f dcdc bd39
+1b33 b5bc febc a4c0 999c 73d4
 7a21719b   F2 Auto · Deutsch  yayx Setup Utility
-e5e5b0c2    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
+b0ee3a2d    Themes  Röhre  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
 5c9d1f58 │ Update-Theme                                 [mohawk-ii] │
 516ae768 │                                                          │
@@ -21,9 +21,9 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade marked · 60x18, 0 wraps
-231e 155a 5a1d 332d 465c b555 0c79 8293 9b12 cda4 2e3b 5887
+5e2a c665 104b 9c95 b2a8 869b 87b8 7438 a095 527a 4b17 a873
 7a21719b   F2 Auto · Deutsch  yayx Setup Utility
-e5e5b0c2    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
+b0ee3a2d    Themes  Röhre  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
 5c9d1f58 │ Update-Theme                                 [mohawk-ii] │
 516ae768 │                                                          │
@@ -42,9 +42,9 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade chosen · 60x18, 0 wraps
-66aa
+ac12
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-e5e5b0c2    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
+b0ee3a2d    Themes  Röhre  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
 fb5a83d9 │ Update-Theme                                    [arcade] │
 516ae768 │                                                          │
@@ -62,20 +62,20 @@ b8c3529c │ ⚡ [UPGRADE] Aktualisierung …                            │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
-== cycle · 60x18, 0 wraps
-e94a f7f2
+== tube · 60x18, 0 wraps
+504c 2dd7
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-df9aecd1    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-03260648 ╭──────────────────────────────────────────────────────────╮
-ac74284d │ Zyklus-Rahmen                                            │
+3ac7b6a5    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+d9f8c47c ╭──────────────────────────────────────────────────────────╮
+a6f8b70d │ Bildröhre                                                │
 516ae768 │                                                          │
-36000d6d │▎•── Zyklus-Rahmen      aus                               │
-47a68262 │     Nächster Zyklus    ZYKLUS 01                         │
+deba986e │▎•── Bildröhre          aus                               │
+266203f5 │     Kostet             am Anfang nichts, am Ende zwei Se │
 efd661eb │     Gilt für           Update · Installation · Entfernen │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 516ae768 │                                                          │
-ab1a9512 │ Aus: Updates laufen ohne Titelkarte, Phasen-Trenner und  │
+854ce1c7 │ Aus: Ein Lauf beginnt mit dem Kopf und endet mit dem Lag │
 516ae768 │                                                          │
 516ae768 │                                                          │
 516ae768 │                                                          │
@@ -83,41 +83,41 @@ ab1a9512 │ Aus: Updates laufen ohne Titelkarte, Phasen-Trenner und  │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
-== cycle on · 60x18, 0 wraps
-165b d1e3
+== tube on · 60x18, 0 wraps
+fc7f 470a
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-df9aecd1    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-37b78670 ╭──────────────────────────────────────────────────────────╮
-ac74284d │ Zyklus-Rahmen                                            │
+3ac7b6a5    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+826bc985 ╭──────────────────────────────────────────────────────────╮
+a6f8b70d │ Bildröhre                                                │
 516ae768 │                                                          │
-2994192c │▎──• Zyklus-Rahmen      an                                │
-47a68262 │     Nächster Zyklus    ZYKLUS 01                         │
+e9fa29cd │▎──• Bildröhre          an                                │
+266203f5 │     Kostet             am Anfang nichts, am Ende zwei Se │
 efd661eb │     Gilt für           Update · Installation · Entfernen │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
-10ccaef4 │   ▍ZYKLUS 01 · DEMO ───────────────────────────── 18:30  │
-4bac7eb8 │   Systemaktualisierung                                   │
-ded84a55 │   „Die Spiegel flüstern — der Kern hört zu.“             │
-1fe70bc7 │   ──────────────────────────────────────────── yay -Syu  │
+516ae768 │                                                          │
+8d00988e │ Die Röhre braucht kitty. Sonst weiß nur die Schlusszeile │
+516ae768 │                                                          │
+516ae768 │                                                          │
 516ae768 │                                                          │
 516ae768 │                                                          │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
-== cycle off · 60x18, 0 wraps
-752d
+== tube off · 60x18, 0 wraps
+b142
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-df9aecd1    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-37b78670 ╭──────────────────────────────────────────────────────────╮
-ac74284d │ Zyklus-Rahmen                                            │
+3ac7b6a5    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+826bc985 ╭──────────────────────────────────────────────────────────╮
+a6f8b70d │ Bildröhre                                                │
 516ae768 │                                                          │
-36000d6d │▎•── Zyklus-Rahmen      aus                               │
-47a68262 │     Nächster Zyklus    ZYKLUS 01                         │
+deba986e │▎•── Bildröhre          aus                               │
+266203f5 │     Kostet             am Anfang nichts, am Ende zwei Se │
 efd661eb │     Gilt für           Update · Installation · Entfernen │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 516ae768 │                                                          │
-ab1a9512 │ Aus: Updates laufen ohne Titelkarte, Phasen-Trenner und  │
+854ce1c7 │ Aus: Ein Lauf beginnt mit dem Kopf und endet mit dem Lag │
 516ae768 │                                                          │
 516ae768 │                                                          │
 516ae768 │                                                          │
@@ -126,15 +126,15 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features · 60x18, 0 wraps
-e657
+0c4e
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-db9f8af1 ╭──────────────────────────────────────────────────────────╮
+14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+bed7d6eb ╭──────────────────────────────────────────────────────────╮
 294da996 │ Profil                                        [Standard] │
 516ae768 │                                                          │
 079bdf33 │▎ · Still       nur Kopfzeilen und Balken                 │
-dfaeb91b │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen   │
-205dc929 │  · Kino        alles an, mit Zyklus-Rahmen               │
+2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
+f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
 282046d5 │·•── Download-Gesamtbild        aus                       │
@@ -147,15 +147,15 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: standard · 60x18, 0 wraps
-3c8e 86e6 86e6 86e6
+b3e4 1e3f 1e3f 1e3f
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-2f394ba1 ╭──────────────────────────────────────────────────────────╮
+14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+591e5f7a ╭──────────────────────────────────────────────────────────╮
 294da996 │ Profil                                        [Standard] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-3d292fba │▎ • Standard    das Bild des Themes, ohne Zyklus-Rahmen   │
-205dc929 │  · Kino        alles an, mit Zyklus-Rahmen               │
+91503327 │▎ • Standard    das Bild des Themes, ohne Bildröhre       │
+f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
 282046d5 │·•── Download-Gesamtbild        aus                       │
@@ -168,15 +168,15 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: cinema · 60x18, 0 wraps
-38b4 7f46 7f46 7f46
+9128 a6b3 a6b3 a6b3
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-2f394ba1 ╭──────────────────────────────────────────────────────────╮
+14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+591e5f7a ╭──────────────────────────────────────────────────────────╮
 294da996 │ Profil                                        [Standard] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-dfaeb91b │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen   │
-d90910f8 │▎ · Kino        alles an, mit Zyklus-Rahmen               │
+2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
+7e7aa3bb │▎ · Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
 282046d5 │·•── Download-Gesamtbild        aus                       │
@@ -189,15 +189,15 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: manifest · 60x18, 0 wraps
-8906 a2b6 a2b6 a2b6
+09c4 1b8c 1b8c 1b8c
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-2f394ba1 ╭──────────────────────────────────────────────────────────╮
+14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+591e5f7a ╭──────────────────────────────────────────────────────────╮
 294da996 │ Profil                                        [Standard] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-dfaeb91b │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen   │
-205dc929 │  · Kino        alles an, mit Zyklus-Rahmen               │
+2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
+f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 c73b3fb4 │▎──• Manifest vor dem „Ja“      an                        │
 282046d5 │·•── Download-Gesamtbild        aus                       │
@@ -210,15 +210,15 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: download_graph · 60x18, 0 wraps
-5588 efad efad efad
+b6c5 76bc 76bc 76bc
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-2f394ba1 ╭──────────────────────────────────────────────────────────╮
+14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+591e5f7a ╭──────────────────────────────────────────────────────────╮
 294da996 │ Profil                                        [Standard] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-dfaeb91b │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen   │
-205dc929 │  · Kino        alles an, mit Zyklus-Rahmen               │
+2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
+f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
 d7a8f7b4 │▎•── Download-Gesamtbild        aus                       │
@@ -231,15 +231,15 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: install_mosaic · 60x18, 0 wraps
-6043 61d5 61d5 61d5
+d36c d415 d415 d415
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-2f394ba1 ╭──────────────────────────────────────────────────────────╮
+14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+591e5f7a ╭──────────────────────────────────────────────────────────╮
 294da996 │ Profil                                        [Standard] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-dfaeb91b │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen   │
-205dc929 │  · Kino        alles an, mit Zyklus-Rahmen               │
+2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
+f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
 282046d5 │·•── Download-Gesamtbild        aus                       │
@@ -252,15 +252,15 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: hook_stage · 60x18, 0 wraps
-9eb0 17b6 17b6 17b6
+d796 ee63 ee63 ee63
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-2f394ba1 ╭──────────────────────────────────────────────────────────╮
+14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+591e5f7a ╭──────────────────────────────────────────────────────────╮
 294da996 │ Profil                                        [Standard] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-dfaeb91b │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen   │
-205dc929 │  · Kino        alles an, mit Zyklus-Rahmen               │
+2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
+f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
 282046d5 │·•── Download-Gesamtbild        aus                       │
@@ -273,15 +273,15 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: report · 60x18, 0 wraps
-71ed 9e3f 9e3f 9e3f
+ee29 64f3 64f3 64f3
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-2f394ba1 ╭──────────────────────────────────────────────────────────╮
+14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+591e5f7a ╭──────────────────────────────────────────────────────────╮
 294da996 │ Profil                                        [Standard] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-dfaeb91b │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen   │
-205dc929 │  · Kino        alles an, mit Zyklus-Rahmen               │
+2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
+f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
 282046d5 │·•── Download-Gesamtbild        aus                       │
@@ -294,15 +294,15 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: table · 60x18, 0 wraps
-3e09 35c9 35c9 35c9
+9599 505d 505d 505d
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-2f394ba1 ╭──────────────────────────────────────────────────────────╮
+14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+591e5f7a ╭──────────────────────────────────────────────────────────╮
 294da996 │ Profil                                        [Standard] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-dfaeb91b │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen   │
-205dc929 │  · Kino        alles an, mit Zyklus-Rahmen               │
+2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
+f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
 282046d5 │·•── Download-Gesamtbild        aus                       │
@@ -315,15 +315,15 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == table always full · 60x18, 0 wraps
-2122
+a800
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-2f394ba1 ╭──────────────────────────────────────────────────────────╮
+14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+591e5f7a ╭──────────────────────────────────────────────────────────╮
 294da996 │ Profil                                        [Standard] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-dfaeb91b │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen   │
-205dc929 │  · Kino        alles an, mit Zyklus-Rahmen               │
+2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
+f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
 282046d5 │·•── Download-Gesamtbild        aus                       │
@@ -336,15 +336,15 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == quiet · 60x18, 0 wraps
-98db
+e5ea
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-2f394ba1 ╭──────────────────────────────────────────────────────────╮
+14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+591e5f7a ╭──────────────────────────────────────────────────────────╮
 4e780efe │ Profil                                           [Still] │
 516ae768 │                                                          │
 e101dff1 │▎ • Still       nur Kopfzeilen und Balken                 │
-8418dac8 │  · Standard    das Bild des Themes, ohne Zyklus-Rahmen   │
-205dc929 │  · Kino        alles an, mit Zyklus-Rahmen               │
+f21aae72 │  · Standard    das Bild des Themes, ohne Bildröhre       │
+f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 addad046 │·•── Manifest vor dem „Ja“      aus                       │
 282046d5 │·•── Download-Gesamtbild        aus                       │
@@ -357,10 +357,10 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == info · 60x18, 0 wraps
-81e2
+b442
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-f45db6a5    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-1976d652 ╭──────────────────────────────────────────────────────────╮
+3846ee64    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+db13c0a4 ╭──────────────────────────────────────────────────────────╮
 84d2d570 │ Diese Maschine                                           │
 516ae768 │                                                          │
 0cddc254 │▎Lagebericht          noch keiner  Enter öffnet           │
@@ -378,10 +378,10 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == save and exit · 60x18, 0 wraps
-a84f
+aecb
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-c4b62708    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-56194494 ╭──────────────────────────────────────────────────────────╮
+34b9ed31    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+207e1454 ╭──────────────────────────────────────────────────────────╮
 c2c888a2 │ Speichern & Beenden                                      │
 516ae768 │                                                          │
 3258532e │▎Änderungen speichern und beenden                         │
@@ -399,9 +399,9 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == question · 60x18, 0 wraps
-4f6f
+2755
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-c4b62708    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
+34b9ed31    Themes  Röhre  Funktionen  Info  Speichern & Beenden
 05d055b3 ╭─ Speichern & Beenden ────────────────────────────────────╮
 977352d3 │                                                          │
 fd58284c │  Konfiguration speichern und beenden?                    │
@@ -420,9 +420,9 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == defaults? · 60x18, 0 wraps
-f91b
+7c0b
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-c4b62708    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
+34b9ed31    Themes  Röhre  Funktionen  Info  Speichern & Beenden
 4beafb96 ╭─ Standardwerte ──────────────────────────────────────────╮
 977352d3 │                                                          │
 092edc0c │  Standardwerte laden?                                    │

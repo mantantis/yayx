@@ -119,6 +119,21 @@ pub fn isNothing(s: []const u8) bool {
     return hasAny(s, &.{ "es gibt nichts zu tun", "there is nothing to do" });
 }
 
+/// " extra is up to date": this database had nothing new.
+pub fn isFresh(plain: []const u8) bool {
+    if (plain.len == 0 or plain[0] != ' ') return false;
+    const t = std.mem.trimEnd(u8, plain, " ");
+    return std.mem.endsWith(u8, t, " is up to date") or std.mem.endsWith(u8, t, " ist aktuell");
+}
+
+/// The answer at the end of a question's line says no.
+pub fn isNo(s: []const u8) bool {
+    const t = std.mem.trimEnd(u8, s, " ");
+    const word = t[if (std.mem.lastIndexOfScalar(u8, t, ' ')) |i| i + 1 else 0..];
+    for ([_][]const u8{ "n", "no", "nein" }) |no| if (std.ascii.eqlIgnoreCase(word, no)) return true;
+    return false;
+}
+
 pub fn isError(s: []const u8) bool {
     return startsAny(s, &.{ "fehler:", "error:" });
 }

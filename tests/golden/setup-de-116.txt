@@ -1,8 +1,8 @@
 == themes · 116x30, 0 wraps
-394e 2f2b a0c1 8a01 9133 e5d4 dd36 2f78 29ba c9ce a8f7 c48a 1e4a 8c00 eaa7 a0cb a83d c735 0823 5673 b1d4 81da af92 cd0e
-3384 7118 dfd4 57ed 9a27 c550
+928f e3d9 48cb 112e a5ce 12a6 0b18 c941 514b 705e c7fd 5fb9 5bad 14ec 3533 05f4 8e90 709f 1a9f 6097 3d64 6170 21c0 710e
+200a 162b aef5 d1d1 9b00 4bce
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
-9740f765    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
+5994650a    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 125e23ad │ Update-Theme                                                   [mohawk-ii] │ Ein Lauf, eine Zeichnung:           │
 dcf607e6 │                                                                            │ Downloads als Lichtgebirge, die     │
@@ -33,9 +33,9 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == arcade marked · 116x30, 0 wraps
-901e 0b81 a4e0 a35a 74cd a454 2ac8 0e87 3911 056d 0219 2145
+0160 b9ba b555 d70c a914 d001 c723 1ac0 5285 9580 69be bb84
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
-9740f765    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
+5994650a    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 cfaf1fa6 │ Update-Theme                                                   [mohawk-ii] │ Arcade: Ein Pixel-Yak frisst        │
 969e2ad0 │                                                                            │ deine Pakete. Segfault, Race,       │
@@ -66,9 +66,9 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 116x30, 0 wraps
-781c
+fbce
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-9740f765    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
+5994650a    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 af1c275f │ Update-Theme                                                      [arcade] │ Arcade: Ein Pixel-Yak frisst        │
 969e2ad0 │                                                                            │ deine Pakete. Segfault, Race,       │
@@ -98,26 +98,26 @@ cc3860a0 │    • • • • • · ·  4/7                                  
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
-== cycle · 116x30, 0 wraps
-146b 93cb
+== tube · 116x30, 0 wraps
+2ccc c487
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-15a84e59    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-abc839c6 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
-7ce8debb │ Zyklus-Rahmen                                                              │ Jedes Update wird ein Zyklus:       │
-4706f9d4 │                                                                            │ Titelkarte mit Zähler und           │
-f7644ac0 │▎•── Zyklus-Rahmen      aus                                                 │ System-Telemetrie, Phasen-Trenner   │
-0816233c │     Nächster Zyklus    ZYKLUS 01                                           │ (Vorlauf / Eingriff) und eine       │
-d515597d │     Gilt für           Update · Installation · Entfernen · Suche           │ Prognose mit Bilanz, Laufzeit,      │
-98004a89 │                                                                            │ Neustart-Hinweis und                │
-7f168ed7 │ Vorschau ───────────────────────────────────────────────────────────────── │ .pacnew-Dateien.                    │
+ddde19ba    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+f5078aa9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+9783d15d │ Bildröhre                                                                  │ Der Bildschirm von 1984: Er geht    │
+6f5ebe3a │                                                                            │ vor einem Lauf an, während yay      │
+20baca61 │▎•── Bildröhre          aus                                                 │ darunter schon arbeitet, und        │
+ef516025 │     Kostet             am Anfang nichts, am Ende zwei Sekunden             │ erlischt am Ende. Ist der Lauf      │
+7f2bc5df │     Gilt für           Update · Installation · Entfernen                   │ gescheitert, reißt das Bild. Gab    │
+92e33a8c │                                                                            │ es nichts zu tun, steht dort ein    │
+4e6836f5 │ Vorschau ───────────────────────────────────────────────────────────────── │ Testbild.                           │
 7324fefc │                                                                            │                                     │
-269009be │ Aus: Updates laufen ohne Titelkarte, Phasen-Trenner und Prognose.          │ Kanji-Themes behalten ihre          │
-c7bbc798 │                                                                            │ Anime-Episoden. Abfragen, Pipes     │
-0ec8c476 │                                                                            │ und Skripte bleiben unberührt.      │
+0b7b81b8 │ Aus: Ein Lauf beginnt mit dem Kopf und endet mit dem Lagebericht.          │ Eine Rückfrage oder eine Taste      │
+acbd23a0 │                                                                            │ beendet es vorzeitig.               │
+85baf1d5 │                                                                            │ Kanji-Themes erzählen stattdessen   │
+811cf5c5 │                                                                            │ eine Folge. Abfragen, Pipes und     │
+3ca6fd5a │                                                                            │ Skripte bleiben unberührt.          │
 7324fefc │                                                                            │                                     │
 e33123b3 │                                                                            │ Enter schaltet um.                  │
-7324fefc │                                                                            │                                     │
-7324fefc │                                                                            │                                     │
 575c5483 │                                                                            ├─────────────────────────────────────┤
 96dbec27 │                                                                            │ →←    Reiter wählen                 │
 f59c8662 │                                                                            │ ↑↓    Eintrag wählen                │
@@ -131,26 +131,26 @@ f59c8662 │                                                                    
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
-== cycle on · 116x30, 0 wraps
-054f f99a
+== tube on · 116x30, 0 wraps
+57b8 0152
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-15a84e59    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-ccb10add ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
-7ce8debb │ Zyklus-Rahmen                                                              │ Jedes Update wird ein Zyklus:       │
-4706f9d4 │                                                                            │ Titelkarte mit Zähler und           │
-2bdfa157 │▎──• Zyklus-Rahmen      an                                                  │ System-Telemetrie, Phasen-Trenner   │
-0816233c │     Nächster Zyklus    ZYKLUS 01                                           │ (Vorlauf / Eingriff) und eine       │
-d515597d │     Gilt für           Update · Installation · Entfernen · Suche           │ Prognose mit Bilanz, Laufzeit,      │
-98004a89 │                                                                            │ Neustart-Hinweis und                │
-7f168ed7 │ Vorschau ───────────────────────────────────────────────────────────────── │ .pacnew-Dateien.                    │
-c556b930 │   ▍ZYKLUS 01 · DEMO ─────────────────────────────────────────────── 18:30  │                                     │
-7271de02 │   Systemaktualisierung                                                     │ Kanji-Themes behalten ihre          │
-97f54749 │   „Die Spiegel flüstern — der Kern hört zu.“                               │ Anime-Episoden. Abfragen, Pipes     │
-392573a0 │   ────────────────────────────────────────────────────────────── yay -Syu  │ und Skripte bleiben unberührt.      │
-7324fefc │                                                                            │                                     │
+ddde19ba    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+1acb0871 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+9783d15d │ Bildröhre                                                                  │ Der Bildschirm von 1984: Er geht    │
+6f5ebe3a │                                                                            │ vor einem Lauf an, während yay      │
+41b715cc │▎──• Bildröhre          an                                                  │ darunter schon arbeitet, und        │
+ef516025 │     Kostet             am Anfang nichts, am Ende zwei Sekunden             │ erlischt am Ende. Ist der Lauf      │
+7f2bc5df │     Gilt für           Update · Installation · Entfernen                   │ gescheitert, reißt das Bild. Gab    │
+92e33a8c │                                                                            │ es nichts zu tun, steht dort ein    │
+4e6836f5 │ Vorschau ───────────────────────────────────────────────────────────────── │ Testbild.                           │
+0ad67959 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │                                     │
+85ca550b │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Eine Rückfrage oder eine Taste      │
+faa9a06f │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ beendet es vorzeitig.               │
+2554f7e5 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Kanji-Themes erzählen stattdessen   │
+7ec0f6aa │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ eine Folge. Abfragen, Pipes und     │
+8867e7c3 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Skripte bleiben unberührt.          │
+330542da │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │                                     │
 e33123b3 │                                                                            │ Enter schaltet um.                  │
-7324fefc │                                                                            │                                     │
-7324fefc │                                                                            │                                     │
 575c5483 │                                                                            ├─────────────────────────────────────┤
 96dbec27 │                                                                            │ →←    Reiter wählen                 │
 f59c8662 │                                                                            │ ↑↓    Eintrag wählen                │
@@ -164,26 +164,26 @@ d9f602cc │                                                                    
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
-== cycle off · 116x30, 0 wraps
-d43a
+== tube off · 116x30, 0 wraps
+9e90
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-15a84e59    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-ccb10add ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
-7ce8debb │ Zyklus-Rahmen                                                              │ Jedes Update wird ein Zyklus:       │
-4706f9d4 │                                                                            │ Titelkarte mit Zähler und           │
-f7644ac0 │▎•── Zyklus-Rahmen      aus                                                 │ System-Telemetrie, Phasen-Trenner   │
-0816233c │     Nächster Zyklus    ZYKLUS 01                                           │ (Vorlauf / Eingriff) und eine       │
-d515597d │     Gilt für           Update · Installation · Entfernen · Suche           │ Prognose mit Bilanz, Laufzeit,      │
-98004a89 │                                                                            │ Neustart-Hinweis und                │
-7f168ed7 │ Vorschau ───────────────────────────────────────────────────────────────── │ .pacnew-Dateien.                    │
+ddde19ba    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+1acb0871 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+9783d15d │ Bildröhre                                                                  │ Der Bildschirm von 1984: Er geht    │
+6f5ebe3a │                                                                            │ vor einem Lauf an, während yay      │
+20baca61 │▎•── Bildröhre          aus                                                 │ darunter schon arbeitet, und        │
+ef516025 │     Kostet             am Anfang nichts, am Ende zwei Sekunden             │ erlischt am Ende. Ist der Lauf      │
+7f2bc5df │     Gilt für           Update · Installation · Entfernen                   │ gescheitert, reißt das Bild. Gab    │
+92e33a8c │                                                                            │ es nichts zu tun, steht dort ein    │
+4e6836f5 │ Vorschau ───────────────────────────────────────────────────────────────── │ Testbild.                           │
 7324fefc │                                                                            │                                     │
-269009be │ Aus: Updates laufen ohne Titelkarte, Phasen-Trenner und Prognose.          │ Kanji-Themes behalten ihre          │
-c7bbc798 │                                                                            │ Anime-Episoden. Abfragen, Pipes     │
-0ec8c476 │                                                                            │ und Skripte bleiben unberührt.      │
+0b7b81b8 │ Aus: Ein Lauf beginnt mit dem Kopf und endet mit dem Lagebericht.          │ Eine Rückfrage oder eine Taste      │
+acbd23a0 │                                                                            │ beendet es vorzeitig.               │
+85baf1d5 │                                                                            │ Kanji-Themes erzählen stattdessen   │
+811cf5c5 │                                                                            │ eine Folge. Abfragen, Pipes und     │
+3ca6fd5a │                                                                            │ Skripte bleiben unberührt.          │
 7324fefc │                                                                            │                                     │
 e33123b3 │                                                                            │ Enter schaltet um.                  │
-7324fefc │                                                                            │                                     │
-7324fefc │                                                                            │                                     │
 575c5483 │                                                                            ├─────────────────────────────────────┤
 96dbec27 │                                                                            │ →←    Reiter wählen                 │
 f59c8662 │                                                                            │ ↑↓    Eintrag wählen                │
@@ -198,17 +198,17 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features · 116x30, 0 wraps
-2beb
+22f7
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-e8ae6d34 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+1743265f ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 dc4deb22 │ Profil                                                          [Standard] │ Profil Still: nur Kopfzeilen und    │
 4b176cec │                                                                            │ Balken.                             │
 df53c052 │▎ · Still       nur Kopfzeilen und Balken                                   │                                     │
-cbf59e42 │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen                     │ Ein Profil setzt alle Schalter      │
-b764f54d │  · Kino        alles an, mit Zyklus-Rahmen                                 │ auf einmal, auch den                │
-399221df │                                                                            │ Zyklus-Rahmen. Danach lässt sich    │
-633d7555 │ Funktionen                                                                 │ jede Funktion einzeln umschalten.   │
+582df7a9 │  • Standard    das Bild des Themes, ohne Bildröhre                         │ Ein Profil setzt alle Schalter      │
+5751500d │  · Kino        alles an, mit Bildröhre                                     │ auf einmal, auch die Bildröhre.     │
+1ca1b5a4 │                                                                            │ Danach lässt sich jede Funktion     │
+a7e13462 │ Funktionen                                                                 │ einzeln umschalten.                 │
 29265346 │ ──• Manifest vor dem „Ja“      an                                          │                                     │
 ed4e62cb │·•── Download-Gesamtbild        aus                                         │ Enter übernimmt das Profil.         │
 e6e98299 │·•── Installations-Mosaik       aus                                         │                                     │
@@ -222,7 +222,7 @@ a66b4368 │  · Download-Gesamtbild                                            
 50f69005 │  · Installations-Mosaik                                                    │ ↑↓    Eintrag wählen                │
 7ec1bd88 │  · Hook-Bühne                  fällt weg                                   │ Enter Auswählen                     │
 92ac135a │  · Lagebericht am Ende         fällt weg                                   │ Rück  Eintrag zurücksetzen          │
-3d577206 │  · Zyklus-Rahmen                                                           │ F2    Sprache                       │
+c2c53550 │  · Bildröhre                                                               │ F2    Sprache                       │
 1b785602 │                                                                            │ F5    Volle Demo                    │
 517b57e5 │                                                                            │ F9    Standardwerte                 │
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
@@ -231,15 +231,15 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: standard · 116x30, 0 wraps
-dd8e 6e00 6e00 6e00
+4d54 e628 e628 e628
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 7c19973e │ Profil                                                          [Standard] │ Profil Standard: das Bild des       │
-bc0d1980 │                                                                            │ Themes, ohne Zyklus-Rahmen.         │
+fdd7c062 │                                                                            │ Themes, ohne Bildröhre.             │
 5c1fc290 │  · Still       nur Kopfzeilen und Balken                                   │                                     │
-b1a289ff │▎ • Standard    das Bild des Themes, ohne Zyklus-Rahmen                     │ mohawk-ii zeichnet Downloads und    │
-4d6ed89a │  · Kino        alles an, mit Zyklus-Rahmen                                 │ Installation als ein Bild, die      │
+8310d70c │▎ • Standard    das Bild des Themes, ohne Bildröhre                         │ mohawk-ii zeichnet Downloads und    │
+9c6e3920 │  · Kino        alles an, mit Bildröhre                                     │ Installation als ein Bild, die      │
 13da70d2 │                                                                            │ anderen Themes zeigen ihre          │
 1ca5e4f8 │ Funktionen                                                                 │ Balken.                             │
 29265346 │ ──• Manifest vor dem „Ja“      an                                          │                                     │
@@ -255,7 +255,7 @@ a66b4368 │  · Download-Gesamtbild                                            
 50f69005 │  · Installations-Mosaik                                                    │ ↑↓    Eintrag wählen                │
 46313b27 │  • Hook-Bühne                                                              │ Enter Auswählen                     │
 334432a5 │  • Lagebericht am Ende                                                     │ Rück  Eintrag zurücksetzen          │
-3d577206 │  · Zyklus-Rahmen                                                           │ F2    Sprache                       │
+c2c53550 │  · Bildröhre                                                               │ F2    Sprache                       │
 1b785602 │                                                                            │ F5    Volle Demo                    │
 517b57e5 │                                                                            │ F9    Standardwerte                 │
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
@@ -264,17 +264,17 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: cinema · 116x30, 0 wraps
-9ea7 afd7 afd7 afd7
+3fa1 badf badf badf
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 61793038 │ Profil                                                          [Standard] │ Profil Kino: alles an, mit          │
-5cc2334b │                                                                            │ Zyklus-Rahmen.                      │
+49cc8f0e │                                                                            │ Bildröhre.                          │
 5c1fc290 │  · Still       nur Kopfzeilen und Balken                                   │                                     │
-cbf59e42 │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen                     │ Ein Profil setzt alle Schalter      │
-a9574330 │▎ · Kino        alles an, mit Zyklus-Rahmen                                 │ auf einmal, auch den                │
-399221df │                                                                            │ Zyklus-Rahmen. Danach lässt sich    │
-633d7555 │ Funktionen                                                                 │ jede Funktion einzeln umschalten.   │
+582df7a9 │  • Standard    das Bild des Themes, ohne Bildröhre                         │ Ein Profil setzt alle Schalter      │
+18a31827 │▎ · Kino        alles an, mit Bildröhre                                     │ auf einmal, auch die Bildröhre.     │
+1ca1b5a4 │                                                                            │ Danach lässt sich jede Funktion     │
+a7e13462 │ Funktionen                                                                 │ einzeln umschalten.                 │
 29265346 │ ──• Manifest vor dem „Ja“      an                                          │                                     │
 ed4e62cb │·•── Download-Gesamtbild        aus                                         │ Enter übernimmt das Profil.         │
 e6e98299 │·•── Installations-Mosaik       aus                                         │                                     │
@@ -288,7 +288,7 @@ faccf8ca │ ──• Lagebericht am Ende        an                            
 d5f7dccc │  • Installations-Mosaik        kommt dazu                                  │ ↑↓    Eintrag wählen                │
 46313b27 │  • Hook-Bühne                                                              │ Enter Auswählen                     │
 334432a5 │  • Lagebericht am Ende                                                     │ Rück  Eintrag zurücksetzen          │
-4beb5706 │  • Zyklus-Rahmen               kommt dazu                                  │ F2    Sprache                       │
+482d50ff │  • Bildröhre                   kommt dazu                                  │ F2    Sprache                       │
 1b785602 │                                                                            │ F5    Volle Demo                    │
 517b57e5 │                                                                            │ F9    Standardwerte                 │
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
@@ -297,15 +297,15 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: manifest · 116x30, 0 wraps
-253d f160 f160 f160
+29ac e22a e22a e22a
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 b241cc97 │ Profil                                                          [Standard] │ Die Paketliste vor der              │
 076c665a │                                                                            │ Bestätigung wird zum Manifest,      │
 64b40d9a │  · Still       nur Kopfzeilen und Balken                                   │ gruppiert nach Kernel & Boot,       │
-9866ce7f │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen                     │ Systembasis, Grafik, Hyprland &     │
-3fde573e │  · Kino        alles an, mit Zyklus-Rahmen                                 │ Desktop, Bibliotheken,              │
+1e96c411 │  • Standard    das Bild des Themes, ohne Bildröhre                         │ Systembasis, Grafik, Hyprland &     │
+60ff8d20 │  · Kino        alles an, mit Bildröhre                                     │ Desktop, Bibliotheken,              │
 06f5ba68 │                                                                            │ Anwendungen und AUR. Große          │
 c8e662b8 │ Funktionen                                                                 │ Versionssprünge fallen auf,         │
 48897aab │▎──• Manifest vor dem „Ja“      an                                          │ kleine bleiben gedämpft.            │
@@ -330,15 +330,15 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: download_graph · 116x30, 0 wraps
-cf4c 55e8 f7c1 c8ed
+e8a8 9ef2 4035 0ee9
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 b5adb4f6 │ Profil                                                          [Standard] │ Statt einzelner Balken ein          │
 84fda4be │                                                                            │ Gesamtbild: Durchsatz als feiner    │
 2ce98caf │  · Still       nur Kopfzeilen und Balken                                   │ Verlauf, Gesamtfortschritt mit      │
-81260e6b │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen                     │ Restzeit, die laufenden Downloads   │
-cbe66b00 │  · Kino        alles an, mit Zyklus-Rahmen                                 │ als Haarlinien. Am Ende bleibt      │
+d686a50e │  • Standard    das Bild des Themes, ohne Bildröhre                         │ Restzeit, die laufenden Downloads   │
+d4e9cff3 │  · Kino        alles an, mit Bildröhre                                     │ als Haarlinien. Am Ende bleibt      │
 be0778d8 │                                                                            │ der Verlauf mit Bilanz stehen.      │
 43405fb9 │ Funktionen                                                                 │                                     │
 8808b61e │ ──• Manifest vor dem „Ja“      an                                          │ Gilt für Updates, Installationen    │
@@ -363,15 +363,15 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 116x30, 0 wraps
-a878 d0cd f771 27fd
+751a 034f 15e9 2ab0
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 578fdfc6 │ Profil                                                          [Standard] │ Jedes Paket ist ein Punkt im        │
 d80af736 │                                                                            │ Raster. Er leuchtet beim            │
 27948bab │  · Still       nur Kopfzeilen und Balken                                   │ Verarbeiten auf und glüht nach.     │
-5af8e556 │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen                     │ Im Theme mohawk-ii schmieden die    │
-53c8aef4 │  · Kino        alles an, mit Zyklus-Rahmen                                 │ Pakete stattdessen die Λ-Klinge.    │
+2d0ad44b │  • Standard    das Bild des Themes, ohne Bildröhre                         │ Im Theme mohawk-ii schmieden die    │
+79ffd616 │  · Kino        alles an, mit Bildröhre                                     │ Pakete stattdessen die Λ-Klinge.    │
 a7b3e185 │                                                                            │ Meldungen wie .pacnew erscheinen    │
 7fd07563 │ Funktionen                                                                 │ wie gewohnt darüber.                │
 29265346 │ ──• Manifest vor dem „Ja“      an                                          │                                     │
@@ -396,15 +396,15 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: hook_stage · 116x30, 0 wraps
-f73f 9012 4c6c ea2e
+6a90 bedd bdc5 90ac
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 f717177b │ Profil                                                          [Standard] │ Jeder Hook mit Symbol und Status.   │
 7a075962 │                                                                            │ Kleine Szenen für den               │
 aca830df │  · Still       nur Kopfzeilen und Balken                                   │ initramfs-Bau (Fortschritt          │
-a905a390 │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen                     │ geschätzt aus früheren Läufen im    │
-2b6674d6 │  · Kino        alles an, mit Zyklus-Rahmen                                 │ pacman.log), das                    │
+9b9cd079 │  • Standard    das Bild des Themes, ohne Bildröhre                         │ geschätzt aus früheren Läufen im    │
+276cbbef │  · Kino        alles an, mit Bildröhre                                     │ pacman.log), das                    │
 01a7897e │                                                                            │ Secure-Boot-Siegel,                 │
 cfc6cf06 │ Funktionen                                                                 │ snapper-Schnappschüsse und          │
 66a8f956 │ ──• Manifest vor dem „Ja“      an                                          │ DKMS-Module.                        │
@@ -429,15 +429,15 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: report · 116x30, 0 wraps
-401d cec0 cec0 cec0
+68d3 6212 6212 6212
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 b2db8abe │ Profil                                                          [Standard] │ yays Randnotizen (nicht im AUR,     │
 7bbba9f8 │                                                                            │ ohne Betreuer, als veraltet         │
 1dde64cd │  · Still       nur Kopfzeilen und Balken                                   │ markiert, lokal neuer) stehen am    │
-f225d105 │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen                     │ Ende geordnet in der Tafel          │
-90bdd51b │  · Kino        alles an, mit Zyklus-Rahmen                                 │ REPORT, dazu überflüssige Pakete,   │
+a6ff04dd │  • Standard    das Bild des Themes, ohne Bildröhre                         │ Ende geordnet in der Tafel          │
+134b96af │  · Kino        alles an, mit Bildröhre                                     │ REPORT, dazu überflüssige Pakete,   │
 be4746d9 │                                                                            │ offene .pacnew-Dateien und ein      │
 4d944751 │ Funktionen                                                                 │ voller AUR-Cache. Ein Gedächtnis    │
 49146e90 │ ──• Manifest vor dem „Ja“      an                                          │ markiert Neues und streicht         │
@@ -462,15 +462,15 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: table · 116x30, 0 wraps
-df84 e479 e479 e479
+65b6 8349 8349 8349
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 2a65c666 │ Profil                                                          [Standard] │ Nur bei Änderungen (Vorgabe): Die   │
 c768d336 │                                                                            │ volle Tafel kommt, wenn ein         │
 6ec900d9 │  · Still       nur Kopfzeilen und Balken                                   │ Befund neu ist oder sich erledigt   │
-9781c305 │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen                     │ hat. Sonst steht am Ende nur die    │
-8b8e7e7f │  · Kino        alles an, mit Zyklus-Rahmen                                 │ ruhige Zeile. Immer voll: Nach      │
+81ec42e9 │  • Standard    das Bild des Themes, ohne Bildröhre                         │ hat. Sonst steht am Ende nur die    │
+3268345a │  · Kino        alles an, mit Bildröhre                                     │ ruhige Zeile. Immer voll: Nach      │
 b15d3100 │                                                                            │ jedem Update die ganze Tafel,       │
 2e20842e │ Funktionen                                                                 │ auch ohne Änderungen. Die volle     │
 ad136f8b │ ──• Manifest vor dem „Ja“      an                                          │ Tafel gibt es jederzeit mit yayx    │
@@ -495,15 +495,15 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == table always full · 116x30, 0 wraps
-9a1e
+867b
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 2a65c666 │ Profil                                                          [Standard] │ Nur bei Änderungen (Vorgabe): Die   │
 c768d336 │                                                                            │ volle Tafel kommt, wenn ein         │
 6ec900d9 │  · Still       nur Kopfzeilen und Balken                                   │ Befund neu ist oder sich erledigt   │
-9781c305 │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen                     │ hat. Sonst steht am Ende nur die    │
-8b8e7e7f │  · Kino        alles an, mit Zyklus-Rahmen                                 │ ruhige Zeile. Immer voll: Nach      │
+81ec42e9 │  • Standard    das Bild des Themes, ohne Bildröhre                         │ hat. Sonst steht am Ende nur die    │
+3268345a │  · Kino        alles an, mit Bildröhre                                     │ ruhige Zeile. Immer voll: Nach      │
 b15d3100 │                                                                            │ jedem Update die ganze Tafel,       │
 2e20842e │ Funktionen                                                                 │ auch ohne Änderungen. Die volle     │
 ad136f8b │ ──• Manifest vor dem „Ja“      an                                          │ Tafel gibt es jederzeit mit yayx    │
@@ -528,17 +528,17 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == quiet · 116x30, 0 wraps
-eb87
+c477
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 88c80554 │ Profil                                                             [Still] │ Profil Still: nur Kopfzeilen und    │
 4b176cec │                                                                            │ Balken.                             │
 000b7267 │▎ • Still       nur Kopfzeilen und Balken                                   │                                     │
-ada0fd40 │  · Standard    das Bild des Themes, ohne Zyklus-Rahmen                     │ Ein Profil setzt alle Schalter      │
-b764f54d │  · Kino        alles an, mit Zyklus-Rahmen                                 │ auf einmal, auch den                │
-399221df │                                                                            │ Zyklus-Rahmen. Danach lässt sich    │
-633d7555 │ Funktionen                                                                 │ jede Funktion einzeln umschalten.   │
+585ea27b │  · Standard    das Bild des Themes, ohne Bildröhre                         │ Ein Profil setzt alle Schalter      │
+5751500d │  · Kino        alles an, mit Bildröhre                                     │ auf einmal, auch die Bildröhre.     │
+1ca1b5a4 │                                                                            │ Danach lässt sich jede Funktion     │
+a7e13462 │ Funktionen                                                                 │ einzeln umschalten.                 │
 783a2b9f │·•── Manifest vor dem „Ja“      aus                                         │                                     │
 ed4e62cb │·•── Download-Gesamtbild        aus                                         │ Enter übernimmt das Profil.         │
 e6e98299 │·•── Installations-Mosaik       aus                                         │                                     │
@@ -552,7 +552,7 @@ a66b4368 │  · Download-Gesamtbild                                            
 50f69005 │  · Installations-Mosaik                                                    │ ↑↓    Eintrag wählen                │
 9dd3ccd4 │  · Hook-Bühne                                                              │ Enter Auswählen                     │
 7045903c │  · Lagebericht am Ende                                                     │ Rück  Eintrag zurücksetzen          │
-3d577206 │  · Zyklus-Rahmen                                                           │ F2    Sprache                       │
+c2c53550 │  · Bildröhre                                                               │ F2    Sprache                       │
 1b785602 │                                                                            │ F5    Volle Demo                    │
 517b57e5 │                                                                            │ F9    Standardwerte                 │
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
@@ -561,10 +561,10 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == info · 116x30, 0 wraps
-9fc7
+a467
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-e091b853    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-d4b44491 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+81002317    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+46f4233e ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 4b88dbbc │ Diese Maschine                                                             │ Der Lagebericht vom letzten Lauf,   │
 b0ba4222 │                                                                            │ aus dem Gedächtnis. yay startet     │
 96001418 │                                                                            │ dafür nicht.                        │
@@ -582,7 +582,7 @@ b6917312 │ yayx                 0.1.0-dev                                     
 7324fefc │                                                                            │                                     │
 2f7960a7 │ Gespeichert                                                                ├─────────────────────────────────────┤
 96dbec27 │                                                                            │ →←    Reiter wählen                 │
-71d86ccd │ Update-Theme         mohawk-ii · Zyklus-Rahmen aus                         │ ↑↓    Eintrag wählen                │
+2ef8912f │ Update-Theme         mohawk-ii · Bildröhre aus                             │ ↑↓    Eintrag wählen                │
 d0b94974 │ Funktionen           Manifest, Download, Mosaik, Hooks, Lagebericht        │ Enter Auswählen                     │
 e39bc091 │ Sprache              Auto · Deutsch                                        │ Rück  Eintrag zurücksetzen          │
 1f6cf48c │                                                                            │ F2    Sprache                       │
@@ -594,12 +594,12 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == save and exit · 116x30, 0 wraps
-0278
+91e9
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-5ca7c796    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-1c038719 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+779a7513    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+a7cfaf29 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 e86d0ec6 │ Speichern & Beenden                                                        │ Speichert Theme, Sprache,           │
-7262fa09 │                                                                            │ Zyklus-Rahmen und Funktionen und    │
+e25aa17b │                                                                            │ Bildröhre und Funktionen und        │
 4f873cb1 │▎Änderungen speichern und beenden                                           │ schließt das Setup.                 │
 8c6ebd29 │ Änderungen verwerfen und beenden                                           │                                     │
 c9225fb1 │ Änderungen speichern                                                       │                                     │
@@ -627,12 +627,12 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == question · 116x30, 0 wraps
-fdba
+d03b
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-5ca7c796    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-a906d2c0 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+779a7513    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+78c4ea89 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 e86d0ec6 │ Speichern & Beenden                                                        │ Speichert Theme, Sprache,           │
-7262fa09 │                                                                            │ Zyklus-Rahmen und Funktionen und    │
+e25aa17b │                                                                            │ Bildröhre und Funktionen und        │
 4f873cb1 │▎Änderungen speichern und beenden                                           │ schließt das Setup.                 │
 8c6ebd29 │ Änderungen verwerfen und beenden                                           │                                     │
 c9225fb1 │ Änderungen speichern                                                       │                                     │
@@ -660,12 +660,12 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == defaults? · 116x30, 0 wraps
-f695
+f485
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-5ca7c796    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-3f4530cc ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+779a7513    Themes   Röhre   Funktionen   Info   Speichern & Beenden
+9f237e28 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 e86d0ec6 │ Speichern & Beenden                                                        │ Speichert Theme, Sprache,           │
-7262fa09 │                                                                            │ Zyklus-Rahmen und Funktionen und    │
+e25aa17b │                                                                            │ Bildröhre und Funktionen und        │
 4f873cb1 │▎Änderungen speichern und beenden                                           │ schließt das Setup.                 │
 8c6ebd29 │ Änderungen verwerfen und beenden                                           │                                     │
 c9225fb1 │ Änderungen speichern                                                       │                                     │

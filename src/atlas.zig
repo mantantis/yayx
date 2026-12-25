@@ -12,6 +12,7 @@ pub const Pack = enum {
     kanji,
     kanji_big,
     figures,
+    no_signal,
 
     pub fn file(p: Pack) []const u8 {
         return switch (p) {
@@ -28,6 +29,7 @@ pub const Pack = enum {
             .needle => .{ .light = .{ .w = 32, .h = 32, .n = 8 } },
             .kanji => .{ .letters = .{ .w = 32, .h = 32, .n = 35 } },
             .kanji_big => .{ .letters = .{ .w = 64, .h = 64, .n = 11 } },
+            .no_signal => .{ .light = .{ .w = 160, .h = 24, .n = 1 } },
             .figures => .{ .letters = .{ .w = 32, .h = 64, .n = 10 } },
         };
     }
