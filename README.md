@@ -65,14 +65,14 @@ Three profiles bundle them:
 - **`standard`**: the picture a theme is made for, everything but the ceremony. This is the default, and what you see on this page.
 - **`cinema`**: all of it, tube included.
 
-<details>
-<summary>The tube, for those who still know the smell of dust on warm glass.</summary>
+And the tube, for those who still know the smell of dust on warm glass:
 
 <p align="center">
-  <img src="assets/tube.webp" alt="The picture tube of the cinema profile: YAYX in cyan and pink scan lines, the closing line SIGNAL LOST after a failed run, and a small test card reading NO SIGNAL when there was nothing to do" width="880">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/tube.webp">
+    <img src="assets/tube-film.webp" alt="The picture tube of the cinema profile: YAYX lights up over a run and goes dark at the end. A failed run tears the picture and leaves SIGNAL LOST, and with nothing to do a small test card reads NO SIGNAL" width="880">
+  </picture>
 </p>
-
-</details>
 
 ## The golden rule
 
