@@ -143,6 +143,11 @@ pub fn isHooks(s: []const u8) bool {
     });
 }
 
+/// makepkg begins. Hooks say "==>" as well, but never this.
+pub fn makesPackage(s: []const u8) bool {
+    return startsAny(s, &.{ "==> erstelle paket", "==> making package" });
+}
+
 pub fn isNothing(s: []const u8) bool {
     return hasAny(s, &.{ "es gibt nichts zu tun", "there is nothing to do" });
 }

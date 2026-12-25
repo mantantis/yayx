@@ -7,7 +7,7 @@ so a few ground rules keep things smooth for both of us.
 
 - **Bugs:** open an issue with `yayx --yayx-version`, your terminal and language,
   the steps to reproduce, and what you expected instead. If `command yay` or
-  `yay --still` behaves differently, say so. `~/.local/state/yayx/error.log` tells
+  `yayx --still` behaves differently, say so. `~/.local/state/yayx/error.log` tells
   why the drawing gave up, if it did.
 - **Security issues** do not belong in public issues. See [SECURITY.md](SECURITY.md).
 - **Features, themes and larger changes:** open an issue first. It is cheaper to

@@ -62,8 +62,8 @@ pub const Facts = struct {
         f.machine = machine.items;
         f.report = try report.standing(k);
         const traces = try case.memory(k);
-        f.crashes = traces.faelle.len;
-        f.crashes_since = traces.seit;
+        f.crashes = traces.crashes.len;
+        f.crashes_since = traces.since;
         const log = try text.fmt(a, "{s}/yayx/error.log", .{try k.base("XDG_STATE_HOME", ".local/state")});
         if (Io.Dir.cwd().readFileAlloc(app.io, log, a, .limited(1 << 20))) |raw| f.failures = std.mem.count(u8, raw, "\n") else |_| {}
         return f;

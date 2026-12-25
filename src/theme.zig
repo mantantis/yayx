@@ -4,8 +4,9 @@
 //! What tells the themes apart: colors, language of the phase names and the
 //! state their bars carry from one frame to the next.
 //!
-//! `mohawk-ii` gets its colors from ICHOR (`ichor.zig`). All others follow the
-//! terminal palette and the pink and cyan of the MOHAWK shell, where present.
+//! `mohawk-ii` gets its colors from ICHOR (`ichor.zig`). All others bring their
+//! own; where the illogical-impulse dotfiles are installed, they follow the
+//! terminal colors generated there, and the pink and cyan of the MOHAWK shell.
 
 const std = @import("std");
 const Allocator = std.mem.Allocator;
@@ -60,7 +61,7 @@ pub const Palette = struct {
         return out;
     }
 
-    /// Kitty's own color file.
+    /// The color file illogical-impulse generates for Kitty.
     fn terminal(p: *Palette, raw: []const u8) void {
         const Set = struct { key: []const u8, to: *Rgb };
         // a later entry wins over an earlier one, whatever the order in the file

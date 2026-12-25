@@ -111,6 +111,8 @@ pub const Stream = struct {
     phase: ?lines.Phase = null,
     detail: bool = false,
     blank: bool = false,
+    /// Hooks are running, and what their programs print is no AUR build.
+    hooking: bool = false,
     /// The cursor stands behind a question, sudo's for example, and its line has no end yet.
     asking: bool = false,
     /// The transition of the cycle framing has been shown.
@@ -481,7 +483,9 @@ pub const Stream = struct {
         }
         if (std.mem.startsWith(u8, t, "==>")) {
             const body = text.trim(t[3..]);
-            return s.header(if (text.hasAny(body, &.{ "fehler", "error" })) .ERR else .AUR, body);
+            if (text.hasAny(body, &.{ "fehler", "error" })) return s.header(.ERR, body);
+            if (s.hooking and !lines.makesPackage(t)) return s.margin(seg, t); // snapper, DKMS, mkinitcpio
+            return s.header(.AUR, body);
         }
         if (!s.m2() and (lines.isError(t) or lines.isWarning(t))) return s.put(try classic.alert(s.ctx(), if (lines.isError(t)) .ERR else .WARN, t));
         if (lines.isError(t)) return s.header(.ERR, t);
@@ -496,6 +500,7 @@ pub const Stream = struct {
 
     fn header(s: *Stream, p: lines.Phase, body: []const u8) Error!void {
         const x = s.ctx();
+        if (p != .WARN and p != .ERR) s.hooking = p == .HOOKS;
         if (s.o.cycles and !s.parted and lines.isProcessing(body)) {
             s.parted = true;
             try s.put(try cycle.transition(x));
@@ -735,6 +740,22 @@ test "every theme shows the whole upgrade" {
         const out = try play(tape, null, .{ .theme = t, .cycles = true });
         defer testing.allocator.free(out);
         try expectShows(out, &.{ "MANIFEST · 11 packages · 305.01 MiB download", "Reboot recommended", "✓ 11 of 11 packages in", "11 upgraded", "7 hooks", "/etc/pacman.conf.pacnew", if (theme.kanji(t)) "END OF PART A" else "LEAD-IN" });
+    }
+}
+
+test "what a hook prints is no AUR build" {
+    const off: Features = .{ .manifest = false, .download = false, .forge = false, .hooks = false };
+    for ([_]theme.Theme{ .mohawk_ii, .mohawk, .arcade }) |t| {
+        const out = try play(&.{.{ .bytes = ":: Running post-transaction hooks...\r\n(1/2) Install DKMS modules\r\n==> dkms install --no-depmod foo/1.0 -k 7.3.8\r\n" ++
+            "(2/2) Performing snapper post snapshots for the following configurations...\r\n==> root: 2432\r\n==> Making package: bar 1-1 (2026)\r\n==> Retrieving sources...\r\n", .pause = 0 }}, null, .{ .theme = t, .features = off });
+        defer testing.allocator.free(out);
+        var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+        defer arena.deinit();
+        const plain = try text.plain(arena.allocator(), out);
+        errdefer std.debug.print("{t}:\n{s}\n", .{ t, plain });
+        const built = std.mem.indexOf(u8, plain, "Making package").?;
+        for ([_][]const u8{ "==> dkms install --no-depmod foo/1.0 -k 7.3.8", "==> root: 2432" }) |raw| try testing.expect(std.mem.indexOf(u8, plain[0..built], raw) != null);
+        try testing.expect(std.mem.indexOf(u8, plain, "==> Retrieving") == null);
     }
 }
 

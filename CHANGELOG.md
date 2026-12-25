@@ -12,6 +12,7 @@ Everything that will be in 0.1.0.
 - Theme `mohawk-ii`, the default: manifest, download mountains, Λ blade, hook stage and update pulse in one drawing, as kitty pixels or Braille, with a palette of its own or from ICHOR.
 - Ten classic themes: `mohawk`, `arcade`, `railgun`, `katana`, `boss-hp`, `matrix`, `synchro`, `thermoptik`, `konsens`, `nachleuchten`, and `random`. Pixel sprites in kitty, text elsewhere.
 - `arcade` has a cast of its own: a yak eats the packages, Segfault, Race, Leak and Deadlock get in its way, and coffee turns them over.
+- Profiles `quiet`, `standard` and `cinema`. `standard`, the default, follows the theme: `mohawk-ii` draws downloads and installation as one picture, the others show their bars.
 - Greek names behind the phases, pantheon icons for `mohawk`.
 - Cycle framing (`--cycles on`, or profile `cinema`): title card, transition before the installation, forecast after yay's exit.
 - Reads yay and pacman in English and German.

@@ -154,9 +154,9 @@ pub const Crash = struct { t: f64, exe: []const u8, pkg: []const u8, sig: []cons
 
 pub const Traces = struct {
     /// Complete since then, up to then.
-    seit: f64 = 0,
-    bis: f64 = 0,
-    faelle: []const Crash = &.{},
+    since: f64 = 0,
+    until: f64 = 0,
+    crashes: []const Crash = &.{},
 };
 
 fn number(v: ?std.json.Value) ?f64 {
@@ -176,7 +176,7 @@ fn parseTraces(a: Allocator, raw: []const u8) Error!Traces {
     const doc = std.json.parseFromSliceLeaky(std.json.Value, a, raw, .{}) catch return .{};
     if (doc != .object) return .{};
     const o = doc.object;
-    const list = o.get("faelle") orelse return .{};
+    const list = o.get("crashes") orelse return .{};
     if (list != .array) return .{};
     var out: std.ArrayList(Crash) = .empty;
     for (list.array.items) |v| if (v == .object) try out.append(a, .{
@@ -185,7 +185,7 @@ fn parseTraces(a: Allocator, raw: []const u8) Error!Traces {
         .pkg = try string(a, v.object.get("pkg")) orelse continue,
         .sig = try string(a, v.object.get("sig")) orelse continue,
     });
-    return .{ .seit = number(o.get("seit")) orelse return .{}, .bis = number(o.get("bis")) orelse return .{}, .faelle = out.items };
+    return .{ .since = number(o.get("since")) orelse return .{}, .until = number(o.get("until")) orelse return .{}, .crashes = out.items };
 }
 
 fn sooner(_: void, x: Crash, y: Crash) bool {
@@ -195,18 +195,18 @@ fn sooner(_: void, x: Crash, y: Crash) bool {
 /// Adds what the journal says to what is remembered. `start` is where the journal begins.
 fn merge(a: Allocator, old: Traces, journal: []const Crash, start: f64, now: f64) Error!Traces {
     var all: std.ArrayList(Crash) = .empty;
-    try all.appendSlice(a, old.faelle);
+    try all.appendSlice(a, old.crashes);
     for (journal) |c| {
-        for (old.faelle) |o| {
+        for (old.crashes) |o| {
             if (@abs(o.t - c.t) < 0.0005 and std.mem.eql(u8, o.exe, c.exe)) break;
         } else try all.append(a, c);
     }
     std.sort.insertion(Crash, all.items, {}, sooner);
     return .{
         // first visit, or the journal was already cut since the last one: a gap
-        .seit = if (old.bis == 0 or start > old.bis) start else old.seit,
-        .bis = now,
-        .faelle = all.items[all.items.len -| 500..],
+        .since = if (old.until == 0 or start > old.until) start else old.since,
+        .until = now,
+        .crashes = all.items[all.items.len -| 500..],
     };
 }
 
@@ -251,13 +251,13 @@ fn collect(k: Look, now: f64) Error!Traces {
         const exe = try string(a, o.get("COREDUMP_EXE")) orelse try string(a, o.get("COREDUMP_COMM")) orelse continue;
         const pkg = for (found.items) |c| {
             if (std.mem.eql(u8, c.exe, exe)) break c.pkg;
-        } else for (old.faelle) |c| { // a remembered crash keeps its package, new ones ask again
+        } else for (old.crashes) |c| { // a remembered crash keeps its package, new ones ask again
             if (std.mem.eql(u8, c.exe, exe) and @abs(c.t - flt(us) / 1e6) < 0.001) break c.pkg;
         } else try owner(k, exe);
         try found.append(a, .{ .t = text.halfEven(flt(us) / 1e6, 1000), .exe = exe, .pkg = pkg, .sig = try string(a, o.get("COREDUMP_SIGNAL_NAME")) orelse "?" });
     }
     const out = try merge(a, old, found.items, start orelse now, now);
-    k.replace(path, try fmt(a, "{f}\n", .{std.json.fmt(.{ .version = 1, .seit = out.seit, .bis = out.bis, .faelle = out.faelle }, .{ .whitespace = .indent_1 })})) catch {};
+    k.replace(path, try fmt(a, "{f}\n", .{std.json.fmt(.{ .version = 1, .since = out.since, .until = out.until, .crashes = out.crashes }, .{ .whitespace = .indent_1 })})) catch {};
     return out;
 }
 
@@ -524,13 +524,13 @@ fn overview(v: View, f: Facts) Error![]const []const u8 {
     const a = v.a;
     const c = v.c;
     var rows: std.ArrayList(Ranked) = .empty;
-    for (f.traces.faelle, 0..) |first, i| {
-        for (f.traces.faelle[0..i]) |x| {
+    for (f.traces.crashes, 0..) |first, i| {
+        for (f.traces.crashes[0..i]) |x| {
             if (std.mem.eql(u8, x.pkg, first.pkg)) break;
         } else {
             const pkg = first.pkg;
-            const ts = try timesOf(a, f.traces.faelle, pkg);
-            const best = top(try suspects(a, f.events, try f.needs(a, pkg), pkg, ts, f.traces.seit));
+            const ts = try timesOf(a, f.traces.crashes, pkg);
+            const best = top(try suspects(a, f.events, try f.needs(a, pkg), pkg, ts, f.traces.since));
             const grade: Grade = if (best.len > 0) best[0].r.grade else .unclear;
             var is = verdict(v, grade);
             var rank: u8 = switch (grade) {
@@ -560,7 +560,7 @@ fn overview(v: View, f: Facts) Error![]const []const u8 {
     return table(
         v,
         try fmt(a, "{d} {s}", .{ list.len, if (list.len == 1) v.t("case", "Fall") else v.t("cases", "Fälle") }),
-        &.{try fmt(a, "{s} {s}", .{ v.t("traces since", "Spuren seit"), try when(v, f.now, f.traces.seit, false) })},
+        &.{try fmt(a, "{s} {s}", .{ v.t("traces since", "Spuren seit"), try when(v, f.now, f.traces.since, false) })},
         .{ "PACKAGE", "CRASHES", "LEAD", "VERDICT" },
         list,
         v.t("Single case: yayx --case <package or topic>", "Einzelne Akte: yayx --akte <Paket oder Thema>"),
@@ -595,12 +595,12 @@ fn detail(v: View, f: Facts, title: []const u8, subject: Subject, days: u32, row
     const a = v.a;
     const c = v.c;
     const events = f.events;
-    const since = f.traces.seit;
+    const since = f.traces.since;
     const from = f.now - flt(days) * day;
     const own = if (subject == .package) subject.package else "";
     var crashes: std.ArrayList(Crash) = .empty;
     var ts: std.ArrayList(f64) = .empty;
-    for (f.traces.faelle) |x| if (subject.covers(x.pkg)) {
+    for (f.traces.crashes) |x| if (subject.covers(x.pkg)) {
         try crashes.append(a, x);
         try ts.append(a, x.t);
     };
@@ -841,7 +841,7 @@ fn wayBack(v: View, k: Look, e: Event, cured: ?Event, now: f64) Error![]const []
 /// The package file of the old version, if it still lies around.
 fn cached(k: Look, e: Event) Error!?[]const u8 {
     const prefix = try fmt(k.a, "{s}-{s}-", .{ e.name, e.old });
-    for ([_][]const u8{ pacman_cache, try fmt(k.a, "{s}/.cache/yay/{s}", .{ k.h.env.get("HOME") orelse "", e.name }) }) |path| {
+    for ([_][]const u8{ pacman_cache, try fmt(k.a, "{s}/{s}", .{ try k.buildDir(), e.name }) }) |path| {
         var d = Io.Dir.cwd().openDir(k.h.io, try k.at(path), .{ .iterate = true }) catch continue;
         defer d.close(k.h.io);
         var it = d.iterate();
@@ -888,11 +888,11 @@ pub fn show(view: View, h: look.Host, query_raw: []const u8, days: u32, rows: us
     const query = try text.plain(a, text.trim(query_raw));
     const q = try std.ascii.allocLowerString(a, query);
     if (q.len == 0) {
-        if (f.traces.faelle.len == 0) return say(v, 0, c.ok, try fmt(a, "{s}{f} {s} {s} · {s}: {s}", .{
+        if (f.traces.crashes.len == 0) return say(v, 0, c.ok, try fmt(a, "{s}{f} {s} {s} · {s}: {s}", .{
             v.t("No cases.", "Keine Fälle."),
             c.dim,
             v.t("No crash since", "Kein Absturz seit"),
-            try when(v, now, f.traces.seit, false),
+            try when(v, now, f.traces.since, false),
             v.t("topics", "Themen"),
             known.items,
         }));
@@ -903,7 +903,7 @@ pub fn show(view: View, h: look.Host, query_raw: []const u8, days: u32, rows: us
     for (f.events) |e| if (hit != .yes and std.mem.indexOf(u8, e.name, q) != null) {
         hit = if (e.name.len == q.len) .yes else .part;
     };
-    for (f.traces.faelle) |x| if (hit != .yes and std.mem.indexOf(u8, x.pkg, q) != null) {
+    for (f.traces.crashes) |x| if (hit != .yes and std.mem.indexOf(u8, x.pkg, q) != null) {
         hit = if (x.pkg.len == q.len) .yes else .part;
     };
     const topic = if (f.installed.contains(q)) null else for (topics) |t| {
@@ -1002,10 +1002,10 @@ test "traces: once each, gaps start over, damage is no crash" {
     const crash: Crash = .{ .t = T0 - 3 * day, .exe = "/usr/bin/foo", .pkg = "foo", .sig = "SIGSEGV" };
     const one = try merge(a, .{}, &.{crash}, T0 - 10 * day, T0);
     const two = try merge(a, one, &.{crash}, T0 - 10 * day, T0 + 5);
-    try testing.expectEqual(1, two.faelle.len);
-    try testing.expectEqual(T0 - 10 * day, (try merge(a, two, &.{}, T0 - 0.5 * day, T0 + 9)).seit);
-    try testing.expectEqual(T0 + day, (try merge(a, two, &.{}, T0 + day, T0 + 2 * day)).seit);
-    for ([_][]const u8{ "", "{broken", "[]", "{\"faelle\":3}", "{\"faelle\":[1]}" }) |raw| try testing.expectEqual(0, (try parseTraces(a, raw)).faelle.len);
+    try testing.expectEqual(1, two.crashes.len);
+    try testing.expectEqual(T0 - 10 * day, (try merge(a, two, &.{}, T0 - 0.5 * day, T0 + 9)).since);
+    try testing.expectEqual(T0 + day, (try merge(a, two, &.{}, T0 + day, T0 + 2 * day)).since);
+    for ([_][]const u8{ "", "{broken", "[]", "{\"crashes\":3}", "{\"crashes\":[1]}" }) |raw| try testing.expectEqual(0, (try parseTraces(a, raw)).crashes.len);
 }
 
 test "tables are straight in every width" {
@@ -1015,7 +1015,7 @@ test "tables are straight in every width" {
     var events: std.ArrayList(Event) = .empty;
     try events.appendSlice(a, &.{ ev("gsl", "2.8-1", "2.9-1", 5), ev("foo", "1-1", "2-1", 5) });
     for (0..14) |i| try events.append(a, ev(try fmt(a, "linux-firmware-{d}", .{i}), "20261019-1", "20261124-1", 3));
-    var f: Facts = .{ .traces = .{ .seit = T0 - 30 * day, .bis = T0, .faelle = &.{
+    var f: Facts = .{ .traces = .{ .since = T0 - 30 * day, .until = T0, .crashes = &.{
         .{ .t = T0 - 4.5 * day, .exe = "/usr/bin/foo", .pkg = "foo", .sig = "SIGSEGV" },
         .{ .t = T0 - 3 * day, .exe = "/usr/bin/foo", .pkg = "foo", .sig = "SIGSEGV" },
     } }, .events = events.items, .installed = .empty, .now = T0, .k = null };
@@ -1039,4 +1039,27 @@ test quoted {
     defer arena.deinit();
     try testing.expectEqualStrings("/a/b-1:2.0-1.zst", try quoted(arena.allocator(), "/a/b-1:2.0-1.zst"));
     try testing.expectEqualStrings("'a b'\"'\"'c'", try quoted(arena.allocator(), "a b'c"));
+}
+
+test "an old AUR build is found where yay builds" {
+    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+    var tmp = testing.tmpDir(.{});
+    defer tmp.cleanup();
+    const io = testing.io;
+    const root = try fmt(a, ".zig-cache/tmp/{s}", .{tmp.sub_path});
+    for ([_][]const u8{ "config/yay", "builds/foo", "cache/yay/foo" }) |d| try tmp.dir.createDirPath(io, d);
+    var env: std.process.Environ.Map = .init(a);
+    try env.put("HOME", "/home/you");
+    try env.put("XDG_CONFIG_HOME", try fmt(a, "{s}/config", .{root}));
+    try env.put("XDG_CACHE_HOME", "/cache");
+    const k: Look = .{ .a = a, .h = .{ .io = io, .env = &env, .root = root }, .l = .en };
+    const e: Event = .{ .t = 0, .what = .upgraded, .name = "foo", .old = "1-1", .new = "2-1" };
+    try testing.expect(try cached(k, e) == null);
+    try tmp.dir.writeFile(io, .{ .sub_path = "cache/yay/foo/foo-1-1-any.pkg.tar.zst", .data = "" });
+    try testing.expectEqualStrings("/cache/yay/foo/foo-1-1-any.pkg.tar.zst", (try cached(k, e)).?);
+    try tmp.dir.writeFile(io, .{ .sub_path = "config/yay/config.json", .data = "{\"buildDir\":\"/builds\"}" });
+    try tmp.dir.writeFile(io, .{ .sub_path = "builds/foo/foo-1-1-any.pkg.tar.zst", .data = "" });
+    try testing.expectEqualStrings("/builds/foo/foo-1-1-any.pkg.tar.zst", (try cached(k, e)).?);
 }

@@ -1,52 +1,52 @@
 {
  "version": 1,
- "stand": "2026-12-19 10:00",
+ "stamp": "2026-12-19 10:00",
  "rows": [
   {
    "sym": "·",
    "name": "quickshell",
-   "befund": "x",
-   "rat": "x",
+   "status": "x",
+   "action": "x",
    "key": "newer:quickshell",
    "url": "",
    "ids": [],
    "bytes": 0.0,
-   "seit": "2026-10-01"
+   "since": "2026-10-01"
   },
   {
    "sym": "○",
    "name": "gone-thing",
-   "befund": "als veraltet markiert",
-   "rat": "abwarten",
+   "status": "als veraltet markiert",
+   "action": "abwarten",
    "key": "flagged:gone-thing",
    "url": "",
    "ids": [],
    "bytes": 0.0,
-   "seit": "2026-11-01"
+   "since": "2026-11-01"
   },
   {
    "sym": "!",
    "name": "/etc/none",
-   "befund": ".pacnew wartet",
-   "rat": "sudo pacdiff",
+   "status": ".pacnew wartet",
+   "action": "sudo pacdiff",
    "key": "pacnew:/etc/none",
    "url": "",
    "ids": [],
    "bytes": 0.0,
-   "seit": "2026-12-01"
+   "since": "2026-12-01"
   },
   {
    "sym": "↓",
    "name": "y",
-   "befund": "überflüssig, 1,0 MiB",
-   "rat": "yay -Yc",
+   "status": "überflüssig, 1,0 MiB",
+   "action": "yay -Yc",
    "key": "waste",
    "url": "",
    "ids": [
     "y"
    ],
    "bytes": 1048576.0,
-   "seit": "2026-12-10"
+   "since": "2026-12-10"
   }
  ]
 }

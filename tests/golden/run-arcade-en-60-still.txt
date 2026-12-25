@@ -1,4 +1,4 @@
-== yay -Syu · 60x20, 21 wraps
+== yay -Syu · 60x20, 20 wraps
 650a dbd8 3cff 8b7d ea84 e8d2 a737 3e71 589a 8ae3 af5e 6c39 58bd f151 637d 419e 2771 f529 b584 4545 9453 7621 f531 6f0b
 8828 110f 3195 c37c 5c32 ea11 07be 44a9 a2f8 0e85 f3ee da0f 1bcb cc58 4da8 ee98 4487 2623 9867 0a66 5c83 4eac ebda da3c
 1667 9e2d 8685 4a4c 3d17 a72e 8256 4217 220c 7efe 209c 4a2d eeb9 1f79 d0f9 4936 50e4 8e61 4c6a 270a 9e4c d87d 28cc 1c4e
@@ -7,13 +7,13 @@ fa08 6cb5 3143 61ec edc9 f6db 4c02 ff14 a2a1 32a0 9db8 c1f0 9790 57a3 7ea5 0b70 
 371e e739 2b69 d347 4250 f118 a6fa 2e4e 6c95 c98f a431 fec7 a248 add9 5528 a1da 7751 7f19 de23 0b49 d2c4 88f0 9fbb baba
 d0ed ac33 8fe0 039e 297f f086 08fc 33e0 f371 cfd2 b2dc c98b 969f b2e3 7111 7005 2bdd 4f22 9412 dccc f455 b693 a1af 090a
 52e7 ea2d 5e23 2756 c44f 7207 1480 8190 20f3 315d d567 8604 d778 e833 b726 7ef5 a46c 43e0 5796 f75d 1fda 439e f5b9 c168
-0f49 8e0a be05 59ee 1759 3c0b 33bd 5d73 b2c1 3245 3da4 d025 8d19 1f6d a1e0 95e6 7c4a 89db 6d48 b77a 8115 d156 d4bc 13e1
-8e90 ea02 9af1 6ce0 1fa3 88ed 3c5d 810b dbb5 027d 3058 2135 0280 0010 1c14 c850 9aed 6bdf 0dbb 7591 9c77 0e43 bab4 486a
-a4cd 0b20 6cd8 95ba 272e b96e 93b0 5482 16af 5834 fbbc 45a5 384f 60b1 0a64 3627 57b2 0e44 d080 9f2d 02ca 875a f72e 568b
-7305 43fe 129e 382f a027 26a6 fb75 0cfe 878d cebb 0b54 aa42 4e3f b91d b1fd b5bb c80e 3ff8 97fc 8cd2 40bf 48e4 4786 43b3
-5578 c6bf 2ebb fe50 2ad4 dbea 63ad cb51 403d 38e7 93aa 49b9 2fa9 481a 38a8 9078 f72d 3b1d 6274 dace fd20 f590 89b9 281d
-b32c e84b 5f3f a15d 31d5 eb97 5485 53e5 2cc4 fddb 8aa8 0e07 c093 07a7 2c5b 512d 9a4e 2c7b b897 13a5 7505 d2ab 264b 8efb
-8ea8 93ce 3a7d 6c1a de76 2599 202d 7220 7034 0d1d a5d9 b8e3 adc1 8f6e 6c1e ab2a 213d 97ff 27f3
+0f49 8e0a be05 59ee 1759 3c0b 33bd 5d73 b2c1 3245 3da4 d025 76f3 860c 947f 74c7 1fe5 f412 62d1 81ba 0c39 d0bf 140a d903
+d294 aa47 79d8 108c 740a 077a 7941 6253 cf05 8bc5 8a3d 5d8c f7a5 3bcc 406b f045 5c5a 0206 f88d 9604 1dae 526e 6d8b df78
+12fd 6332 0b3c fa59 6185 a7af a5bc 5ce7 cba0 c09b 1a8f 46d7 4caa 49f3 1f90 3746 0431 c5be 855b f584 b4dc 6d66 8b19 642a
+f931 f066 0fc0 9118 690a 683b 37ed a83a 8054 d94d 8c2c 8d7e a68c 21fa 7066 76b1 ebdb 6d6c 81a5 7167 f9e3 8431 4442 a659
+c550 648c 81ca a522 fa74 c492 ebbb 33a3 b3c6 fb18 5a57 9005 283c 731d a453 0b1c 3381 72e2 ccea 77b2 a816 3966 f833 d64f
+1910 0e44 01a6 614b 39c6 4b58 e27a 6c5d 1e2c bbee 0829 9559 02b5 f529 4f69 09ba 2ccd 7029 1625 13a5 7505 d2ab 264b 8efb
+8ea8 93ce 129f f384 08a2 75bb 8eae fa3a da95 bb18 d772 32df 335f a72d 1b9a 99d6 2933 e3ae 7122
 95e79a44 ╭─ ▒▒ ▒▒▒▒▒▒▒▒ Λ YAYX │ arcade │ 16px-KITTY │ yay -Syu
 a173a7f7 ◈ [SYNC] Synchronizing package databases...
 3fc6df98  core       842.1 KiB  38.4 MiB/s 00:00 [═══ +200 ═▒▒] 100%
@@ -77,7 +77,7 @@ acb0c2c7 ( 5/11) checking available disk space    [═════════�
 d411180c 🔒 [HOOKS] Running pre-transaction hooks...
 11aea6e0 (1/2) Performing snapper pre snapshots for the following con
 78ba8b8e figurations...
-bbadabe3 ⚡ [AUR] root: 2431
+0036f1fa ==> root: 2431
 c49b1699 (2/2) Waiting for limine-snapper-sync to finish...
 cab82f23 ⚙ [INSTALL] Processing package changes...
 d4e457e3 ( 1/11) upgrading linux          [═════════ +3200 ═▒▒] 100%
@@ -100,11 +100,10 @@ d4bc8a0a 🔒 [HOOKS] Running post-transaction hooks...
 8fdf3fbb (2/7) Reloading system manager configuration...
 e0e6a37c (3/7) Updating module dependencies...
 d65b7ad4 (4/7) Install DKMS modules
-b48a6d64 ⚡ [AUR] dkms install --no-depmod hid-xpadneo/v0.10.5 -k 7.3
-48242ecd .8-arch1-1
-9dc52741 ⚡ [AUR] dkms install --no-depmod msi_ec/0.13 -k 7.3.8-arch1
-65d41689 -1
-1a7e251f ⚡ [AUR] depmod 7.3.8-arch1-1
+ee51430b ==> dkms install --no-depmod hid-xpadneo/v0.10.5 -k 7.3.8-ar
+29cc9bf8 ch1-1
+ebdf4f53 ==> dkms install --no-depmod msi_ec/0.13 -k 7.3.8-arch1-1
+212e203f ==> depmod 7.3.8-arch1-1
 f2f33057 (5/7) Updating initramfs...
 568929e5 Building initramfs for linux (7.3.8-arch1-1)
 a580da20 Copied: /tmp/limine-dracut.Qx81/initramfs -> /efi/7f3c/linux
@@ -117,6 +116,6 @@ e51ef1c2 Generating EFI bundles....
 86e4e652 File has already been signed /efi/EFI/BOOT/BOOTX64.EFI
 9cc5088e (7/7) Performing snapper post snapshots for the following co
 10db5e9b nfigurations...
-24159b0f ⚡ [AUR] root: 2432
+f4fe1df9 ==> root: 2432
 0dddc3b1 ⚡ [AUR] Making package: arkhe-cli-git 0.1.r42-1 (2026-12-10
 01ade482  23:41:07)

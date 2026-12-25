@@ -474,7 +474,7 @@ fn menu(s: *Shots, l: Lang, cols: usize, rows: usize, pixels: bool) !void {
     var px: yayx.kitty.Pixels = try .init(a, .{}, .{}, 1);
     var sheet: yayx.sprites.Sheet = try .init(a, .{});
     var now: f64 = 1000;
-    var m: yayx.setup.Setup = .init(a, .{ .cycles = true }, l, now);
+    var m: yayx.setup.Setup = .init(a, .{}, l, now);
     if (pixels) {
         m.px = &px;
         m.sheet = &sheet;
@@ -487,6 +487,7 @@ fn menu(s: *Shots, l: Lang, cols: usize, rows: usize, pixels: bool) !void {
     try steps.append(a, .{ .what = "arcade marked", .keys = &.{ .down, .down }, .seconds = 12 });
     try steps.append(a, .{ .what = "arcade chosen", .keys = &.{.enter} });
     try steps.append(a, .{ .what = "cycle", .keys = &.{.right}, .seconds = 2 });
+    try steps.append(a, .{ .what = "cycle on", .keys = &.{.enter}, .seconds = 2 });
     try steps.append(a, .{ .what = "cycle off", .keys = &.{.enter} });
     try steps.append(a, .{ .what = "features", .keys = &.{ .right, .home } });
     for (std.enums.values(yayx.setup.Item)[1..]) |i| try steps.append(a, .{ .what = try text.fmt(a, "features: {t}", .{i}), .keys = &.{.down}, .seconds = 4 });

@@ -76,7 +76,7 @@ def run(args, *, tty=True, config=None, installed=True, **more):
         code = p.wait(10)
         read = lambda n: (d / n).read_text() if (d / n).exists() else ""
         crashes = read("state/yayx/crashes.json")
-        return code, re.sub(r"\x1b_G.*?\x1b\\|\x1b\[[0-9;:?]*[A-Za-z]", "", out.decode(errors="replace")), read("calls").splitlines(), read("config/yayx/config"), json.loads(crashes)["faelle"] if crashes else None
+        return code, re.sub(r"\x1b_G.*?\x1b\\|\x1b\[[0-9;:?]*[A-Za-z]", "", out.decode(errors="replace")), read("calls").splitlines(), read("config/yayx/config"), json.loads(crashes)["crashes"] if crashes else None
 
 
 def yays(calls):
@@ -119,9 +119,9 @@ def slip(typed, meant):
 
 
 def saving():
-    code, out, calls, cfg, _ = run(["--set-theme=konsens", "--episodes", "on", "--pantheon", "aus", "--symbole", "gross"], config="download_graph = true\n")
+    code, out, calls, cfg, _ = run(["--set-theme=konsens", "--episodes", "on", "--pantheon", "aus", "--symbole", "gross"], config="hook_stage = false\n")
     check("saving", code == 0 and not yays(calls), (code, calls))
-    for line in ("theme = konsens", "cycles = true", "greek_names = false", "icons = large", "download_graph = true"):
+    for line in ("theme = konsens", "cycles = true", "greek_names = false", "icons = large", "hook_stage = false", "download_graph = true"):
         check("saved: " + line, line in cfg, cfg)
 
 

@@ -41,7 +41,7 @@ const usage: Text = .{
     \\  --theme <name>         Use this theme
     \\  --lang <auto|en|de>    Override UI language
     \\  --profile <name>       quiet | standard | cinema
-    \\  --still                Run without stage animations
+    \\  --still                Headers and bars only: no manifest, stages or report
     \\  --no-cycles, --no-episode
     \\                         Without cycle framing
     \\  --no-banner            Without head and cycle framing
@@ -58,7 +58,7 @@ const usage: Text = .{
     \\                         Pantheon icons; without a value: show the setting
     \\
     \\Environment, for one call: YAYX_THEME, YAYX_CYCLES, YAYX_PANTHEON,
-    \\YAYX_ICONS, YAYX_STILL.
+    \\YAYX_ICONS, YAYX_STILL. YAYX_PULSE=still keeps the 30-day line from moving.
     \\
     \\Every other argument is passed straight through to /usr/bin/yay.
     \\Independent project — not affiliated with yay or Arch Linux.
@@ -87,7 +87,7 @@ const usage: Text = .{
     \\  --theme <name>         Dieses Theme nehmen
     \\  --lang <auto|en|de>    Sprache überschreiben
     \\  --profile <name>       still | standard | kino (quiet | standard | cinema)
-    \\  --still                Ohne Bühnen-Animation
+    \\  --still                Nur Kopfzeilen und Balken: ohne Manifest, Bühnen, Lagebericht
     \\  --no-episode, --no-cycles
     \\                         Ohne Zyklus-Rahmen
     \\  --no-banner            Ohne Kopf und Zyklus-Rahmen
@@ -104,7 +104,7 @@ const usage: Text = .{
     \\                         Göttersymbole, ohne Wert: Einstellung zeigen
     \\
     \\Umgebung, für einen Aufruf: YAYX_THEME, YAYX_CYCLES, YAYX_PANTHEON,
-    \\YAYX_ICONS, YAYX_STILL.
+    \\YAYX_ICONS, YAYX_STILL. Mit YAYX_PULSE=still ruht die 30-Tage-Linie.
     \\
     \\Alle anderen Argumente gehen unverändert an /usr/bin/yay weiter.
     \\Eigenständiges Projekt — nicht verbunden mit yay oder Arch Linux.
@@ -232,7 +232,7 @@ fn appOf(init: std.process.Init) runner.App {
 /// Keeps new settings; returns what to say about them.
 fn saveChanges(init: std.process.Init, cfg: *config_mod.Config, parsed: yayx.cli.Parsed, sys_lang: Lang) ![]const u8 {
     const new = parsed.save;
-    if (new.theme) |v| cfg.theme = v;
+    if (new.theme) |v| cfg.wear(v);
     if (new.language) |v| cfg.language = v;
     if (new.cycles) |v| cfg.cycles = v;
     if (new.greek_names) |v| cfg.greek_names = v;
@@ -258,11 +258,11 @@ fn saveChanges(init: std.process.Init, cfg: *config_mod.Config, parsed: yayx.cli
 /// The saved configuration with environment and options of this call on top.
 fn forThisRun(init: std.process.Init, saved: config_mod.Config, parsed: yayx.cli.Parsed) config_mod.Config {
     var cfg = saved;
+    cfg.wear(runner.drawn(init.io, parsed.theme_override orelse config_mod.envTheme(init.environ_map) orelse cfg.theme));
     if (parsed.profile_override) |p| cfg.applyProfile(p);
     if (parsed.still) cfg.applyProfile(.quiet);
     cfg.applyEnv(init.environ_map);
     if (!parsed.cycles or !parsed.banner) cfg.cycles = false;
-    cfg.theme = runner.drawn(init.io, parsed.theme_override orelse cfg.theme);
     return cfg;
 }
 

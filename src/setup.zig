@@ -460,7 +460,7 @@ pub const Setup = struct {
 
     fn activate(s: *Setup) void {
         switch (s.tab) {
-            .themes => s.pend.theme = Theme.all[s.cursor.get(.themes)],
+            .themes => s.pend.wear(Theme.all[s.cursor.get(.themes)]),
             .cycle => {
                 s.pend.cycles = !s.pend.cycles;
                 s.flipped = .{ .field = .cycles, .at = s.now };
@@ -494,7 +494,7 @@ pub const Setup = struct {
         return switch (s.tab) {
             .themes => differs(s.pend, s.saved, .theme),
             .cycle => differs(s.pend, s.saved, .cycles),
-            .features => if (s.item().field()) |f| differs(s.pend, s.saved, f) else for (profiled) |f| {
+            .features => if (s.item().field()) |f| differs(s.pend, s.saved, f) else if (s.saved.profile()) |p| s.pend.profile() != p else for (profiled) |f| {
                 if (differs(s.pend, s.saved, f)) break true;
             } else false,
             .info, .finish => false,
@@ -505,11 +505,13 @@ pub const Setup = struct {
     fn takeBack(s: *Setup) void {
         switch (s.tab) {
             .themes => {
+                const standard = s.pend.profile() == .standard;
                 s.undo(.theme);
+                if (standard) s.pend.applyProfile(.standard);
                 s.cursor.set(.themes, themeIndex(s.pend.theme));
             },
             .cycle => s.undo(.cycles),
-            .features => if (s.item().field()) |f| s.undo(f) else for (profiled) |f| s.undo(f),
+            .features => if (s.item().field()) |f| s.undo(f) else if (s.saved.profile()) |p| s.pend.applyProfile(p) else for (profiled) |f| s.undo(f),
             .info, .finish => {},
         }
     }
@@ -824,8 +826,7 @@ fn show(app: runner.App, s: *Setup, pixels: bool) !void {
     var arena: std.heap.ArenaAllocator = .init(app.gpa);
     defer arena.deinit();
     var cfg = s.pend;
-    if (s.tab == .themes) cfg.theme = Theme.all[s.cursor.get(.themes)];
-    cfg.theme = runner.drawn(app.io, cfg.theme);
+    cfg.wear(runner.drawn(app.io, if (s.tab == .themes) Theme.all[s.cursor.get(.themes)] else cfg.theme));
     try runner.writeStdout(app.io, leave);
     const mine: runner.App = .{ .gpa = app.gpa, .arena = arena.allocator(), .io = app.io, .env = app.env };
     const whole = try runner.playDemo(mine, cfg, pixels, s.language(), true, true);
@@ -876,7 +877,7 @@ test "leaving asks only when something would be lost" {
     try testing.expectEqual(.quit, s.key(.esc));
     _ = s.key(.down);
     _ = s.key(.enter);
-    try testing.expect(s.dirty() and s.pend.theme == .mohawk);
+    try testing.expect(s.dirty() and s.pend.theme == .mohawk and !s.pend.download_graph and s.pend.profile() == .standard);
     try testing.expectEqual(.stay, s.key(.{ .char = 'q' }));
     try testing.expectEqual(Action.discard_exit, s.dialog.?.action);
     _ = s.key(.right);
@@ -892,7 +893,7 @@ test "leaving asks only when something would be lost" {
 }
 
 test "a single entry can be taken back" {
-    var s: Setup = .init(testing.allocator, .{ .theme = .katana, .icons = .owl }, .en, 0);
+    var s: Setup = .init(testing.allocator, Config.parse("theme = katana\nicons = owl\n"), .en, 0);
     defer s.deinit();
     try testing.expect(!s.undoable());
     _ = s.key(.home);

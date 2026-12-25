@@ -17,6 +17,7 @@ const lines = @import("lines.zig");
 const report = @import("report.zig");
 const runner = @import("runner.zig");
 const setup = @import("setup.zig");
+const stream = @import("stream.zig");
 const sysinfo = @import("sysinfo.zig");
 const text = @import("text.zig");
 const theme = @import("theme.zig");
@@ -414,9 +415,9 @@ fn aboutTheme(th: Theme) Text {
             .en = "One run, one drawing: downloads as mountains of light, the installation forges the Λ blade, colors from ICHOR",
             .de = "Ein Lauf, eine Zeichnung: Downloads als Lichtgebirge, die Installation schmiedet die Λ-Klinge, Farben aus ICHOR",
         },
-        .mohawk => .{ .en = "Filigree light needle in MOHAWK pink/cyan (live from Mohawk.qml), hairline with afterglow", .de = "Filigrane Lichtnadel in MOHAWK-Pink/Cyan (live aus Mohawk.qml), Haarlinie mit Nachglühen" },
+        .mohawk => .{ .en = "Filigree light needle in pink and cyan, a hairline with afterglow", .de = "Filigrane Lichtnadel in Pink und Cyan, eine Haarlinie mit Nachglühen" },
         .arcade => .{ .en = "Arcade: a pixel yak eats your packages. Segfault, Race, Leak and Deadlock get in its way until it finds the coffee. Combo +200 to +3200", .de = "Arcade: Ein Pixel-Yak frisst deine Pakete. Segfault, Race, Leak und Deadlock stehen im Weg, bis er den Kaffee findet. Combo +200 bis +3200" },
-        .railgun => .{ .en = "ICHOR plasma cannon, animated projectile head, lock-on reticle & detonation", .de = "ICHOR Plasma-Kanone, animierter Projektil-Kopf, Lock-On-Reticle & Detonation" },
+        .railgun => .{ .en = "Plasma cannon, animated projectile head, lock-on reticle & detonation", .de = "Plasma-Kanone, animierter Projektil-Kopf, Lock-On-Reticle & Detonation" },
         .katana => .{ .en = "Neon katana blade slices a data crystal with an icy gleam", .de = "Neon-Katana-Klinge zerteilt Daten-Kristall mit Eis-Glanz" },
         .boss_hp => .{ .en = "Boss skull + melting HP bar with hit sparks & a crown on SLAIN", .de = "Boss-Schädel + schmelzende HP-Leiste mit Treffer-Funken & Krone bei SLAIN" },
         .matrix => .{ .en = "Neural chip + katakana data stream in glowing waves towards the cyberbrain core", .de = "Neural-Chip + Katakana-Datenstrom in leuchtenden Wellen zum Cyberbrain-Core" },
@@ -466,7 +467,7 @@ fn cyclePage(s: *Setup, r: Area) Error!void {
 const Words = struct { name: Text, short: Text = .{ .en = "", .de = "" }, help: Text };
 const words = std.EnumArray(Item, Words).init(.{
     .quiet = .{ .name = .{ .en = "Quiet", .de = "Still" }, .help = .{ .en = "headers and bars only", .de = "nur Kopfzeilen und Balken" } },
-    .standard = .{ .name = .{ .en = "Standard", .de = "Standard" }, .help = .{ .en = "manifest, hook stage, report", .de = "Manifest, Hook-Bühne, Lagebericht" } },
+    .standard = .{ .name = .{ .en = "Standard", .de = "Standard" }, .help = .{ .en = "the theme's own picture, without cycles", .de = "das Bild des Themes, ohne Zyklus-Rahmen" } },
     .cinema = .{ .name = .{ .en = "Cinema", .de = "Kino" }, .help = .{ .en = "everything on, with cycle framing", .de = "alles an, mit Zyklus-Rahmen" } },
     .manifest = .{ .name = .{ .en = "Pre-upgrade manifest", .de = "Manifest vor dem „Ja“" }, .short = .{ .en = "Manifest", .de = "Manifest" }, .help = .{
         .en = "The package list before the confirmation becomes a manifest, grouped by kernel & boot, base system, graphics, Hyprland & desktop, libraries, applications and AUR. Major version jumps stand out, small ones stay muted. Reboot and re-login hints appear before you say yes.",
@@ -651,6 +652,13 @@ fn iconRow(s: *Setup, r: Area, y: usize, wide: []const u8) Error!void {
     }
 }
 
+/// What theme `th` would show with the current choice.
+fn worn(s: *const Setup, th: Theme) @FieldType(stream.Options, "features") {
+    var c = s.pend;
+    c.wear(th);
+    return .{ .manifest = c.manifest, .download = c.download_graph, .forge = c.install_mosaic, .hooks = c.hook_stage };
+}
+
 /// A scene of the demo, played by the same code as a real run.
 fn stage(s: *Setup, r: Area, y: usize, room: usize, which: demo.Scene, th: Theme) Error!void {
     const p = s.pend;
@@ -665,14 +673,17 @@ fn stage(s: *Setup, r: Area, y: usize, room: usize, which: demo.Scene, th: Theme
             .icons = p.icons,
             .lang = s.language(),
             .greek = p.greek_names,
-            .features = if (which == .all) .{ .manifest = p.manifest, .download = p.download_graph, .forge = p.install_mosaic, .hooks = p.hook_stage } else .{},
+            .features = if (which == .all) worn(s, s.shown(th)) else .{},
             .cols = r.w + 1,
             .rows = room + 3,
         }) };
     }
     const sc = &s.stage.?.scene;
     var up: text.Buf = .empty;
-    if (th == .random and sc.over(s.now)) sc.o.theme = s.shown(.random); // another one every time
+    if (th == .random and sc.over(s.now)) { // another one every time
+        sc.o.theme = s.shown(.random);
+        if (which == .all) sc.o.features = worn(s, sc.o.theme);
+    }
     try sc.play(s.now, ar(s), &up);
     try s.screen.put(0, 1, up.items);
     const list = if (which == .manifest) sc.screen.lines.items[0..@min(room, sc.screen.lines.items.len)] else sc.screen.tail(room);
@@ -856,7 +867,7 @@ fn infoPage(s: *Setup, r: Area) Error!void {
         .{ "yay", if (f.yay.len + f.alpm.len > 0) try paint(s, &.{ .{ null, "v" }, .{ null, f.yay }, .{ s.c.faint(), "  libalpm v" }, .{ null, f.alpm } }) else unknown },
         .{ "Terminal", if (f.terminal.len > 0) f.terminal else unknown },
         .{ t(s, "Kitty graphics", "Kitty-Grafik"), if (s.px != null) t(s, "active (Unicode placeholders)", "aktiv (Unicode-Platzhalter)") else t(s, "off (Unicode mode)", "aus (Unicode-Modus)") },
-        .{ t(s, "Setup font", "Setup-Schrift"), if (f.plex) t(s, "IBM Plex Mono (deck window)", "IBM Plex Mono (Deck-Fenster)") else t(s, "default font", "Standardschrift") },
+        .{ t(s, "Setup font", "Setup-Schrift"), if (f.plex) "IBM Plex Mono (--setup-window)" else t(s, "default font", "Standardschrift") },
         .{ t(s, "Configuration", "Konfiguration"), if (f.config.len > 0) f.config else unknown },
         .{ t(s, "Colors", "Farben"), try paint(s, &.{
             .{ s.c.accent, "■" },
@@ -864,10 +875,10 @@ fn infoPage(s: *Setup, r: Area) Error!void {
             .{ s.c.time, " ■" },
             .{ s.c.ok, " ■" },
             .{ s.c.info, " ■" },
-            .{ dim, " ICHOR   " },
+            .{ dim, " mohawk-ii   " },
             .{ pink, "■ " },
             .{ cyan, "■" },
-            .{ dim, " MOHAWK" },
+            .{ dim, " mohawk" },
         }) },
     }) |p| {
         try put(s, r, y, try pair(s, p[0], p[1], dim));
@@ -950,8 +961,8 @@ const actions = std.EnumArray(setup.Action, struct { name: Text, title: Text, as
         .title = .{ .en = "Defaults", .de = "Standardwerte" },
         .ask = .{ .en = "Load defaults?", .de = "Standardwerte laden?" },
         .help = .{
-            .en = "Sets the selection to mohawk-ii without cycle framing and the Standard profile (manifest, hook stage, report), pantheon icons off, Greek names on, language automatic. Nothing is saved until F10.",
-            .de = "Setzt die Auswahl auf mohawk-ii ohne Zyklus-Rahmen und das Profil Standard (Manifest, Hook-Bühne, Lagebericht), Göttersymbole aus, griechische Namen an, Sprache automatisch. Gespeichert wird erst mit F10.",
+            .en = "Sets the selection to mohawk-ii with the Standard profile: everything on but the cycle framing. Pantheon icons off, Greek names on, language automatic. Nothing is saved until F10.",
+            .de = "Setzt die Auswahl auf mohawk-ii mit dem Profil Standard: alles an bis auf den Zyklus-Rahmen. Göttersymbole aus, griechische Namen an, Sprache automatisch. Gespeichert wird erst mit F10.",
         },
     },
 });
@@ -1053,7 +1064,10 @@ fn help(s: *Setup) Error![]const []const u8 {
                 .quiet, .standard, .cinema => try out.appendSlice(a, &.{
                     try paint(s, &.{ .{ null, t(s, "Profile ", "Profil ") }, .{ null, say(s, w.name) }, .{ null, ": " }, .{ null, say(s, w.help) }, .{ null, "." } }),
                     "",
-                    t(s, "A profile sets all switches at once, including the cycle framing. Afterwards each feature can be toggled on its own.", "Ein Profil setzt alle Schalter auf einmal, auch den Zyklus-Rahmen. Danach lässt sich jede Funktion einzeln umschalten."),
+                    if (i == .standard)
+                        t(s, "mohawk-ii draws downloads and installation as one picture, the other themes show their bars.", "mohawk-ii zeichnet Downloads und Installation als ein Bild, die anderen Themes zeigen ihre Balken.")
+                    else
+                        t(s, "A profile sets all switches at once, including the cycle framing. Afterwards each feature can be toggled on its own.", "Ein Profil setzt alle Schalter auf einmal, auch den Zyklus-Rahmen. Danach lässt sich jede Funktion einzeln umschalten."),
                     "",
                     t(s, "Enter applies the profile.", "Enter übernimmt das Profil."),
                 }),
@@ -1091,7 +1105,7 @@ fn help(s: *Setup) Error![]const []const u8 {
             "",
             t(s, "The line above shows the updates of the last 30 days, today at the right.", "Die Linie oben zeigt die Updates der letzten 30 Tage, heute steht rechts."),
             "",
-            t(s, "MOHAWK pink and cyan come from Mohawk.qml. If they change there, the mohawk theme follows.", "MOHAWK-Pink und -Cyan stammen aus Mohawk.qml. Ändern sie sich dort, zieht das Theme mohawk mit."),
+            t(s, "Colors: mohawk-ii follows ICHOR, the color tokens of the ARKHE desktop, where they exist. Otherwise it brings its own.", "Farben: mohawk-ii folgt ICHOR, den Farbwerten des ARKHE-Desktops, wo es sie gibt. Sonst bringt es eigene mit."),
         }),
         .finish => try out.append(a, say(s, actions.get(s.action()).help)),
     }

@@ -1,4 +1,4 @@
-== yay -Syu · 60x20, 22 wraps
+== yay -Syu · 60x20, 21 wraps
 cf3d 2509 5629 a534 8ed4 f21a 138b 27f3 3766 f88c cf99 953e 8667 48a3 a3db c8e7 bbfc 3a60 d88e 7909 b4cf a0c2 ec88 d35a
 d886 1e05 3cc1 2167 92b7 a4bf 5521 c7c8 35c7 7d0b efe1 f839 6229 0d38 3900 fa9c f2fd 49fc cece a538 ae07 4ed6 19ff aec6
 7e90 9853 35bd 406f 76ee 501e 0f78 d9fb 6c0b 0f4c 1325 7b76 3145 4584 be5a 9011 ad17 81cc b759 dc17 3ab4 4611 86ef 8015
@@ -7,13 +7,13 @@ ee32 48e2 4406 6317 f017 9794 306d 974e ab1e 8e0d 0bc7 b1c6 d393 7667 aabe 9218 
 36e4 c528 ad52 17cf 842f cd17 04f1 73c1 c1e8 7dd4 d3e9 71e2 661c 4ddb 3a30 7fa0 f014 2d36 4683 838d 8038 b109 b700 b604
 7bdd 4772 4203 1430 ff41 acc4 4981 6613 9d7c 31b4 9bca 376d 85e9 b036 7635 8670 5f4b 7a21 8033 7134 b789 82aa 5d73 83dd
 8ef1 a3a9 c483 ce2d 93f4 d4c7 f1dc 06bb f1fc ed8c c8f6 f4e8 a5b8 dbdc e954 646e 0572 6a50 dd34 60b7 c647 5c6d d9fd b44a
-fc5d 27cb ccc8 a83a 089c 3689 c0dd 7229 71f8 7946 9137 8fc1 fcf4 f057 538d 91fb db92 f9f9 087b b6e1 6a1e 01a8 1705 68ef
-61e9 a6c5 0da5 de94 8702 d4c8 adef 0cd2 d04b 4d2a 6c92 352c 8108 8be3 2bc3 bebc c566 0e4f e57c f2af 4439 914e 585a 2e32
-ece3 7f33 8ff4 f867 fd8d 7ed6 ffe8 0c3c d932 65fe 1a17 4eda 70fd 400d ecdb af4c 1f72 01f6 6e3d 8763 a085 44c3 2094 957c
-dc34 c33c 5088 7a07 2fa7 8ea0 5a25 337b cf05 68f6 754b 4e71 5824 2f21 7253 79e7 d0f0 cb47 ca4d ee44 4f55 fe7f cc1f f6f3
-122f c8be 05b1 bb3d 1678 0f40 c97c 377b 794d f48e 4961 b40b cf68 a08d be18 f96f 029e f231 98ed ddef b583 23de d116 2448
-200a 9af7 3ab0 ae7b 5f19 50c8 75e2 6b6b bba7 9483 483d 8286 6915 2348 ad22 61a5 07bb e0c5 378a e511 03a4 19d7 058c c2bf
-3cc2 63ff 149f 7e56 fac9 341c 68a2 4062 8397 e1c1 ddc8 3f35 abd8 4dcd 2178 fb59 6eaa 9bb2 2323
+fc5d 27cb ccc8 a83a 089c 3689 c0dd 7229 71f8 7946 9137 8fc1 2e44 186c 0d07 2ee7 587a db05 ea80 a4e4 49c4 8481 3b1c 1a7b
+761e 9ad1 270d 5dc9 d715 02c9 1191 2141 c9ea 97ac cca6 a338 45f6 4459 ec20 92dd 83ed 6ac6 7fd8 6af3 26fc 87e9 63ee 518f
+4b14 e300 2a01 4f7c bdc7 425f 66fd 88e7 5bc9 483b b23f 51c6 9452 9c93 76f4 0b1c 5632 e683 9a51 565c 314e 28eb a480 7a99
+b40a 0249 33f5 95e1 4bce 383b 256e 22b5 60fb 0f62 828a d212 4a0c 8643 4956 c7d5 73c2 d5c8 4b89 e1c5 dbe9 d690 86c6 2f96
+8c25 ca4b a853 fd4f d872 2f37 ef0f 5568 ab08 5e13 db57 aef9 db75 f6b4 37a5 1d34 1863 09bb cc23 5a62 c10e 21e8 90d9 33fe
+55dd b9e0 dd2c 08b9 893f 51d7 248e a14a 486b ca17 823e 3a2f fe1e f597 4cfa 7c43 27b4 cdbe 9596 20de acdc e9a1 3fa8 6a85
+b169 eb25 54e6 5ba1 7dfb 130f 656e e9c7 1807 a776 d536 a7ba ee52 62cb 34e5 9635 fe09 4a11 c79a
 758d126d Λ  yay -Syu
 a7139647 │
 a5252edb ◇  SYNC ΙΡΙΣ       Paketdatenbanken werden synchronisiert …
@@ -82,8 +82,7 @@ a7139647 │
 538685b5 ◇  HOOKS ΤΑΛΩΣ     Pre-transaction-Hooks werden gestartet …
 11aea6e0 (1/2) Performing snapper pre snapshots for the following con
 78ba8b8e figurations...
-a7139647 │
-ff11a6e4 ◇  AUR ΗΦΑΙΣΤΟΣ    root: 2431                       T+00:15
+0036f1fa ==> root: 2431
 c49b1699 (2/2) Waiting for limine-snapper-sync to finish...
 a7139647 │
 71c309a4 ◇  INSTALL ΕΣΤΙΑ   Paketänderungen werden verarbeitet …
@@ -108,12 +107,10 @@ a7139647 │
 8fdf3fbb (2/7) Reloading system manager configuration...
 e0e6a37c (3/7) Updating module dependencies...
 d65b7ad4 (4/7) Install DKMS modules
-a7139647 │
-bc6aa630 ◇  AUR ΗΦΑΙΣΤΟΣ    dkms install --no-depmod hid-xpadneo/v0.1
-d47ea275 0.5 -k 7.3.8-arch1-1
-e6428557 │                  dkms install --no-depmod msi_ec/0.13 -k 7
-89eb1840 .3.8-arch1-1
-65d5324f │                  depmod 7.3.8-arch1-1
+ee51430b ==> dkms install --no-depmod hid-xpadneo/v0.10.5 -k 7.3.8-ar
+29cc9bf8 ch1-1
+ebdf4f53 ==> dkms install --no-depmod msi_ec/0.13 -k 7.3.8-arch1-1
+212e203f ==> depmod 7.3.8-arch1-1
 f2f33057 (5/7) Updating initramfs...
 568929e5 Building initramfs for linux (7.3.8-arch1-1)
 a580da20 Copied: /tmp/limine-dracut.Qx81/initramfs -> /efi/7f3c/linux
@@ -126,8 +123,9 @@ e51ef1c2 Generating EFI bundles....
 86e4e652 File has already been signed /efi/EFI/BOOT/BOOTX64.EFI
 9cc5088e (7/7) Performing snapper post snapshots for the following co
 10db5e9b nfigurations...
-5e2111f8 │                  root: 2432
-47f40107 │                  Erstelle Paket: arkhe-cli-git 0.1.r42-1 (
-1812de14 2026-12-10 23:41:07)
+f4fe1df9 ==> root: 2432
+a7139647 │
+846a7657 ◇  AUR ΗΦΑΙΣΤΟΣ    Erstelle Paket: arkhe-cli-git 0.1.r42-1 (
+08e29973 2026-12-10 23:41:07)
 a7139647 │
 5de6015b ╰──● 00:30 · 11 Pakete

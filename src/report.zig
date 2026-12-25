@@ -569,13 +569,13 @@ const Memory = struct { stamp: []const u8, rows: []const Row };
 const Saved = struct {
     sym: []const u8,
     name: []const u8,
-    befund: []const u8,
-    rat: []const u8,
+    status: []const u8,
+    action: []const u8,
     key: []const u8,
     url: []const u8,
     ids: []const []const u8,
     bytes: f64,
-    seit: ?[]const u8,
+    since: ?[]const u8,
 };
 
 fn statePath(k: Look) Error![]const u8 {
@@ -599,11 +599,11 @@ fn parseMemory(a: Allocator, raw: []const u8, l: Lang) Error!?Memory {
         var r: Row = .{
             .sym = .parse(try str(a, o, "sym")),
             .name = try str(a, o, "name"),
-            .status = try translate(a, try str(a, o, "befund"), l),
-            .action = try translate(a, try str(a, o, "rat"), l),
+            .status = try translate(a, try str(a, o, "status"), l),
+            .action = try translate(a, try str(a, o, "action"), l),
             .key = try str(a, o, "key"),
             .url = try str(a, o, "url"),
-            .since = try str(a, o, "seit"),
+            .since = try str(a, o, "since"),
         };
         if (r.key.len == 0 or r.name.len == 0) continue;
         if (std.mem.eql(u8, r.key, "paccache")) r.name = try translate(a, r.name, l);
@@ -619,7 +619,7 @@ fn parseMemory(a: Allocator, raw: []const u8, l: Lang) Error!?Memory {
         };
         try rows.append(a, r);
     }
-    return .{ .stamp = try str(a, doc.object, "stand"), .rows = rows.items };
+    return .{ .stamp = try str(a, doc.object, "stamp"), .rows = rows.items };
 }
 
 fn load(k: Look) Error!?Memory {
@@ -632,15 +632,15 @@ fn formatMemory(a: Allocator, rows: []const Row, stamp: []const u8) Error![]cons
     for (rows, out) |r, *o| o.* = .{
         .sym = r.sym.glyph(),
         .name = r.name,
-        .befund = r.status,
-        .rat = r.action,
+        .status = r.status,
+        .action = r.action,
         .key = r.key,
         .url = r.url,
         .ids = r.ids,
         .bytes = r.bytes,
-        .seit = if (r.since.len > 0) r.since else null,
+        .since = if (r.since.len > 0) r.since else null,
     };
-    return fmt(a, "{f}\n", .{std.json.fmt(.{ .version = 1, .stand = stamp, .rows = out }, .{ .whitespace = .indent_1 })});
+    return fmt(a, "{f}\n", .{std.json.fmt(.{ .version = 1, .stamp = stamp, .rows = out }, .{ .whitespace = .indent_1 })});
 }
 
 const Compared = struct {

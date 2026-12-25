@@ -31,9 +31,10 @@ the installation as a forge, and a report of what is left to do.*
 
 ## What is yayx?
 
-You type `yay` as always. yayx starts the real `/usr/bin/yay` in a terminal of its
-own, reads along and draws what happens. Your answers and your Ctrl+C reach yay
-unchanged, and its exit status comes back to you.
+yayx is a wrapper around [yay](https://github.com/Jguer/yay), the AUR helper. You type
+`yay` as always. yayx starts the real `/usr/bin/yay` in a terminal of its own, reads
+along and draws what happens. Your answers and your Ctrl+C reach yay unchanged, and
+its exit status comes back to you.
 
 - **Before you say yes:** every package with its old and new version, sorted by
   what it is, major jumps marked, and a hint if you will have to reboot or log in again.
@@ -79,7 +80,8 @@ package adds to the Λ blade, and pink appears only where you should look twice.
 </p>
 
 Ten more come along, each with bars of its own, and `random` draws lots. In kitty
-they are drawn with real pixels; other terminals get Braille and text.
+they are drawn with real pixels; other terminals, and kitty inside tmux, get Braille
+and text.
 
 <details>
 <summary>There is also one with a yak.</summary>
@@ -114,7 +116,8 @@ cd yayx
 zig build --prefix ~/.local    # installs ~/.local/bin/yayx
 ```
 
-The build needs no `sudo` and stays in your home directory. If your shell cannot find
+The first build takes about two minutes, on older machines longer. It needs no `sudo`
+and stays in your home directory. If your shell cannot find
 `yayx` afterwards, `~/.local/bin` is not in your `PATH`; Arch leaves that to you. In
 `~/.zshrc` or `~/.bashrc`:
 
@@ -142,8 +145,8 @@ alias yay=yayx
 - **Updating:** `git pull && zig build --prefix ~/.local` in the cloned directory.
 - **Arch has moved on to a newer Zig?** yayx says so when you build it. Until it has
   caught up, Zig 0.17.1 from [ziglang.org](https://ziglang.org/download/) does the job.
-- **Getting rid of it:** delete the alias, the binary, `~/.config/yayx` and
-  `~/.local/state/yayx`. That is all there is.
+- **Getting rid of it:** delete the alias, the binary, `~/.config/yayx`,
+  `~/.local/state/yayx` and the cloned directory. Zig leaves its cache in `~/.cache/zig`.
 
 ## Beyond the upgrade
 
@@ -152,8 +155,8 @@ alias yay=yayx
 | `yayx --report` | The table from the end of the last run. It remembers what it told you, marks what is new or resolved, and shrinks to one line when nothing changed. |
 | `yayx --case [package\|topic] [days]` | Something has been crashing? Holds the crashes in your journal against the upgrade history, grades the leads and describes a way back. Closeness in time is a lead, not a proof. |
 | `yayx --demo-all` | Races the bars of all themes. |
-| `yayx --profile quiet\|standard\|cinema` | How much stage you want, for this run. |
-| `yayx --still` | The same picture without the movement. |
+| `yayx --profile quiet\|standard\|cinema` | How much stage you want, for this run. `standard` is the picture the theme is made for, `cinema` turns everything on, title card and forecast included. |
+| `yayx --still` | Headers and bars, nothing else: no plan, no stages, no report. |
 
 `yayx --yayx-help` knows the rest.
 
@@ -162,13 +165,15 @@ alias yay=yayx
 - **Settings** live in `~/.config/yayx/config`, plain `key = value`. What the report
   and the case study remember is in `~/.local/state/yayx`.
 - **For a single call** there are `YAYX_THEME`, `YAYX_CYCLES`, `YAYX_PANTHEON`,
-  `YAYX_ICONS` and `YAYX_STILL`.
+  `YAYX_ICONS` and `YAYX_STILL`. `YAYX_PULSE=still` keeps the 30-day line in the head
+  from moving.
 - **Languages:** yayx understands yay and pacman in English and German. In other
   languages everything still runs, with less to look at.
 - **The Greek** behind the phases is the pantheon on duty: Hermes fetches, Themis
   checks, Hestia installs. `--pantheon off` sends them home.
 - **Colors:** `mohawk-ii` has a palette of its own and follows ICHOR, the color
-  tokens of the ARKHE desktop, if there are any. The other themes follow your terminal.
+  tokens of the ARKHE desktop, if there are any. The other themes bring their own, too;
+  next to the illogical-impulse dotfiles they follow the terminal colors generated there.
 
 ## Roadmap
 

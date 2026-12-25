@@ -673,7 +673,7 @@ pub const Hooks = struct {
             return .yes;
         }
         // yay goes on building: the hooks are over
-        if (h.i >= s.n and text.startsAny(t, &.{ "==> Erstelle Paket", "==> Making package" })) return .no;
+        if (h.i >= s.n and lines.makesPackage(t)) return .no;
         try output(x, run, h, try run.keep.dupe(u8, t), now);
         return .yes;
     }

@@ -89,6 +89,11 @@ pub const Theme = enum {
         };
     }
 
+    /// Downloads and installation are part of its drawing. The other themes are made of bars.
+    pub fn paints(self: Theme) bool {
+        return self == .mohawk_ii;
+    }
+
     pub fn parse(raw: []const u8) ?Theme {
         if (std.ascii.eqlIgnoreCase(raw, "mohawk_ii")) return .mohawk_ii;
         if (std.ascii.eqlIgnoreCase(raw, "boss-hp") or std.ascii.eqlIgnoreCase(raw, "boss_hp")) return .boss_hp;
@@ -180,8 +185,8 @@ pub const Config = struct {
     language: lang_mod.Setting = .auto,
     theme: Theme = .mohawk_ii,
     manifest: bool = true,
-    download_graph: bool = false,
-    install_mosaic: bool = false,
+    download_graph: bool = true,
+    install_mosaic: bool = true,
     hook_stage: bool = true,
     report: bool = true,
     report_always_full: bool = false,
@@ -211,8 +216,8 @@ pub const Config = struct {
             },
             .standard => {
                 self.manifest = true;
-                self.download_graph = false;
-                self.install_mosaic = false;
+                self.download_graph = self.theme.paints();
+                self.install_mosaic = self.theme.paints();
                 self.hook_stage = true;
                 self.report = true;
                 self.cycles = false;
@@ -228,9 +233,15 @@ pub const Config = struct {
         }
     }
 
+    /// Puts on another theme. The standard profile goes along, a choice of one's own stays.
+    pub fn wear(self: *Config, t: Theme) void {
+        const before = self.profile();
+        self.theme = t;
+        if (before) |p| self.applyProfile(p);
+    }
+
     /// Environment variables hold for one call; never save the result.
     pub fn applyEnv(self: *Config, env: *const std.process.Environ.Map) void {
-        if (Theme.parse(env.get("YAYX_THEME") orelse "")) |v| self.theme = v;
         if (envBool(env, "YAYX_CYCLES")) |v| self.cycles = v;
         if (envBool(env, "YAYX_PANTHEON")) |v| self.greek_names = v;
         if (Icons.parse(env.get("YAYX_ICONS") orelse "")) |v| self.icons = v;
@@ -256,16 +267,20 @@ pub const Config = struct {
 
     pub fn parse(raw: []const u8) Config {
         var cfg: Config = .{};
-        // a profile is the ground the single switches stand on, wherever it is written
+        // theme and profile are the ground the single switches stand on, wherever they are written
         var first: Entries = .{ .lines = std.mem.splitScalar(u8, raw, '\n') };
-        while (first.next()) |e| if (std.mem.eql(u8, e[0], "profile")) if (Profile.parse(e[1])) |p| cfg.applyProfile(p);
+        while (first.next()) |e| {
+            if (std.mem.eql(u8, e[0], "profile")) {
+                if (Profile.parse(e[1])) |p| cfg.applyProfile(p);
+            } else if (std.mem.eql(u8, e[0], "theme")) {
+                if (Theme.parse(e[1])) |t| cfg.wear(t);
+            }
+        }
         var entries: Entries = .{ .lines = std.mem.splitScalar(u8, raw, '\n') };
         while (entries.next()) |e| {
             const key, const val = e;
             if (std.mem.eql(u8, key, "language")) {
                 if (lang_mod.Setting.parse(val)) |v| cfg.language = v;
-            } else if (std.mem.eql(u8, key, "theme")) {
-                if (Theme.parse(val)) |v| cfg.theme = v;
             } else if (std.mem.eql(u8, key, "manifest")) {
                 if (parseBool(val)) |v| cfg.manifest = v;
             } else if (std.mem.eql(u8, key, "download_graph")) {
@@ -338,6 +353,11 @@ fn boolStr(v: bool) []const u8 {
     return if (v) "true" else "false";
 }
 
+/// The theme `YAYX_THEME` asks for.
+pub fn envTheme(env: *const std.process.Environ.Map) ?Theme {
+    return Theme.parse(env.get("YAYX_THEME") orelse "");
+}
+
 /// Resolves `$XDG_CONFIG_HOME/yayx/config` or `$HOME/.config/yayx/config`.
 pub fn configPath(env: *const std.process.Environ.Map, buf: []u8) ?[]const u8 {
     if (env.get("XDG_CONFIG_HOME")) |xdg| {
@@ -398,13 +418,14 @@ test "the environment wins over the file" {
     defer env.deinit();
     var cfg: Config = .{ .theme = .konsens };
     cfg.applyEnv(&env);
-    try testing.expect(cfg.eql(.{ .theme = .konsens }));
+    try testing.expect(cfg.eql(.{ .theme = .konsens }) and envTheme(&env) == null);
     try env.put("YAYX_THEME", "Katana");
     try env.put("YAYX_CYCLES", "1");
     try env.put("YAYX_PANTHEON", "nein");
     try env.put("YAYX_ICONS", "groß");
     cfg.applyEnv(&env);
-    try testing.expect(cfg.eql(.{ .theme = .katana, .cycles = true, .greek_names = false, .icons = .large }));
+    try testing.expectEqual(Theme.katana, envTheme(&env).?);
+    try testing.expect(cfg.eql(.{ .theme = .konsens, .cycles = true, .greek_names = false, .icons = .large }));
 }
 
 test "config ignores unknown keys and comments" {
@@ -424,8 +445,8 @@ test "config ignores unknown keys and comments" {
 }
 
 test "switches win over the profile, and the profile tells the truth" {
-    var cfg = Config.parse("download_graph = true\nprofile = standard\n");
-    try testing.expect(cfg.download_graph and cfg.hook_stage and cfg.profile() == null);
+    var cfg = Config.parse("download_graph = false\nprofile = standard\n");
+    try testing.expect(!cfg.download_graph and cfg.hook_stage and cfg.profile() == null);
     const text = try cfg.format(testing.allocator);
     defer testing.allocator.free(text);
     try testing.expect(std.mem.indexOf(u8, text, "profile = custom\n") != null);
@@ -433,4 +454,24 @@ test "switches win over the profile, and the profile tells the truth" {
     cfg.applyProfile(.cinema);
     cfg.icons = .owl;
     try testing.expectEqual(Profile.cinema, cfg.profile().?);
+}
+
+test "standard is the picture a theme is made for" {
+    try testing.expectEqual(Profile.standard, (Config{}).profile().?);
+    for ([_][]const u8{ "theme = arcade\n", "theme = arcade\nprofile = standard\n", "profile = standard\ntheme = arcade\n", "theme = random\n" }) |raw| {
+        var cfg = Config.parse(raw);
+        try testing.expect(cfg.manifest and !cfg.download_graph and !cfg.install_mosaic and cfg.profile() == .standard);
+        cfg.wear(.mohawk_ii);
+        try testing.expect(cfg.eql(.{}));
+    }
+    // whoever has chosen for himself keeps it, and the other profiles are the same everywhere
+    var own = Config.parse("theme = arcade\ndownload_graph = true\n");
+    own.wear(.katana);
+    try testing.expect(own.download_graph and !own.install_mosaic and own.profile() == null);
+    for ([_]Profile{ .quiet, .cinema }) |p| {
+        var cfg: Config = .{};
+        cfg.applyProfile(p);
+        cfg.wear(.arcade);
+        try testing.expect(cfg.profile() == p and cfg.download_graph == (p == .cinema));
+    }
 }
