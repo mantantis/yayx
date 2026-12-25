@@ -685,7 +685,7 @@ test "every bar is as wide as pacman's" {
     for (theme.Theme.all) |t| {
         if (t == .random or t == .mohawk_ii) continue;
         for ([_]?*sprites.Sheet{ null, &sheet }) |s| {
-            var k: Kit = .init(testing.allocator, t, .{}, .{}, s, true, .off);
+            var k: Kit = .init(testing.allocator, t, .{}, .{}, s);
             defer k.deinit();
             for (6..70) |w| for (0..101) |pct| {
                 const got = text.width(try bar(arena.allocator(), &k, w, pct, "foo"));

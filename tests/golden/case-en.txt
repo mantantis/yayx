@@ -1,5 +1,5 @@
 == --case  → 0 · 84x10, 0 wraps
-9e92ce42 ╭─ CASE ΜΙΝΩΣ · 6 cases · traces since Nov 20 ──────────────────────╮
+041cc646 ╭─ CASE · 6 cases · traces since Nov 20 ────────────────────────────╮
 36af15ff │   PACKAGE     CRASHES         LEAD                 VERDICT        │
 4edf5591 │   ─────────── ─────────────── ──────────────────── ────────────── │
 b65f9c7c │ ! quickshell  3×, last Dec 18 quickshell, qt6-base strong lead    │
@@ -11,7 +11,7 @@ a397c9c6 │ ✓ gimp-3.0    1×, last Dec 03 systemd, linux       quiet for 17 
 321f999e ╰─ Single case: yayx --case <package or topic> ─────────────────────╯
 
 == --case sound → 0 · 84x18, 1 wraps
-8212917b ╭─ CASE ΜΙΝΩΣ · Topic Sound · traces since Nov 20 · last 30 days ─────────────────╮
+780514e5 ╭─ CASE · Topic Sound · traces since Nov 20 · last 30 days ───────────────────────╮
 69253fc3 │   DATE         PACKAGE        EVENT                    LEAD                     │
 49990578 │   ──────────── ────────────── ──────────────────────── ──────────────────────── │
 35903d60 │ ↑ Nov 22 09:10 linux          7.3.3.arch1-1 → 7.3.4.a… 28 d ago                 │
@@ -32,7 +32,7 @@ b2fb5cb3 om the old PKGBUILD.
 01a6d526     Snapshot #2347 was taken right before this update (if snapper still has it)
 
 == --case gpu → 0 · 84x17, 0 wraps
-bd3994cd ╭─ CASE ΜΙΝΩΣ · Topic Graphics · traces since Nov 20 · last 30 days ──────────────╮
+50c4f6bd ╭─ CASE · Topic Graphics · traces since Nov 20 · last 30 days ────────────────────╮
 69253fc3 │   DATE         PACKAGE        EVENT                    LEAD                     │
 49990578 │   ──────────── ────────────── ──────────────────────── ──────────────────────── │
 35903d60 │ ↑ Nov 22 09:10 linux          7.3.3.arch1-1 → 7.3.4.a… 28 d ago                 │
@@ -51,7 +51,7 @@ be2c4528     Lasts until the next update. Longer: IgnorePkg = hyprland in /etc/p
 20432691     Snapshot #2355 was taken right before this update (if snapper still has it)
 
 == --case desktop → 0 · 84x21, 0 wraps
-9aaeeb54 ╭─ CASE ΜΙΝΩΣ · Topic Desktop · traces since Nov 20 · last 30 days ───────────────╮
+ca94be68 ╭─ CASE · Topic Desktop · traces since Nov 20 · last 30 days ─────────────────────╮
 0feec5a9 │   DATE         PACKAGE     EVENT                   LEAD                         │
 54148c64 │   ──────────── ─────────── ─────────────────────── ──────────────────────────── │
 312036d7 │ ↑ Dec 10 20:15 pipewire    1:1.6.0-1 → 1:1.6.1-1   lead, 4 d before crash       │
@@ -74,7 +74,7 @@ be2c4528     Lasts until the next update. Longer: IgnorePkg = hyprland in /etc/p
 20432691     Snapshot #2355 was taken right before this update (if snapper still has it)
 
 == --case wifi → 0 · 84x10, 0 wraps
-455d27ab ╭─ CASE ΜΙΝΩΣ · Topic Network · traces since Nov 20 · last 30 days ────╮
+860c5fdc ╭─ CASE · Topic Network · traces since Nov 20 · last 30 days ──────────╮
 33121883 │   DATE         PACKAGE        EVENT                         LEAD     │
 88170441 │   ──────────── ────────────── ───────────────────────────── ──────── │
 8a28ad6b │ ↑ Nov 22 09:10 linux          7.3.3.arch1-1 → 7.3.4.arch1-1 28 d ago │
@@ -86,7 +86,7 @@ bc3a8318 │ ↑ Dec 19 10:02 linux          7.3.6.arch1-1 → 7.3.7.arch1-1 32 
 47528b98 ╰─ No crash since Nov 20 ──────────────────────────────────────────────╯
 
 == --case boot → 0 · 84x10, 0 wraps
-f05f5378 ╭─ CASE ΜΙΝΩΣ · Topic Boot · traces since Nov 20 · last 30 days ───────╮
+6b38b4d4 ╭─ CASE · Topic Boot · traces since Nov 20 · last 30 days ─────────────╮
 33121883 │   DATE         PACKAGE        EVENT                         LEAD     │
 88170441 │   ──────────── ────────────── ───────────────────────────── ──────── │
 8a28ad6b │ ↑ Nov 22 09:10 linux          7.3.3.arch1-1 → 7.3.4.arch1-1 28 d ago │
@@ -98,7 +98,7 @@ bc3a8318 │ ↑ Dec 19 10:02 linux          7.3.6.arch1-1 → 7.3.7.arch1-1 32 
 47528b98 ╰─ No crash since Nov 20 ──────────────────────────────────────────────╯
 
 == --case easyeffects → 0 · 84x15, 1 wraps
-d117d75d ╭─ CASE ΜΙΝΩΣ · easyeffects · traces since Nov 20 ────────────────────────────────╮
+e863a7e3 ╭─ CASE · easyeffects · traces since Nov 20 ──────────────────────────────────────╮
 4400becb │   DATE         PACKAGE     EVENT                     LEAD                       │
 d67454a9 │   ──────────── ─────────── ───────────────────────── ────────────────────────── │
 9b5e6b8f │ ↑ Dec 02 18:20 gsl         2.8-1 → 2.9-1             lead, 8 d before crash     │
@@ -116,7 +116,7 @@ e674571a     Do not roll back on its own: 5 packages depend on it, restoring the
 01a6d526     Snapshot #2347 was taken right before this update (if snapper still has it)
 
 == --case quickshell → 0 · 84x16, 0 wraps
-3fff1938 ╭─ CASE ΜΙΝΩΣ · quickshell · traces since Nov 20 ─────────────────────────────────╮
+10113c68 ╭─ CASE · quickshell · traces since Nov 20 ───────────────────────────────────────╮
 b7ec1dea │   DATE         PACKAGE    EVENT                      LEAD                       │
 721b4415 │   ──────────── ────────── ────────────────────────── ────────────────────────── │
 e5096756 │ ↑ Dec 08 17:31 linux      7.3.4.arch1-1 → 7.3.6.arc… lead, 10 d before crash    │
@@ -134,7 +134,7 @@ cbe2a593     Lasts until the next update. Longer: IgnorePkg = quickshell in /etc
 5e7a3364     Snapshot #2361 was taken right before this update (if snapper still has it)
 
 == --case hyprland → 0 · 84x14, 0 wraps
-51aeffc0 ╭─ CASE ΜΙΝΩΣ · hyprland · traces since Nov 20 ───────────────────────────────────╮
+fb6055d2 ╭─ CASE · hyprland · traces since Nov 20 ─────────────────────────────────────────╮
 b7ec1dea │   DATE         PACKAGE    EVENT                      LEAD                       │
 721b4415 │   ──────────── ────────── ────────────────────────── ────────────────────────── │
 bf7c98fb │ ↑ Dec 08 17:31 linux      7.3.4.arch1-1 → 7.3.6.arc… lead, 7 d before crash     │
@@ -150,7 +150,7 @@ be2c4528     Lasts until the next update. Longer: IgnorePkg = hyprland in /etc/p
 20432691     Snapshot #2355 was taken right before this update (if snapper still has it)
 
 == --case tmux → 0 · 84x11, 0 wraps
-fc57c079 ╭─ CASE ΜΙΝΩΣ · tmux · traces since Nov 20 ────────────────────────────────────╮
+784995da ╭─ CASE · tmux · traces since Nov 20 ──────────────────────────────────────────╮
 c6cf7500 │   DATE         PACKAGE EVENT                         LEAD                    │
 f2f88ba0 │   ──────────── ─────── ───────────────────────────── ─────────────────────── │
 982c4037 │ ↑ Nov 22 09:10 linux   7.3.3.arch1-1 → 7.3.4.arch1-1 lead, 5 d before crash  │
@@ -163,7 +163,7 @@ eca77d03 ╰─ Quiet: no crash for 22 d ─────────────
 fa65e84e   No rollback needed: tmux was updated on Nov 30 to 3.8_a-1, no crash since.
 
 == --case linux → 0 · 84x10, 1 wraps
-6a8653a9 ╭─ CASE ΜΙΝΩΣ · linux · traces since Nov 20 ────────────────────╮
+b182bfbb ╭─ CASE · linux · traces since Nov 20 ──────────────────────────╮
 85cb9772 │   DATE         PACKAGE EVENT                         LEAD     │
 5a8cfa79 │   ──────────── ─────── ───────────────────────────── ──────── │
 caca2eeb │ ↑ Nov 22 09:10 linux   7.3.3.arch1-1 → 7.3.4.arch1-1 28 d ago │
@@ -176,32 +176,32 @@ caca2eeb │ ↑ Nov 22 09:10 linux   7.3.3.arch1-1 → 7.3.4.arch1-1 28 d ago �
 e96dcfb4     Snapshot #2368 was taken right before this update (if snapper still has it)
 
 == --case gimp → 0 · 84x5, 0 wraps
-8226ad96 ╭─ CASE ΜΙΝΩΣ · gimp · traces since Nov 20 ───────╮
+98885ff2 ╭─ CASE · gimp · traces since Nov 20 ─────────────╮
 80077213 │   DATE         PACKAGE EVENT           LEAD     │
 8fcc0ea2 │   ──────────── ─────── ─────────────── ──────── │
 ebf2d7e4 │ × Dec 05 12:00 gimp    3.0.6-2 removed 15 d ago │
 afa37fb0 ╰─ No crash since Nov 20 ─────────────────────────╯
 
 == --case pipe → 0 · 84x5, 0 wraps
-c7c7aac4 ╭─ CASE ΜΙΝΩΣ · “pipe” · traces since Nov 20 ───────────────╮
+83832ea4 ╭─ CASE · “pipe” · traces since Nov 20 · last 30 days ──────╮
 84f9a890 │   DATE         PACKAGE     EVENT                 LEAD     │
 1d12aee4 │   ──────────── ─────────── ───────────────────── ──────── │
 73ec9665 │ ↑ Dec 10 20:15 pipewire +1 1:1.6.0-1 → 1:1.6.1-1 10 d ago │
 c627f064 ╰─ No crash since Nov 20 ───────────────────────────────────╯
 
 == --case tool → 0 · 84x5, 0 wraps
-ba57e379 ╭─ CASE ΜΙΝΩΣ · tool ──────────────────────╮
+dfc360f4 ╭─ CASE · tool · traces since Nov 20 ──────╮
 06a86e97 │   DATE         PACKAGE EVENT        LEAD │
 beb35740 │   ──────────── ─────── ──────────── ──── │
 971141ca │ ✗ Dec 06 11:11 tool    crash SIGFPE      │
 7633915c ╰─ Quiet: no crash for 14 d ───────────────╯
 
 == --case no such thing → 1 · 84x1, 1 wraps
-8a9851bd CASE ΜΙΝΩΣ “no such thing” is neither a package nor a topic. Topics: sound, graphics
-d42906fe , desktop, network, bluetooth, boot, power, input
+26c83fef CASE “no such thing” is neither a package nor a topic. Topics: sound, graphics, desk
+69331894 top, network, bluetooth, boot, power, input
 
 == --case in 50 cells · 50x10, 0 wraps
-9c1da7bc ╭─ CASE ΜΙΝΩΣ · 6 cases · traces since Nov 20 ──╮
+d7ee05bd ╭─ CASE · 6 cases · traces since Nov 20 ────────╮
 e77405de │   PACKAGE    CRASHES    LEAD       VERDICT    │
 86267f89 │   ────────── ────────── ────────── ────────── │
 3f54ccad │ ! quickshell 3×, last … quickshel… strong le… │

@@ -325,10 +325,10 @@ def not_writable(new):
 
 
 def taking_back(new):
-    s = new(config="theme = konsens\ngreek_names = true\n")
+    s = new(config="theme = konsens\nreport_always_full = true\n")
     s.send("home", "enter", "2", "enter", "3", "end", "enter")
     s.send("f10")
-    for line in ("konsens → mohawk-ii", "aus → an", "an → aus"):
+    for line in ("konsens → mohawk-ii", "aus → an", "immer voll → nur bei Änderungen"):
         assert line in s.text(), line + "\n" + s.text()
     sound(s)
     s.send("n", "back", "2", "back", "1")
@@ -379,14 +379,14 @@ def features(new):
     s.wait(lambda: "[Kino]" in s.text(), "cinema")
     s.click("Download-Gesamtbild")
     s.wait(lambda: "[Eigene Auswahl]" in s.text(), "custom")
-    s.click("immer voll").click("Griechische Namen").click("groß")
+    s.click("immer voll")
     s.send("f10", "enter").send("x").ended()
-    for line in ("profile = custom", "download_graph = false", "install_mosaic = true", "cycles = true", "report_always_full = true", "greek_names = true", "icons = large"):
+    for line in ("profile = custom", "download_graph = false", "install_mosaic = true", "cycles = true", "report_always_full = true"):
         assert line in s.saved(), line + "\n" + s.saved()
 
 
 def cycle(new):
-    s = new(config="greek_names = false\n")
+    s = new(config="")
     s.click("Zyklus")
     assert "Aus: Updates laufen ohne" in s.text() and "ZYKLUS 01" in s.text()
     s.send("+")
@@ -399,8 +399,9 @@ def defaults(new):
     s.send("f9", "enter")
     s.wait(lambda: "[mohawk-ii]" in s.text() and "Standardwerte geladen" in s.text(), "defaults")
     s.send("f10", "enter", "x").ended()
-    for line in ("theme = mohawk-ii", "language = auto", "profile = standard", "report_always_full = false", "icons = small", "greek_names = false"):
+    for line in ("theme = mohawk-ii", "language = auto", "profile = standard", "report_always_full = false"):
         assert line in s.saved(), line
+    assert "icons" not in s.saved() and "greek_names" not in s.saved(), "settings that are gone do no harm and leave"
 
 
 def mouse(new):

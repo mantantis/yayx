@@ -23,7 +23,6 @@ const field = look.field;
 const fileUrl = look.fileUrl;
 const join = look.join;
 const theme = @import("theme.zig");
-const sprites = @import("sprites.zig");
 const Tones = theme.Tones;
 const Lang = @import("lang.zig").Lang;
 const Error = text.Error;
@@ -101,20 +100,17 @@ pub const View = struct {
     a: Allocator,
     c: Tones,
     l: Lang,
-    greek: bool,
     width: usize,
     /// Where lines are cut in a window narrower than the smallest table.
     cols: usize = std.math.maxInt(usize),
     links: bool,
     /// Day number, for the AGE column.
     today: i64,
-    /// Kanji instead of Greek names.
+    /// The heads get their kanji.
     kanji: bool = false,
-    /// Lets the owl of the pantheon icons sit at the report.
-    owl: ?*theme.Kit = null,
 
     pub fn word(v: View, w: lines.Word) []const u8 {
-        return if (v.kanji) w.kanji() else if (v.greek) w.greek() else "";
+        return if (v.kanji) w.kanji() else "";
     }
 
     pub fn t(v: View, en: []const u8, de: []const u8) []const u8 {
@@ -126,58 +122,11 @@ pub const View = struct {
     }
 };
 
-/// "REPORT ΑΡΓΟΣ"
+/// "REPORT", or "REPORT 状況"
 pub fn heading(v: View, w: lines.Word) Error![]const u8 {
     const name = v.word(w);
     if (name.len == 0) return fmt(v.a, "{f}{s}", .{ v.c.accent, @tagName(w) });
     return fmt(v.a, "{f}{s} {f}{s}", .{ v.c.accent, @tagName(w), shade(v.c.system, 0.85), name });
-}
-
-fn owl(k: *theme.Kit, a: Allocator, awake: bool) Error!?[]const []const u8 {
-    if (k.icons == .off) return null;
-    const sheet = k.sheet orelse return null;
-    return try sheet.block(a, .{ .symbol = .{ .large = k.icons != .small, .name = if (awake) sprites.owl_awake else sprites.owl_dozing } });
-}
-
-/// The full table, below an owl if there is one: awake when something is new.
-fn board(v: View, rows: []const Row, meta: []const u8) Error![]const []const u8 {
-    const list = try table(v, rows, meta);
-    const k = v.owl orelse return list;
-    const a = v.a;
-    const c = v.c;
-    var new: usize = 0;
-    var done: usize = 0;
-    var check: usize = 0;
-    var dated = false;
-    for (rows) |r| {
-        new += @intFromBool(r.fresh);
-        done += @intFromBool(r.sym == .done);
-        check += @intFromBool(r.sym == .check);
-        dated = dated or r.fresh or r.sym == .done or r.since.len > 0;
-    }
-    const open = rows.len - done;
-    var said: []const u8 = undefined;
-    var rest: []const u8 = undefined;
-    if (dated) {
-        said = if (new > 0)
-            try fmt(a, "{f}{d} {s}", .{ c.signal, new, text.plural(new, v.t("new finding", "neuer Befund"), v.t("new findings", "neue Befunde")) })
-        else if (done > 0)
-            try fmt(a, "{f}{d} {s}", .{ c.ok, done, Sym.done.label(v.l) })
-        else
-            try fmt(a, "{f}{s}", .{ c.ok, v.t("nothing new", "nichts Neues") });
-        rest = try fmt(a, "{d} {s}", .{ open, v.t("open", "offen") });
-        if (done > 0 and new > 0) rest = try fmt(a, "{s} · {d} {s}", .{ rest, done, Sym.done.label(v.l) });
-    } else {
-        said = try fmt(a, "{f}{d} {s}", .{ c.ink, open, text.plural(open, v.t("note", "Hinweis"), v.t("notes", "Hinweise")) });
-        rest = if (check > 0) try fmt(a, "{d} {s}", .{ check, v.t("to check", "prüfen") }) else v.t("nothing urgent", "nichts Dringendes");
-    }
-    rest = try text.hl(a, rest, c.dim, c.val);
-    const e = try owl(k, a, if (dated) new > 0 else check > 0) orelse return list;
-    const above: []const []const u8 = if (e.len == 2)
-        &.{ try fmt(a, " {s}  {s}" ++ reset, .{ e[0], said }), try fmt(a, " {s}  {s}" ++ reset, .{ e[1], rest }) }
-    else
-        &.{try fmt(a, " {s} {s}{f} · {s}" ++ reset, .{ e[0], said, c.faint, rest })};
-    return std.mem.concat(a, []const u8, &.{ above, list });
 }
 
 // -- collecting --------------------------------------------------------------
@@ -855,7 +804,7 @@ fn isCommand(s: []const u8) bool {
     return contains(&.{ "sudo", "yay", "pacman", "paccache", "pacdiff" }, s[0 .. std.mem.indexOfScalar(u8, s, ' ') orelse s.len]);
 }
 
-/// Nothing new, nothing resolved: one line instead of the table, two beside the large owl.
+/// Nothing new, nothing resolved: one line instead of the table.
 fn calm(v: View, rows: []const Row) Error![]const []const u8 {
     const a = v.a;
     const c = v.c;
@@ -876,10 +825,6 @@ fn calm(v: View, rows: []const Row) Error![]const []const u8 {
         try out.print(a, "{s}{f}↓ {s}", .{ dot, c.system, try text.hl(a, try fmt(a, "{d} {s}{s}", .{ clean, v.t("to clean up", "aufräumen"), size }), c.dim, c.val) });
     }
     try out.print(a, "{s}{f}{s}{f}yayx {s}" ++ reset, .{ dot, c.dim, v.t("table: ", "Tafel: "), c.system, v.t("--report", "--lage") });
-    if (v.owl) |k| if (try owl(k, a, false)) |e| return a.dupe([]const u8, if (e.len == 2)
-        &.{ try fmt(a, " {s}  {s}" ++ reset, .{ e[0], lead }), try fmt(a, " {s}  {s}", .{ e[1], out.items }) }
-    else
-        &.{try fmt(a, " {s} {s}{s}{s}", .{ e[0], lead, dot, out.items })});
     return a.dupe([]const u8, &.{try fmt(a, "{f}╶─ {s}{s}{s}", .{ shade(c.accent, 0.62), lead, dot, out.items })});
 }
 
@@ -904,7 +849,7 @@ pub fn atEnd(v: View, n: *const Notes, e: End) Error![]const []const u8 {
             return calm(v, try std.mem.concat(v.a, Row, &.{ rows, kept }));
         }
     }
-    return if (rows.len == 0) &.{} else board(v, rows, "");
+    return if (rows.len == 0) &.{} else table(v, rows, "");
 }
 
 /// "as of 12/23 21:04", empty when the stamp is none.
@@ -919,14 +864,14 @@ pub fn fromMemory(v: View, h: Host) Error![]const []const u8 {
     const k: Look = .{ .a = v.a, .h = h, .l = v.l };
     const m = try load(k) orelse return one(v, v.t("No report saved yet. The next upgrade creates one.", "Noch kein Lagebericht gespeichert. Er entsteht beim nächsten Update."));
     const meta = try asOf(v.a, v.l, m.stamp);
-    if (m.rows.len > 0) return clipped(v, try board(v, m.rows, meta));
+    if (m.rows.len > 0) return clipped(v, try table(v, m.rows, meta));
     const open = v.t("No open notes", "Keine offenen Hinweise");
     return one(v, if (meta.len > 0) try fmt(v.a, "{s} ({s}).", .{ open, meta }) else try fmt(v.a, "{s}.", .{open}));
 }
 
 /// How the end of a run looks, for the setup: the table, or the single line of a quiet day.
 pub fn preview(v: View, rows: []const Row, quiet: bool) Error![]const []const u8 {
-    if (!quiet) return board(v, rows, "");
+    if (!quiet) return table(v, rows, "");
     const known = try v.a.dupe(Row, rows);
     for (known) |*r| r.fresh = false;
     return calm(v, known);
@@ -979,7 +924,7 @@ pub fn sample(a: Allocator, l: Lang, today: i64) Error![]const Row {
 const testing = std.testing;
 
 fn testView(a: Allocator, l: Lang, width: usize) View {
-    return .{ .a = a, .c = .from(.{}), .l = l, .greek = true, .width = width, .links = true, .today = sysinfo.dayNumber(2026, 12, 24) };
+    return .{ .a = a, .c = .from(.{}), .l = l, .width = width, .links = true, .today = sysinfo.dayNumber(2026, 12, 24) };
 }
 
 test "recognizes yay's side notes in both languages" {

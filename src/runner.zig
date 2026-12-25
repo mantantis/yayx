@@ -58,25 +58,11 @@ pub fn tableView(app: App, cfg: config.Config, l: Lang) report.View {
         .c = .of(t, .load(app.gpa, app.io, env), ichor.load(app.gpa, app.io, env)),
         .kanji = theme.kanji(t),
         .l = l,
-        .greek = cfg.greek_names,
         .width = @max(40, pty.Window.get().ws.col -| 1),
         .cols = if (Io.File.stdout().isTty(app.io) catch false) pty.Window.get().ws.col else std.math.maxInt(usize),
         .links = (Io.File.stdout().isTty(app.io) catch false) and linksWork(env),
         .today = sysinfo.today() orelse 0,
     };
-}
-
-pub fn withOwl(app: App, cfg: config.Config, pixels: bool, view: report.View) !report.View {
-    if (cfg.theme != .mohawk or cfg.icons == .off or !pixels) return view;
-    const arena = app.arena;
-    const palette: theme.Palette = .load(app.gpa, app.io, app.env);
-    const sheet = try arena.create(sprites.Sheet);
-    sheet.* = try .init(arena, palette);
-    const kit = try arena.create(theme.Kit);
-    kit.* = .init(arena, cfg.theme, palette, .{}, sheet, cfg.greek_names, cfg.icons);
-    var out = view;
-    out.owl = kit;
-    return out;
 }
 
 /// The Linux console shows links as garbage.
@@ -109,10 +95,8 @@ pub fn newStream(app: App, cfg: config.Config, pixels: bool, l: Lang, with_facts
         .roles = roles,
         .palette = palette,
         .sheet = sheet,
-        .icons = cfg.icons,
         .cycles = cfg.cycles,
         .lang = l,
-        .greek = cfg.greek_names,
         .features = .{ .manifest = cfg.manifest, .download = cfg.download_graph, .forge = cfg.install_mosaic, .hooks = cfg.hook_stage },
         .cols = @max(20, window.ws.col),
         .rows = @max(4, window.ws.row),

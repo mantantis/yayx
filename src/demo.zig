@@ -28,7 +28,7 @@ pub const Race = struct {
     /// `like` has everything but the theme.
     pub fn init(like: theme.Kit) Race {
         var r: Race = undefined;
-        for (&r.kits, all) |*k, t| k.* = .init(like.gpa, t, like.p, like.roles, like.sheet, like.greek, like.icons);
+        for (&r.kits, all) |*k, t| k.* = .init(like.gpa, t, like.p, like.roles, like.sheet);
         return r;
     }
 

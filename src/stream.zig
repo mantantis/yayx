@@ -51,11 +51,9 @@ pub const Options = struct {
     palette: theme.Palette = .{},
     /// Pictures of the classic themes and of the cycle framing, in Kitty.
     sheet: ?*Sheet = null,
-    icons: @import("config.zig").Icons = .off,
     /// Marks the start of the installation; title and forecast are up to the caller.
     cycles: bool = false,
     lang: Lang = .en,
-    greek: bool = true,
     features: Features = .{},
     cols: usize = 100,
     rows: usize = 30,
@@ -174,7 +172,7 @@ pub const Stream = struct {
             .o = o,
             .px = px,
             .forms = .{ .gpa = gpa },
-            .kit = .init(gpa, o.theme, o.palette, o.roles, o.sheet, o.greek, o.icons),
+            .kit = .init(gpa, o.theme, o.palette, o.roles, o.sheet),
             .run = undefined,
             .t0 = o.now,
             .now = o.now,
@@ -211,7 +209,6 @@ pub const Stream = struct {
             .a = s.tmp.allocator(),
             .c = s.o.roles,
             .l = s.o.lang,
-            .greek = s.o.greek,
             .px = s.px,
             .cols = s.o.cols,
             .rows = s.o.rows,
@@ -348,12 +345,10 @@ pub const Stream = struct {
             .a = a,
             .c = s.kit.tones,
             .l = s.o.lang,
-            .greek = s.o.greek,
             .width = @max(40, s.o.cols -| 1),
             .links = s.o.links,
             .today = sysinfo.today() orelse 0,
             .kanji = theme.kanji(s.kit.theme),
-            .owl = &s.kit,
         }, &s.notes, end);
         for (list) |l| {
             try text.clip(&s.out, s.gpa, l, s.o.cols -| 1);
@@ -610,7 +605,7 @@ pub const Stream = struct {
         if (optional) s.detail = true;
         const x = s.ctx();
         const out = try fmt(x.a, "{s}  {s}  {s}{f}{s}" ++ reset, .{
-            try x.ridge(), try text.spaces(x.a, draw.pad(x)), if (head) "" else "  ", if (head) x.c.text_dim else x.c.faint(), t,
+            try x.ridge(), try text.spaces(x.a, draw.pad), if (head) "" else "  ", if (head) x.c.text_dim else x.c.faint(), t,
         });
         try s.put(if (text.width(out) < x.cols) out else seg.raw);
     }
@@ -794,9 +789,9 @@ test "a whole upgrade in both languages" {
         const out = try play(try demo.tape(arena.allocator(), l, 100), null, .{ .lang = l });
         defer testing.allocator.free(out);
         try expectShows(out, if (l == .en)
-            &.{ "PLAN ΜΗΤΙΣ      11 packages · 305.01 MiB download", "Reboot afterwards", "8 packages in", "✓ Disk space", "2 pre hooks", "✓ 11 upgraded in", "/etc/pacman.conf.pacnew", "7 hooks", " · 11 packages" }
+            &.{ "PLAN     11 packages · 305.01 MiB download", "Reboot afterwards", "8 packages in", "✓ Disk space", "2 pre hooks", "✓ 11 upgraded in", "/etc/pacman.conf.pacnew", "7 hooks", " · 11 packages" }
         else
-            &.{ "PLAN ΜΗΤΙΣ      11 Pakete · 305,01 MiB Download", "Neustart danach", "8 Pakete in", "✓ Speicherplatz", "2 Pre-Hooks", "✓ 11 aktualisiert in", "/etc/pacman.conf.pacnew", "7 Hooks", " · 11 Pakete" });
+            &.{ "PLAN     11 Pakete · 305,01 MiB Download", "Neustart danach", "8 Pakete in", "✓ Speicherplatz", "2 Pre-Hooks", "✓ 11 aktualisiert in", "/etc/pacman.conf.pacnew", "7 Hooks", " · 11 Pakete" });
     }
 }
 
@@ -968,7 +963,6 @@ test "damaged input in any size of window" {
         const out = try play(pieces.items, if (pixels) &px else null, .{
             .theme = themes[round / 11],
             .sheet = if (pixels) &sheet else null,
-            .icons = if (round % 2 == 0) .small else .large,
             .cycles = round % 4 < 2,
             .lang = l,
             .cols = cols,

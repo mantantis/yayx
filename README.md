@@ -194,13 +194,10 @@ alias yay=yayx
 
 - **Settings** live in `~/.config/yayx/config`, plain `key = value`. What the report
   and the case study remember is in `~/.local/state/yayx`.
-- **For a single call** there are `YAYX_THEME`, `YAYX_CYCLES`, `YAYX_PANTHEON`,
-  `YAYX_ICONS` and `YAYX_STILL`. `YAYX_PULSE=still` keeps the 30-day line in the head
-  from moving.
+- **For a single call** there are `YAYX_THEME`, `YAYX_CYCLES` and
+  `YAYX_STILL`. `YAYX_PULSE=still` keeps the 30-day line in the head from moving.
 - **Languages:** yayx understands yay and pacman in English and German. In other
   languages everything still runs, with less to look at.
-- **The pantheon** is on call: with `--pantheon on` Hermes fetches, Themis checks and
-  Hestia installs, in Greek letters behind the phases.
 - **Colors:** `mohawk-ii` has a palette of its own and follows ICHOR, the color
   tokens of the ARKHE desktop, if there are any. The other themes bring their own, too;
   next to the illogical-impulse dotfiles they follow the terminal colors generated there.

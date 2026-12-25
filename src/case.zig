@@ -1022,7 +1022,7 @@ test "tables are straight in every width" {
     try f.installed.put(a, "foo", "2-1");
     var w: usize = 48;
     while (w < 160) : (w += 3) {
-        const v: View = .{ .a = a, .c = .from(.{}), .l = if (w % 2 == 0) .en else .de, .greek = true, .width = w, .links = false, .today = 0 };
+        const v: View = .{ .a = a, .c = .from(.{}), .l = if (w % 2 == 0) .en else .de, .width = w, .links = false, .today = 0 };
         const whole = try detail(v, f, "a rather long title", .{ .part = "" }, 14, 40);
         for ([_][]const []const u8{ try overview(v, f), (try detail(v, f, "foo", .{ .package = "foo" }, 14, 40)).table, whole.table }) |t| for (t) |l| {
             try testing.expectEqual(text.width(t[0]), text.width(l));

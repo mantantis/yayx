@@ -18,7 +18,6 @@ pub const Action = enum {
     themes,
     /// Only saves what is in `Parsed.save`.
     save,
-    icons,
     report,
     case_study,
     chronicle,
@@ -33,8 +32,6 @@ pub const Changes = struct {
     theme: ?config.Theme = null,
     language: ?lang_mod.Setting = null,
     cycles: ?bool = null,
-    greek_names: ?bool = null,
-    icons: ?config.Icons = null,
 
     pub fn any(c: Changes) bool {
         return !std.meta.eql(c, .{});
@@ -69,7 +66,7 @@ const Option = union(enum) {
     action: Action,
     flag: enum { still, no_cycles, no_banner, sprites, no_sprites },
     /// Needs a value, as `--theme x` or `--theme=x`.
-    value: enum { theme, lang, profile, set_theme, set_lang, cycles, pantheon },
+    value: enum { theme, lang, profile, set_theme, set_lang, cycles },
 };
 
 /// Never add a name that yay or pacman knows: whatever is listed here does not reach them.
@@ -77,8 +74,6 @@ const options: std.StaticStringMap(Option) = .initComptime(.{
     .{ "--setup", Option{ .action = .setup } },
     .{ "--setup-window", Option{ .action = .setup_window } },
     .{ "--themes", Option{ .action = .themes } },
-    .{ "--icons", Option{ .action = .icons } },
-    .{ "--symbole", Option{ .action = .icons } },
     .{ "--report", Option{ .action = .report } },
     .{ "--lage", Option{ .action = .report } },
     .{ "--case", Option{ .action = .case_study } },
@@ -102,7 +97,6 @@ const options: std.StaticStringMap(Option) = .initComptime(.{
     .{ "--set-lang", Option{ .value = .set_lang } },
     .{ "--cycles", Option{ .value = .cycles } },
     .{ "--episodes", Option{ .value = .cycles } },
-    .{ "--pantheon", Option{ .value = .pantheon } },
 });
 
 /// The yayx option a name misses by one letter. Two would already hit `--repo`.
@@ -206,21 +200,10 @@ pub fn parse(gpa: Allocator, argv: []const []const u8) Allocator.Error!Parsed {
         switch (option) {
             .action => |action| {
                 out.action = action;
-                // the words behind these two belong to them
-                while (i + 1 < argv.len and !std.mem.startsWith(u8, argv[i + 1], "-")) switch (action) {
-                    .case_study => {
-                        i += 1;
-                        if (std.fmt.parseInt(u32, argv[i], 10)) |n| out.case_days = std.math.clamp(n, 1, 3650) else |_| out.case_query = argv[i];
-                    },
-                    .icons => {
-                        i += 1;
-                        if (!keep(&out.save.icons, config.Icons.parse(argv[i]))) {
-                            out.bad_arg = argv[i];
-                            return out;
-                        }
-                        break;
-                    },
-                    else => break,
+                // the words behind it belong to it
+                if (action == .case_study) while (i + 1 < argv.len and !std.mem.startsWith(u8, argv[i + 1], "-")) {
+                    i += 1;
+                    if (std.fmt.parseInt(u32, argv[i], 10)) |n| out.case_days = std.math.clamp(n, 1, 3650) else |_| out.case_query = argv[i];
                 };
             },
             .flag => |flag| switch (flag) {
@@ -240,7 +223,6 @@ pub fn parse(gpa: Allocator, argv: []const []const u8) Allocator.Error!Parsed {
                     .set_theme => keep(&out.save.theme, config.Theme.parse(v)),
                     .set_lang => keep(&out.save.language, lang_mod.Setting.parse(v)),
                     .cycles => keep(&out.save.cycles, config.parseBool(v)),
-                    .pantheon => keep(&out.save.greek_names, config.parseBool(v)),
                 }) {
                     out.bad_arg = if (v.len > 0) v else a;
                     return out;
@@ -369,10 +351,10 @@ test "options of yay and pacman pass through" {
 }
 
 test "several settings are saved at once, whatever else is asked for" {
-    var a = try parse(testing.allocator, &.{ "--set-theme=konsens", "--episodes", "on", "--pantheon=aus", "--symbole", "klein" });
+    var a = try parse(testing.allocator, &.{ "--set-theme=konsens", "--episodes", "on", "--set-lang", "de", "--themes" });
     defer a.deinit(testing.allocator);
-    try testing.expectEqual(Changes{ .theme = .konsens, .cycles = true, .greek_names = false, .icons = .small }, a.save);
-    try testing.expectEqual(Action.icons, a.action);
+    try testing.expectEqual(Changes{ .theme = .konsens, .cycles = true, .language = .de }, a.save);
+    try testing.expectEqual(Action.themes, a.action);
 
     var b = try parse(testing.allocator, &.{ "--set-lang", "de" });
     defer b.deinit(testing.allocator);

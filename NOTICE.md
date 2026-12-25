@@ -59,8 +59,7 @@ yayx has no runtime dependencies beyond the system C library (`libc`). Some
 pictures contain lettering that was rendered from open fonts. The fonts
 themselves are not part of yayx:
 
-- `art/greek.png`, `art/greek_big.png`, `art/fates.png`: Noto Serif and Noto
-  Serif Display, Copyright 2022 The Noto Project Authors, SIL Open Font License 1.1
+- `art/fates.png`: Noto Serif, Copyright 2022 The Noto Project Authors, SIL Open Font License 1.1
 - `art/kanji.png`, `art/kanji_big.png`, `art/figures.png`: Noto Serif CJK,
   © 2017-2024 Adobe, SIL Open Font License 1.1
 - `assets/logo*`, `assets/kofi.webp`: Anybody, Copyright 2020 The Anybody Project Authors,

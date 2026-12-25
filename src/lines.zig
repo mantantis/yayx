@@ -27,25 +27,6 @@ pub const Phase = enum {
     STAGE,
     WARN,
     ERR,
-
-    /// The figure from Greek myth already doing this job.
-    pub fn greek(p: Phase) []const u8 {
-        return switch (p) {
-            .SYNC => "ΙΡΙΣ",
-            .PLAN => "ΜΗΤΙΣ",
-            .ASK => "ΠΥΘΙΑ",
-            .FETCH => "ΕΡΜΗΣ",
-            .VERIFY => "ΘΕΜΙΣ",
-            .UPGRADE => "ΦΟΙΝΙΞ",
-            .INSTALL => "ΕΣΤΙΑ",
-            .AUR => "ΗΦΑΙΣΤΟΣ",
-            .HOOKS => "ΤΑΛΩΣ",
-            .CLEAN => "ΛΗΘΗ",
-            .STAGE => "ΧΡΟΝΟΣ",
-            .WARN => "ΚΑΣΣΑΝΔΡΑ",
-            .ERR => "ΝΕΜΕΣΙΣ",
-        };
-    }
 };
 
 /// Everything a theme has a name for: the phases, and a few places beside them.
@@ -74,20 +55,6 @@ pub const Word = enum {
 
     pub fn of(p: Phase) Word {
         return @fromBackingInt(@backingInt(p));
-    }
-
-    pub fn greek(w: Word) []const u8 {
-        return switch (w) {
-            .REPORT => "ΑΡΓΟΣ",
-            .CASE => "ΜΙΝΩΣ",
-            .SEAL => "ΣΤΥΞ",
-            .BOOT => "ΑΡΧΗ",
-            .REMOVE => "ΧΑΡΩΝ",
-            .SEARCH => "ΑΡΤΕΜΙΣ",
-            .PREVIEW => "ΧΡΗΣΜΟΣ",
-            .END => "ΤΕΛΟΣ",
-            else => @as(Phase, @fromBackingInt(@intCast(@backingInt(w)))).greek(),
-        };
     }
 
     pub fn kanji(w: Word) []const u8 {

@@ -49,8 +49,6 @@ pub const Item = enum {
     hook_stage,
     report,
     table,
-    icons,
-    greek,
 
     pub fn profile(i: Item) ?config.Profile {
         return switch (i) {
@@ -70,8 +68,6 @@ pub const Item = enum {
             .hook_stage => .hook_stage,
             .report => .report,
             .table => .report_always_full,
-            .icons => .icons,
-            .greek => .greek_names,
             .quiet, .standard, .cinema => null,
         };
     }
@@ -98,7 +94,7 @@ const profiled = [_]Field{ .manifest, .download_graph, .install_mosaic, .hook_st
 pub const Action = enum { save_exit, discard_exit, save, defaults };
 
 /// What a click on a place means.
-pub const Target = union(enum) { key: Key, tab: Tab, theme: usize, cycle, item: Item, icon: config.Icons, paper: usize, action: Action, answer: bool };
+pub const Target = union(enum) { key: Key, tab: Tab, theme: usize, cycle, item: Item, paper: usize, action: Action, answer: bool };
 pub const Hit = struct { y: usize, from: usize, to: usize, target: Target };
 
 pub const Mouse = struct { button: usize, x: usize, y: usize };
@@ -260,7 +256,7 @@ pub const Screen = struct {
 
 /// A scene and what it was set up for.
 pub const Stage = struct {
-    pub const For = struct { which: demo.Scene, cols: usize, rows: usize, lang: Lang, theme: Theme, greek: bool, icons: config.Icons };
+    pub const For = struct { which: demo.Scene, cols: usize, rows: usize, lang: Lang, theme: Theme };
 
     as: For,
     scene: scene.Scene,
@@ -348,7 +344,7 @@ pub const Setup = struct {
 
     /// The kits of all themes, after colors or pictures have changed.
     pub fn dress(s: *Setup) void {
-        for (Theme.all) |t| s.kits.set(t, .init(s.gpa, t, s.p, s.c, s.sheet, true, .off));
+        for (Theme.all) |t| s.kits.set(t, .init(s.gpa, t, s.p, s.c, s.sheet));
     }
 
     pub fn deinit(s: *Setup) void {
@@ -472,7 +468,6 @@ pub const Setup = struct {
                     on.* = !on.*;
                     s.flipped = .{ .field = i.field().?, .at = s.now };
                 }
-                if (i == .icons) s.pend.icons = s.pend.icons.next();
             },
             .info => {
                 s.closePaper();
@@ -649,10 +644,6 @@ pub const Setup = struct {
                 .item => |n| {
                     s.cursor.set(.features, @backingInt(n));
                     s.activate();
-                },
-                .icon => |n| {
-                    s.cursor.set(.features, @backingInt(Item.icons));
-                    s.pend.icons = n;
                 },
                 .paper => |n| {
                     s.cursor.set(.info, n);
@@ -893,7 +884,7 @@ test "leaving asks only when something would be lost" {
 }
 
 test "a single entry can be taken back" {
-    var s: Setup = .init(testing.allocator, Config.parse("theme = katana\nicons = owl\ngreek_names = true\n"), .en, 0);
+    var s: Setup = .init(testing.allocator, Config.parse("theme = katana\nreport_always_full = true\n"), .en, 0);
     defer s.deinit();
     try testing.expect(!s.undoable());
     _ = s.key(.home);
@@ -903,9 +894,9 @@ test "a single entry can be taken back" {
     _ = s.key(.enter);
     _ = s.key(.up);
     _ = s.key(.enter);
-    try testing.expect(s.pend.icons == .small and !s.pend.greek_names and s.undoable());
+    try testing.expect(!s.pend.report and !s.pend.report_always_full and s.undoable());
     _ = s.key(.back);
-    try testing.expect(s.pend.icons == .owl and !s.pend.greek_names and !s.undoable());
+    try testing.expect(s.pend.report and !s.pend.report_always_full and !s.undoable());
     _ = s.key(.home);
     _ = s.key(.enter);
     try testing.expectEqual(config.Profile.quiet, s.pend.profile().?);

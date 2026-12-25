@@ -44,21 +44,16 @@ fn panel(a: Allocator, c: Rgb) Error![]const u8 {
 pub fn lettering(x: Ctx, w: Word, dark: bool, c: Rgb) Error![]const u8 {
     const s = x.k.word(w);
     if (s.len == 0) return "";
-    const plain = x.k.theme == .mohawk_ii and (w == .SEAL or w == .BOOT);
-    if (if (plain) null else x.k.sheet) |sheet| {
-        if (!theme.kanji(x.k.theme)) {
-            if (sprites.Sprite.greekWord(s)) |i| return sheet.cell(x.a, .{ .greek = i });
-        } else pictures: {
-            var out: text.Buf = .empty;
-            var i: usize = 0;
-            while (i < s.len) {
-                const g = text.next(s[i..]);
-                const n = sprites.Sprite.smallKanji(g.cp) orelse break :pictures;
-                try out.appendSlice(x.a, try sheet.cell(x.a, if (dark) .{ .ink = n } else .{ .lit = n }));
-                i += g.len;
-            }
-            return out.items;
+    if (x.k.sheet) |sheet| pictures: {
+        var out: text.Buf = .empty;
+        var i: usize = 0;
+        while (i < s.len) {
+            const g = text.next(s[i..]);
+            const n = sprites.Sprite.smallKanji(g.cp) orelse break :pictures;
+            try out.appendSlice(x.a, try sheet.cell(x.a, if (dark) .{ .ink = n } else .{ .lit = n }));
+            i += g.len;
         }
+        return out.items;
     }
     return fmt(x.a, "{f}{s}", .{ c, s });
 }
@@ -93,12 +88,7 @@ pub fn phaseLine(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
         .konsens => {
             const hot = if (err) rgb(255, 50, 50) else rgb(255, 170, 0);
             const bg = try panel(a, if (err) rgb(60, 8, 8) else rgb(48, 30, 0));
-            const name = try lettering(x, w, false, paper);
-            const inner = if (name.len > 0) // all panels equally wide
-                try fmt(a, "{s}{s}" ++ bold ++ "{f} {s}{s}", .{ name, bg, hot, tag, try text.spaces(a, 13 -| text.width(name) -| tag.len) })
-            else
-                try fmt(a, bold ++ "{f}{s}", .{ hot, try text.pad(a, tag, 7) });
-            return fmt(a, "{f}▐{s} {s} " ++ reset ++ "{f}▌" ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset, .{ hot, bg, inner, hot, rgb(250, 240, 220), body });
+            return fmt(a, "{f}▐{s} " ++ bold ++ "{f}{s} " ++ reset ++ "{f}▌" ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset, .{ hot, bg, hot, try text.pad(a, tag, 7), hot, rgb(250, 240, 220), body });
         },
         .thermoptik => {
             const hot = if (err) rgb(235, 20, 40) else if (p == .WARN) theme.amber else rgb(90, 225, 255);
@@ -111,10 +101,9 @@ pub fn phaseLine(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
             rgb(90, 0, 16),   rgb(235, 22, 44), rgb(255, 110, 90),  rgb(255, 236, 226), tag,
             rgb(235, 22, 44), x.k.word(w),      rgb(235, 225, 225), body,
         }),
-        .mohawk => {
-            if (try iconLine(x, p, body)) |line| return line;
-            return fmt(a, "{s}" ++ reset ++ " {s} {f}{s}" ++ reset, .{ try needle(x, heat(x, p)), try mohawkTag(x, p), theme.body_ink, body });
-        },
+        .mohawk => return fmt(a, "{s}" ++ reset ++ " {f}{s}" ++ reset ++ " {f}{s}" ++ reset, .{
+            try needle(x, heat(x, p)), heat(x, p), try text.pad(a, tag, 7), theme.body_ink, body,
+        }),
         else => {
             const c = x.k.p;
             const icon: []const u8, const hue = switch (p) {
@@ -155,28 +144,6 @@ pub fn alert(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
 /// A question that came with a line end, so the answer is already on its way.
 pub fn asked(x: Ctx, body: []const u8) Error![]const u8 {
     return fmt(x.a, bold ++ "{f}▸" ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset, .{ x.k.p.gold, x.k.p.white, body });
-}
-
-fn mohawkTag(x: Ctx, p: Phase) Error![]const u8 {
-    const tag = @tagName(p);
-    const name = x.k.word(.of(p));
-    if (name.len == 0) return fmt(x.a, "{f}{s}" ++ reset, .{ heat(x, p), try text.pad(x.a, tag, 7) });
-    return fmt(x.a, "{f}{s}" ++ reset ++ " {f}{s}" ++ reset, .{ heat(x, p), tag, shade(x.k.p.cyan, 0.85), try text.pad(x.a, name, 13 -| tag.len) });
-}
-
-/// `mohawk` with pantheon icons. Null: draw the plain line. The same phase as before gets no second icon.
-fn iconLine(x: Ctx, p: Phase, body: []const u8) Error!?[]const u8 {
-    const again = x.k.last == p;
-    x.k.last = p;
-    const large = x.k.icons == .large;
-    if (!large and (x.k.icons != .small or again)) return null;
-    const said = try fmt(x.a, "{f}{s}" ++ reset, .{ theme.body_ink, body });
-    if (again) return try fmt(x.a, " {s}  {s}", .{ try needle(x, heat(x, p)), said });
-    const pic = try x.k.sheet.?.block(x.a, .{ .symbol = .{ .large = large, .name = @backingInt(p) } });
-    if (!large) return try fmt(x.a, " {s} {s} {s}", .{ pic[0], try mohawkTag(x, p), said });
-    const name = x.k.word(.of(p));
-    const titled = if (name.len > 0) try fmt(x.a, " {f}{s}" ++ reset, .{ shade(x.k.p.cyan, 0.85), name }) else "";
-    return try fmt(x.a, " {s}  {f}{s}" ++ reset ++ "{s}\r\n {s}  {s}", .{ pic[0], heat(x, p), @tagName(p), titled, pic[1], said });
 }
 
 /// Command and theme, before yay starts.

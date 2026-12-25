@@ -12,12 +12,8 @@ const Allocator = std.mem.Allocator;
 const flate = std.compress.flate;
 const text = @import("text.zig");
 const theme = @import("theme.zig");
-const lines = @import("lines.zig");
 const atlas = @import("atlas.zig");
 const Pack = atlas.Pack;
-const Word = atlas.Word;
-const greek_words = atlas.greek_words;
-const title_words = atlas.title_words;
 const Buf = text.Buf;
 const Rgb = text.Rgb;
 const Error = text.Error;
@@ -78,9 +74,6 @@ pub const Sprite = union(enum) {
     lit: u8,
     title_kanji: u8,
     title_digit: u8,
-    greek: u8,
-    title_greek: u8,
-    symbol: struct { large: bool, name: u8 },
 
     const count = 368;
 
@@ -97,9 +90,6 @@ pub const Sprite = union(enum) {
             .lit => |i| 160 + @as(usize, i),
             .title_kanji => |i| 224 + @as(usize, i),
             .title_digit => |i| 240 + @as(usize, i),
-            .greek => |i| 256 + @as(usize, i),
-            .title_greek => |i| 272 + @as(usize, i),
-            .symbol => |y| 320 + @as(usize, @intFromBool(y.large)) * 16 + y.name,
         };
     }
 
@@ -111,9 +101,6 @@ pub const Sprite = union(enum) {
             .icon, .fate, .needle, .ink, .lit => .{ .w = 32, .h = 32, .cols = 2, .rows = 1 },
             .title_kanji => .{ .w = 64, .h = 64, .cols = 4, .rows = 2 },
             .title_digit => .{ .w = 32, .h = 64, .cols = 2, .rows = 2 },
-            .greek => |i| .{ .w = greek_words[i].cells * 16, .h = 32, .cols = greek_words[i].cells, .rows = 1 },
-            .title_greek => |i| .{ .w = title_words[i].cells * 16, .h = 64, .cols = title_words[i].cells, .rows = 2 },
-            .symbol => |y| if (y.large) .{ .w = 96, .h = 140, .cols = 3, .rows = 2 } else .{ .w = 64, .h = 70, .cols = 2, .rows = 1 },
         };
     }
 
@@ -134,19 +121,6 @@ pub const Sprite = union(enum) {
             if (g.cp == cp) return k;
             i += g.len;
         }
-        return null;
-    }
-
-    pub fn greekWord(s: []const u8) ?u8 {
-        return find(&greek_words, s);
-    }
-
-    pub fn titleGreek(s: []const u8) ?u8 {
-        return find(&title_words, s);
-    }
-
-    fn find(list: []const Word, s: []const u8) ?u8 {
-        for (list, 0..) |w, i| if (std.mem.eql(u8, w.s, s)) return @intCast(i);
         return null;
     }
 };
@@ -265,16 +239,7 @@ pub const Sheet = struct {
             .lit => |i| letters(try s.unpack(.kanji), n * i, theme.paper, px),
             .title_kanji => |i| letters(try s.unpack(.kanji_big), n * i, theme.paper, px),
             .title_digit => |i| letters(try s.unpack(.figures), n * i, theme.paper, px),
-            .greek => |i| letters(try s.unpack(.greek), before(&greek_words, i) * 16 * 32, theme.paper, px),
-            .title_greek => |i| letters(try s.unpack(.greek_big), before(&title_words, i) * 16 * 64, theme.paper, px),
-            .symbol => |y| try s.pantheon(y.large, y.name, px),
         }
-    }
-
-    fn before(list: []const Word, i: usize) usize {
-        var n: usize = 0;
-        for (list[0..i]) |w| n += w.cells;
-        return n;
     }
 
     fn copy(data: []const u8, i: usize, px: [][4]u8) void {
@@ -415,38 +380,7 @@ pub const Sheet = struct {
             o[3] = @intFromFloat(@min(255.0, v[3] * 255));
         }
     }
-
-    /// A table of color mixtures (main, paper, cyan, amber), then an index per pixel.
-    fn pantheon(s: *Sheet, large: bool, name: u8, px: [][4]u8) Error!void {
-        const data = try s.unpack(if (large) .symbols_big else .symbols);
-        const main = switch (name) {
-            @backingInt(lines.Phase.WARN) => theme.amber,
-            @backingInt(lines.Phase.ERR) => theme.alarm,
-            owl_awake => s.p.cyan,
-            owl_dozing => text.shade(text.lerp(s.p.cyan, theme.paper, 0.35), 0.55),
-            else => s.p.pink,
-        };
-        const colors = [4]Rgb{ main, theme.paper, s.p.cyan, theme.amber };
-        const table = data[2..];
-        const at = std.mem.readInt(u16, data[0..2], .little) * @as(usize, 4) + px.len * 2 * name;
-        for (px, 0..) |*o, i| {
-            const k: usize = std.mem.readInt(u16, table[at + i * 2 ..][0..2], .little);
-            const mix = table[k * 4 ..][0..4];
-            var sum: [4]u32 = @splat(0);
-            for (mix, colors) |m, c| for (&sum, [4]u32{ c.r, c.g, c.b, 1 }) |*t, v| {
-                t.* += v * m;
-            };
-            o.* = @splat(0);
-            if (sum[3] == 0) continue;
-            for (o[0..3], sum[0..3]) |*x, v| x.* = @intCast(v / sum[3]);
-            o[3] = @intCast(@min(255, sum[3] * 255 / 63));
-        }
-    }
 };
-
-/// Symbols 0..12 are the phases in their order.
-pub const owl_awake = 13;
-pub const owl_dozing = 14;
 
 /// Body and highlight of the four bugs, in the order of `Bug`.
 pub const bugs = [4][2]Rgb{
@@ -476,12 +410,9 @@ test "every sprite unpacks, once, under its own number" {
     for (0..35) |i| {
         try all.append(a, .{ .ink = @intCast(i) });
         try all.append(a, .{ .lit = @intCast(i) });
-        try all.append(a, .{ .title_greek = @intCast(i) });
     }
     for (0..11) |i| try all.append(a, .{ .title_kanji = @intCast(i) });
     for (0..10) |i| try all.append(a, .{ .title_digit = @intCast(i) });
-    for (0..16) |i| try all.append(a, .{ .greek = @intCast(i) });
-    for (0..15) |i| for ([_]bool{ true, false }) |large| try all.append(a, .{ .symbol = .{ .large = large, .name = @intCast(i) } });
     for (all.items) |sprite| {
         const z = sprite.size();
         const rows = try sheet.block(a, sprite);
@@ -496,7 +427,5 @@ test "every sprite unpacks, once, under its own number" {
         .color => |t| t.w * t.h * t.n * 4,
         .light => |t| t.w * t.h * t.n,
         .letters => |t| t.w * t.h * t.n / 2,
-        .words => |t| Sheet.before(t.list, t.list.len) * 16 * t.h / 2,
-        .mixed => |t| 2 + std.mem.readInt(u16, (try sheet.unpack(k))[0..2], .little) * @as(usize, 4) + t.w * t.h * t.n * 2,
     }, (try sheet.unpack(k)).len);
 }

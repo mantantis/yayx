@@ -354,7 +354,7 @@ const World = struct {
     }
 
     fn view(w: *const World, l: Lang, th: Theme, cols: usize) yayx.report.View {
-        return .{ .a = w.a, .c = .of(th, .{}, .{}), .l = l, .greek = true, .width = cols - 1, .cols = cols, .links = true, .today = yayx.sysinfo.today().?, .kanji = yayx.theme.kanji(th) };
+        return .{ .a = w.a, .c = .of(th, .{}, .{}), .l = l, .width = cols - 1, .cols = cols, .links = true, .today = yayx.sysinfo.today().?, .kanji = yayx.theme.kanji(th) };
     }
 };
 
@@ -367,19 +367,16 @@ const Run = struct {
     rows: usize = 40,
     pixels: bool = true,
     cycles: bool = false,
-    greek: bool = false,
     still: bool = false,
-    icons: yayx.config.Icons = .off,
 };
 
 const Job = union(enum) { run: Run, race: bool, case: Lang, report: Lang, setup: struct { lang: Lang, cols: usize, rows: usize, pixels: bool = false } };
 
 fn nameOf(a: Allocator, j: Job) ![]const u8 {
     return switch (j) {
-        .run => |r| text.fmt(a, "run-{s}-{t}-{d}{s}{s}{s}{s}", .{
-            r.theme.keyName(),                                                r.lang,                         r.cols,
-            if (r.pixels) "" else "-text",                                    if (r.cycles) "-cycle" else "", if (r.still) "-still" else "",
-            if (r.icons == .off) "" else try text.fmt(a, "-{t}", .{r.icons}),
+        .run => |r| text.fmt(a, "run-{s}-{t}-{d}{s}{s}{s}", .{
+            r.theme.keyName(),             r.lang,                         r.cols,
+            if (r.pixels) "" else "-text", if (r.cycles) "-cycle" else "", if (r.still) "-still" else "",
         }),
         .race => |pixels| if (pixels) "race" else "race-text",
         .case => |l| text.fmt(a, "case-{t}", .{l}),
@@ -399,9 +396,7 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
         .lang = r.lang,
         .theme = r.theme,
         .sheet = if (r.pixels) &sheet else null,
-        .icons = r.icons,
         .cycles = r.cycles,
-        .greek = r.greek,
         .features = .{ .manifest = on, .download = on, .forge = on, .hooks = on },
         .cols = r.cols,
         .rows = r.rows,
@@ -429,12 +424,12 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
 fn race(s: *Shots, pixels: bool) !void {
     const a = s.a;
     var sheet: yayx.sprites.Sheet = try .init(a, .{});
-    var kit: yayx.theme.Kit = .init(a, .mohawk_ii, .{}, .{}, if (pixels) &sheet else null, true, .off);
+    var kit: yayx.theme.Kit = .init(a, .mohawk_ii, .{}, .{}, if (pixels) &sheet else null);
     var forms: yayx.draw.Forms = .{ .gpa = a };
     var r: yayx.demo.Race = .init(kit);
     var t: Term = try .init(a, 100, 20);
     for (0..yayx.demo.Race.frames) |n| {
-        try s.see(&t, try r.frame(.{ .a = a, .c = .{}, .l = .en, .greek = true, .px = null, .cols = 100, .rows = 20, .forms = &forms, .k = &kit }, n));
+        try s.see(&t, try r.frame(.{ .a = a, .c = .{}, .l = .en, .px = null, .cols = 100, .rows = 20, .forms = &forms, .k = &kit }, n));
         if (n % 5 == 4) try s.next();
         if (n == 60) try s.take("halfway", &t);
     }
@@ -491,7 +486,7 @@ fn menu(s: *Shots, l: Lang, cols: usize, rows: usize, pixels: bool) !void {
     try steps.append(a, .{ .what = "cycle off", .keys = &.{.enter} });
     try steps.append(a, .{ .what = "features", .keys = &.{ .right, .home } });
     for (std.enums.values(yayx.setup.Item)[1..]) |i| try steps.append(a, .{ .what = try text.fmt(a, "features: {t}", .{i}), .keys = &.{.down}, .seconds = 4 });
-    try steps.append(a, .{ .what = "greek names on", .keys = &.{.enter} });
+    try steps.append(a, .{ .what = "table always full", .keys = &.{.enter} });
     try steps.append(a, .{ .what = "quiet", .keys = &.{ .home, .enter } });
     try steps.append(a, .{ .what = "info", .keys = &.{.right} });
     try steps.append(a, .{ .what = "save and exit", .keys = &.{.right} });
@@ -632,16 +627,14 @@ pub fn main(init: std.process.Init) !void {
 
     var all: std.ArrayList(Job) = .empty;
     for (Theme.all[0 .. Theme.all.len - 1]) |t| {
-        try all.append(a, .{ .run = .{ .theme = t, .cycles = true, .greek = true } });
+        try all.append(a, .{ .run = .{ .theme = t, .cycles = true } });
         try all.append(a, .{ .run = .{ .theme = t, .lang = .en, .cols = 80, .rows = 24, .pixels = false } });
     }
     try all.appendSlice(a, &.{
         .{ .run = .{ .theme = .mohawk_ii, .lang = .en } },
         .{ .run = .{ .theme = .mohawk_ii, .cols = 60, .rows = 20, .pixels = false, .still = true } },
         .{ .run = .{ .theme = .arcade, .lang = .en, .cols = 60, .rows = 20, .still = true } },
-        .{ .run = .{ .theme = .mohawk, .cols = 120, .rows = 50, .icons = .small } },
-        .{ .run = .{ .theme = .mohawk, .cols = 120, .rows = 50, .icons = .large, .lang = .en, .cycles = true, .greek = true } },
-        .{ .run = .{ .theme = .mohawk, .icons = .owl } },
+        .{ .run = .{ .theme = .mohawk, .cols = 120, .rows = 50 } },
         .{ .race = true },
         .{ .race = false },
         .{ .case = .de },

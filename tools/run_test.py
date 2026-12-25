@@ -119,17 +119,17 @@ def slip(typed, meant):
 
 
 def saving():
-    code, out, calls, cfg, _ = run(["--set-theme=konsens", "--episodes", "on", "--pantheon", "aus", "--symbole", "gross"], config="hook_stage = false\n")
+    code, out, calls, cfg, _ = run(["--set-theme=konsens", "--episodes", "on", "--set-lang", "de"], config="hook_stage = false\n")
     check("saving", code == 0 and not yays(calls), (code, calls))
-    for line in ("theme = konsens", "cycles = true", "greek_names = false", "icons = large", "hook_stage = false", "download_graph = true"):
+    for line in ("theme = konsens", "cycles = true", "language = de", "hook_stage = false", "download_graph = true"):
         check("saved: " + line, line in cfg, cfg)
 
 
 def lasting():
     """What holds for one call is not kept."""
-    env = dict(YAYX_THEME="katana", YAYX_CYCLES="1", YAYX_PANTHEON="1", YAYX_ICONS="gross", YAYX_STILL="1")
-    *_, cfg, _ = run(["--set-lang", "de", "--theme", "railgun", "--no-banner"], config="theme = konsens\ngreek_names = false\n", **env)
-    for line in ("language = de", "theme = konsens", "cycles = false", "greek_names = false", "icons = small", "manifest = true"):
+    env = dict(YAYX_THEME="katana", YAYX_CYCLES="1", YAYX_STILL="1")
+    *_, cfg, _ = run(["--set-lang", "de", "--theme", "railgun", "--no-banner"], config="theme = konsens\n", **env)
+    for line in ("language = de", "theme = konsens", "cycles = false", "manifest = true"):
         check("kept: " + line, line in cfg, cfg)
 
 
@@ -148,14 +148,14 @@ def window():
     check("setup window", code == 0 and len(call) == 1 and call[0].endswith(f"<font_family=BlexMono Nerd Font Mono> <{BIN}> <--setup>") and "<--class> <yayx-setup>" in call[0], (code, out, calls))
 
 
-actions = "--setup --setup-window --themes --icons --symbole --report --lage --case --akte --chronicle --chronik --demo-all --yayx-help --yayx-version".split()
-values = "--theme --lang --profile --set-theme --set-lang --cycles --episodes --pantheon".split()
+actions = "--setup --setup-window --themes --report --lage --case --akte --chronicle --chronik --demo-all --yayx-help --yayx-version".split()
+values = "--theme --lang --profile --set-theme --set-lang --cycles --episodes".split()
 flags = "--still --no-cycles --no-episode --no-banner --sprites --no-sprites".split()
 jobs = [(stays_off, [a], t) for a in actions for t in (True, False)]
 jobs += [(stays_off, ["--demo"], False)]
 jobs += [(stays_off, a, t) for v in values for a in ([v], [v, "nonsense"], [v + "="], [v + "=nonsense"]) for t in (True, False)]
 jobs += [(stays_off, [a + "=on"], True) for a in flags + actions]
-jobs += [(stays_off, [v, x], True) for v, x in (("--set-theme", "random"), ("--set-lang", "de"), ("--cycles", "off"), ("--episodes", "an"), ("--pantheon", "on"), ("--icons", "owl"), ("--symbole", "nonsense"))]
+jobs += [(stays_off, [v, x], True) for v, x in (("--set-theme", "random"), ("--set-lang", "de"), ("--cycles", "off"), ("--episodes", "an"))]
 jobs += [(passes, [f, "-Qu"], ["-Qu"], t) for f in flags + ["--theme=konsens", "--lang=de", "--profile=kino"] for t in (True, False)]
 jobs += [(passes, a, a, t) for a in ([], ["-Qu", "--quiet"], ["-S", "x", "--answerclean=None", "--noconfirm"]) for t in (True, False)]
 jobs += [(crashes, a, True) for a in ([], ["-Syu"], ["-S", "x"], ["-Rns", "x"], ["--still", "-Syu"], ["-Yc"])]

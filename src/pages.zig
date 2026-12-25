@@ -208,9 +208,8 @@ fn themeName(s: *const Setup, th: Theme) []const u8 {
 /// Everything a drawing of theme `th` needs, for a window of `cols` cells.
 fn ctx(s: *Setup, th: Theme, cols: usize) draw.Ctx {
     const k = s.kits.getPtr(th);
-    k.greek = s.pend.greek_names;
     k.ticks = s.frame;
-    return .{ .a = ar(s), .c = s.c, .l = s.language(), .greek = s.pend.greek_names, .px = s.px, .cols = cols, .rows = 40, .forms = &s.forms, .k = k };
+    return .{ .a = ar(s), .c = s.c, .l = s.language(), .px = s.px, .cols = cols, .rows = 40, .forms = &s.forms, .k = k };
 }
 
 fn bar(s: *Setup, th: Theme, cells: usize, pct: usize, key: []const u8) Error![]const u8 {
@@ -233,10 +232,6 @@ fn phase(x: draw.Ctx, p: lines.Phase, words_: []const u8) Error![]const u8 {
 const bodies = struct {
     const sync: [2]Text = .{ .{ .en = "Synchronizing package databases...", .de = "Paketdatenbanken werden synchronisiert …" }, .{ .en = "Databases...", .de = "Datenbanken …" } };
     const upgrade: [2]Text = .{ .{ .en = "Starting full system upgrade...", .de = "Vollständige Systemaktualisierung wird gestartet …" }, .{ .en = "System upgrade...", .de = "Aktualisierung …" } };
-    const fetch: Text = .{ .en = "Retrieving packages...", .de = "Pakete werden empfangen …" };
-    const install: Text = .{ .en = "Processing package changes...", .de = "Paketänderungen werden verarbeitet …" };
-    const hooks: Text = .{ .en = "Running post-transaction hooks...", .de = "Post-transaction-Hooks werden gestartet …" };
-    const warning: Text = .{ .en = "warning: pacman.conf.pacnew", .de = "Warnung: pacman.conf.pacnew" };
 };
 
 // -- frame ------------------------------------------------------------------------
@@ -493,26 +488,9 @@ const words = std.EnumArray(Item, Words).init(.{
         .en = "Only on changes (default): the full table appears when a finding is new or has been resolved. Otherwise only the quiet line is shown at the end. Always full: the whole table after every update, even without changes. The full table is available any time with yayx --report.",
         .de = "Nur bei Änderungen (Vorgabe): Die volle Tafel kommt, wenn ein Befund neu ist oder sich erledigt hat. Sonst steht am Ende nur die ruhige Zeile. Immer voll: Nach jedem Update die ganze Tafel, auch ohne Änderungen. Die volle Tafel gibt es jederzeit mit yayx --lage.",
     } },
-    .icons = .{ .name = .{ .en = "Pantheon icons", .de = "Göttersymbole" }, .help = .{
-        .en = "Small drawings from Greek mythology in front of the phases: herald's staff, hearth fire, anvil. Athena's owl sits at the report: awake when there are new findings, dozing otherwise.",
-        .de = "Kleine Zeichnungen aus der griechischen Mythologie vor den Phasen: Heroldsstab, Herdfeuer, Amboss. Die Eule der Athene sitzt am Lagebericht: wach bei neuen Befunden, sonst döst sie.",
-    } },
-    .greek = .{ .name = .{ .en = "Greek names", .de = "Griechische Namen" }, .help = .{
-        .en = "Greek deity names behind phases and tables (INSTALL ΕΣΤΙΑ, HOOKS ΤΑΛΩΣ, REPORT ΑΡΓΟΣ, CASE ΜΙΝΩΣ) and in the cycle framing.",
-        .de = "Griechische Götternamen hinter Phasen und Tafeln (INSTALL ΕΣΤΙΑ, HOOKS ΤΑΛΩΣ, REPORT ΑΡΓΟΣ, CASE ΜΙΝΩΣ) sowie im Zyklus-Rahmen.",
-    } },
 });
 
 const switches = [_]Item{ .manifest, .download_graph, .install_mosaic, .hook_stage, .report };
-
-fn iconName(i: config.Icons) Text {
-    return switch (i) {
-        .off => .{ .en = "off", .de = "aus" },
-        .owl => .{ .en = "owl", .de = "Eule" },
-        .small => .{ .en = "small", .de = "klein" },
-        .large => .{ .en = "large", .de = "groß" },
-    };
-}
 
 fn fieldName(f: setup.Field) Text {
     return switch (f) {
@@ -525,8 +503,6 @@ fn fieldName(f: setup.Field) Text {
         .hook_stage => words.get(.hook_stage).name,
         .report => words.get(.report).name,
         .report_always_full => .{ .en = "Report table", .de = "Tafel im Lagebericht" },
-        .icons => words.get(.icons).name,
-        .greek_names => words.get(.greek).name,
     };
 }
 
@@ -534,7 +510,6 @@ fn fieldValue(s: *const Setup, c: Config, f: setup.Field) []const u8 {
     return switch (f) {
         .language => languageName(s, c.language),
         .theme => themeName(s, c.theme),
-        .icons => say(s, iconName(c.icons)),
         .report_always_full => if (c.report_always_full) t(s, "always full", "immer voll") else t(s, "only on changes", "nur bei Änderungen"),
         inline else => |v| onOff(s, @field(c, @tagName(v))),
     };
@@ -593,11 +568,9 @@ fn featuresPage(s: *Setup, r: Area) Error!void {
                     .{ null, try choice(s, t(s, "always full", "immer voll"), full, s.pend.report) },
                 }));
             },
-            .icons => try iconRow(s, r, y, wide),
             else => {
                 const on = i.flag(&s.pend).?.*;
-                const live = i != .greek or !theme.kanji(s.pend.theme);
-                try put(s, r, y, try paint(s, &.{ .{ null, try slider(s, i.field().?, on, live) }, .{ null, " " }, .{ null, wide }, .{ if (on and live) s.c.signal else s.c.faint(), onOff(s, on) } }));
+                try put(s, r, y, try paint(s, &.{ .{ null, try slider(s, i.field().?, on, true) }, .{ null, " " }, .{ null, wide }, .{ if (on) s.c.signal else s.c.faint(), onOff(s, on) } }));
             },
         }
     }
@@ -605,7 +578,7 @@ fn featuresPage(s: *Setup, r: Area) Error!void {
     if (at + 1 >= r.bottom) return s.endStage();
     try preview(s, r, at, t(s, "Preview", "Vorschau"));
     var first = at + 1;
-    const own = if (cur == .table or cur == .greek) null else cur.flag(&s.pend);
+    const own = if (cur == .table) null else cur.flag(&s.pend);
     if (own) |on| if (!on.*) {
         try put(s, r, first, try paint(s, &.{.{ s.c.text_dim, t(s, "Off. This is how it would look when on:", "Aus. So sähe es eingeschaltet aus:") }}));
         first += 1;
@@ -621,8 +594,6 @@ fn featuresPage(s: *Setup, r: Area) Error!void {
     s.endStage();
     const card = switch (cur) {
         .report, .table => try reportCard(s, r, cur == .table and !s.pend.report_always_full),
-        .icons => try iconCard(s, r),
-        .greek => try greekCard(s, r),
         else => try profileCard(s, cur),
     };
     for (card, first..) |line, row| try put(s, r, row, line);
@@ -631,25 +602,6 @@ fn featuresPage(s: *Setup, r: Area) Error!void {
 /// " • name"
 fn choice(s: *Setup, name: []const u8, on: bool, live: bool) Error![]const u8 {
     return paint(s, &.{ .{ null, try radio(s, on, live) }, .{ if (on and live) s.c.text else s.c.text_dim, name } });
-}
-
-/// Pantheon icons show in one theme only, and only where there are pictures.
-fn iconsLive(s: *const Setup) bool {
-    return s.sheet != null and (s.pend.theme == .mohawk or s.pend.theme == .random);
-}
-
-fn iconRow(s: *Setup, r: Area, y: usize, wide: []const u8) Error!void {
-    const mode = s.pend.icons;
-    const live = iconsLive(s);
-    try put(s, r, y, try paint(s, &.{ .{ null, "    " }, .{ null, wide }, .{ null, if (r.w < 69) try choice(s, say(s, iconName(mode)), true, live) else "" } }));
-    if (r.w < 69) return;
-    var x: usize = x0 + 31;
-    for (std.enums.values(config.Icons)) |m| {
-        const line = try choice(s, say(s, iconName(m)), m == mode, live);
-        try s.screen.put(y, x, line);
-        try hit(s, y, x, text.width(line), .{ .icon = m });
-        x += text.width(line) + 1;
-    }
 }
 
 /// What theme `th` would show with the current choice.
@@ -661,8 +613,7 @@ fn worn(s: *const Setup, th: Theme) @FieldType(stream.Options, "features") {
 
 /// A scene of the demo, played by the same code as a real run.
 fn stage(s: *Setup, r: Area, y: usize, room: usize, which: demo.Scene, th: Theme) Error!void {
-    const p = s.pend;
-    const want: setup.Stage.For = .{ .which = which, .cols = r.w, .rows = room, .lang = s.language(), .theme = th, .greek = p.greek_names, .icons = p.icons };
+    const want: setup.Stage.For = .{ .which = which, .cols = r.w, .rows = room, .lang = s.language(), .theme = th };
     if (s.stage == null or !std.meta.eql(s.stage.?.as, want)) {
         s.endStage();
         s.stage = .{ .as = want, .scene = .init(s.gpa, s.px, which, .{
@@ -670,9 +621,7 @@ fn stage(s: *Setup, r: Area, y: usize, room: usize, which: demo.Scene, th: Theme
             .roles = s.c,
             .palette = s.p,
             .sheet = s.sheet,
-            .icons = p.icons,
             .lang = s.language(),
-            .greek = p.greek_names,
             .features = if (which == .all) worn(s, s.shown(th)) else .{},
             .cols = r.w + 1,
             .rows = room + 3,
@@ -709,30 +658,20 @@ fn profileCard(s: *Setup, i: Item) Error![]const []const u8 {
     return out.items;
 }
 
-fn reportView(s: *Setup, th: Theme, w: usize, owl: ?*theme.Kit) report.View {
+fn reportView(s: *Setup, th: Theme, w: usize) report.View {
     return .{
         .a = ar(s),
         .c = s.kits.get(th).tones,
         .l = s.language(),
-        .greek = s.pend.greek_names,
         .width = @max(40, w),
         .links = false,
         .today = sysinfo.today() orelse 0,
         .kanji = theme.kanji(th),
-        .owl = owl,
     };
 }
 
-/// The kit of `mohawk` with the chosen icons.
-fn iconKit(s: *Setup) Error!*theme.Kit {
-    const k = try ar(s).create(theme.Kit);
-    k.* = .init(ar(s), .mohawk, s.p, s.c, s.sheet, s.pend.greek_names, s.pend.icons);
-    return k;
-}
-
 fn sampleReport(s: *Setup, th: Theme, w: usize, quiet: bool) Error![]const []const u8 {
-    const owl = if (th == .mohawk) try iconKit(s) else null;
-    return report.preview(reportView(s, th, w, owl), try report.sample(ar(s), s.language(), sysinfo.today() orelse 0), quiet);
+    return report.preview(reportView(s, th, w), try report.sample(ar(s), s.language(), sysinfo.today() orelse 0), quiet);
 }
 
 fn reportCard(s: *Setup, r: Area, quiet: bool) Error![]const []const u8 {
@@ -741,70 +680,6 @@ fn reportCard(s: *Setup, r: Area, quiet: bool) Error![]const []const u8 {
     return std.mem.concat(ar(s), []const u8, &.{ &.{
         try paint(s, &.{.{ s.c.text_dim, t(s, "If nothing is new or resolved, only this line remains:", "Ist nichts neu oder erledigt, bleibt nur diese Zeile:") }}), "",
     }, list });
-}
-
-fn iconCard(s: *Setup, r: Area) Error![]const []const u8 {
-    const a = ar(s);
-    const dim = s.c.text_dim;
-    if (s.sheet == null) return a.dupe([]const u8, &.{try paint(s, &.{.{ dim, t(s, "Icons are only available in Kitty.", "Symbole gibt es nur in Kitty.") }})});
-    const mode = s.pend.icons;
-    var out: draw.List = .empty;
-    try out.append(a, try paint(s, &.{ .{ s.c.text, mode.label(s.language()) }, .{ dim, switch (mode) {
-        .off => t(s, ": phases start with the needle.", ": Phasen beginnen mit der Nadel."),
-        .owl => t(s, ": Athena's owl at the report.", ": die Eule der Athene am Lagebericht."),
-        .small => t(s, ": icon within the line.", ": Symbol in der Zeile."),
-        .large => t(s, ": icon across two lines.", ": Symbol über zwei Zeilen."),
-    } } }));
-    if (!iconsLive(s)) try note(s, &out, r, t(s, "Only visible in the mohawk theme.", "Nur im Theme mohawk zu sehen."));
-    var x = ctx(s, .mohawk, r.w + 1);
-    x.k = try iconKit(s);
-    for ([_]struct { lines.Phase, Text }{ .{ .FETCH, bodies.fetch }, .{ .INSTALL, bodies.install }, .{ .WARN, bodies.warning } }) |p| {
-        x.k.last = null;
-        try split(a, &out, try classic.phaseLine(x, p[0], say(s, p[1])));
-    }
-    try out.appendSlice(a, try sampleReport(s, .mohawk, r.w - 1, true));
-    return out.items;
-}
-
-/// Behind the last line if it fits, otherwise below.
-fn note(s: *Setup, out: *draw.List, r: Area, what: []const u8) Error!void {
-    const a = ar(s);
-    const last = &out.items[out.items.len - 1];
-    if (text.width(last.*) + 1 + text.width(what) <= r.w) {
-        last.* = try paint(s, &.{ .{ null, last.* }, .{ null, " " }, .{ s.c.time, what } });
-    } else try out.append(a, try paint(s, &.{.{ s.c.time, what }}));
-}
-
-fn split(a: std.mem.Allocator, out: *draw.List, s: []const u8) Error!void {
-    var it = std.mem.splitSequence(u8, s, "\r\n");
-    while (it.next()) |l| try out.append(a, l);
-}
-
-fn greekCard(s: *Setup, r: Area) Error![]const []const u8 {
-    const a = ar(s);
-    const th = s.shown(s.pend.theme);
-    const kanji = theme.kanji(th);
-    // the other themes name their phases without gods
-    const speaks = th == .mohawk or th == .konsens or th == .mohawk_ii;
-    const on = s.pend.greek_names;
-    var out: draw.List = .empty;
-    try out.append(a, try paint(s, &.{
-        .{ s.c.text, if (on) t(s, "On", "An") else t(s, "Off", "Aus") },
-        .{ s.c.text_dim, if (on) t(s, ": deity names on phases & tables.", ": Götternamen an Phasen & Tafeln.") else t(s, ": plain tags without Greek names.", ": schlichte Kürzel ohne griechische Namen.") },
-    }));
-    if (kanji) {
-        try note(s, &out, r, t(s, "Kanji themes keep their Japanese characters.", "Kanji-Themes behalten ihre japanischen Zeichen."));
-    } else if (!speaks) try note(s, &out, r, t(s, "Phases in mohawk/konsens; here on REPORT/CASE/hooks.", "Phasen in mohawk/konsens; hier an REPORT/CASE/Hooks."));
-    var x = ctx(s, if (speaks) th else .mohawk, r.w + 1);
-    const pictured = x.k.theme == .mohawk and (s.pend.icons == .small or s.pend.icons == .large);
-    if (pictured) x.k = try iconKit(s);
-    for ([_]struct { lines.Phase, Text }{ .{ .SYNC, bodies.sync[0] }, .{ .INSTALL, bodies.install }, .{ .HOOKS, bodies.hooks } }, 0..) |p, i| {
-        if (i == 0 and pictured and s.pend.icons == .large) continue; // takes twice the room
-        x.k.last = null;
-        try split(a, &out, try phase(x, p[0], say(s, p[1])));
-    }
-    try out.appendSlice(a, try sampleReport(s, if (kanji) .mohawk else th, r.w - 1, true));
-    return out.items;
 }
 
 // -- info -------------------------------------------------------------------------
@@ -888,7 +763,6 @@ fn infoPage(s: *Setup, r: Area) Error!void {
     const v = s.saved;
     const set = [_][2][]const u8{
         .{ say(s, fieldName(.theme)), try paint(s, &.{ .{ s.c.accent, themeName(s, v.theme) }, .{ dim, " · " }, .{ null, say(s, fieldName(.cycles)) }, .{ null, " " }, .{ null, onOff(s, v.cycles) } }) },
-        .{ say(s, words.get(.icons).name), try paint(s, &.{ .{ null, say(s, iconName(v.icons)) }, .{ null, " · " }, .{ null, say(s, words.get(.greek).name) }, .{ null, " " }, .{ null, onOff(s, v.greek_names) } }) },
         .{ t(s, "Features", "Funktionen"), try summary(s, v) },
         .{ say(s, fieldName(.language)), languageName(s, v.language) },
     };
@@ -916,7 +790,7 @@ const paper_names = std.EnumArray(setup.Paper.Kind, Text).init(.{
 pub fn read(app: runner.App, s: *Setup, cols: usize) Error!void {
     const p = &s.paper.?;
     const a = p.arena.allocator();
-    var v = reportView(s, s.shown(s.saved.theme), divider(cols) - 4, null);
+    var v = reportView(s, s.shown(s.saved.theme), divider(cols) - 4);
     v.a = a;
     v.cols = v.width;
     p.lines = switch (p.kind) {
@@ -961,8 +835,8 @@ const actions = std.EnumArray(setup.Action, struct { name: Text, title: Text, as
         .title = .{ .en = "Defaults", .de = "Standardwerte" },
         .ask = .{ .en = "Load defaults?", .de = "Standardwerte laden?" },
         .help = .{
-            .en = "Sets the selection to mohawk-ii with the Standard profile: everything on but the cycle framing. Pantheon icons small, Greek names off, language automatic. Nothing is saved until F10.",
-            .de = "Setzt die Auswahl auf mohawk-ii mit dem Profil Standard: alles an bis auf den Zyklus-Rahmen. Göttersymbole klein, griechische Namen aus, Sprache automatisch. Gespeichert wird erst mit F10.",
+            .en = "Sets the selection to mohawk-ii with the Standard profile: everything on but the cycle framing. Language automatic. Nothing is saved until F10.",
+            .de = "Setzt die Auswahl auf mohawk-ii mit dem Profil Standard: alles an bis auf den Zyklus-Rahmen. Sprache automatisch. Gespeichert wird erst mit F10.",
         },
     },
 });
@@ -1072,20 +946,6 @@ fn help(s: *Setup) Error![]const []const u8 {
                     t(s, "Enter applies the profile.", "Enter übernimmt das Profil."),
                 }),
                 .table => try out.appendSlice(a, &.{ say(s, w.help), "", toggles }),
-                .icons => try out.appendSlice(a, &.{
-                    say(s, w.help),
-                    "",
-                    t(s, "Only in the mohawk theme and only in Kitty. Profiles leave this setting alone.", "Nur im Theme mohawk und nur in Kitty. Profile lassen die Einstellung in Ruhe."),
-                    "",
-                    t(s, "Enter cycles, a click selects directly.", "Enter schaltet weiter, ein Klick wählt direkt."),
-                }),
-                .greek => try out.appendSlice(a, &.{
-                    say(s, w.help),
-                    "",
-                    t(s, "When off, only the plain tags remain. The three kanji themes keep their Japanese characters. Profiles leave this setting alone.", "Ausgeschaltet bleiben nur die schlichten Kürzel. Die drei Kanji-Themes behalten ihre japanischen Zeichen. Profile lassen diese Einstellung in Ruhe."),
-                    "",
-                    toggles,
-                }),
                 else => try out.appendSlice(a, &.{
                     say(s, w.help),
                     "",

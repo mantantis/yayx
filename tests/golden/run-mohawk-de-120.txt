@@ -1,19 +1,19 @@
-== yay -Syu · 100x40, 0 wraps
-3b1b c567 9de9 1037 abca df20 7df0 9668 20c4 bf5f 5fca 7bc5 d1c2 7992 ab35 31d4 a429 582b cde5 c299 53d2 189e 7c2d be10
-5245 1441 b868 4046 2bf3 8b54 b7eb f391 f652 554d e3ee ce79 a9d9 80ad 8983 7034 256c 27ca 44b0 1542 a423 bd02 69f0 56f6
-5fab 055c 4848 70d3 20da b741 7d26 d21b 78ee c34f 41b4 bb21 4a8d e72b c3f8 6bdd 94d1 94d1 8bb7 be77 4b49 252f 3401 02e8
-3dd1 c99b 50c4 48ac aee7 3d1d 7d06 73f6 5b2b 4d6a cf03 6a55 895e ffbc b908 2810 ef2b d0cd 2171 5e0f 390a 33bd 2b08 5bb2
-5adb 67b9 2000 a469 4845 6e33 3567 51c0 37bd b9e9 8f14 07a4 04b1 55bd 503e 474e 23dc aac9 1c4b 721d 4236 6fd2 bdc7 88a7
-0eb8 44ff ffd1 50b9 35f0 781b 3cad a0e4 1e70 fce3 ff35 d799 6725 6c93 7d2c d960 80fd d9ac b617 2b56 71fd 2aa2 c665 8bf9
-143c d1c6 2334 efd0 3481 02ae ea06 ef63 6397 5562 ead3 edd6 0652 64ac ea82 94d9 17ee 8967 9150 bce8 a2c1 e11a 5d28 3b18
-c622 d94e 52b8 f2ef b284 591a 238c 8bc9 b2e0 8913 5b23 22ca 4b9d dc86 4cad c781 2ded 6ed0 f780 9e30 0b7c c674 f7e1 1560
-f703 2b3e 9a57 0b78 b7f1 9484 5c1e a120 f6c6 7f6e 1c39 d4cc 1415 5891 56ec 3709 2d8b 4778 c24c 865b 499b 1287 c676 4d33
-b157 035e c7a0 77d9 bdad 7e59 f7e2 988a 7acd e8b0 86ac 9046 6b5f 2015 4b7e 3681 5b6d 0a5e 47dc 9f13 a1f6 235e 4dd5 c6d0
-7fcd 4a93 124e 8b73 d93c 9bf4 57b9 57ed 32e0 ba1f daf6 3dc1 c0c5 8287 afb8 c68a 6517 5889 1721 8962 ee74 6888 dfbe 86a8
-f9e2 058b ad6d 7e9e 2785 abb8 80db ea06 0c4f 2d85 f59c 4dec 00d0 86c7 ff90 15de e37a 8d1d 4fa9 269e 583b 4cc7 afeb f987
-9ca3 4cd9 78b1 da5b b2d5 3018 32af d7c0 834d d0b5 cc5d df13 9c9b 3471 b5e1 c45a 5faa 2242 eda4 1127 e42f 662d 0fd5 ab75
-59ba 54c2 39b8 1771 513a e7c6 3d75 d088 1f9e 76ee 76ee b619 b619 262b 262b 7359 7359 a573 bfdf 9ebb 9aac 0f40 e510 76a3
-958a 9cbe 9a7e 2382 8b3b 3576 e4ac 9e0f d17c 92f8 e16f 5be2 1bed 0ff4 be66 af41 5c14 244c 5750
+== yay -Syu · 120x50, 0 wraps
+bc2a 1317 98e0 9ce8 01ed beb0 1e76 78af 71c7 66db 16b1 0e42 e4de 6704 4ed0 d458 e38b 30d9 8f4a 45d3 66f4 688e de92 6307
+f6cf 3569 b620 ee5f beb0 24b8 938c 7a75 263d 85a1 7c77 4803 4a08 7101 0e63 0918 5649 8fef d841 2a85 9f7c 58a8 08fe a358
+23a2 4f1e f57d 7ba6 2083 d3c4 9760 b61b a565 2de6 8084 6e68 c2eb 92b1 af19 2aa4 2a35 2a35 4352 9cd6 9743 f27f 2c44 b44a
+cc83 447c f0a5 f57b a13e eca7 88ac 9ee6 5bd2 e2f3 b037 ef4d e81d 0184 be2b c722 10d7 3ab8 8d33 6a49 ebd6 c136 c348 fc01
+ba69 ca0b 691d 2db7 0f39 538a 3dc3 c417 98b9 4578 2043 a362 3bb0 41d6 6266 e8cd a7a5 061d 5a75 2271 ac58 197c 7105 048d
+3bd5 9643 676f 1df2 e28e 7af9 470f fd80 c33b 02eb cd17 cf63 2553 e02b fc1b 304f 57f4 0e66 613b 03fc d83e d797 670e 1b4f
+b765 de60 f92f 072d 3432 64cd 412f afba cfc5 15cb 29ba 79aa 2dcf c967 917b b568 d8a2 cfcf bee5 60e6 52f7 0a86 58bb 9dfb
+45c3 f66a b7d0 36d1 bc6f 9461 fa5b 6ca5 b190 c0f6 e7f0 7a7e 0b3d 9bc5 e0d0 c22f b9c0 6ddb d14a 8b6a de63 a974 0bfd 656a
+e6b6 3f1c fb08 1f09 1948 ce32 5535 de81 cc76 a452 c10e f36a c336 3490 8260 320c 1f0b 51ef 24b0 3afd 892b bc8b 37ed f418
+694f 0b6c f38e 7870 5b50 a9cc 74f7 5499 d5ed 2ca4 f89f bea5 aa3d c9f4 bb54 bcb0 d2c8 5692 4653 12fd 2981 77de ab2c ae5d
+c968 9ebe 8b01 b2ca 5321 9df3 4579 3357 e7f9 046b 98d1 7d62 e00a a89d c4f5 92cf d6af 13f7 eb14 7ea1 b7f3 08f0 a3d5 50b7
+acde d17b 8b95 53f6 1168 44f9 26db d14f 4b35 4d6c 3c53 b5f9 d32b 6955 cfbe 5ef7 07c3 2ada d73f 26f8 2a68 ef72 5071 1d23
+843f 749a eb8d 3939 6a9a 4fd3 bef2 08d8 4297 6f6b 1760 b233 3e85 230e e43d 1dca ade8 a79a b73a dd3b 2d07 5938 c169 3f4d
+375f a9cd dbc0 39e3 71a5 4440 488e 62ba 9726 5167 5167 eed0 eed0 4c67 4c67 4b16 4b16 2b8f 4831 24c0 69ab 68d5 a070 aa64
+40b0 3cae d799 fa34 da15 f29b c456 b4b8 2317 48e7 5887 bb67 0b82 71b7 1a35 fdd3 98fe f948 f90c
 b8b9680d ╭─ ▒▒▒▒ Λ YAYX │ mohawk │ 16px-KITTY │ yay -Syu
 83e1a603 ──╴ SYNC    Paketdatenbanken werden synchronisiert …
 5e33e50d  core                 842,1 KiB  38,4 MiB/s 00:00 ▕──────────────────────────────────────▒▒▏ 100%
@@ -52,11 +52,11 @@ bf4f5456 ──╴ FETCH   Pakete werden empfangen …
 5c659721    ╭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 033bd71e    ╰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⣤⣤⣤⣤⣤⣤⣤⣤⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡀⣀⣀⣀⣀⣀
 4cccc7d8    ✓ 8 Pakete · 304,2 MiB in 00:05 · Ø 60,8 MiB/s · Spitze 295,9 MiB/s
-bf259bb0 ( 1/11) Schlüssel im Schlüsselbund werden geprüft      ▕───────────────────────────────────▒▒▏ 100%
-ba4d87ae ( 2/11) Paket-Integrität wird überprüft                ▕───────────────────────────────────▒▒▏ 100%
-8e0f2aee ( 3/11) Paket-Dateien werden geladen                   ▕───────────────────────────────────▒▒▏ 100%
-b109fda9 ( 4/11) Auf Dateikonflikte wird geprüft                ▕───────────────────────────────────▒▒▏ 100%
-cba7cbd8 ( 5/11) Verfügbarer Festplattenspeicher wird ermittelt ▕───────────────────────────────────▒▒▏ 100%
+51efbd06 ( 1/11) Schlüssel im Schlüsselbund werden geprüft      ▕──────────────────────────────────────▒▒▏ 100%
+21a9fa68 ( 2/11) Paket-Integrität wird überprüft                ▕──────────────────────────────────────▒▒▏ 100%
+ac77deeb ( 3/11) Paket-Dateien werden geladen                   ▕──────────────────────────────────────▒▒▏ 100%
+95bff6ee ( 4/11) Auf Dateikonflikte wird geprüft                ▕──────────────────────────────────────▒▒▏ 100%
+87ee5e8c ( 5/11) Verfügbarer Festplattenspeicher wird ermittelt ▕──────────────────────────────────────▒▒▏ 100%
 8f33cab9 ──╴ HOOKS   Pre-transaction-Hooks werden gestartet …
 bb017601    ◎ Performing snapper pre snapshots fo…  Schnappschuss #2431 root
 c9eb716a    ◎ Waiting for limine-snapper-sync to …
@@ -77,8 +77,6 @@ dd515c75    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉
 d20f0804    ◎ Performing snapper post snapshots f…  Schnappschuss #2432 root
 7358a9e0    ✓ 7 Hooks in 6 s
 935efbeb ──╴ AUR     Erstelle Paket: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)
-a13ad8f7  ▒▒▒  1 neuer Befund
-8c5ede58  ▒▒▒  6 offen · 1 erledigt
 88761f33 ╭─ REPORT · 1,7 GiB frei machbar ───────────────────────────────────────────╮
 3a502e70 │   PACKAGE               STATUS                          ACTION        AGE │
 8fdb53c4 │   ───────────────────── ─────────────────────────────── ───────────── ─── │

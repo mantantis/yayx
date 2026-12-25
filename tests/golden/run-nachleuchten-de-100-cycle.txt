@@ -1,8 +1,8 @@
 == yay -Syu · 100x40, 0 wraps
-fa2e 4e67 68d3 7904 5366 86bc 1f65 d5c5 f4af 0fdd 1c8a 93cb 4b83 5a21 9ad1 5141 91cd 0775 e28e 23cb d69e 1de9 f648 e2e9
-eaf0 f2bd 29e0 bad8 7ca3 4f34 7189 c4f6 9632 0d8d 8a2f ed35 5879 5502 175e 2fa4 e214 922e 5689 c47e b82e 6d47 76ff 60ab
-4452 0fdb d510 a22c 0e92 a7cd 9c56 f573 58d9 4c01 a02b c187 da84 512a 870e 9088 6162 6162 b353 d275 6bda 9382 635c bc43
-8db6 39c1 9c97 3bb2 7ade 2306 9c2e ebcd bcbf 98db a145 ef0a 2a9f c72c 5230 19ba c86c f71c 4818 8dc7 7183 181c 7d6f 1386
+fca4 b1b9 08ae d464 5417 0a36 aaaf 054c 2426 d954 7896 6425 07a2 9583 ad70 8a13 e87e d325 41a5 ad6c 4f2a 86d0 f48a d6e0
+71f3 7148 2ca3 c123 71f1 2bb1 a93c 691f 96e1 b493 e415 4f95 77bf d551 b8fc defa 1da9 8736 78f5 a1a1 be59 81ea 250d 564c
+7a7f dde3 d636 9243 3bbc 177c 7fa7 bcfa 45e9 d6a9 347e 4017 e0b4 9b74 30f0 ab03 fb14 fb14 1882 4b6c 19c0 5539 ae02 408c
+3038 c925 9c97 3bb2 7ade 2306 9c2e ebcd bcbf 98db a145 ef0a 2a9f c72c 5230 19ba c86c f71c 4818 8dc7 7183 181c 7d6f 1386
 9bec fb48 aaeb 3898 c352 0c71 6a28 f2fe 82c0 bfb5 356f 8c37 392a d603 a309 abee 7051 9679 c303 f77b 0195 90a0 1ef8 dd4c
 a416 4a03 4a51 2849 e657 50a5 3264 e334 9260 bfa9 e02d 6ae8 39bb 5b70 ccef 8fd2 101c f1cc 2be1 1c55 565f da70 cef6 7ef2
 0649 031a 46ec a636 f525 fb86 b5cc ddc5 ffec 046a 66ac 38c8 8b43 2e88 99a4 b646 6259 7fb1 6c1e d453 dc1e 2269 3329 b8c5
@@ -19,7 +19,7 @@ f5772c67   ▍EPISODE 26 ──────────────────�
 0bb2d8c0   ▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒
 7782cd38   ▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒
 aef6fdac   Systemaktualisierung
-f1a68155   „Alle Signaturen im grünen Bereich. Noch.“
+edc5f666   „Abhängigkeiten aufgelöst. Weiter im Text.“
 ccd905ca   ───────────────────────────────────────────────────────────────── yay -Syu
 e2bde459
 b2c96ae9 ━━╸SYNC 同期 Paketdatenbanken werden synchronisiert …

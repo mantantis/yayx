@@ -93,20 +93,6 @@ fn save(io: Io, path: []const u8, n: usize) !void {
     try f.writeStreamingAll(io, try std.fmt.bufPrint(&buf, "{d}\n", .{n}));
 }
 
-/// 1 to 24 like the books of Homer (Α to Ω), above in the classical system: 25 = ΚΕʹ.
-fn greekNumber(a: Allocator, n: usize) Error![]const u8 {
-    if (n >= 1 and n <= 24) return "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ"[(n - 1) * 2 ..][0..2];
-    if (n == 0 or n >= 10_000) return fmt(a, "{d}", .{n});
-    const ones = "ΑΒΓΔΕϚΖΗΘ";
-    var out: Buf = .empty;
-    if (n >= 1000) try out.print(a, "\u{375}{s}", .{ones[(n / 1000 - 1) * 2 ..][0..2]});
-    for ([_][]const u8{ "ΡΣΤΥΦΧΨΩϠ", "ΙΚΛΜΝΞΟΠϞ", ones }, [_]usize{ n / 100 % 10, n / 10 % 10, n % 10 }) |row, d| {
-        if (d > 0) try out.appendSlice(a, row[(d - 1) * 2 ..][0..2]);
-    }
-    try out.appendSlice(a, "\u{2b9}");
-    return out.items;
-}
-
 // -- title card -----------------------------------------------------------------
 
 const upgrades = [_]Text{
@@ -114,25 +100,21 @@ const upgrades = [_]Text{
     .{ .en = "The mirrors whisper — the kernel listens.", .de = "Die Spiegel flüstern — der Kern hört zu." },
     .{ .en = "All signatures in the green. For now.", .de = "Alle Signaturen im grünen Bereich. Noch." },
     .{ .en = "No backup, no mercy — we have Snapper.", .de = "Kein Backup, kein Mitleid — wir haben Snapper." },
-    .{ .en = "Synchronizing with Olympus.", .de = "Synchronisation mit dem Olymp." },
     .{ .en = "A kernel that never sleeps.", .de = "Ein Kernel, der nicht schläft." },
     .{ .en = "Dependencies resolved. Moving on.", .de = "Abhängigkeiten aufgelöst. Weiter im Text." },
     .{ .en = "Silence before the procedure.", .de = "Stille vor dem Eingriff." },
 };
 const installs = [_]Text{
     .{ .en = "A new module is bound into the core.", .de = "Neues Modul wird in den Kern gebunden." },
-    .{ .en = "Hestia opens the gate.", .de = "Hestia öffnet das Tor." },
     .{ .en = "Welcome to the system.", .de = "Willkommen im Systemverbund." },
     .{ .en = "Fresh code for the machine.", .de = "Frischer Code für die Maschine." },
 };
 const removals = [_]Text{
-    .{ .en = "Charon ferries across — no return ticket.", .de = "Charon setzt über — ohne Rückfahrkarte." },
     .{ .en = "Clearing traces. Dropping ballast.", .de = "Spuren bereinigen. Ballast abwerfen." },
     .{ .en = "Dismantling authorized.", .de = "Demontage autorisiert." },
 };
 const searches = [_]Text{
     .{ .en = "Sensors active. Acquiring target.", .de = "Sensoren aktiv. Zielerfassung läuft." },
-    .{ .en = "Artemis roams the archives.", .de = "Artemis streift durch die Archive." },
     .{ .en = "Sector scan in progress.", .de = "Sektor-Scan im Gange." },
 };
 
@@ -164,10 +146,9 @@ fn telemetry(a: Allocator, sys: ?*const sysinfo.Sys) Error![]const u8 {
     return if (kernel.len > 0) fmt(a, "ARCH {s} · {s}", .{ kernel, clock }) else clock;
 }
 
-/// How a cycle is called: 第7話, ΚΥΚΛΟΣ Η or CYCLE 07.
+/// How a cycle is called: 第7話 or CYCLE 07.
 pub fn name(x: Ctx, nr: usize) Error![]const u8 {
     if (theme.kanji(x.k.theme)) return fmt(x.a, "第{d}話", .{nr});
-    if (x.greek) return fmt(x.a, "ΚΥΚΛΟΣ {s}", .{try greekNumber(x.a, nr)});
     return fmt(x.a, "{s} {d:0>2}", .{ x.t("CYCLE", "ZYKLUS"), nr });
 }
 
@@ -198,11 +179,8 @@ pub fn title(x: Ctx, card: Card, nr: usize, cmd: []const u8, sys: ?*const sysinf
 
     if (big.len > 0) {
         if (x.k.sheet) |s| {
-            const rows = try lettering(a, s, kanji, nr, big);
-            for (rows) |r| try out.print(a, "  {s}" ++ nl, .{r});
-        } else if (kanji) {
-            try out.print(a, "  " ++ bold ++ "{f}第{d}話　{s}" ++ reset ++ nl, .{ paper, nr, big });
-        } else try out.print(a, "  " ++ bold ++ "{f}ΚΥΚΛΟΣ {s}  {s}" ++ reset ++ nl, .{ c.ink, try greekNumber(a, nr), big });
+            for (try lettering(a, s, nr, big)) |r| try out.print(a, "  {s}" ++ nl, .{r});
+        } else try out.print(a, "  " ++ bold ++ "{f}第{d}話　{s}" ++ reset ++ nl, .{ paper, nr, big });
     }
 
     try out.print(a, "  " ++ bold ++ "{f}{s}" ++ reset, .{ c.accent, card.title.in(x.l) });
@@ -222,31 +200,23 @@ pub fn title(x: Ctx, card: Card, nr: usize, cmd: []const u8, sys: ?*const sysinf
 }
 
 /// Number and name of the cycle in large letters, two rows high.
-fn lettering(a: Allocator, s: *sprites.Sheet, kanji: bool, nr: usize, big: []const u8) Error![2][]const u8 {
+fn lettering(a: Allocator, s: *sprites.Sheet, nr: usize, big: []const u8) Error![2][]const u8 {
     const Sprite = sprites.Sprite;
     var rows: [2]Buf = .{ .empty, .empty };
     const add = struct {
-        fn f(al: Allocator, sheet: *sprites.Sheet, to: *[2]Buf, sprite: ?Sprite) Error!void {
-            const pic = try sheet.block(al, sprite orelse return);
+        fn f(al: Allocator, sheet: *sprites.Sheet, to: *[2]Buf, sprite: Sprite) Error!void {
+            const pic = try sheet.block(al, sprite);
             for (to, pic) |*b, p| try b.appendSlice(al, p);
         }
     }.f;
-    try add(a, s, &rows, if (kanji) .{ .title_kanji = 0 } else .{ .title_greek = 0 });
-    if (!kanji) for (&rows) |*b| try b.append(a, ' ');
-    const number = if (kanji) try fmt(a, "{d}", .{nr}) else try greekNumber(a, nr);
-    var i: usize = 0;
-    while (i < number.len) {
-        const n = text.next(number[i..]).len;
-        const ch = number[i..][0..n];
-        try add(a, s, &rows, if (std.ascii.isDigit(ch[0])) .{ .title_digit = ch[0] - '0' } else if (Sprite.titleGreek(ch)) |k| .{ .title_greek = k } else null);
-        i += n;
-    }
-    if (kanji) try add(a, s, &rows, .{ .title_kanji = 1 });
+    try add(a, s, &rows, .{ .title_kanji = 0 });
+    for (try fmt(a, "{d}", .{nr})) |ch| try add(a, s, &rows, .{ .title_digit = ch - '0' });
+    try add(a, s, &rows, .{ .title_kanji = 1 });
     for (&rows) |*b| try b.appendSlice(a, "  ");
-    i = 0;
-    if (!kanji) try add(a, s, &rows, if (Sprite.titleGreek(big)) |k| .{ .title_greek = k } else null) else while (i < big.len) {
+    var i: usize = 0;
+    while (i < big.len) {
         const g = text.next(big[i..]);
-        try add(a, s, &rows, if (Sprite.titleKanji(g.cp)) |k| .{ .title_kanji = k } else null);
+        if (Sprite.titleKanji(g.cp)) |k| try add(a, s, &rows, .{ .title_kanji = k });
         i += g.len;
     }
     return .{ rows[0].items, rows[1].items };
@@ -352,17 +322,12 @@ pub fn forecast(x: Ctx, r: Result) Error![]const u8 {
         x.t("The next cycle is sure to come.", "Der nächste Zyklus kommt bestimmt.") }));
 
     const end = x.k.word(.END);
-    const edge = shade(c.accent, 0.55);
-    const near = shade(c.accent, 0.65);
     if (end.len == 0) {
-        try out.print(a, nl ++ "  {s}" ++ reset ++ nl, .{try fade(a, 36, edge, c.frame)});
+        try out.print(a, nl ++ "  {s}" ++ reset ++ nl, .{try fade(a, 36, shade(c.accent, 0.55), c.frame)});
     } else if (x.k.sheet) |s| {
-        const pic = try s.block(a, if (kanji) .{ .title_kanji = sprites.Sprite.titleKanji('終').? } else .{ .title_greek = sprites.Sprite.titleGreek(end).? });
+        const pic = try s.block(a, .{ .title_kanji = sprites.Sprite.titleKanji('終').? });
         try out.print(a, nl ++ "    {s}" ++ nl ++ "    {s}" ++ nl, .{ pic[0], pic[1] });
-        if (!kanji) try out.print(a, "  {s}" ++ reset ++ nl, .{try fade(a, 36, edge, c.frame)});
-    } else if (kanji) {
-        try out.print(a, nl ++ "  {f}───" ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset ++ " {f}───" ++ reset ++ nl, .{ card_gray, paper, end, card_gray });
-    } else try out.print(a, nl ++ "  {s} " ++ bold ++ "{f}{s}" ++ reset ++ " {s}" ++ reset ++ nl, .{ try fade(a, 12, c.frame, near), c.ink, end, try fade(a, 12, near, c.frame) });
+    } else try out.print(a, nl ++ "  {f}───" ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset ++ " {f}───" ++ reset ++ nl, .{ card_gray, paper, end, card_gray });
     try out.appendSlice(a, nl);
     return out.items;
 }
@@ -377,13 +342,6 @@ pub fn demoDone(x: Ctx) Error![]const u8 {
 }
 
 const testing = std.testing;
-
-test greekNumber {
-    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
-    defer arena.deinit();
-    for ([_]usize{ 1, 24, 25, 1026, 10_000 }, [_][]const u8{ "Α", "Ω", "ΚΕ\u{2b9}", "\u{375}ΑΚϚ\u{2b9}", "10000" }) |n, s|
-        try testing.expectEqualStrings(s, try greekNumber(arena.allocator(), n));
-}
 
 test cardFor {
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
