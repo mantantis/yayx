@@ -50,7 +50,7 @@ pub const Options = struct {
     theme: theme.Theme = .mohawk_ii,
     roles: Roles = .{},
     palette: theme.Palette = .{},
-    /// Pictures of the classic themes and of the cycle framing, in Kitty.
+    /// Pictures of the classic themes, the episodes and the tube, in Kitty.
     sheet: ?*Sheet = null,
     /// Marks the start of the installation; title and forecast are up to the caller.
     /// The tube before and after a run; in the kanji themes an episode around it.

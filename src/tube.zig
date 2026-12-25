@@ -303,10 +303,13 @@ const Screen = struct {
             const step: u8 = @intFromFloat(@min(2, @sqrt(light) * 3));
             const first: u8 = fringe_at + @as(u8, if (pink) 8 else 0) + step;
             if (shift > 0 and light > 0.05) {
-                for (idx(@round(x0 - wide_))..@min(s.w, idx(@round(x0)))) |x| r.fringe[x] = first;
-                for (idx(@round(x1))..@min(s.w, idx(@round(x1 + wide_)))) |x| r.fringe[x] = first + 4;
+                const l0, const l1 = s.within(@round(x0 - wide_), @round(x0));
+                for (l0..l1) |x| r.fringe[x] = first;
+                const r0, const r1 = s.within(@round(x1), @round(x1 + wide_));
+                for (r0..r1) |x| r.fringe[x] = first + 4;
             }
-            for (idx(x0)..@min(s.w, idx(x1) + 1)) |x| {
+            const from, const to = s.within(x0, x1 + 1);
+            for (from..to) |x| {
                 const c = clamp01(flt(x) + 1 - x0) * clamp01(x1 - flt(x));
                 if (c <= 0) continue;
                 const v: f32 = @floatCast(light * c);
@@ -322,10 +325,22 @@ const Screen = struct {
         }
     }
 
+    /// The part of a stretch that lies in the picture: none, if it is torn off its edge.
+    fn within(s: Screen, x0: f64, x1: f64) [2]usize {
+        const from = @min(s.w, idx(x0));
+        return .{ from, std.math.clamp(idx(x1), from, s.w) };
+    }
+
+    /// The same between two places on the screen.
+    fn span(s: Screen, x0: f64, x1: f64) [2]usize {
+        return s.within(x0 / half, x1 / half + 1);
+    }
+
     fn ray(s: Screen, r: Row, b: Beam, y: f64) void {
         const m = clamp01(b.w * s.unit / 2 + 0.5 - @abs(y - b.y)) * b.light;
         if (m <= 0 or b.x1 <= b.x0) return;
-        for (idx(b.x0 / half)..@min(s.w, idx(b.x1 / half) + 1)) |x| {
+        const from, const to = s.span(b.x0, b.x1);
+        for (from..to) |x| {
             const q = (flt(x * half) - b.x0) / (b.x1 - b.x0);
             const e = std.math.pow(f64, clamp01(@min(q, 1 - q) / b.taper), 1.4);
             r.light[x] = @max(r.light[x], @as(f32, @floatCast(m * e)));
@@ -335,7 +350,8 @@ const Screen = struct {
     }
 
     fn spot(s: Screen, r: Row, cx: f64, cy: f64, rad: f64, y: f64) void {
-        for (idx((cx - rad) / half)..@min(s.w, idx((cx + rad) / half) + 2)) |x| {
+        const from, const to = s.span(cx - rad, cx + rad + half);
+        for (from..to) |x| {
             const c = clamp01(rad + 0.5 - std.math.hypot(flt(x * half) + 1 - cx, y - cy));
             if (c > r.heat[x]) {
                 r.heat[x] = @floatCast(c);
@@ -354,7 +370,8 @@ const Screen = struct {
             const n = (16 + 104 * rnd.random().float(f64)) * s.unit * (0.45 + 0.55 * q);
             const off = if (first) 0 else std.math.clamp(rnd.random().floatNorm(f64), -2, 2) * amp * s.unit;
             const m = clamp01(0.7 * s.unit + 0.5 - @abs(y - cy - off));
-            if (m > 0) for (idx(x / half)..@min(s.w, idx(@min(x1, x + n) / half))) |i| {
+            const from, const to = s.span(x, @min(x1, x + n) - half);
+            if (m > 0) for (from..to) |i| {
                 r.light[i] = @floatCast(m * light * (0.25 + 0.75 * q));
                 r.heat[i] = @floatCast(m * light * 0.6 * q * q * q * q);
                 r.pink[i] = true;
@@ -678,7 +695,7 @@ pub const Film = struct {
                 .beam = if (open < 1)
                     .{ .x0 = x0 - 26 * u, .x1 = x1 + 26 * u, .y = mid, .light = 1 - open }
                 else if (hit > 0)
-                    .{ .x0 = mix(x0 + 1100 * u, x0 + 250 * u, hit), .x1 = flt(f.s.w * half) + 60 * u, .y = mid, .w = 1.8, .light = hit, .hue = .pink, .taper = 0.4 }
+                    .{ .x0 = mix(x0, x1, mix(0.69, 0.16, hit)), .x1 = flt(f.s.w * half) + 60 * u, .y = mid, .w = 1.8, .light = hit, .hue = .pink, .taper = 0.4 }
                 else
                     null,
             };
@@ -1052,6 +1069,22 @@ test "the end can be seen, and is not cut off" {
         f.stop();
         try testing.expect(f.over(0));
     }
+}
+
+test "every width that has a tube can show it" {
+    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer arena.deinit();
+    for ([_]kitty.Cell{ .{ .w = 4, .h = 11 }, .{ .w = 10, .h = 20 }, .{ .w = 9, .h = 9 } }) |cell| for ([_]usize{ 57, 58, 66, 80, 81, 97, 113, 240 }) |cols| {
+        var px: Pixels = try .init(testing.allocator, .{}, cell, 1);
+        defer px.deinit();
+        for ([_]Kind{ .on, .off, .lost }) |kind| for ([_]f64{ 3, 40, 111 }) |to| {
+            errdefer std.debug.print("{t}, {d} columns, line up to {d}\n", .{ kind, cols, to });
+            _ = arena.reset(.retain_capacity);
+            var f = (try Film.init(arena.allocator(), &px, .{}, kind, .{ .cols = cols, .line = 1.8, .from = 2.5, .to = to }, 60, 0)).?;
+            var t: f64 = 0;
+            while (t < f.length()) : (t += 0.04) _ = try f.s.paint(if (kind == .on) f.rise(t) else f.sink(t));
+        };
+    };
 }
 
 test "a question shortens the start" {
