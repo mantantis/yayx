@@ -1,6 +1,6 @@
 == themes · 100x40, 0 wraps
-09f7 98b9 4a1b 6ce8 762e 303e 47e4 21bb 3c78 f018 118b 1b4d 128c 1a21 adcd a3a0 b34e 0853 970f 0354 74e9 f662 7636 f2fd
-7bd1 0d53 b105 a222 cbbb 6bc7
+427e 839a 1788 570e d90e 07f9 1aaf ab18 374b eb66 157a 84d6 a280 a01e ab75 9895 b66b 4eba eb73 5cfe a36c 2fe3 4078 cfc3
+a6c9 7dc6 b680 5dc4 ba97 e2b9
 af4e740e   F2 Auto · English                      yayx Setup Utility
 8111ed63    Themes   Cycle   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -20,9 +20,9 @@ fcd28050 │  · konsens        ▕━━━━━━━━━━┃━━━━
 081d38a6 │  · random         ▕▶─  ──·  ·   ──       ──  ·    ── ·  ▏   1%   │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
-92b9f7a3 │ ▲  WARN ΚΑΣΣΑΝΔΡΑ  warning: /etc/pacman.conf installed as /etc/p │                               │
-57f67f3f │ │                  Optional dependencies for kitty               │                               │
-6a7ca87b │ │   imagemagick: viewing images with icat [installed]            │                               │
+56b670c4 │ ▲  WARN     warning: /etc/pacman.conf installed as /etc/pacman.c │                               │
+e8970ad5 │ │           Optional dependencies for kitty                      │                               │
+c2ee912f │ │             imagemagick: viewing images with icat [installed]  │                               │
 2fe12862 │ │                                                                │                               │
 0b9b89ce │ │       ⢀⠶⡀         ⢀⠔⡇  ⢀⠔⡇    ⢀⠎ ⢀⠔⡇  ⢀⠔⡇                      │                               │
 60d470ab │ │      ⢀⢾⠕⠵⡀          ⡇    ⡇   ⢠⠃    ⡇    ⡇                      │                               │
@@ -31,19 +31,19 @@ fcd28050 │  · konsens        ▕━━━━━━━━━━┃━━━━
 bb05b843 │ │   ⢠⣷⢿⠟   ⠣⡅⠕⡄     ✓ 11 upgraded in 00:03                       │                               │
 4fca442d │ │  ⠠⠟⠉⠁     ⠈⠉⠻⠄                                                 ├───────────────────────────────┤
 b68c6e85 │ │                                                                │ →←    Select tab              │
-30835110 │ ◇  HOOKS ΤΑΛΩΣ     Running post-transaction hooks...     T+00:09 │ ↑↓    Select entry            │
+41b561f9 │ ◇  HOOKS    Running post-transaction hooks...            T+00:09 │ ↑↓    Select entry            │
 3124f316 │ │  ⏻ Arming Conditio…                                            │ Enter Choose                  │
 8d74663b │ │  ⏻ Reloading syste…                                            │ Bksp  Undo entry              │
 d8f0ec7f │ │  ⊞ Updating module…                                            │ F2    Language                │
 c783638f │ │  ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │ F5    Full demo               │
 83d72c74 │ │  ─────────●────  4/7                                           │ F9    Defaults                │
 1bfc293a │ │  ◈ Updating initra…                                            │ F10   Save & Exit             │
-1820d375 │ │    ΑΡΧΗ initramfs · linux 7.3.8-arch1-1  ─•───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈  │ Esc   Quit                    │
+5a5012b0 │ │    initramfs · linux 7.3.8-arch1-1  ─•───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00: │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == arcade marked · 100x40, 0 wraps
-eb12 b0af 625e 2784 dd10 d860 6ef6 d706 6b2c 9d09 5f56 2976
+ba0b b0af 625e 2784 dd10 d860 6ef6 d706 6b2c 9d09 5f56 2638
 af4e740e   F2 Auto · English                      yayx Setup Utility
 8111ed63    Themes   Cycle   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -81,12 +81,12 @@ d60d086b │    ⊞ Updating module…                                          
 765445e8 │    ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │ F5    Full demo               │
 d1d4d924 │    • • • • • · ·  4/7                                            │ F9    Defaults                │
 fd6ae2d3 │    ◈ Updating initra…                                            │ F10   Save & Exit             │
-0a1fb734 │      ΑΡΧΗ initramfs · building  •───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00:00     │ Esc   Quit                    │
+8f2ae723 │      initramfs · building  •───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00:00          │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 100x40, 0 wraps
-54b7
+a501
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 8111ed63    Themes   Cycle   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -124,19 +124,19 @@ d60d086b │    ⊞ Updating module…                                          
 765445e8 │    ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │ F5    Full demo               │
 ad227a1b │    • • • • • · ·  4/7                                            │ F9    Defaults                │
 4b124c60 │    ◈ Updating initra… · 1 s                                      │ F10   Save & Exit             │
-39a21c6a │      ΑΡΧΗ initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈┈┈┈┈┈───•──  │ Esc   Quit                    │
+9bc9eee9 │      initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈┈┈┈┈┈───•──   00: │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == cycle · 100x40, 0 wraps
-aee0 6860
+e7ef 5590
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 f3004063    Themes   Cycle   Features   Info   Save & Exit
 c676e9fe ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 e7230a1b │ Cycle framing                                                    │ Every update becomes a        │
 9d12350d │                                                                  │ cycle: title card with        │
 66d8030a │▎•── Cycle framing      off                                       │ counter and system            │
-7173d8e7 │     Next cycle         ΚΥΚΛΟΣ Α                                  │ telemetry, phase divider      │
+a887bdb7 │     Next cycle         CYCLE 01                                  │ telemetry, phase divider      │
 e6df155e │     Applies to         Update · Install · Remove · Search        │ (lead-in / engage) and a      │
 7ee3fa13 │                                                                  │ forecast with totals,         │
 1fdc6459 │ Preview ──────────────────────────────────────────────────────── │ runtime, reboot hint and      │
@@ -172,22 +172,22 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == cycle on · 100x40, 0 wraps
-4442 1d10
+e4bd b1af
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 f3004063    Themes   Cycle   Features   Info   Save & Exit
 43d646d2 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 e7230a1b │ Cycle framing                                                    │ Every update becomes a        │
 9d12350d │                                                                  │ cycle: title card with        │
 f1873cfe │▎──• Cycle framing      on                                        │ counter and system            │
-7173d8e7 │     Next cycle         ΚΥΚΛΟΣ Α                                  │ telemetry, phase divider      │
+a887bdb7 │     Next cycle         CYCLE 01                                  │ telemetry, phase divider      │
 e6df155e │     Applies to         Update · Install · Remove · Search        │ (lead-in / engage) and a      │
 7ee3fa13 │                                                                  │ forecast with totals,         │
 1fdc6459 │ Preview ──────────────────────────────────────────────────────── │ runtime, reboot hint and      │
 fab03c46 │   ▍CYCLE 01 · DEMO ────────────────────────────────────── 18:30  │ .pacnew files.                │
-76a86529 │   ΚΥΚΛΟΣ Α  ΦΟΙΝΙΞ                                               │                               │
-2d40e4e5 │   System upgrade                                                 │ Kanji themes keep their       │
-ba4ef56d │   “The mirrors whisper — the kernel listens.”                    │ anime episodes. Queries,      │
-61a87220 │   ──────────────────────────────────────────────────── yay -Syu  │ pipes and scripts stay        │
+3cbf5932 │   System upgrade                                                 │                               │
+695c1b00 │   “The mirrors whisper — the kernel listens.”                    │ Kanji themes keep their       │
+702669a2 │   ──────────────────────────────────────────────────── yay -Syu  │ anime episodes. Queries,      │
+def35188 │                                                                  │ pipes and scripts stay        │
 993ff901 │                                                                  │ untouched.                    │
 8035fd83 │                                                                  │                               │
 9f3cc0ee │                                                                  │ Enter toggles it.             │
@@ -215,14 +215,14 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == cycle off · 100x40, 0 wraps
-cd4c
+79e0
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 f3004063    Themes   Cycle   Features   Info   Save & Exit
 43d646d2 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 e7230a1b │ Cycle framing                                                    │ Every update becomes a        │
 9d12350d │                                                                  │ cycle: title card with        │
 66d8030a │▎•── Cycle framing      off                                       │ counter and system            │
-7173d8e7 │     Next cycle         ΚΥΚΛΟΣ Α                                  │ telemetry, phase divider      │
+a887bdb7 │     Next cycle         CYCLE 01                                  │ telemetry, phase divider      │
 e6df155e │     Applies to         Update · Install · Remove · Search        │ (lead-in / engage) and a      │
 7ee3fa13 │                                                                  │ forecast with totals,         │
 1fdc6459 │ Preview ──────────────────────────────────────────────────────── │ runtime, reboot hint and      │
@@ -258,7 +258,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features · 100x40, 0 wraps
-efca
+b5f6
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 9a7fe6ab ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -275,8 +275,8 @@ cc88bc45 │·•── Installation mosaic        off                          
 35c0065a │ ──• Hook stage                 on                                │                               │
 e3abc27a │ ──• End-of-run report          on                                │                               │
 f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
-52ff59e4 │     Pantheon icons              • off                            │                               │
-dc3e1598 │ ──• Greek names                on                                │                               │
+07877c18 │     Pantheon icons              • small                          │                               │
+61928ffd │ •── Greek names                off                               │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
 0e2792fe │  · Pre-upgrade manifest        goes off                          │                               │
@@ -301,7 +301,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: standard · 100x40, 0 wraps
-beb9 41e7 41e7 41e7
+61ed c64b c64b c64b
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -318,8 +318,8 @@ cc88bc45 │·•── Installation mosaic        off                          
 35c0065a │ ──• Hook stage                 on                                │                               │
 e3abc27a │ ──• End-of-run report          on                                │                               │
 f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
-52ff59e4 │     Pantheon icons              • off                            │                               │
-dc3e1598 │ ──• Greek names                on                                │                               │
+07877c18 │     Pantheon icons              • small                          │                               │
+61928ffd │ •── Greek names                off                               │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
 8fcf5066 │  • Pre-upgrade manifest                                          │                               │
@@ -344,7 +344,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: cinema · 100x40, 0 wraps
-eea4 504e 504e 504e
+99bb 7e26 7e26 7e26
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -361,8 +361,8 @@ cc88bc45 │·•── Installation mosaic        off                          
 35c0065a │ ──• Hook stage                 on                                │                               │
 e3abc27a │ ──• End-of-run report          on                                │                               │
 f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
-52ff59e4 │     Pantheon icons              • off                            │                               │
-dc3e1598 │ ──• Greek names                on                                │                               │
+07877c18 │     Pantheon icons              • small                          │                               │
+61928ffd │ •── Greek names                off                               │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
 8fcf5066 │  • Pre-upgrade manifest                                          │                               │
@@ -387,7 +387,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: manifest · 100x40, 0 wraps
-5bb2 4384 4384 4384
+5801 d591 d591 d591
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -404,8 +404,8 @@ b511cebe │·•── Installation mosaic        off                          
 a3be80bf │ ──• Hook stage                 on                                │ appear before you say yes.    │
 e3abc27a │ ──• End-of-run report          on                                │                               │
 ddd717a7 │   ╰ Table                       • only on changes  · always full │ Applies to updates,           │
-e54b8ffd │     Pantheon icons              • off                            │ installs and removals.        │
-b3bf6b61 │ ──• Greek names                on                                │ Queries, pipes and scripts    │
+b81cbfe3 │     Pantheon icons              • small                          │ installs and removals.        │
+bebd7f92 │ •── Greek names                off                               │ Queries, pipes and scripts    │
 05de978d │                                                                  │ stay untouched.               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
 98acf9d2 │ ◈ [PLAN] MANIFEST · 11 packages · 305.01 MiB download · net 3.95 │ Enter or click toggles it.    │
@@ -430,7 +430,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: download_graph · 100x40, 0 wraps
-cf5b 5ebd bd5a 19a3
+d1f4 2e19 fb16 c776
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -447,8 +447,8 @@ fbc2a0a6 │ Features                                                         �
 6126fb39 │ ──• Hook stage                 on                                │ Queries, pipes and scripts    │
 99d404ad │ ──• End-of-run report          on                                │ stay untouched.               │
 f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
-3ae7dac4 │     Pantheon icons              • off                            │ Enter or click toggles it.    │
-dc3e1598 │ ──• Greek names                on                                │                               │
+83d23a51 │     Pantheon icons              • small                          │ Enter or click toggles it.    │
+61928ffd │ •── Greek names                off                               │                               │
 b83ad5ed │                                                                  │ One run without any of it:    │
 51f699e4 │ Preview ──────────────────────────────────────────────────────── │ yayx --still                  │
 27f7397f │ Off. This is how it would look when on:                          │                               │
@@ -473,7 +473,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 100x40, 0 wraps
-33d6 0dcc e0e4 f730
+597f a19a 8036 22de
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -490,8 +490,8 @@ ac23d473 │ ──• Pre-upgrade manifest       on                            
 7ae05e99 │ ──• Hook stage                 on                                │ installs and removals.        │
 994fb319 │ ──• End-of-run report          on                                │ Queries, pipes and scripts    │
 4a54e40a │   ╰ Table                       • only on changes  · always full │ stay untouched.               │
-52ff59e4 │     Pantheon icons              • off                            │                               │
-d91a8b48 │ ──• Greek names                on                                │ Enter or click toggles it.    │
+07877c18 │     Pantheon icons              • small                          │                               │
+436c8e5c │ •── Greek names                off                               │ Enter or click toggles it.    │
 8035fd83 │                                                                  │                               │
 f01de3ff │ Preview ──────────────────────────────────────────────────────── │ One run without any of it:    │
 61f7c87a │ Off. This is how it would look when on:                          │ yayx --still                  │
@@ -516,7 +516,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: hook_stage · 100x40, 0 wraps
-c815 7dd3 904c c319
+c640 5f3d ac3f bf0c
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -533,8 +533,8 @@ a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 ae9a6596 │▎──• Hook stage                 on                                │ installs and removals.        │
 994fb319 │ ──• End-of-run report          on                                │ Queries, pipes and scripts    │
 4a54e40a │   ╰ Table                       • only on changes  · always full │ stay untouched.               │
-52ff59e4 │     Pantheon icons              • off                            │                               │
-d91a8b48 │ ──• Greek names                on                                │ Enter or click toggles it.    │
+07877c18 │     Pantheon icons              • small                          │                               │
+436c8e5c │ •── Greek names                off                               │ Enter or click toggles it.    │
 8035fd83 │                                                                  │                               │
 f01de3ff │ Preview ──────────────────────────────────────────────────────── │ One run without any of it:    │
 9bc96d94 │ 🔒 [HOOKS] Running post-transaction hooks...                     │ yayx --still                  │
@@ -544,7 +544,7 @@ c410e8e3 │    ⊞ Updating module…                                          
 6add642f │    ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │                               │
 cbcb668c │    • • • • • · ·  4/7                                            │                               │
 5d859266 │    ◈ Updating initra… · 2 s                                      │                               │
-f518ede7 │      ΑΡΧΗ initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈───•───┈┈┈┈  │                               │
+ca8f25ce │      initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈───•───┈┈┈┈   00: │                               │
 609c2957 │                                                                  ├───────────────────────────────┤
 677c574e │                                                                  │ →←    Select tab              │
 a92e33bb │                                                                  │ ↑↓    Select entry            │
@@ -559,7 +559,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: report · 100x40, 0 wraps
-8248 1740 1740 1740
+c50c 0426 0426 0426
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -576,11 +576,11 @@ c7eb9d79 │                                                                  �
 85a0761e │ ──• Hook stage                 on                                │ ones once, AGE shows how      │
 2e8460be │▎──• End-of-run report          on                                │ long a finding has been       │
 c0d831fa │   ╰ Table                       • only on changes  · always full │ known. If nothing happened,   │
-3aeedb84 │     Pantheon icons              • off                            │ a single line remains (full   │
-5f4c4c99 │ ──• Greek names                on                                │ table: yayx --report). The    │
+1fd16462 │     Pantheon icons              • small                          │ a single line remains (full   │
+651924d0 │ •── Greek names                off                               │ table: yayx --report). The    │
 107989c7 │                                                                  │ table never runs anything     │
 30b3ca5c │ Preview ──────────────────────────────────────────────────────── │ itself.                       │
-0af9ec2e │ ╭─ REPORT ΑΡΓΟΣ · 1.7 GiB reclaimable ─────────────────────╮     │                               │
+f9a53d06 │ ╭─ REPORT · 1.7 GiB reclaimable ───────────────────────────╮     │                               │
 43f3832e │ │   PACKAGE               STATUS              ACTION   AGE │     │ Applies to updates,           │
 c6ce65ec │ │   ───────────────────── ─────────────────── ──────── ─── │     │ installs and removals.        │
 e264cddb │ │ ↓ rust, spdlog, chrpath unneeded, 439.0 MiB yay -Yc  new │     │ Queries, pipes and scripts    │
@@ -602,7 +602,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: table · 100x40, 0 wraps
-27ab 14dc 14dc 14dc
+8228 e930 e930 e930
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -619,13 +619,13 @@ ccc17221 │·•── Download graph             off                          
 04d94e0b │ ──• Hook stage                 on                                │ yayx --report.                │
 e3abc27a │ ──• End-of-run report          on                                │                               │
 2ae819ea │▎  ╰ Table                       • only on changes  · always full │ Enter or click toggles it.    │
-52ff59e4 │     Pantheon icons              • off                            │                               │
-dc3e1598 │ ──• Greek names                on                                │                               │
+07877c18 │     Pantheon icons              • small                          │                               │
+61928ffd │ •── Greek names                off                               │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
 5ec10636 │ If nothing is new or resolved, only this line remains:           │                               │
 8035fd83 │                                                                  │                               │
-80382b7a │ ╶─ REPORT ΑΡΓΟΣ ─ quiet · 3 known notes · ↓ 2 to clean up (1.7 G │                               │
+78d6eb79 │ ╶─ REPORT ─ quiet · 3 known notes · ↓ 2 to clean up (1.7 GiB) ·  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -645,7 +645,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: icons · 100x40, 0 wraps
-d62a ef51 ef51 ef51
+8b97 fd75 fd75 fd75
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -662,8 +662,8 @@ a868164f │  · Quiet       headers and bars only                             �
 664fb4be │ ──• Hook stage                 on                                │ and only in Kitty. Profiles   │
 73faacfe │ ──• End-of-run report          on                                │ leave this setting alone.     │
 f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
-1c448908 │▎    Pantheon icons              • off                            │ Enter cycles, a click         │
-511ca8f5 │ ──• Greek names                on                                │ selects directly.             │
+d13aedc7 │▎    Pantheon icons              • small                          │ Enter cycles, a click         │
+9619f58c │ •── Greek names                off                               │ selects directly.             │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
 bd7a4d08 │ Icons are only available in Kitty.                               │                               │
@@ -688,7 +688,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: greek · 100x40, 0 wraps
-61d6 8cc6 8cc6 8cc6
+ddb9 4582 4582 4582
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -705,16 +705,16 @@ cc8d883f │ ──• Pre-upgrade manifest       on                            
 6bcf9bd8 │ ──• Hook stage                 on                                │ Profiles leave this setting   │
 359d1ed9 │ ──• End-of-run report          on                                │ alone.                        │
 f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
-3ae7dac4 │     Pantheon icons              • off                            │ Enter or click toggles it.    │
-0e57a983 │▎──• Greek names                on                                │                               │
+83d23a51 │     Pantheon icons              • small                          │ Enter or click toggles it.    │
+7ab37da7 │▎•── Greek names                off                               │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
-210a0542 │ On: deity names on phases & tables.                              │                               │
+71377cd8 │ Off: plain tags without Greek names.                             │                               │
 7624c4ce │ Phases in mohawk/konsens; here on REPORT/CASE/hooks.             │                               │
-ae78213f │ ──╴ SYNC ΙΡΙΣ      Synchronizing package databases...            │                               │
-47694348 │ ──╴ INSTALL ΕΣΤΙΑ  Processing package changes...                 │                               │
-de6595ad │ ──╴ HOOKS ΤΑΛΩΣ    Running post-transaction hooks...             │                               │
-80382b7a │ ╶─ REPORT ΑΡΓΟΣ ─ quiet · 3 known notes · ↓ 2 to clean up (1.7 G │                               │
+3970bb93 │ ──╴ SYNC    Synchronizing package databases...                   │                               │
+804cb4ed │ ──╴ INSTALL Processing package changes...                        │                               │
+67268622 │ ──╴ HOOKS   Running post-transaction hooks...                    │                               │
+78d6eb79 │ ╶─ REPORT ─ quiet · 3 known notes · ↓ 2 to clean up (1.7 GiB) ·  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 609c2957 │                                                                  ├───────────────────────────────┤
@@ -730,8 +730,8 @@ a2a439bf │                                                                  �
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
-== greek names off · 100x40, 0 wraps
-39cb
+== greek names on · 100x40, 0 wraps
+1a57
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -748,16 +748,16 @@ cc8d883f │ ──• Pre-upgrade manifest       on                            
 6bcf9bd8 │ ──• Hook stage                 on                                │ Profiles leave this setting   │
 359d1ed9 │ ──• End-of-run report          on                                │ alone.                        │
 f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
-3ae7dac4 │     Pantheon icons              • off                            │ Enter or click toggles it.    │
-875b403e │▎•── Greek names                off                               │                               │
+83d23a51 │     Pantheon icons              • small                          │ Enter or click toggles it.    │
+0b1b579d │▎──• Greek names                on                                │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
-71377cd8 │ Off: plain tags without Greek names.                             │                               │
+210a0542 │ On: deity names on phases & tables.                              │                               │
 7624c4ce │ Phases in mohawk/konsens; here on REPORT/CASE/hooks.             │                               │
-3970bb93 │ ──╴ SYNC    Synchronizing package databases...                   │                               │
-804cb4ed │ ──╴ INSTALL Processing package changes...                        │                               │
-67268622 │ ──╴ HOOKS   Running post-transaction hooks...                    │                               │
-78d6eb79 │ ╶─ REPORT ─ quiet · 3 known notes · ↓ 2 to clean up (1.7 GiB) ·  │                               │
+ae78213f │ ──╴ SYNC ΙΡΙΣ      Synchronizing package databases...            │                               │
+47694348 │ ──╴ INSTALL ΕΣΤΙΑ  Processing package changes...                 │                               │
+de6595ad │ ──╴ HOOKS ΤΑΛΩΣ    Running post-transaction hooks...             │                               │
+80382b7a │ ╶─ REPORT ΑΡΓΟΣ ─ quiet · 3 known notes · ↓ 2 to clean up (1.7 G │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 609c2957 │                                                                  ├───────────────────────────────┤
@@ -774,7 +774,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == quiet · 100x40, 0 wraps
-d155
+8723
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a948a8e9    Themes   Cycle   Features   Info   Save & Exit
 2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -791,8 +791,8 @@ cc88bc45 │·•── Installation mosaic        off                          
 d4079f13 │·•── Hook stage                 off                               │                               │
 163e5ced │·•── End-of-run report          off                               │                               │
 7b818dc7 │   ╰ Table                       • only on changes  · always full │                               │
-52ff59e4 │     Pantheon icons              • off                            │                               │
-201b530e │·•── Greek names                off                               │                               │
+07877c18 │     Pantheon icons              • small                          │                               │
+d186f987 │·──• Greek names                on                                │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
 261fc4b4 │  · Pre-upgrade manifest                                          │                               │
@@ -817,7 +817,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == info · 100x40, 0 wraps
-ed05
+6228
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a29c01dd    Themes   Cycle   Features   Info   Save & Exit
 6f0248b9 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -839,7 +839,7 @@ bbb0f57e │ Colors               ■ ■ ■ ■ ■ mohawk-ii   ■ ■ mohawk
 2bbd85cd │ Saved                                                            │                               │
 8035fd83 │                                                                  │                               │
 8199c2f0 │ Update theme         mohawk-ii · Cycle framing off               │                               │
-8ff4d9ae │ Pantheon icons       off · Greek names on                        │                               │
+ccd9fa97 │ Pantheon icons       small · Greek names off                     │                               │
 8eed1ac9 │ Features             Manifest, Download, Mosaic, Hooks, Report   │                               │
 ffe35710 │ Language             Auto · English                              │                               │
 8035fd83 │                                                                  │                               │
@@ -860,7 +860,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == save and exit · 100x40, 0 wraps
-aa78
+6cc3
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 0973d05f    Themes   Cycle   Features   Info   Save & Exit
 0eba022f ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -878,7 +878,7 @@ a5bf16cb │ Pre-upgrade manifest   on → off                                  
 39710de3 │ Installation mosaic    on → off                                  │                               │
 02814554 │ Hook stage             on → off                                  │                               │
 99a1a78a │ End-of-run report      on → off                                  │                               │
-5658fca9 │ Greek names            on → off                                  │                               │
+d1019928 │ Greek names            off → on                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -903,7 +903,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == question · 100x40, 0 wraps
-008e
+dca3
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 0973d05f    Themes   Cycle   Features   Info   Save & Exit
 0eba022f ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -927,7 +927,7 @@ bb4a0ab4 │                        │  Pre-upgrade manifest   on → off      
 56dec696 │                        │  Installation mosaic    on → off              │                         │
 fa90b24a │                        │  Hook stage             on → off              │                         │
 9f996a4c │                        │  End-of-run report      on → off              │                         │
-6654887a │                        │  Greek names            on → off              │                         │
+7296bcf1 │                        │  Greek names            off → on              │                         │
 59e25225 │                        │                                               │                         │
 d80ee8f8 │                        │               [ Yes ]    [ No ]               │                         │
 058b1340 │                        ╰───────────────────────────────────────────────╯                         │
@@ -946,7 +946,7 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == defaults? · 100x40, 0 wraps
-85af
+84d3
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 0973d05f    Themes   Cycle   Features   Info   Save & Exit
 39f4a0d2 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -970,7 +970,7 @@ b6b8432c │ Greek names            │  Update theme           arcade → mohaw
 5cfb3790 │                        │  Installation mosaic    off → on              │                         │
 776d4369 │                        │  Hook stage             off → on              │                         │
 94016206 │                        │  End-of-run report      off → on              │                         │
-7296bcf1 │                        │  Greek names            off → on              │                         │
+6654887a │                        │  Greek names            on → off              │                         │
 59e25225 │                        │                                               │                         │
 d80ee8f8 │                        │               [ Yes ]    [ No ]               │                         │
 058b1340 │                        ╰───────────────────────────────────────────────╯                         │

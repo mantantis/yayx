@@ -1,6 +1,6 @@
 == themes · 116x30, 0 wraps
-e9e0 c1ce f764 9410 0e5d a219 ddfa a26e 0900 c057 45ad efd8 57d0 e836 9c10 9ae2 f7f0 4da4 7d53 cab4 aa71 d82d 1cfe b716
-567e cefc 9f5b c966 210e 1ea0
+394e 2f2b a0c1 8a01 9133 e5d4 dd36 2f78 29ba c9ce a8f7 c48a 1e4a 8c00 eaa7 a0cb a83d c735 0823 5673 b1d4 81da af92 cd0e
+3384 7118 dfd4 57ed 9a27 c550
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
 9740f765    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -21,19 +21,19 @@ cd03fa24 │  · thermoptik     ▕░░░░▒▒░░░░░░░░▒
 7324fefc │                                                                            │                                     │
 ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
 a05a0e80 │ │                                                                          │ →←    Reiter wählen                 │
-aacffcec │ ◇  HOOKS ΤΑΛΩΣ     Post-transaction-Hooks werden gestartet …       T+00:09 │ ↑↓    Eintrag wählen                │
+929dfe57 │ ◇  HOOKS    Post-transaction-Hooks werden gestartet …              T+00:09 │ ↑↓    Eintrag wählen                │
 13551f0a │ │  ⏻ Arming ConditionNeeds…                                                │ Enter Auswählen                     │
 2a4b640f │ │  ⏻ Reloading system mana…                                                │ Rück  Eintrag zurücksetzen          │
 56df1ed6 │ │  ⊞ Updating module depen…                                                │ F2    Sprache                       │
 0274a323 │ │  ⊞ Install DKMS modules    hid-xpadneo, msi_ec → 7.3.8-arch1-1           │ F5    Volle Demo                    │
 2bdb816f │ │  ─────────●────  4/7                                                     │ F9    Standardwerte                 │
 2c69f6e6 │ │  ◈ Updating initramfs                                                    │ F10   Speichern & Beenden           │
-a08b2bac │ │    ΑΡΧΗ initramfs · linux 7.3.8-arch1-1  ──•───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈  │ Esc   Beenden                       │
+663c87cf │ │    initramfs · linux 7.3.8-arch1-1  ──•───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00: │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == arcade marked · 116x30, 0 wraps
-1dcb 0b81 a4e0 a35a 74cd a454 2ac8 0e87 3911 056d 0219 0db8
+3950 0b81 a4e0 a35a 74cd a454 2ac8 0e87 3911 056d 0219 2145
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
 9740f765    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -61,12 +61,12 @@ d83e9ebb │    ⏻ Reloading system mana…                                    
 020e019b │    ⊞ Install DKMS modules    hid-xpadneo, msi_ec → 7.3.8-arch1-1           │ F5    Volle Demo                    │
 1eada735 │    • • • • • · ·  4/7                                                      │ F9    Standardwerte                 │
 e6144604 │    ◈ Updating initramfs                                                    │ F10   Speichern & Beenden           │
-c5a9b520 │      ▒▒▒▒ initramfs · wird gebaut  •───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00:00  │ Esc   Beenden                       │
+bf09d1d9 │      initramfs · wird gebaut  •───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00:00       │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 116x30, 0 wraps
-22c9
+781c
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 9740f765    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -94,19 +94,19 @@ d69cc881 │    ⏻ Arming ConditionNeeds…                                    
 020e019b │    ⊞ Install DKMS modules    hid-xpadneo, msi_ec → 7.3.8-arch1-1           │ F5    Volle Demo                    │
 cc3860a0 │    • • • • • · ·  4/7                                                      │ F9    Standardwerte                 │
 665edd10 │    ◈ Updating initramfs     · 1 s                                          │ F10   Speichern & Beenden           │
-889da9c6 │      ▒▒▒▒ initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈───•───  │ Esc   Beenden                       │
+357384c0 │      initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈───•───   00: │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == cycle · 116x30, 0 wraps
-241a c489
+146b 93cb
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 15a84e59    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 abc839c6 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 7ce8debb │ Zyklus-Rahmen                                                              │ Jedes Update wird ein Zyklus:       │
 4706f9d4 │                                                                            │ Titelkarte mit Zähler und           │
 f7644ac0 │▎•── Zyklus-Rahmen      aus                                                 │ System-Telemetrie, Phasen-Trenner   │
-e62f38c6 │     Nächster Zyklus    ΚΥΚΛΟΣ Α                                            │ (Vorlauf / Eingriff) und eine       │
+0816233c │     Nächster Zyklus    ZYKLUS 01                                           │ (Vorlauf / Eingriff) und eine       │
 d515597d │     Gilt für           Update · Installation · Entfernen · Suche           │ Prognose mit Bilanz, Laufzeit,      │
 98004a89 │                                                                            │ Neustart-Hinweis und                │
 7f168ed7 │ Vorschau ───────────────────────────────────────────────────────────────── │ .pacnew-Dateien.                    │
@@ -132,23 +132,23 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == cycle on · 116x30, 0 wraps
-7c49 3e61
+054f f99a
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 15a84e59    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 ccb10add ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 7ce8debb │ Zyklus-Rahmen                                                              │ Jedes Update wird ein Zyklus:       │
 4706f9d4 │                                                                            │ Titelkarte mit Zähler und           │
 2bdfa157 │▎──• Zyklus-Rahmen      an                                                  │ System-Telemetrie, Phasen-Trenner   │
-e62f38c6 │     Nächster Zyklus    ΚΥΚΛΟΣ Α                                            │ (Vorlauf / Eingriff) und eine       │
+0816233c │     Nächster Zyklus    ZYKLUS 01                                           │ (Vorlauf / Eingriff) und eine       │
 d515597d │     Gilt für           Update · Installation · Entfernen · Suche           │ Prognose mit Bilanz, Laufzeit,      │
 98004a89 │                                                                            │ Neustart-Hinweis und                │
 7f168ed7 │ Vorschau ───────────────────────────────────────────────────────────────── │ .pacnew-Dateien.                    │
 c556b930 │   ▍ZYKLUS 01 · DEMO ─────────────────────────────────────────────── 18:30  │                                     │
-65ea41ab │   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒                                        │ Kanji-Themes behalten ihre          │
-eb1319bb │   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒                                        │ Anime-Episoden. Abfragen, Pipes     │
-95e4c151 │   Systemaktualisierung                                                     │ und Skripte bleiben unberührt.      │
-65fdebca │   „Die Spiegel flüstern — der Kern hört zu.“                               │                                     │
-8ac9bb0b │   ────────────────────────────────────────────────────────────── yay -Syu  │ Enter schaltet um.                  │
+7271de02 │   Systemaktualisierung                                                     │ Kanji-Themes behalten ihre          │
+97f54749 │   „Die Spiegel flüstern — der Kern hört zu.“                               │ Anime-Episoden. Abfragen, Pipes     │
+392573a0 │   ────────────────────────────────────────────────────────────── yay -Syu  │ und Skripte bleiben unberührt.      │
+7324fefc │                                                                            │                                     │
+e33123b3 │                                                                            │ Enter schaltet um.                  │
 7324fefc │                                                                            │                                     │
 7324fefc │                                                                            │                                     │
 575c5483 │                                                                            ├─────────────────────────────────────┤
@@ -165,14 +165,14 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == cycle off · 116x30, 0 wraps
-5d6d
+d43a
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 15a84e59    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 ccb10add ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 7ce8debb │ Zyklus-Rahmen                                                              │ Jedes Update wird ein Zyklus:       │
 4706f9d4 │                                                                            │ Titelkarte mit Zähler und           │
 f7644ac0 │▎•── Zyklus-Rahmen      aus                                                 │ System-Telemetrie, Phasen-Trenner   │
-e62f38c6 │     Nächster Zyklus    ΚΥΚΛΟΣ Α                                            │ (Vorlauf / Eingriff) und eine       │
+0816233c │     Nächster Zyklus    ZYKLUS 01                                           │ (Vorlauf / Eingriff) und eine       │
 d515597d │     Gilt für           Update · Installation · Entfernen · Suche           │ Prognose mit Bilanz, Laufzeit,      │
 98004a89 │                                                                            │ Neustart-Hinweis und                │
 7f168ed7 │ Vorschau ───────────────────────────────────────────────────────────────── │ .pacnew-Dateien.                    │
@@ -198,7 +198,7 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features · 116x30, 0 wraps
-10d1
+9f36
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 e8ae6d34 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -215,8 +215,8 @@ e6e98299 │·•── Installations-Mosaik       aus                          
 6975b3a8 │ ──• Hook-Bühne                 an                                          │                                     │
 faccf8ca │ ──• Lagebericht am Ende        an                                          │                                     │
 958cd9fe │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │                                     │
-dbe3aade │     Göttersymbole               • aus  · Eule  · klein  · groß             │                                     │
-af25c854 │ ──• Griechische Namen          an                                          │                                     │
+81fa8acb │     Göttersymbole               · aus  · Eule  • klein  · groß             │                                     │
+2fb6868f │ •── Griechische Namen          aus                                         │                                     │
 ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
 04fd1f9d │  · Manifest vor dem „Ja“       fällt weg                                   │ →←    Reiter wählen                 │
 cceb63f0 │  · Download-Gesamtbild                                                     │ ↑↓    Eintrag wählen                │
@@ -231,7 +231,7 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: standard · 116x30, 0 wraps
-7eb2 565e 565e 565e
+3f0d 9c26 9c26 9c26
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -248,8 +248,8 @@ e6e98299 │·•── Installations-Mosaik       aus                          
 6975b3a8 │ ──• Hook-Bühne                 an                                          │                                     │
 faccf8ca │ ──• Lagebericht am Ende        an                                          │                                     │
 958cd9fe │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │                                     │
-dbe3aade │     Göttersymbole               • aus  · Eule  · klein  · groß             │                                     │
-af25c854 │ ──• Griechische Namen          an                                          │                                     │
+81fa8acb │     Göttersymbole               · aus  · Eule  • klein  · groß             │                                     │
+2fb6868f │ •── Griechische Namen          aus                                         │                                     │
 ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
 24e9deda │  • Manifest vor dem „Ja“                                                   │ →←    Reiter wählen                 │
 cceb63f0 │  · Download-Gesamtbild                                                     │ ↑↓    Eintrag wählen                │
@@ -264,7 +264,7 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: cinema · 116x30, 0 wraps
-d50c 4957 4957 4957
+4c11 8dc6 8dc6 8dc6
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -281,8 +281,8 @@ e6e98299 │·•── Installations-Mosaik       aus                          
 6975b3a8 │ ──• Hook-Bühne                 an                                          │                                     │
 faccf8ca │ ──• Lagebericht am Ende        an                                          │                                     │
 958cd9fe │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │                                     │
-dbe3aade │     Göttersymbole               • aus  · Eule  · klein  · groß             │                                     │
-af25c854 │ ──• Griechische Namen          an                                          │                                     │
+81fa8acb │     Göttersymbole               · aus  · Eule  • klein  · groß             │                                     │
+2fb6868f │ •── Griechische Namen          aus                                         │                                     │
 ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
 24e9deda │  • Manifest vor dem „Ja“                                                   │ →←    Reiter wählen                 │
 42329e05 │  • Download-Gesamtbild         kommt dazu                                  │ ↑↓    Eintrag wählen                │
@@ -297,7 +297,7 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: manifest · 116x30, 0 wraps
-b004 0e61 0e61 0e61
+5c00 7a36 7a36 7a36
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -314,8 +314,8 @@ c8e662b8 │ Funktionen                                                         
 6975b3a8 │ ──• Hook-Bühne                 an                                          │                                     │
 01866535 │ ──• Lagebericht am Ende        an                                          │ Gilt für Updates, Installationen    │
 a9ae9d71 │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │ und Entfernen. Abfragen, Pipes      │
-f2aa29f1 │     Göttersymbole               • aus  · Eule  · klein  · groß             │ und Skripte bleiben unberührt.      │
-af25c854 │ ──• Griechische Namen          an                                          │                                     │
+a43ed5cf │     Göttersymbole               · aus  · Eule  • klein  · groß             │ und Skripte bleiben unberührt.      │
+2fb6868f │ •── Griechische Namen          aus                                         │                                     │
 ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
 710f04e6 │ ◈ [PLAN] MANIFEST · 11 Pakete · 305,01 MiB Download · netto 3,95 MiB       │ →←    Reiter wählen                 │
 6e98a574 │    ◇ Kernel & Boot · 2                                                     │ ↑↓    Eintrag wählen                │
@@ -330,7 +330,7 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: download_graph · 116x30, 0 wraps
-b43f 37cd 7b58 0691
+6d31 4710 cc3b a547
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -347,8 +347,8 @@ be0778d8 │                                                                    
 6975b3a8 │ ──• Hook-Bühne                 an                                          │                                     │
 f45908b7 │ ──• Lagebericht am Ende        an                                          │ Enter oder Klick schaltet um.       │
 958cd9fe │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │                                     │
-584efa6b │     Göttersymbole               • aus  · Eule  · klein  · groß             │ Ein Lauf ganz ohne: yayx --still    │
-af25c854 │ ──• Griechische Namen          an                                          │                                     │
+11e8485f │     Göttersymbole               · aus  · Eule  • klein  · groß             │ Ein Lauf ganz ohne: yayx --still    │
+2fb6868f │ •── Griechische Namen          aus                                         │                                     │
 ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
 b2280f01 │ Aus. So sähe es eingeschaltet aus:                                         │ →←    Reiter wählen                 │
 ed4cbbb6 │ ⬇ [FETCH] Pakete werden empfangen …                                        │ ↑↓    Eintrag wählen                │
@@ -363,7 +363,7 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 116x30, 0 wraps
-7e93 c8f4 c49d 3e9f
+37eb 43d9 cab1 04c4
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -380,8 +380,8 @@ fe117105 │·•── Download-Gesamtbild        aus                          
 22c9a14a │ ──• Hook-Bühne                 an                                          │ und Skripte bleiben unberührt.      │
 faccf8ca │ ──• Lagebericht am Ende        an                                          │                                     │
 e4cf2784 │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │ Enter oder Klick schaltet um.       │
-dbe3aade │     Göttersymbole               • aus  · Eule  · klein  · groß             │                                     │
-22ea872e │ ──• Griechische Namen          an                                          │ Ein Lauf ganz ohne: yayx --still    │
+81fa8acb │     Göttersymbole               · aus  · Eule  • klein  · groß             │                                     │
+6c449dbb │ •── Griechische Namen          aus                                         │ Ein Lauf ganz ohne: yayx --still    │
 ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
 b2280f01 │ Aus. So sähe es eingeschaltet aus:                                         │ →←    Reiter wählen                 │
 72a35304 │    ▍ • 2 große Versionssprünge                                             │ ↑↓    Eintrag wählen                │
@@ -396,7 +396,7 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: hook_stage · 116x30, 0 wraps
-f399 079d 29ef 31eb
+7bfa 9f74 a871 48a9
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -413,8 +413,8 @@ fcf87cc1 │·•── Download-Gesamtbild        aus                          
 6d47b066 │▎──• Hook-Bühne                 an                                          │ und Entfernen. Abfragen, Pipes      │
 09039bf9 │ ──• Lagebericht am Ende        an                                          │ und Skripte bleiben unberührt.      │
 958cd9fe │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │                                     │
-61e397ef │     Göttersymbole               • aus  · Eule  · klein  · groß             │ Enter oder Klick schaltet um.       │
-af25c854 │ ──• Griechische Namen          an                                          │                                     │
+fa1d3eb2 │     Göttersymbole               · aus  · Eule  • klein  · groß             │ Enter oder Klick schaltet um.       │
+2fb6868f │ •── Griechische Namen          aus                                         │                                     │
 ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
 dad9f22b │ 🔒 [HOOKS] Post-transaction-Hooks werden gestartet …                       │ →←    Reiter wählen                 │
 021dc817 │    ⏻ Arming ConditionNeeds…                                                │ ↑↓    Eintrag wählen                │
@@ -423,13 +423,13 @@ dad9f22b │ 🔒 [HOOKS] Post-transaction-Hooks werden gestartet …           
 8250d4bb │    ⊞ Install DKMS modules    hid-xpadneo, msi_ec → 7.3.8-arch1-1           │ F2    Sprache                       │
 c52b7b11 │    • • • • • · ·  4/7                                                      │ F5    Volle Demo                    │
 aac0c30c │    ◈ Updating initramfs     · 2 s                                          │ F9    Standardwerte                 │
-e92a7f5d │      ▒▒▒▒ initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈───•───┈┈┈┈┈┈┈┈  │ F10   Speichern & Beenden           │
+cf753967 │      initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈───•───┈┈┈┈┈┈┈┈   00: │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: report · 116x30, 0 wraps
-94b1 7191 7191 7191
+2ed9 8e86 8e86 8e86
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -446,10 +446,10 @@ f875f908 │·•── Download-Gesamtbild        aus                          
 782807a6 │ ──• Hook-Bühne                 an                                          │ besteht. Ist nichts passiert,       │
 04f96ecd │▎──• Lagebericht am Ende        an                                          │ bleibt eine Zeile (volle Tafel:     │
 1f23471c │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │ yayx --lage). Die Tafel führt nie   │
-594719f7 │     Göttersymbole               • aus  · Eule  · klein  · groß             │ selbst etwas aus.                   │
-af25c854 │ ──• Griechische Namen          an                                          │                                     │
+d1ca3845 │     Göttersymbole               · aus  · Eule  • klein  · groß             │ selbst etwas aus.                   │
+2fb6868f │ •── Griechische Namen          aus                                         │                                     │
 ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
-4952eac5 │ ╭─ REPORT ΑΡΓΟΣ · 1,7 GiB frei machbar ───────────────────────╮            │ →←    Reiter wählen                 │
+d9f5e640 │ ╭─ REPORT · 1,7 GiB frei machbar ─────────────────────────────╮            │ →←    Reiter wählen                 │
 6518e261 │ │   PACKAGE               STATUS                 ACTION   AGE │            │ ↑↓    Eintrag wählen                │
 292fc897 │ │   ───────────────────── ────────────────────── ──────── ─── │            │ Enter Auswählen                     │
 8d7d9b12 │ │ ↓ rust, spdlog, chrpath überflüssig, 439,0 MiB yay -Yc  neu │            │ Rück  Eintrag zurücksetzen          │
@@ -462,7 +462,7 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: table · 116x30, 0 wraps
-a3e6 6449 6449 6449
+e113 9b6f 9b6f 9b6f
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -479,12 +479,12 @@ e6e98299 │·•── Installations-Mosaik       aus                          
 b3e85a1e │ ──• Hook-Bühne                 an                                          │ Enter oder Klick schaltet um.       │
 faccf8ca │ ──• Lagebericht am Ende        an                                          │                                     │
 206ba543 │▎  ╰ Tafel                       • nur bei Änderungen  · immer voll         │                                     │
-dbe3aade │     Göttersymbole               • aus  · Eule  · klein  · groß             │                                     │
-af25c854 │ ──• Griechische Namen          an                                          │                                     │
+81fa8acb │     Göttersymbole               · aus  · Eule  • klein  · groß             │                                     │
+2fb6868f │ •── Griechische Namen          aus                                         │                                     │
 ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
 0abf47d9 │ Ist nichts neu oder erledigt, bleibt nur diese Zeile:                      │ →←    Reiter wählen                 │
 f59c8662 │                                                                            │ ↑↓    Eintrag wählen                │
-b1dd5b39 │ ╶─ REPORT ΑΡΓΟΣ ─ ruhig · 3 bekannte Hinweise · ↓ 2 aufräumen (1,7 GiB) ·  │ Enter Auswählen                     │
+34710457 │ ╶─ REPORT ─ ruhig · 3 bekannte Hinweise · ↓ 2 aufräumen (1,7 GiB) · Tafel: │ Enter Auswählen                     │
 0dc5fc7c │                                                                            │ Rück  Eintrag zurücksetzen          │
 1f6cf48c │                                                                            │ F2    Sprache                       │
 1b785602 │                                                                            │ F5    Volle Demo                    │
@@ -495,7 +495,7 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: icons · 116x30, 0 wraps
-a86a a06f a06f a06f
+44dc 9227 9227 9227
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -512,14 +512,14 @@ c783fd23 │·•── Installations-Mosaik       aus                          
 6975b3a8 │ ──• Hook-Bühne                 an                                          │                                     │
 e9141a3d │ ──• Lagebericht am Ende        an                                          │ Enter schaltet weiter, ein Klick    │
 060d96c7 │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │ wählt direkt.                       │
-7e59144f │▎    Göttersymbole               • aus  · Eule  · klein  · groß             │                                     │
-af25c854 │ ──• Griechische Namen          an                                          │                                     │
+1797bdb6 │▎    Göttersymbole               · aus  · Eule  • klein  · groß             │                                     │
+2fb6868f │ •── Griechische Namen          aus                                         │                                     │
 ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
-b0fd5ab0 │ Aus: Phasen beginnen mit der Nadel. Nur im Theme mohawk zu sehen.          │ →←    Reiter wählen                 │
-30a9b2eb │ ──╴ FETCH ΕΡΜΗΣ    Pakete werden empfangen …                               │ ↑↓    Eintrag wählen                │
-a90acc28 │ ──╴ INSTALL ΕΣΤΙΑ  Paketänderungen werden verarbeitet …                    │ Enter Auswählen                     │
-b411b22c │ ──╴ WARN ΚΑΣΣΑΝΔΡΑ Warnung: pacman.conf.pacnew                             │ Rück  Eintrag zurücksetzen          │
-802328f3 │ ╶─ REPORT ΑΡΓΟΣ ─ ruhig · 3 bekannte Hinweise · ↓ 2 aufräumen (1,7 GiB) ·  │ F2    Sprache                       │
+72c1c36d │ Klein (in der Zeile): Symbol in der Zeile. Nur im Theme mohawk zu sehen.   │ →←    Reiter wählen                 │
+16a65174 │  ▒▒ FETCH   Pakete werden empfangen …                                      │ ↑↓    Eintrag wählen                │
+02053974 │  ▒▒ INSTALL Paketänderungen werden verarbeitet …                           │ Enter Auswählen                     │
+57753901 │  ▒▒ WARN    Warnung: pacman.conf.pacnew                                    │ Rück  Eintrag zurücksetzen          │
+3ed8e289 │  ▒▒ REPORT ─ ruhig · 3 bekannte Hinweise · ↓ 2 aufräumen (1,7 GiB) · Tafel │ F2    Sprache                       │
 1b785602 │                                                                            │ F5    Volle Demo                    │
 517b57e5 │                                                                            │ F9    Standardwerte                 │
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
@@ -528,7 +528,7 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: greek · 116x30, 0 wraps
-cfd1 82e6 82e6 82e6
+d63c 15cd 15cd 15cd
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -545,47 +545,14 @@ f3e81f69 │·•── Installations-Mosaik       aus                          
 6975b3a8 │ ──• Hook-Bühne                 an                                          │                                     │
 f45908b7 │ ──• Lagebericht am Ende        an                                          │ Enter oder Klick schaltet um.       │
 958cd9fe │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │                                     │
-dbe3aade │     Göttersymbole               • aus  · Eule  · klein  · groß             │                                     │
-93ec82c9 │▎──• Griechische Namen          an                                          │                                     │
-ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
-029712b2 │ An: Götternamen an Phasen & Tafeln.                                        │ →←    Reiter wählen                 │
-4e4b971e │ Phasen in mohawk/konsens; hier an REPORT/CASE/Hooks.                       │ ↑↓    Eintrag wählen                │
-9ae95b78 │ ──╴ SYNC ΙΡΙΣ      Paketdatenbanken werden synchronisiert …                │ Enter Auswählen                     │
-553522e6 │ ──╴ INSTALL ΕΣΤΙΑ  Paketänderungen werden verarbeitet …                    │ Rück  Eintrag zurücksetzen          │
-3d5bc70f │ ──╴ HOOKS ΤΑΛΩΣ    Post-transaction-Hooks werden gestartet …               │ F2    Sprache                       │
-79b94120 │ ╶─ REPORT ΑΡΓΟΣ ─ ruhig · 3 bekannte Hinweise · ↓ 2 aufräumen (1,7 GiB) ·  │ F5    Volle Demo                    │
-517b57e5 │                                                                            │ F9    Standardwerte                 │
-557ae45b │                                                                            │ F10   Speichern & Beenden           │
-8982458e │                                                                            │ Esc   Beenden                       │
-c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
-
-== greek names off · 116x30, 0 wraps
-6b10
-24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
-120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
-2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
-53444afa │ Profil                                                          [Standard] │ Griechische Götternamen hinter      │
-d498201d │                                                                            │ Phasen und Tafeln (INSTALL ΕΣΤΙΑ,   │
-e381f329 │  · Still       nur Kopfzeilen und Balken                                   │ HOOKS ΤΑΛΩΣ, REPORT ΑΡΓΟΣ, CASE     │
-a2f13237 │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen                     │ ΜΙΝΩΣ) sowie im Zyklus-Rahmen.      │
-251a2d7b │  · Kino        alles an, mit Zyklus-Rahmen                                 │                                     │
-b00a2cc1 │                                                                            │ Ausgeschaltet bleiben nur die       │
-22a442e3 │ Funktionen                                                                 │ schlichten Kürzel. Die drei         │
-764b1a56 │ ──• Manifest vor dem „Ja“      an                                          │ Kanji-Themes behalten ihre          │
-f8ac025b │·•── Download-Gesamtbild        aus                                         │ japanischen Zeichen. Profile        │
-f3e81f69 │·•── Installations-Mosaik       aus                                         │ lassen diese Einstellung in Ruhe.   │
-6975b3a8 │ ──• Hook-Bühne                 an                                          │                                     │
-f45908b7 │ ──• Lagebericht am Ende        an                                          │ Enter oder Klick schaltet um.       │
-958cd9fe │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │                                     │
-dbe3aade │     Göttersymbole               • aus  · Eule  · klein  · groß             │                                     │
-e6550573 │▎•── Griechische Namen          aus                                         │                                     │
+81fa8acb │     Göttersymbole               · aus  · Eule  • klein  · groß             │                                     │
+37847539 │▎•── Griechische Namen          aus                                         │                                     │
 ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
 56b3ab6a │ Aus: schlichte Kürzel ohne griechische Namen.                              │ →←    Reiter wählen                 │
 4e4b971e │ Phasen in mohawk/konsens; hier an REPORT/CASE/Hooks.                       │ ↑↓    Eintrag wählen                │
-2ebdaa38 │ ──╴ SYNC    Paketdatenbanken werden synchronisiert …                       │ Enter Auswählen                     │
-a083e139 │ ──╴ INSTALL Paketänderungen werden verarbeitet …                           │ Rück  Eintrag zurücksetzen          │
-4c6f5067 │ ──╴ HOOKS   Post-transaction-Hooks werden gestartet …                      │ F2    Sprache                       │
+4c98af75 │  ▒▒ SYNC    Paketdatenbanken werden synchronisiert …                       │ Enter Auswählen                     │
+88d822b8 │  ▒▒ INSTALL Paketänderungen werden verarbeitet …                           │ Rück  Eintrag zurücksetzen          │
+a21fc8c5 │  ▒▒ HOOKS   Post-transaction-Hooks werden gestartet …                      │ F2    Sprache                       │
 45ec3e12 │ ╶─ REPORT ─ ruhig · 3 bekannte Hinweise · ↓ 2 aufräumen (1,7 GiB) · Tafel: │ F5    Volle Demo                    │
 517b57e5 │                                                                            │ F9    Standardwerte                 │
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
@@ -593,8 +560,41 @@ a083e139 │ ──╴ INSTALL Paketänderungen werden verarbeitet …          
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
+== greek names on · 116x30, 0 wraps
+efe5
+24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
+120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
+2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
+53444afa │ Profil                                                          [Standard] │ Griechische Götternamen hinter      │
+d498201d │                                                                            │ Phasen und Tafeln (INSTALL ΕΣΤΙΑ,   │
+e381f329 │  · Still       nur Kopfzeilen und Balken                                   │ HOOKS ΤΑΛΩΣ, REPORT ΑΡΓΟΣ, CASE     │
+a2f13237 │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen                     │ ΜΙΝΩΣ) sowie im Zyklus-Rahmen.      │
+251a2d7b │  · Kino        alles an, mit Zyklus-Rahmen                                 │                                     │
+b00a2cc1 │                                                                            │ Ausgeschaltet bleiben nur die       │
+22a442e3 │ Funktionen                                                                 │ schlichten Kürzel. Die drei         │
+764b1a56 │ ──• Manifest vor dem „Ja“      an                                          │ Kanji-Themes behalten ihre          │
+f8ac025b │·•── Download-Gesamtbild        aus                                         │ japanischen Zeichen. Profile        │
+f3e81f69 │·•── Installations-Mosaik       aus                                         │ lassen diese Einstellung in Ruhe.   │
+6975b3a8 │ ──• Hook-Bühne                 an                                          │                                     │
+f45908b7 │ ──• Lagebericht am Ende        an                                          │ Enter oder Klick schaltet um.       │
+958cd9fe │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │                                     │
+81fa8acb │     Göttersymbole               · aus  · Eule  • klein  · groß             │                                     │
+54ece665 │▎──• Griechische Namen          an                                          │                                     │
+ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
+029712b2 │ An: Götternamen an Phasen & Tafeln.                                        │ →←    Reiter wählen                 │
+4e4b971e │ Phasen in mohawk/konsens; hier an REPORT/CASE/Hooks.                       │ ↑↓    Eintrag wählen                │
+93c7f99f │  ▒▒ SYNC ΙΡΙΣ      Paketdatenbanken werden synchronisiert …                │ Enter Auswählen                     │
+29932a30 │  ▒▒ INSTALL ΕΣΤΙΑ  Paketänderungen werden verarbeitet …                    │ Rück  Eintrag zurücksetzen          │
+7d24a12c │  ▒▒ HOOKS ΤΑΛΩΣ    Post-transaction-Hooks werden gestartet …               │ F2    Sprache                       │
+79b94120 │ ╶─ REPORT ΑΡΓΟΣ ─ ruhig · 3 bekannte Hinweise · ↓ 2 aufräumen (1,7 GiB) ·  │ F5    Volle Demo                    │
+517b57e5 │                                                                            │ F9    Standardwerte                 │
+557ae45b │                                                                            │ F10   Speichern & Beenden           │
+8982458e │                                                                            │ Esc   Beenden                       │
+c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
+132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
+
 == quiet · 116x30, 0 wraps
-6c15
+bdcf
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 120f60bb    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 2b2ae8d9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -611,8 +611,8 @@ e6e98299 │·•── Installations-Mosaik       aus                          
 a7c0350a │·•── Hook-Bühne                 aus                                         │                                     │
 bf699529 │·•── Lagebericht am Ende        aus                                         │                                     │
 b0fa3786 │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │                                     │
-dbe3aade │     Göttersymbole               • aus  · Eule  · klein  · groß             │                                     │
-8be3e513 │·•── Griechische Namen          aus                                         │                                     │
+81fa8acb │     Göttersymbole               · aus  · Eule  • klein  · groß             │                                     │
+03ca7bd9 │·──• Griechische Namen          an                                          │                                     │
 ceb20f49 │ Vorschau ───────────────────────────────────────────────────────────────── ├─────────────────────────────────────┤
 2af13bc2 │  · Manifest vor dem „Ja“                                                   │ →←    Reiter wählen                 │
 cceb63f0 │  · Download-Gesamtbild                                                     │ ↑↓    Eintrag wählen                │
@@ -627,7 +627,7 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == info · 116x30, 0 wraps
-6eaf
+dabb
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 e091b853    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 d4b44491 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -649,7 +649,7 @@ b6917312 │ yayx                 0.1.0-dev                                     
 2f7960a7 │ Gespeichert                                                                ├─────────────────────────────────────┤
 96dbec27 │                                                                            │ →←    Reiter wählen                 │
 71d86ccd │ Update-Theme         mohawk-ii · Zyklus-Rahmen aus                         │ ↑↓    Eintrag wählen                │
-630e44c0 │ Göttersymbole        aus · Griechische Namen an                            │ Enter Auswählen                     │
+2c1d3394 │ Göttersymbole        klein · Griechische Namen aus                         │ Enter Auswählen                     │
 1aed825b │ Funktionen           Manifest, Download, Mosaik, Hooks, Lagebericht        │ Rück  Eintrag zurücksetzen          │
 7241247e │ Sprache              Auto · Deutsch                                        │ F2    Sprache                       │
 1b785602 │                                                                            │ F5    Volle Demo                    │
@@ -660,7 +660,7 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == save and exit · 116x30, 0 wraps
-7762
+0c90
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 5ca7c796    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 1c038719 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -678,7 +678,7 @@ f252b438 │ Standardwerte laden                                                
 36b718ac │ Installations-Mosaik   an → aus                                            │                                     │
 bbae662e │ Hook-Bühne             an → aus                                            │                                     │
 bfe913f3 │ Lagebericht am Ende    an → aus                                            │                                     │
-934187ab │ Griechische Namen      an → aus                                            │                                     │
+29e9d09a │ Griechische Namen      aus → an                                            │                                     │
 575c5483 │                                                                            ├─────────────────────────────────────┤
 96dbec27 │                                                                            │ →←    Reiter wählen                 │
 f59c8662 │                                                                            │ ↑↓    Eintrag wählen                │
@@ -693,7 +693,7 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == question · 116x30, 0 wraps
-61e1
+2956
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 5ca7c796    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 a906d2c0 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -711,8 +711,8 @@ d28a7a8b │ Download-Gesamtbild    an → au │  Manifest vor dem „Ja“  an
 f6374d1a │ Installations-Mosaik   an → au │  Download-Gesamtbild    an → aus              │                                 │
 8ccdbc32 │ Hook-Bühne             an → au │  Installations-Mosaik   an → aus              │                                 │
 430893e5 │ Lagebericht am Ende    an → au │  Hook-Bühne             an → aus              │                                 │
-3424ed0f │ Griechische Namen      an → au │  Lagebericht am Ende    an → aus              │                                 │
-f474e809 │                                │  Griechische Namen      an → aus              │ ────────────────────────────────┤
+7e6d1ce1 │ Griechische Namen      aus → a │  Lagebericht am Ende    an → aus              │                                 │
+42c2a2e5 │                                │  Griechische Namen      aus → an              │ ────────────────────────────────┤
 b45444b4 │                                │                                               │   Reiter wählen                 │
 8cfe9673 │                                │              [ Ja ]    [ Nein ]               │   Eintrag wählen                │
 5973251a │                                ╰───────────────────────────────────────────────╯ r Auswählen                     │
@@ -726,7 +726,7 @@ c36b3e66 ╰──────────────────────�
 132e16bf                                       yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == defaults? · 116x30, 0 wraps
-cb6e
+f0a8
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 5ca7c796    Themes   Zyklus   Funktionen   Info   Speichern & Beenden
 3f4530cc ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -744,8 +744,8 @@ eab0d3de │ Download-Gesamtbild    an → au │  Manifest vor dem „Ja“  au
 019124ab │ Installations-Mosaik   an → au │  Download-Gesamtbild    aus → an              │                                 │
 adecc5db │ Hook-Bühne             an → au │  Installations-Mosaik   aus → an              │                                 │
 1161de4f │ Lagebericht am Ende    an → au │  Hook-Bühne             aus → an              │                                 │
-1a872dbd │ Griechische Namen      an → au │  Lagebericht am Ende    aus → an              │                                 │
-42c2a2e5 │                                │  Griechische Namen      aus → an              │ ────────────────────────────────┤
+1ce06377 │ Griechische Namen      aus → a │  Lagebericht am Ende    aus → an              │                                 │
+f474e809 │                                │  Griechische Namen      an → aus              │ ────────────────────────────────┤
 b45444b4 │                                │                                               │   Reiter wählen                 │
 8cfe9673 │                                │              [ Ja ]    [ Nein ]               │   Eintrag wählen                │
 5973251a │                                ╰───────────────────────────────────────────────╯ r Auswählen                     │

@@ -2,8 +2,8 @@
 
 <h1>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-    <img src="assets/logo-light.svg" alt="yayx" width="420">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/logo-still.webp">
+    <img src="assets/logo.webp" alt="YAYX on a tired phosphor screen: yay -Syu, 11 packages, 2 major jumps. Worth watching." width="720">
   </picture>
 </h1>
 
@@ -43,6 +43,36 @@ its exit status comes back to you.
 - **Afterwards:** what yay mentioned in passing and you would have scrolled past.
   Pending `.pacnew` files, orphans, full caches, packages flagged out of date. It
   suggests the command and never runs it.
+
+## On stage
+
+An upgrade has a plot: a plan, a delivery, some heavy work and a mess to clean up. yay
+tells it all in one voice. yayx gives every part a picture of its own, and the setup
+knows them by these names:
+
+| | |
+|---|---|
+| **Manifest** | The plan, before you say yes. |
+| **Download graph** | All downloads as one curve instead of a dozen bars fighting for the last line. In `mohawk-ii` it is the mountain. |
+| **Mosaic** | One dot per package, lit once it is installed. In `mohawk-ii` the packages forge the Λ blade instead. |
+| **Hook stage** | The part after “done” that takes the longest: initramfs, DKMS modules, Secure Boot signatures, snapshots. |
+| **Report** | What is left for you, with the command for it. It has a memory: news is marked, what you settled is crossed out once, and if nothing changed it is a single line. |
+| **Cycle framing** | Every upgrade as a numbered episode, with a title card before and a forecast after. Pure ceremony, off by default. |
+
+Three profiles bundle them:
+
+- **`quiet`**: heads and bars.
+- **`standard`**: the picture a theme is made for, everything but the ceremony. This is the default, and what you see on this page.
+- **`cinema`**: all of it, with opening and closing credits.
+
+<details>
+<summary>The credits, for connoisseurs.</summary>
+
+<p align="center">
+  <img src="assets/cinema.webp" alt="Title card and forecast of the cinema profile: cycle 01, system upgrade, then reboot, re-login and .pacnew hints with the totals" width="880">
+</p>
+
+</details>
 
 ## The golden rule
 
@@ -155,7 +185,7 @@ alias yay=yayx
 | `yayx --report` | The table from the end of the last run. It remembers what it told you, marks what is new or resolved, and shrinks to one line when nothing changed. |
 | `yayx --case [package\|topic] [days]` | Something has been crashing? Holds the crashes in your journal against the upgrade history, grades the leads and describes a way back. Closeness in time is a lead, not a proof. |
 | `yayx --demo-all` | Races the bars of all themes. |
-| `yayx --profile quiet\|standard\|cinema` | How much stage you want, for this run. `standard` is the picture the theme is made for, `cinema` turns everything on, title card and forecast included. |
+| `yayx --profile quiet\|standard\|cinema` | How much stage you want, for this run. The setup keeps it for good. |
 | `yayx --still` | Headers and bars, nothing else: no plan, no stages, no report. |
 
 `yayx --yayx-help` knows the rest.
@@ -169,8 +199,8 @@ alias yay=yayx
   from moving.
 - **Languages:** yayx understands yay and pacman in English and German. In other
   languages everything still runs, with less to look at.
-- **The Greek** behind the phases is the pantheon on duty: Hermes fetches, Themis
-  checks, Hestia installs. `--pantheon off` sends them home.
+- **The pantheon** is on call: with `--pantheon on` Hermes fetches, Themis checks and
+  Hestia installs, in Greek letters behind the phases.
 - **Colors:** `mohawk-ii` has a palette of its own and follows ICHOR, the color
   tokens of the ARKHE desktop, if there are any. The other themes bring their own, too;
   next to the illogical-impulse dotfiles they follow the terminal colors generated there.
@@ -197,7 +227,7 @@ Nothing would happen here without [yay](https://github.com/Jguer/yay) and pacman
 yayx is an independent project and not affiliated with yay or Arch Linux.
 
 <p align="center">
-  <a href="https://ko-fi.com/mausmann" title="Buy me a coffee on Ko-fi"><img src="assets/kofi.webp" alt="A punk rat with a turquoise mohawk glances into its coffee mug and winks" height="148"><br><img src="assets/kofi-bottom.svg" alt="Proceed with coffee? [Y/n]"></a>
+  <a href="https://ko-fi.com/mausmann" title="Buy me a coffee on Ko-fi"><img src="assets/kofi.webp" alt="This program is free. Its author runs on coffee. Proceed with coffee? [Y/n]" width="420"></a>
 </p>
 
 ## License

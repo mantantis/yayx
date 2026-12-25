@@ -893,7 +893,7 @@ test "leaving asks only when something would be lost" {
 }
 
 test "a single entry can be taken back" {
-    var s: Setup = .init(testing.allocator, Config.parse("theme = katana\nicons = owl\n"), .en, 0);
+    var s: Setup = .init(testing.allocator, Config.parse("theme = katana\nicons = owl\ngreek_names = true\n"), .en, 0);
     defer s.deinit();
     try testing.expect(!s.undoable());
     _ = s.key(.home);

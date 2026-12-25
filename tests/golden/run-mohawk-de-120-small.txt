@@ -1,30 +1,30 @@
 == yay -Syu · 120x50, 0 wraps
-bc2a a503 bcab 1e44 b49b a755 493c 0da8 f0e4 71f8 61f6 9847 7687 ba81 64b8 2e59 7517 281d 2cc5 34c2 8922 3795 3be8 ef1f
-f42a d4a2 6497 7ce2 b309 7c2c 672b f901 9173 8734 4fd8 c790 f231 c4a2 82a9 bd63 3db0 297d 66f4 7fae b806 971e 0a99 27b7
-86c7 31d7 9c19 8c8c 061e f3bc 76c7 ed52 5131 4105 a2cf 1b4f 6e18 162c ba93 43cd e7e7 e7e7 8f98 401d 8253 53b5 938d 169f
-39ec 25a2 8034 d2ac 013d 84da d4cd 2e8a 7169 1bd4 5c4d a51a 1093 83d2 7317 917f db11 716f 0244 50b5 8949 9194 015a 15f5
-f4e4 45f7 04bc 4832 e32a 3a97 2518 b6de 302a 2c4f 999a d9f9 3d25 b5e9 19b6 f331 2171 e66b 5491 7fd0 e682 6dec f955 26ab
-8ade 45ee b2c6 b65f af57 38a3 6e33 837c 5966 6539 bd2e 4a8f efd7 379f 07f5 c43b f091 a630 0b29 98f9 0577 b7bf 31a9 f285
-caec 0d62 96de 74c2 7399 0894 45bd 46ba 49c3 c662 c259 5426 dc46 75a8 3e02 4a67 cfb4 20ca 5926 d5c7 181f 0db7 a22a 054d
-23ad 6fff 854f dec3 197d 413c 185b fc58 6c99 2be6 76be b378 acde 1565 f9fc 3c26 87a0 0d57 9348 79f2 63eb 7f61 f660 ab92
-84d2 b63a 8ea0 3e13 bfd1 7f71 b654 9496 0c56 3d69 8d3d 4549 fe0c da81 9a69 1d9e 10d5 1258 fba4 2e32 34b4 6f04 7499 7161
-49e0 ae13 88bf 5a43 9db9 1695 8260 d064 3e33 0470 2c8a a28f feff 614a 1b74 e726 1ee2 852b ab82 9f52 6523 86f8 d101 735d
-d7b8 5d72 63f8 8b45 70b7 91d7 bec3 4871 2995 48f8 d360 838c 9328 f1c8 6a4b 2a53 75b7 6fc0 b7b9 1c5c b67c 7589 9998 f26d
-db57 7353 171b 601e b91f 76ca d498 7956 225e 172a 0ce9 e5f9 de69 2c80 c09e 68f5 0ac9 e4cf 536a e718 cc26 19d3 395c 6ee6
-6404 d8e4 63ee d2a3 2590 0779 2fdf 9ec3 9475 972d 4b62 608b 72b7 ff41 023e fc68 c93b 0382 2f9f d119 d910 e937 52f1 702c
-e1ca 6064 e4bd 308f 6ca6 816b 1fb6 d526 accf a4c5 a4c5 02bd 02bd ca0e ca0e 54fb 54fb 4b31 b8be 9cba ec34 450a 5674 170d
-5191 6920 ed38 14b0 2626 1512 28f6 3d80 cb73 eea3 d8de f042 2cae 8e61 0485 fa50 acc4 20bf 7b24
+bc2a bc83 27b8 69e2 cf85 6dff d32c fb73 ddc6 871c 6747 2236 b3e5 6240 9ace f420 5497 f4c3 ac25 a1d4 eeba 4b17 5ad4 bdb5
+3c36 18af cc0f c35c 7b3e 9477 cdce 7641 031c 270d cbb4 3c43 4c98 6de3 975d 9e1e 2521 c1be 5e9d 1674 0632 cddb f28c 4922
+299c 30b8 8f97 8d67 c4dc c20b 5d41 d34d 5367 70d0 b8fd d7e5 4782 d65d fe5e 453f c655 c655 4223 3662 a68c 360a 07ba faad
+faa2 5a94 11cf f855 9627 2a9a b35c 8a95 edf6 998f d50c 8e39 dc7c efb2 12d8 b0a2 be0d 5a5e 6ec5 5076 2a7d 2e32 b963 bb1c
+0fea 5624 e6db c7ce 2b67 3691 d6a0 fcef 9d7a e155 d947 2a3f 5f98 f39c ad99 f489 be02 6afb 5fa4 52e5 5f5d 2da3 7174 2929
+c60f 3ef2 7b2b bc9c bd74 87c4 cf38 0af6 2686 1e53 3d76 fff9 1d23 3449 44b0 bce6 f4a4 57de 6b94 9cbf f4f3 6c91 f7d5 5eab
+8120 3946 da18 7f5f 7e39 4211 59c0 c36b 6432 809d 8b4b 0eac b5ac 6a64 2385 d10b 4f07 b86b ba70 c84b cb49 343f e180 b88f
+f923 e13e 98a5 a4e4 f13d b22d 4ac8 db09 648b 0e7c 39ef ee93 0666 923a 7c63 cbf5 bf4f 2675 3ba8 0aca 475d 96cc 301d 15d3
+d723 c4d4 c12d dbae ba7b f7c1 6e3e 6738 da50 e4b4 8023 6fa0 d311 57a8 5a84 da99 755c cdb2 af32 fc44 a071 53ec 550b 8f00
+c49e 14ef 5fbb c811 62eb 2a74 d57f c1a6 2eda a483 a60a 0804 eed0 2daf c032 11eb 4d5d 7d11 3316 63c4 e866 9426 0163 2dd1
+f48f fd23 6c00 7069 d45f 9b0b 23bd 63d4 9844 5d6f 3ab6 04be 8ef7 77c3 3261 63b5 c0b1 7097 8c49 9783 1ff7 a071 0cc5 4ad5
+f4ef 5d14 1b59 f6fe c2f1 6a45 e6e5 c7e3 edb5 91d0 8a1f 7ec1 e973 c0aa 1bd7 be89 36c3 c4b5 9c27 4796 91cb 120b 8310 a94d
+74b7 113e a9b8 a41a 4de8 1025 962b 4b78 f21c 2395 b811 3d8a 904e 72e7 2130 83d1 3fee 4f37 c71c c56d c0cf f999 9024 dd81
+a217 d781 0eff 2e5b 6bfd de5f 5d00 0d91 32fb e173 e173 ff3f ff3f af8f af8f 877a 877a d8e4 0507 4677 c1ae 93a2 66b7 6c0f
+13a7 d34b 9b95 d9c4 6a95 1638 3675 3bde 2c0b 0f3f adb8 24a2 f75e 5d1a da22 dd17 0733 9431 99c3
 b8b9680d ╭─ ▒▒▒▒ Λ YAYX │ mohawk │ 16px-KITTY │ yay -Syu
-fa532576  ▒▒ SYNC ΙΡΙΣ      Paketdatenbanken werden synchronisiert …
+c7e397da  ▒▒ SYNC    Paketdatenbanken werden synchronisiert …
 5e33e50d  core                 842,1 KiB  38,4 MiB/s 00:00 ▕──────────────────────────────────────▒▒▏ 100%
 06df5a2d  extra                842,1 KiB  38,4 MiB/s 00:00 ▕──────────────────────────────────────▒▒▏ 100%
 e4f2de0b  multilib             842,1 KiB  38,4 MiB/s 00:00 ▕──────────────────────────────────────▒▒▏ 100%
-d33f599b  ▒▒ UPGRADE ΦΟΙΝΙΞ Durchsuche AUR nach Updates...
-4d1dc33c ──╴ UPGRADE ΦΟΙΝΙΞ Vollständige Systemaktualisierung wird gestartet …
+4d10ae62  ▒▒ UPGRADE Durchsuche AUR nach Updates...
+63f622fe ──╴ UPGRADE Vollständige Systemaktualisierung wird gestartet …
 81c699a4 Abhängigkeiten werden aufgelöst …
 48c77e64 Nach in Konflikt stehenden Paketen wird gesucht …
 e2bde459
-e773cd0e  ▒▒ PLAN ΜΗΤΙΣ     MANIFEST · 11 Pakete · 305,01 MiB Download · netto 3,95 MiB
+604f4180  ▒▒ PLAN    MANIFEST · 11 Pakete · 305,01 MiB Download · netto 3,95 MiB
 1bc5ed57    ◇ Kernel & Boot · 2
 5a53337c    │   intel-ucode      20260812-1    → 20261111-1        7,20 MiB
 d9a83497    │   linux            7.3.7.arch1-1 → 7.3.8.arch1-1   140,21 MiB
@@ -47,8 +47,8 @@ be4747d8    ▍ ⏻ Danach Neustart empfohlen: neuer Kernel (linux)
 05ddbcad    ▍ ↪ Danach neu anmelden: Hyprland-Stack (hyprland)
 d27a07aa    ▍ • 2 große Versionssprünge
 e2bde459
-aa8427f7  ▒▒ ASK ΠΥΘΙΑ      Installation fortsetzen? [J/n] j
-90115e18  ▒▒ FETCH ΕΡΜΗΣ    Pakete werden empfangen …
+329e1f69  ▒▒ ASK     Installation fortsetzen? [J/n] j
+920c78f7  ▒▒ FETCH   Pakete werden empfangen …
 5c659721    ╭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 033bd71e    ╰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⣤⣤⣤⣤⣤⣤⣤⣤⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡀⣀⣀⣀⣀⣀
 4cccc7d8    ✓ 8 Pakete · 304,2 MiB in 00:05 · Ø 60,8 MiB/s · Spitze 295,9 MiB/s
@@ -57,28 +57,28 @@ aa8427f7  ▒▒ ASK ΠΥΘΙΑ      Installation fortsetzen? [J/n] j
 ac77deeb ( 3/11) Paket-Dateien werden geladen                   ▕──────────────────────────────────────▒▒▏ 100%
 95bff6ee ( 4/11) Auf Dateikonflikte wird geprüft                ▕──────────────────────────────────────▒▒▏ 100%
 87ee5e8c ( 5/11) Verfügbarer Festplattenspeicher wird ermittelt ▕──────────────────────────────────────▒▒▏ 100%
-858b57cf  ▒▒ HOOKS ΤΑΛΩΣ    Pre-transaction-Hooks werden gestartet …
+59ed3e8d  ▒▒ HOOKS   Pre-transaction-Hooks werden gestartet …
 bb017601    ◎ Performing snapper pre snapshots fo…  Schnappschuss #2431 root
 c9eb716a    ◎ Waiting for limine-snapper-sync to …
 09bc9a7d    ✓ 2 Pre-Hooks in 1 s
-835c7f04  ▒▒ INSTALL ΕΣΤΙΑ  Paketänderungen werden verarbeitet …
-28117364  ▒▒ WARN ΚΑΣΣΑΝΔΡΑ Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
+daba58d9  ▒▒ INSTALL Paketänderungen werden verarbeitet …
+d036d30c  ▒▒ WARN    Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
 bc57c4ef Optionale Abhängigkeiten für kitty
 fb3f3b71     imagemagick: Bilder mit icat anzeigen [installiert]
 5fa28754    • • • • ◆ ◆ • • • • •
 812f92f3    ✓ 11 von 11 Paketen in 00:08 · 11 aktualisiert
-10a76213  ▒▒ HOOKS ΤΑΛΩΣ    Post-transaction-Hooks werden gestartet …
+6bd8dae6  ▒▒ HOOKS   Post-transaction-Hooks werden gestartet …
 37ef5581    ⏻ Arming ConditionNeedsUpdate
 587fb5c0    ⏻ Reloading system manager configurat…
 f1df047d    ⊞ Updating module dependencies
 c3495243    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.3.8-arch1-1
-d52cce06    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ▒▒▒▒ ◉ versiegelt · 3 s
-1868dd47    ⊙ Signing EFI binaries                  ▒▒▒▒ ◉ versiegelt
+dd515c75    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
+464afbf6    ⊙ Signing EFI binaries                  ◉ versiegelt
 d20f0804    ◎ Performing snapper post snapshots f…  Schnappschuss #2432 root
 7358a9e0    ✓ 7 Hooks in 6 s
-83f1d52e  ▒▒ AUR ΗΦΑΙΣΤΟΣ   Erstelle Paket: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)
+15814f22  ▒▒ AUR     Erstelle Paket: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)
 d11539cc  ▒▒ 1 neuer Befund · 6 offen · 1 erledigt
-204bd5bc ╭─ REPORT ΑΡΓΟΣ · 1,7 GiB frei machbar ─────────────────────────────────────╮
+88761f33 ╭─ REPORT · 1,7 GiB frei machbar ───────────────────────────────────────────╮
 3a502e70 │   PACKAGE               STATUS                          ACTION        AGE │
 8fdb53c4 │   ───────────────────── ─────────────────────────────── ───────────── ─── │
 caaca64d │ ! /etc/pacman.conf      .pacnew wartet                  sudo pacdiff      │

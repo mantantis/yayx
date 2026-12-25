@@ -1,34 +1,34 @@
 == yay -Syu · 60x20, 21 wraps
-cf3d 2509 5629 a534 8ed4 f21a 138b 27f3 3766 f88c cf99 953e 8667 48a3 a3db c8e7 bbfc 3a60 d88e 7909 b4cf a0c2 ec88 d35a
-d886 1e05 3cc1 2167 92b7 a4bf 5521 c7c8 35c7 7d0b efe1 f839 6229 0d38 3900 fa9c f2fd 49fc cece a538 ae07 4ed6 19ff aec6
-7e90 9853 35bd 406f 76ee 501e 0f78 d9fb 6c0b 0f4c 1325 7b76 3145 4584 be5a 9011 ad17 81cc b759 dc17 3ab4 4611 86ef 8015
-f008 e0d9 53c6 c18d 2267 250e dd68 533a a55d 8621 1b14 db4f 9045 d123 05a2 abcf 62a2 545d 93bb bf0f 65de bb71 e4c0 58d8
-ee32 48e2 4406 6317 f017 9794 306d 974e ab1e 8e0d 0bc7 b1c6 d393 7667 aabe 9218 ce92 8cd8 ae7b 9910 58d6 114d ff31 a958
-36e4 c528 ad52 17cf 842f cd17 04f1 73c1 c1e8 7dd4 d3e9 71e2 661c 4ddb 3a30 7fa0 f014 2d36 4683 838d 8038 b109 b700 b604
-7bdd 4772 4203 1430 ff41 acc4 4981 6613 9d7c 31b4 9bca 376d 85e9 b036 7635 8670 5f4b 7a21 8033 7134 b789 82aa 5d73 83dd
-8ef1 a3a9 c483 ce2d 93f4 d4c7 f1dc 06bb f1fc ed8c c8f6 f4e8 a5b8 dbdc e954 646e 0572 6a50 dd34 60b7 c647 5c6d d9fd b44a
-fc5d 27cb ccc8 a83a 089c 3689 c0dd 7229 71f8 7946 9137 8fc1 2e44 186c 0d07 2ee7 587a db05 ea80 a4e4 49c4 8481 3b1c 1a7b
-761e 9ad1 270d 5dc9 d715 02c9 1191 2141 c9ea 97ac cca6 a338 45f6 4459 ec20 92dd 83ed 6ac6 7fd8 6af3 26fc 87e9 63ee 518f
-4b14 e300 2a01 4f7c bdc7 425f 66fd 88e7 5bc9 483b b23f 51c6 9452 9c93 76f4 0b1c 5632 e683 9a51 565c 314e 28eb a480 7a99
-b40a 0249 33f5 95e1 4bce 383b 256e 22b5 60fb 0f62 828a d212 4a0c 8643 4956 c7d5 73c2 d5c8 4b89 e1c5 dbe9 d690 86c6 2f96
-8c25 ca4b a853 fd4f d872 2f37 ef0f 5568 ab08 5e13 db57 aef9 db75 f6b4 37a5 1d34 1863 09bb cc23 5a62 c10e 21e8 90d9 33fe
-55dd b9e0 dd2c 08b9 893f 51d7 248e a14a 486b ca17 823e 3a2f fe1e f597 4cfa 7c43 27b4 cdbe 9596 20de acdc e9a1 3fa8 6a85
-b169 eb25 54e6 5ba1 7dfb 130f 656e e9c7 1807 a776 d536 a7ba ee52 62cb 34e5 9635 fe09 4a11 c79a
+cf3d 35f6 a51e addb 32bc ca42 4050 1212 1a25 b405 9f8f bac3 84a5 692a 56c1 7063 47c1 c8e3 d9ea faa6 d423 f991 c206 dca8
+420b 2c2a 1621 7ff1 d9eb 8c94 3973 8820 8c48 be7f 675e 24fb 74d3 6a79 65be 10dd 24a0 d850 2e42 c6b6 d946 8ec9 a5f4 d8ab
+5f45 c357 f440 4a50 ac46 7722 d364 5207 96fb 09fe 715e ae8d 4681 af77 fd31 53a7 85b7 473f 7c0c 0e18 1b99 c292 86ef 822f
+67df 01f6 ef84 dc12 e413 df2c cc9e 6e69 c87b d51f 8207 f61e da1b d032 18ed a81f 7864 6650 c5cc 0728 3657 75f3 2545 5808
+5806 a179 a3d8 90e7 22aa dff9 ec40 c643 94de 7238 3bd3 2967 d70b a880 3485 e0cd 1c2e 62a9 8f8e b3c9 c7ab 33a3 25a0 8081
+9b3b ff99 602e 7d19 726a f34b b260 aa46 c003 e79c 1b41 ff61 1358 1871 145b b203 0040 3fa1 131d 92b7 c28a 76ea 9213 2da6
+d87b 6901 4942 9a3f a0b5 00e6 2faf ac3e cba0 a4aa fad1 a281 7b15 0260 a393 811b f500 9c04 e9bb a7b4 b01b 2050 c1fc 8f04
+5c7d 3dd3 dbba 47e7 d8aa 13cd 15f1 5e5a b65c e48c e193 a2d1 b638 7e7a 74e8 9340 465f 53f4 4ef2 d696 b90a ec6a a892 0bc5
+c229 72e2 fb2c b045 f1aa 3cfd dc95 cc68 687c 3a41 8397 3d5a 397b f3ce 0860 cd75 3292 9c80 80fc 38b2 278f ead4 ff22 45d8
+3380 2a8c 6a1d 37d4 69fb e45a 8814 0409 a11f 286f eb86 c71e af0e 9120 226f bdcb e2ab b7bc 89b5 cf93 9c7c 900b 240e e6e9
+98fe 50a7 7895 1136 c557 a0e8 0f33 14d2 bbea 2f9a 4e75 aa8a 8a35 59a1 d423 c04d 2cba 1460 daee 815a 5a80 a1de 4e41 fd1a
+620d 3b12 ffbf 4a23 9a54 936b 9b6b 3151 5b18 3494 9d25 384f 5403 6324 5ae1 193f 552c c83e d19f fd20 0da0 6fd3 2668 b8e7
+5bda 14be 4f89 b20d f982 1a6b 2e88 101a d32f 776e 3d7e 5a80 1952 2978 2e78 47de a6c3 6390 5086 990c fd05 a174 d084 71d7
+964f 4a33 f90d 067b 447b ef81 0956 1f11 4824 24ca bb44 59ff e6a1 7a1d eecb 0d4e 54a7 7c19 2d08 56a8 2ff6 aa03 0de7 2a9a
+27a1 1d61 a443 4291 bfa7 0817 3d6e e0fb 73d5 3351 2d5b f430 c115 0c52 06ab 9635 fe09 240c 7ec3
 758d126d Λ  yay -Syu
 a7139647 │
-a5252edb ◇  SYNC ΙΡΙΣ       Paketdatenbanken werden synchronisiert …
+17d46e0b ◇  SYNC     Paketdatenbanken werden synchronisiert …
 c620b126 │  core     842,1 KiB  38,4 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 19541374 │  extra    842,1 KiB  38,4 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 57bd7657 │  multilib 842,1 KiB  38,4 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 ab2ef82d  -> quickshell: local (0.3.2-1.1) is newer than extra (0.3.2
 6c0eb99e -1)
 a7139647 │
-79ef6e86 ◇  UPGRADE ΦΟΙΝΙΞ  Durchsuche AUR nach Updates...   T+00:04
+90337506 ◇  UPGRADE  Durchsuche AUR nach Updates...          T+00:04
 d9ff6f4b  -> Als nicht aktuell markierte AUR-Pakete: makemkv  libretr
 8f7686fc o-mrboom-git
-25349522 │                  Vollständige Systemaktualisierung wird ge
-9ce42f35 startet …
-ad335a5a │                  Abhängigkeiten werden aufgelöst …
+3d2fcde3 │           Vollständige Systemaktualisierung wird gestartet
+2004bb55  …
+f66463df │           Abhängigkeiten werden aufgelöst …
 48c77e64 Nach in Konflikt stehenden Paketen wird gesucht …
 a7139647 │
 234492b5 Paket (11)             Alte Version   Neue Version   Netto-V
@@ -61,9 +61,9 @@ a7139647 │
 1775fbc9 Gesamtgröße der installierten Pakete:  1210,52 MiB
 4d79c78a Größendifferenz der Aktualisierung:       3,95 MiB
 a7139647 │
-7a655d51 ◆  ASK ΠΥΘΙΑ       Installation fortsetzen? [J/n] j
+b3dbfdb5 ◆  ASK      Installation fortsetzen? [J/n] j
 a7139647 │
-0da135a2 ◇  FETCH ΕΡΜΗΣ     Pakete werden empfangen …        T+00:06
+f47dd916 ◇  FETCH    Pakete werden empfangen …               T+00:06
 fbce6e9f  linux-7.3…  140,2 MiB   0,0 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 d8251e19 │  zig-0.17.… 68,5 MiB   0,0 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 a44c2ff0 │  mesa-1:26… 42,1 MiB   0,0 MiB/s 00:00  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
@@ -79,30 +79,30 @@ fe836486 ( 2/11) Paket-Integrität wird überprüft   ⠤⠤⠤⠤⠤⠤⠤⠤�
 f014eeb7 ( 4/11) Auf Dateikonflikte wird geprüft   ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 91d1deb8 ( 5/11) Verfügbarer Festplattenspeicher…  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 a7139647 │
-538685b5 ◇  HOOKS ΤΑΛΩΣ     Pre-transaction-Hooks werden gestartet …
+1459c545 ◇  HOOKS    Pre-transaction-Hooks werden gestartet …
 11aea6e0 (1/2) Performing snapper pre snapshots for the following con
 78ba8b8e figurations...
 0036f1fa ==> root: 2431
 c49b1699 (2/2) Waiting for limine-snapper-sync to finish...
 a7139647 │
-71c309a4 ◇  INSTALL ΕΣΤΙΑ   Paketänderungen werden verarbeitet …
+14b38353 ◇  INSTALL  Paketänderungen werden verarbeitet …    T+00:16
 894bed81 ( 1/11) Aktualisiert wird linux           ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 61745194 ( 2/11) Aktualisiert wird intel-ucode     ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 c2d77707 ( 3/11) Aktualisiert wird systemd         ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
-0a462872 ▲  WARN ΚΑΣΣΑΝΔΡΑ  Warnung: /etc/pacman.conf wurde als /etc/
-7c0b81b5 pacman.conf.pacnew installiert
+b296f0a2 ▲  WARN     Warnung: /etc/pacman.conf wurde als /etc/pacman.
+3773b918 conf.pacnew installiert
 05c16310 ( 4/11) Aktualisiert wird mesa            ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 123f4a60 ( 5/11) Aktualisiert wird hyprland        ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 9fe3ed73 ( 6/11) Aktualisiert wird apparmor        ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 66a5b897 ( 7/11) Aktualisiert wird libxkbcommon    ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 22c6dd69 ( 8/11) Aktualisiert wird python-filelo…  ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 3875dc44 ( 9/11) Aktualisiert wird kitty           ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
-00a6472c │                  Optionale Abhängigkeiten für kitty
+e683d221 │           Optionale Abhängigkeiten für kitty
 fb3f3b71     imagemagick: Bilder mit icat anzeigen [installiert]
 4ee7873f (10/11) Aktualisiert wird zig             ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 1a3c6c30 (11/11) Aktualisiert wird tmux            ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%
 a7139647 │
-8ed3a6f9 ◇  HOOKS ΤΑΛΩΣ     Post-transaction-Hooks werden gestartet …
+0eaa891b ◇  HOOKS    Post-transaction-Hooks werden gestartet …
 223eb1f4 (1/7) Arming ConditionNeedsUpdate...
 8fdf3fbb (2/7) Reloading system manager configuration...
 e0e6a37c (3/7) Updating module dependencies...
@@ -125,7 +125,7 @@ e51ef1c2 Generating EFI bundles....
 10db5e9b nfigurations...
 f4fe1df9 ==> root: 2432
 a7139647 │
-846a7657 ◇  AUR ΗΦΑΙΣΤΟΣ    Erstelle Paket: arkhe-cli-git 0.1.r42-1 (
-08e29973 2026-12-10 23:41:07)
+5d82e5c4 ◇  AUR      Erstelle Paket: arkhe-cli-git 0.1.r42-1 (2026-12
+fbcdf814 -10 23:41:07)
 a7139647 │
 5de6015b ╰──● 00:30 · 11 Pakete
