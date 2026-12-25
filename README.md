@@ -206,6 +206,7 @@ alias yay=yayx
 
 - `--chronicle`: the history of your upgrades, as something you want to read
 - A first release and an AUR package, ready-made, so that nobody needs Zig
+- After that, `paru`: same show, different engine
 
 ## Building and testing
 
