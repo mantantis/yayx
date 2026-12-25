@@ -191,8 +191,8 @@ pub const Config = struct {
     report: bool = true,
     report_always_full: bool = false,
     cycles: bool = false,
-    icons: Icons = .off,
-    greek_names: bool = true,
+    icons: Icons = .small,
+    greek_names: bool = false,
 
     /// The profile these switches add up to, null for a choice of one's own.
     pub fn profile(self: Config) ?Profile {

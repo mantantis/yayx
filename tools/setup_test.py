@@ -325,7 +325,7 @@ def not_writable(new):
 
 
 def taking_back(new):
-    s = new(config="theme = konsens\n")
+    s = new(config="theme = konsens\ngreek_names = true\n")
     s.send("home", "enter", "2", "enter", "3", "end", "enter")
     s.send("f10")
     for line in ("konsens → mohawk-ii", "aus → an", "an → aus"):
@@ -381,7 +381,7 @@ def features(new):
     s.wait(lambda: "[Eigene Auswahl]" in s.text(), "custom")
     s.click("immer voll").click("Griechische Namen").click("groß")
     s.send("f10", "enter").send("x").ended()
-    for line in ("profile = custom", "download_graph = false", "install_mosaic = true", "cycles = true", "report_always_full = true", "greek_names = false", "icons = large"):
+    for line in ("profile = custom", "download_graph = false", "install_mosaic = true", "cycles = true", "report_always_full = true", "greek_names = true", "icons = large"):
         assert line in s.saved(), line + "\n" + s.saved()
 
 
@@ -395,11 +395,11 @@ def cycle(new):
 
 
 def defaults(new):
-    s = new(config="theme = katana\nlanguage = en\ngreek_names = false\nreport_always_full = true\n")
+    s = new(config="theme = katana\nlanguage = en\nicons = off\ngreek_names = true\nreport_always_full = true\n")
     s.send("f9", "enter")
     s.wait(lambda: "[mohawk-ii]" in s.text() and "Standardwerte geladen" in s.text(), "defaults")
     s.send("f10", "enter", "x").ended()
-    for line in ("theme = mohawk-ii", "language = auto", "profile = standard", "report_always_full = false", "greek_names = true"):
+    for line in ("theme = mohawk-ii", "language = auto", "profile = standard", "report_always_full = false", "icons = small", "greek_names = false"):
         assert line in s.saved(), line
 
 

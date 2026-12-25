@@ -129,7 +129,7 @@ def lasting():
     """What holds for one call is not kept."""
     env = dict(YAYX_THEME="katana", YAYX_CYCLES="1", YAYX_PANTHEON="1", YAYX_ICONS="gross", YAYX_STILL="1")
     *_, cfg, _ = run(["--set-lang", "de", "--theme", "railgun", "--no-banner"], config="theme = konsens\ngreek_names = false\n", **env)
-    for line in ("language = de", "theme = konsens", "cycles = false", "greek_names = false", "icons = off", "manifest = true"):
+    for line in ("language = de", "theme = konsens", "cycles = false", "greek_names = false", "icons = small", "manifest = true"):
         check("kept: " + line, line in cfg, cfg)
 
 

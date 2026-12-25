@@ -367,7 +367,7 @@ const Run = struct {
     rows: usize = 40,
     pixels: bool = true,
     cycles: bool = false,
-    greek: bool = true,
+    greek: bool = false,
     still: bool = false,
     icons: yayx.config.Icons = .off,
 };
@@ -491,7 +491,7 @@ fn menu(s: *Shots, l: Lang, cols: usize, rows: usize, pixels: bool) !void {
     try steps.append(a, .{ .what = "cycle off", .keys = &.{.enter} });
     try steps.append(a, .{ .what = "features", .keys = &.{ .right, .home } });
     for (std.enums.values(yayx.setup.Item)[1..]) |i| try steps.append(a, .{ .what = try text.fmt(a, "features: {t}", .{i}), .keys = &.{.down}, .seconds = 4 });
-    try steps.append(a, .{ .what = "greek names off", .keys = &.{.enter} });
+    try steps.append(a, .{ .what = "greek names on", .keys = &.{.enter} });
     try steps.append(a, .{ .what = "quiet", .keys = &.{ .home, .enter } });
     try steps.append(a, .{ .what = "info", .keys = &.{.right} });
     try steps.append(a, .{ .what = "save and exit", .keys = &.{.right} });
@@ -632,15 +632,15 @@ pub fn main(init: std.process.Init) !void {
 
     var all: std.ArrayList(Job) = .empty;
     for (Theme.all[0 .. Theme.all.len - 1]) |t| {
-        try all.append(a, .{ .run = .{ .theme = t, .cycles = true } });
-        try all.append(a, .{ .run = .{ .theme = t, .lang = .en, .cols = 80, .rows = 24, .pixels = false, .greek = false } });
+        try all.append(a, .{ .run = .{ .theme = t, .cycles = true, .greek = true } });
+        try all.append(a, .{ .run = .{ .theme = t, .lang = .en, .cols = 80, .rows = 24, .pixels = false } });
     }
     try all.appendSlice(a, &.{
         .{ .run = .{ .theme = .mohawk_ii, .lang = .en } },
         .{ .run = .{ .theme = .mohawk_ii, .cols = 60, .rows = 20, .pixels = false, .still = true } },
         .{ .run = .{ .theme = .arcade, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .run = .{ .theme = .mohawk, .cols = 120, .rows = 50, .icons = .small } },
-        .{ .run = .{ .theme = .mohawk, .cols = 120, .rows = 50, .icons = .large, .lang = .en, .cycles = true } },
+        .{ .run = .{ .theme = .mohawk, .cols = 120, .rows = 50, .icons = .large, .lang = .en, .cycles = true, .greek = true } },
         .{ .run = .{ .theme = .mohawk, .icons = .owl } },
         .{ .race = true },
         .{ .race = false },

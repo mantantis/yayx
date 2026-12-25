@@ -961,8 +961,8 @@ const actions = std.EnumArray(setup.Action, struct { name: Text, title: Text, as
         .title = .{ .en = "Defaults", .de = "Standardwerte" },
         .ask = .{ .en = "Load defaults?", .de = "Standardwerte laden?" },
         .help = .{
-            .en = "Sets the selection to mohawk-ii with the Standard profile: everything on but the cycle framing. Pantheon icons off, Greek names on, language automatic. Nothing is saved until F10.",
-            .de = "Setzt die Auswahl auf mohawk-ii mit dem Profil Standard: alles an bis auf den Zyklus-Rahmen. Göttersymbole aus, griechische Namen an, Sprache automatisch. Gespeichert wird erst mit F10.",
+            .en = "Sets the selection to mohawk-ii with the Standard profile: everything on but the cycle framing. Pantheon icons small, Greek names off, language automatic. Nothing is saved until F10.",
+            .de = "Setzt die Auswahl auf mohawk-ii mit dem Profil Standard: alles an bis auf den Zyklus-Rahmen. Göttersymbole klein, griechische Namen aus, Sprache automatisch. Gespeichert wird erst mit F10.",
         },
     },
 });
