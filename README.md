@@ -234,3 +234,4 @@ terms under section 7 (see [`NOTICE.md`](NOTICE.md)).
 
 Free as in freedom: read it, bend it, share it. Forks get their own name, keep
 the credits and tip their hat to the original: “Based on yayx by Mausmann”.
+Distributions may ship it as yayx, patches for packaging and fixes included.
