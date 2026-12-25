@@ -602,6 +602,7 @@ pub const Stream = struct {
         }
         if (lines.isNothing(t)) s.run.nothing = true;
         if (lines.isFresh(seg.plain)) s.run.fresh += 1;
+        if (lines.trouble(seg.plain)) |why| s.run.trouble = why;
         if (std.mem.startsWith(u8, t, "::")) {
             const body = text.trim(t[2..]);
             const ask = std.mem.indexOfScalar(u8, body, '?') != null or lines.yesNo(body) != null;
@@ -834,11 +835,14 @@ pub const Stream = struct {
             if (lit and code != 0) try b.print(x.a, " · exit {d}", .{code});
         }
         if (s.m2()) try s.put(try fmt(x.a, "{s}\r\n", .{ridge}));
-        const card = lit and idle and code == 0 and s.px != null;
+        const card = lit and (lost or idle and code == 0) and s.px != null;
         if (card) {
-            const q = try tube.quip(x.a, s.run.fresh > 0 and !s.run.moved, if (s.o.sys) |sys| sys.packages else 0, if (sysinfo.localTime()) |t| @intCast(t.hour) else null);
-            for (try tube.card(x.a, s.px.?, s.o.roles), [tube.card_rows][]const u8{ "", q.head, q.line, "" }, 0..) |pic, said, row| try s.put(try fmt(x.a, "{s}{s}{s}   {f}{s}" ++ reset ++ "\r\n", .{
-                ridge, try text.spaces(x.a, if (s.m2()) 2 else 3), pic, if (row == 1) c.ink else c.dim, said,
+            const q = if (lost) tube.alarm(s.run.trouble) else try tube.quip(x.a, s.run.fresh > 0 and !s.run.moved, if (s.o.sys) |sys| sys.packages else 0, if (sysinfo.localTime()) |t| @intCast(t.hour) else null);
+            const from: usize = if (s.m2()) 2 else 3;
+            // the big picture collapses into the closing line and hides the card until then
+            if (lost) try s.play(.lost, .{ .cols = s.o.cols, .line = tube.card_rows + 0.5, .from = 3.5, .to = 3.5, .hides = from + tube.card_cols + 5 + @max(q.head.len, q.line.len) });
+            for (try tube.card(x.a, s.px.?, s.o.roles, if (!lost) .idle else if (s.film != null) .after else .lost), [tube.card_rows][]const u8{ "", q.head, q.line, "" }, 0..) |pic, said, row| try s.put(try fmt(x.a, "{s}{s}{s}   {f}{s}" ++ reset ++ "\r\n", .{
+                ridge, try text.spaces(x.a, from), pic, if (row == 1) c.ink else c.dim, said,
             }));
         } else if (idle) try b.print(x.a, " · {s}", .{x.t("nothing to do", "nichts zu tun")});
         if (lit and !card) try s.play(if (lost) .lost else .off, .{ .cols = s.o.cols, .line = 0.5, .from = 3.5, .to = 3.5 });
@@ -948,6 +952,11 @@ test "the tube goes dark the way the run went" {
     for ([_]?*kitty.Pixels{ null, &px }) |p| for ([_]theme.Theme{ .mohawk_ii, .arcade }) |t| for ([_]Case{
         .{ .bytes = start, .code = 0, .shows = "●", .not = "exit" },
         .{ .bytes = start ++ "error: failed to commit transaction\r\n", .code = 1, .shows = "SIGNAL LOST · exit 1", .not = "nothing" },
+        .{ .bytes = start ++ "error: failed to commit transaction\r\n", .code = 1, .shows = if (p == null) "SIGNAL LOST" else "yay said no.", .not = "404" },
+        .{ .bytes = " -> No AUR package found for x\r\n -> no package found for targets\r\n", .code = 1, .shows = if (p == null) "SIGNAL LOST" else "404 Not Found", .not = "NAK" },
+        .{ .bytes = start ++ "Fehler: Vorgang konnte nicht durchgeführt werden (In Konflikt stehende Dateien)\r\n", .code = 1, .shows = if (p == null) "SIGNAL LOST" else "409 Conflict", .not = "NAK" },
+        .{ .bytes = start ++ "error: failed to synchronize all databases (unable to lock database)\r\n", .code = 1, .shows = if (p == null) "SIGNAL LOST" else "423 Locked", .not = "503" },
+        .{ .bytes = start ++ "error: target not found: x\r\n", .ctrl_c = true, .code = 130, .shows = "exit 130", .not = "404" },
         .{ .bytes = start, .ctrl_c = true, .code = 130, .shows = "exit 130" },
         .{ .bytes = start ++ ":: Proceed with installation? [Y/n] n\r\n", .code = 1, .shows = " · exit 1" },
         .{ .bytes = start ++ ":: Proceed with installation? [Y/n] y\r\n", .code = 1, .shows = "SIGNAL LOST", .not = "nothing" },
@@ -960,7 +969,9 @@ test "the tube goes dark the way the run went" {
         defer testing.allocator.free(out);
         errdefer std.debug.print("{t}, pictures {}, {s}\n", .{ t, p != null, c.bytes });
         try expectShows(out, &.{ "╰──●", c.shows });
-        try testing.expect(std.mem.indexOf(u8, out, c.not) == null);
+        var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+        defer arena.deinit();
+        try testing.expect(std.mem.indexOf(u8, try text.plain(arena.allocator(), out), c.not) == null);
     };
 }
 

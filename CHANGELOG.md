@@ -13,7 +13,7 @@ Everything that will be in 0.1.0.
 - Ten classic themes: `mohawk`, `arcade`, `railgun`, `katana`, `boss-hp`, `matrix`, `synchro`, `thermoptik`, `konsens`, `nachleuchten`, and `random`. Pixel sprites in kitty, text elsewhere.
 - `arcade` has a cast of its own: a yak eats the packages, Segfault, Race, Leak and Deadlock get in its way, and coffee turns them over.
 - Profiles `quiet`, `standard` and `cinema`. `standard`, the default, follows the theme: `mohawk-ii` draws downloads and installation as one picture, the others show their bars.
-- The picture tube (`--tube on`, or profile `cinema`): it lights up before a run while yay already works underneath, collapses into the head and goes dark into the closing line. A failed run tears the picture and leaves `SIGNAL LOST`, and with nothing to do there is a test card. A question or a key ends it early. The kanji themes tell an episode instead, with title card, transition and preview.
+- The picture tube (`--tube on`, or profile `cinema`): it lights up before a run while yay already works underneath, collapses into the head and goes dark into the closing line. A failed run tears the picture and leaves `SIGNAL LOST` beside a broken test card that names the reason, from `404 Not Found` to `423 Locked`. With nothing to do there is a test card, too. A question or a key ends it early. The kanji themes tell an episode instead, with title card, transition and preview.
 - Reads yay and pacman in English and German.
 
 ### Around it

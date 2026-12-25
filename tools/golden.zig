@@ -433,6 +433,7 @@ fn signal(s: *Shots, w: *const World, th: Theme) !void {
     for ([_]Way{
         .{ .what = "nothing to do", .bytes = start ++ " there is nothing to do\r\n" },
         .{ .what = "failed", .bytes = start ++ "error: failed to commit transaction (conflicting files)\r\n", .code = 1 },
+        .{ .what = "not found", .bytes = " -> No AUR package found for x\r\n -> no package found for targets\r\n", .code = 1 },
         .{ .what = "called off", .bytes = start ++ ":: Proceed with installation? [Y/n] n\r\n", .code = 1 },
     }) |way| for ([_]bool{ true, false }) |pixels| {
         var px: yayx.kitty.Pixels = try .init(a, .{}, .{}, 1);

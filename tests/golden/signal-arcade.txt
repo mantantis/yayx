@@ -19,11 +19,15 @@ d33cf173  core is up to date
 6406b2c0 ╰──● 00:00 · nothing to do ──────────────────────────────────────────────────────────────
 
 == failed · 90x24, 0 wraps
-4507 6215
+4507 e68d
 4a732afe ╭─ Y жӝҗӂ Λ YAYX │ arcade │ unicode │ yay -Syu
 a173a7f7 ◈ [SYNC] Synchronizing package databases...
 d33cf173  core is up to date
 065ca545  ✖ ERR  error: failed to commit transaction (conflicting files)
+a8f893a6    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+3e5013fb    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   409 Conflict
+bf7439a6    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   That file is taken.
+cb572d4f    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 01df78a4 ╰──● 00:01 · SIGNAL LOST · exit 1 ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 
 == failed, without pictures · 90x24, 0 wraps
@@ -32,6 +36,24 @@ d33cf173  core is up to date
 a173a7f7 ◈ [SYNC] Synchronizing package databases...
 d33cf173  core is up to date
 065ca545  ✖ ERR  error: failed to commit transaction (conflicting files)
+64995a44 ╰──● 00:00 · SIGNAL LOST · exit 1 ────── ──  ─ ─── ─────  ─────   ── ──   ──    ── ── ──
+
+== not found · 90x24, 0 wraps
+dbf4 69c9
+4a732afe ╭─ Y жӝҗӂ Λ YAYX │ arcade │ unicode │ yay -Syu
+de3ec98c  -> No AUR package found for x
+06c6a860  -> no package found for targets
+a8f893a6    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+b1cf3d08    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   404 Not Found
+c135f6da    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   No such package.
+cb572d4f    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+01df78a4 ╰──● 00:01 · SIGNAL LOST · exit 1 ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+
+== not found, without pictures · 90x24, 0 wraps
+c712 5c25
+4a732afe ╭─ Y жӝҗӂ Λ YAYX │ arcade │ unicode │ yay -Syu
+de3ec98c  -> No AUR package found for x
+06c6a860  -> no package found for targets
 64995a44 ╰──● 00:00 · SIGNAL LOST · exit 1 ────── ──  ─ ─── ─────  ─────   ── ──   ──    ── ── ──
 
 == called off · 90x24, 0 wraps

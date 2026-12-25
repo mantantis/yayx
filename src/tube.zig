@@ -14,6 +14,7 @@ const Allocator = std.mem.Allocator;
 const kitty = @import("kitty.zig");
 const text = @import("text.zig");
 const Roles = @import("ichor.zig").Roles;
+const Trouble = @import("lines.zig").Trouble;
 const Image = kitty.Image;
 const Pixels = kitty.Pixels;
 const Error = text.Error;
@@ -130,7 +131,10 @@ const Beam = struct { x0: f64, x1: f64, y: f64, w: f64 = 1.6, light: f64 = 1, ta
 const Frame = struct {
     /// Rows where the tube hides the text, in pixels.
     black: [2]f64 = .{ 0, 0 },
-    /// The first row is hidden from this column on, in pixels.
+    /// What waits above the closing line: hidden down to here, and as far to the right as this.
+    cover: [2]f64 = .{ 0, 0 },
+    /// The row of the closing line, from its top, is hidden from this column on. In pixels.
+    row: f64 = 0,
     typed: ?f64 = null,
     letters: bool = false,
     /// How much of YAY has arrived.
@@ -233,12 +237,14 @@ const Screen = struct {
             if (f.point) |p| s.spot(r, p.x, p.y, p.r, fy);
             const hidden = fy >= f.black[0] and fy < f.black[1];
             const cell = @as(f64, 30) * s.unit;
+            const writing = f.typed != null and fy >= f.row and fy < f.row + cell;
             const out = m.px[y * s.w ..][0..s.w];
             const soft: f32 = @floatCast(clamp01(@min(fy, flt(s.h) - fy) / (22 * s.unit))); // no edge where the picture ends
             for (out, 0..) |*px, x| {
                 var g = glow.at(x, y);
                 for (&g) |*v| v.* *= soft;
-                const dark = hidden or (f.typed != null and fy < cell and flt(x * half) >= f.typed.?);
+                const at = flt(x * half);
+                const dark = hidden or (fy < f.cover[0] and at < f.cover[1]) or (writing and at >= f.typed.?);
                 px.* = tone(r, x, y, g, dark);
             }
         }
@@ -510,6 +516,8 @@ pub const Film = struct {
     s: Screen,
     /// Where the light goes in the end: a height, and a stretch from left to right. In pixels.
     land: [3]f64,
+    /// How far to the right the rows above that line are hidden, in pixels.
+    hides: f64 = 0,
     /// When it began on the clock, and its own time for the next frame.
     t0: f64,
     next: f64 = 0,
@@ -524,6 +532,7 @@ pub const Film = struct {
     const folding = 0.24;
     /// What a terminal loses with every frame, at most.
     const lag = 0.005;
+    const torn_for = 1.40;
 
     pub const Place = struct {
         cols: usize,
@@ -532,6 +541,8 @@ pub const Film = struct {
         /// First and last column of that line.
         from: f64,
         to: f64,
+        /// Columns to hide above that line until the picture is gone.
+        hides: usize = 0,
     };
 
     /// Rows the film takes, null when the window is too small for it.
@@ -551,11 +562,13 @@ pub const Film = struct {
         const r = room(kind, px.cell, place.cols, rows) orelse return null;
         const cw = flt(px.cell.w);
         const ch = flt(px.cell.h);
+        const tall_enough = @max(r.rows, idx(@ceil(place.line + 0.5)));
         return .{
+            .hides = flt(place.hides) * cw,
             .kind = kind,
             .id = px.base + 4 + @as(u32, @intFromBool(kind != .on)),
             .cols = r.cols,
-            .rows = r.rows,
+            .rows = tall_enough,
             .cw = cw,
             .ch = ch,
             .t0 = now,
@@ -563,7 +576,7 @@ pub const Film = struct {
             .s = .{
                 .a = keep,
                 .w = r.cols * px.cell.w / half,
-                .h = r.rows * px.cell.h,
+                .h = tall_enough * px.cell.h,
                 .unit = ch / 30,
                 .left = 3 * cw,
                 .size = r.size,
@@ -578,7 +591,7 @@ pub const Film = struct {
 
     /// From here on only the closing line is still being written.
     fn gone(f: *const Film) f64 {
-        return if (f.kind == .lost) 1.40 else 1.22;
+        return if (f.kind == .lost) torn_for else 1.22;
     }
 
     /// How long the frame at `t` stands. Where nothing moves, one is enough.
@@ -730,12 +743,15 @@ pub const Film = struct {
         const dark = f.rowsAround(line, line);
         const from = f.land[1];
         const x1 = f.s.left + f.s.size / tall * wide;
+        // as wide as the letters at least: an edge right through them would show
+        const cover: [2]f64 = if (f.hides > 0) .{ dark[0], @max(f.hides, x1 + 60 * u) } else .{ 0, 0 };
         const seed: u64 = @intFromFloat(t * 61);
         const fold = f.gone() - folding;
         if (t < fold) {
             const torn = if (lost) part(t, tearing, tearing + 0.16) else 0;
             return .{
                 .black = dark,
+                .cover = cover,
                 .letters = true,
                 .fill = 0.82,
                 .colors = if (torn > 0.45) .drained else .full,
@@ -751,6 +767,7 @@ pub const Film = struct {
             const y = mix(mid, line, q);
             return .{
                 .black = dark,
+                .cover = cover,
                 .letters = true,
                 .fill = 0.95,
                 .colors = if (lost) .pink else .full,
@@ -768,6 +785,7 @@ pub const Film = struct {
         const wait: f64 = if (lost) 0.14 else 0.06;
         const n = 5 + 520 * std.math.pow(f64, @max(0, v - wait), 2);
         return .{
+            .row = dark[0],
             .typed = n * f.cw,
             .glow = 0.9,
             .point = .{ .x = from, .y = line, .r = 4.5 * u * (1 - part(v, 0.32, 0.50)) },
@@ -841,15 +859,31 @@ pub const card_rows = 4;
 const label_w = 160;
 const label_h = 24;
 
-/// A small test card, for when there was nothing to do. It opens like the tube and flickers once.
-pub fn card(a: Allocator, px: *Pixels, c: Roles) Error![]const []const u8 {
+/// A run with nothing to do, one that failed, and one that failed with a film before the card.
+pub const Mood = enum { idle, lost, after };
+
+/// A small test card. It opens like the tube and flickers once; after a failure it does not recover.
+pub fn card(a: Allocator, px: *Pixels, c: Roles, mood: Mood) Error![]const []const u8 {
     const label = try inflate(a);
-    const pal = try cardColors(a, c);
+    const pal = try cardColors(a, c, mood != .idle);
     const id = try px.ownId();
     var out: Buf = .empty;
     const Beat = struct { open: f64 = 1, jolt: f64 = 0, ms: usize = 33 };
-    for ([_]Beat{ .{ .open = 0.03 }, .{ .open = 0.55 }, .{ .open = 0.88 }, .{ .ms = 620 }, .{ .jolt = 1 }, .{ .jolt = 0.5 }, .{ .ms = 90 }, .{ .jolt = 0.8 }, .{} }, 0..) |b, i| {
-        const m = try drawCard(a, px, pal, label, b.open, b.jolt, i);
+    const opens = [_]Beat{ .{ .open = 0.03 }, .{ .open = 0.55 }, .{ .open = 0.88 } };
+    const idle = opens ++ [_]Beat{ .{ .ms = 620 }, .{ .jolt = 1 }, .{ .jolt = 0.5 }, .{ .ms = 90 }, .{ .jolt = 0.8 }, .{} };
+    const lost = opens ++ [_]Beat{ .{ .ms = 300 }, .{ .jolt = 1 }, .{ .jolt = 1.4 }, .{ .jolt = 0.6, .ms = 260 }, .{ .jolt = 1.4 }, .{ .jolt = 0.9 }, .{ .jolt = 0.49 } };
+    // until the film above it is over there is nothing to see
+    const after = [_]Beat{.{ .open = 0, .ms = idx(1000 * Film.torn_for) + 80 }} ++ lost;
+    for (@as([]const Beat, switch (mood) {
+        .idle => &idle,
+        .lost => &lost,
+        .after => &after,
+    }), 0..) |b, i| {
+        const m = if (b.open > 0) try drawCard(a, px, pal, label, b.open, b.jolt, i) else blank: {
+            var none: Image = try .init(a, card_cols * px.cell.w, card_rows * px.cell.h);
+            none.palette = pal;
+            break :blank none;
+        };
         if (i == 0) {
             try px.show(a, &out, id, m, card_cols, card_rows);
             try out.print(a, "\x1b_Ga=a,i={d},r=1,z={d},q=2\x1b\\", .{ id, b.ms });
@@ -872,12 +906,15 @@ const bars_n = 7;
 const bar_levels = 8;
 
 /// 0 clear, 1..16 black to white, then the seven bars from dark to full, then from full to white.
-fn cardColors(a: Allocator, c: Roles) Error![]const u8 {
+fn cardColors(a: Allocator, c: Roles, lost: bool) Error![]const u8 {
     const hues = [bars_n]Rgb{ lit(.hex("#F2FEFF"), 0.80), text.lerp(c.accent, .white, 0.52), c.accent, lit(c.accent, 0.36), lerpHue(c.info), c.signal, lit(c.signal, 0.10) };
     var rgb: [(17 + bars_n * bar_levels * 2) * 3]u8 = @splat(0);
     var alpha: [17 + bars_n * bar_levels * 2]u8 = @splat(255);
     alpha[0] = 0;
-    for (0..16) |i| rgb[(1 + i) * 3 ..][0..3].* = @splat(@intCast(i * 17));
+    for (0..16) |i| {
+        const line = if (lost) text.lerp(.black, c.signal, flt(i) / 15) else text.lerp(.black, .white, flt(i) / 15);
+        rgb[(1 + i) * 3 ..][0..3].* = .{ line.r, line.g, line.b };
+    }
     for (hues, 0..) |hue, h| for (0..bar_levels) |i| {
         const q = flt(i + 1) / bar_levels;
         const dark = lit(hue, q);
@@ -935,8 +972,9 @@ fn drawCard(a: Allocator, px: *Pixels, pal: []const u8, label: []const u8, open:
                 much = 4;
             }
             p.* = if (bar) |b| @intCast(17 + b * bar_levels + much) else 1;
-            // hairlines and lettering
-            const dx = @abs(x - cx);
+            // hairlines and lettering, which stay readable when the bars only tremble
+            const lx = if (jolt < 0.5) x - slip * 0.8 else x;
+            const dx = @abs(lx - cx);
             const dy = @abs(y - cy);
             var light: f64 = 0;
             if (dx < box[0] and dy < box[1]) {
@@ -944,8 +982,8 @@ fn drawCard(a: Allocator, px: *Pixels, pal: []const u8, label: []const u8, open:
                 p.* = 1;
                 const edge = @min(box[0] - dx, box[1] - dy);
                 light = 0.7 * clamp01(1.1 * unit + 0.5 - edge);
-                light = @max(light, lettering(label, (x - cx) / (box[0] * 1.72) + 0.5, (y - cy) / (box[0] * 1.72 * label_h / label_w) + 0.5));
-            } else light = clamp01(0.65 * unit + 0.5 - @abs(std.math.hypot(x - cx, y - cy) - h / 2));
+                light = @max(light, lettering(label, (lx - cx) / (box[0] * 1.72) + 0.5, (y - cy) / (box[0] * 1.72 * label_h / label_w) + 0.5));
+            } else light = clamp01(0.65 * unit + 0.5 - @abs(std.math.hypot(lx - cx, y - cy) - h / 2));
             if (light < 0.06) continue;
             p.* = if (bar) |b| @intCast(17 + (bars_n + b) * bar_levels + @min(bar_levels - 1, idx(light * bar_levels))) else @intCast(1 + idx(@round(light * 15)));
         }
@@ -973,6 +1011,17 @@ pub fn quip(a: Allocator, unchanged: bool, packages: usize, hour: ?u8) Error!Qui
     if (hour) |h| if (h >= 22 or h < 5) return .{ .head = "0x04 EOT", .line = "End of transmission." };
     if (unchanged) return .{ .head = "304 Not Modified", .line = "The mirrors shrug." };
     return .{ .head = "0x90 NOP", .line = if (packages > 0) try text.fmt(a, "{d} packages, 0 changes.", .{packages}) else "0 changes." };
+}
+
+/// The same after a failure.
+pub fn alarm(why: Trouble) Quip {
+    return switch (why) {
+        .missing => .{ .head = "404 Not Found", .line = "No such package." },
+        .conflict => .{ .head = "409 Conflict", .line = "That file is taken." },
+        .locked => .{ .head = "423 Locked", .line = "The database is locked." },
+        .offline => .{ .head = "503 Service Unavailable", .line = "The mirrors stay silent." },
+        .other => .{ .head = "0x15 NAK", .line = "yay said no." },
+    };
 }
 
 const testing = std.testing;
@@ -1036,11 +1085,11 @@ test "test card, broken line and setup picture in every size of cell" {
     for ([_]kitty.Cell{ .{ .w = 5, .h = 9 }, .{}, .{ .w = 20, .h = 40 } }) |cell| {
         var px: Pixels = try .init(testing.allocator, .{}, cell, 1);
         defer px.deinit();
-        try testing.expectEqual(card_rows, (try card(a, &px, .{})).len);
+        try testing.expectEqual(card_rows, (try card(a, &px, .{}, .idle)).len);
         try testing.expectEqual(40, text.width(try crack(a, &px, .{}, 40)));
         const first = try picture(a, &px, .{}, 100, 9, 1, true);
         // kitty keeps the proportions of what stands in the text: a wrong size leaves a gap
-        for ([_][]const u8{ first[0], (try card(a, &px, .{}))[0], try crack(a, &px, .{}, 40) }) |sent| {
+        for ([_][]const u8{ first[0], (try card(a, &px, .{}, .after))[0], try crack(a, &px, .{}, 40) }) |sent| {
             const cols, const rows, const w, const h = try asked(sent);
             try testing.expect(w <= cols * cell.w and w + 2 > cols * cell.w);
             try testing.expectEqual(rows * cell.h, h);
@@ -1080,7 +1129,7 @@ test "every width that has a tube can show it" {
         for ([_]Kind{ .on, .off, .lost }) |kind| for ([_]f64{ 3, 40, 111 }) |to| {
             errdefer std.debug.print("{t}, {d} columns, line up to {d}\n", .{ kind, cols, to });
             _ = arena.reset(.retain_capacity);
-            var f = (try Film.init(arena.allocator(), &px, .{}, kind, .{ .cols = cols, .line = 1.8, .from = 2.5, .to = to }, 60, 0)).?;
+            var f = (try Film.init(arena.allocator(), &px, .{}, kind, .{ .cols = cols, .line = if (kind == .lost) card_rows + 0.5 else 1.8, .from = 2.5, .to = to, .hides = if (kind == .lost) 48 else 0 }, 60, 0)).?;
             var t: f64 = 0;
             while (t < f.length()) : (t += 0.04) _ = try f.s.paint(if (kind == .on) f.rise(t) else f.sink(t));
         };

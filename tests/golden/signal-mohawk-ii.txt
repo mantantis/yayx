@@ -27,7 +27,7 @@ a7139647 │
 47805184 ╰──● 00:00 · nothing to do ──────────────────────────────────────────────────────────────
 
 == failed · 90x24, 0 wraps
-bbbe e05c
+bbbe 1dad
 e2bde459
 300604f4 Λ  yay -Syu                         arch · Atlas 14 HX AI · 7.3.7-arch1-1 · 1700 packages
 f9e404bf │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  30 days · last yesterday, 5 packages
@@ -36,6 +36,10 @@ a7139647 │
 d33cf173  core is up to date
 0968b5b0 ✗  ERR      error: failed to commit transaction (conflicting files)
 a7139647 │
+0d32c472 │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+b725d246 │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   409 Conflict
+592a72f8 │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   That file is taken.
+12917869 │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 bd78da57 ╰──● 00:01 · SIGNAL LOST · exit 1 ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 
 == failed, without pictures · 90x24, 0 wraps
@@ -47,6 +51,30 @@ a7139647 │
 7ff600cf ◇  SYNC     Synchronizing package databases...                                    T+00:00
 d33cf173  core is up to date
 0968b5b0 ✗  ERR      error: failed to commit transaction (conflicting files)
+a7139647 │
+0370d407 ╰──● 00:00 · SIGNAL LOST · exit 1 ────── ──  ─ ─── ─────  ─────   ── ──   ──    ── ── ──
+
+== not found · 90x24, 0 wraps
+c3cd 2870
+e2bde459
+300604f4 Λ  yay -Syu                         arch · Atlas 14 HX AI · 7.3.7-arch1-1 · 1700 packages
+f9e404bf │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  30 days · last yesterday, 5 packages
+de3ec98c  -> No AUR package found for x
+06c6a860  -> no package found for targets
+a7139647 │
+0d32c472 │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+3f9a3e1c │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   404 Not Found
+50853477 │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   No such package.
+12917869 │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+bd78da57 ╰──● 00:01 · SIGNAL LOST · exit 1 ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+
+== not found, without pictures · 90x24, 0 wraps
+c702 338f
+e2bde459
+300604f4 Λ  yay -Syu                         arch · Atlas 14 HX AI · 7.3.7-arch1-1 · 1700 packages
+296a052a │  ⣀⣶⣀⣀⣀⣶⣀⣀⣀⣤⣀⣶⣀⣀⣀⣀⣀⣶⣀⣶⣀⣀⣀⣶⣀⣀⣶⣀⣿⣀  30 days · last yesterday, 5 packages
+de3ec98c  -> No AUR package found for x
+06c6a860  -> no package found for targets
 a7139647 │
 0370d407 ╰──● 00:00 · SIGNAL LOST · exit 1 ────── ──  ─ ─── ─────  ─────   ── ──   ──    ── ── ──
 
