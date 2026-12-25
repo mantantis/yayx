@@ -78,6 +78,49 @@ const Plan = struct {
     summed: bool = false,
 };
 
+/// A pager or an editor that yay has started: it says so when it comes and when it goes.
+/// In between the terminal is its own, and what looks like a line of yay is the text of a file.
+const Guest = struct {
+    screen: bool = false,
+    cursor_keys: bool = false,
+    keypad: bool = false,
+
+    fn here(g: Guest) bool {
+        return g.screen or g.cursor_keys or g.keypad;
+    }
+
+    fn see(g: *Guest, seq: []const u8) void {
+        if (std.mem.eql(u8, seq, "\x1b=")) g.keypad = true;
+        if (std.mem.eql(u8, seq, "\x1b>")) g.keypad = false;
+        if (seq.len < 5 or !std.mem.startsWith(u8, seq, "\x1b[?")) return;
+        const on = switch (seq[seq.len - 1]) {
+            'h' => true,
+            'l' => false,
+            else => return,
+        };
+        const mode = std.fmt.parseInt(u16, seq[3 .. seq.len - 1], 10) catch return;
+        switch (mode) {
+            1 => g.cursor_keys = on,
+            47, 1047, 1049 => g.screen = on,
+            else => {},
+        }
+    }
+
+    fn comesWith(g: Guest, seq: []const u8) bool {
+        var after = g;
+        after.see(seq);
+        return after.here();
+    }
+
+    /// Length of the sequence at the start of `s`, null while its end is missing.
+    fn sequence(s: []const u8) ?usize {
+        if (s.len < 2) return null;
+        if (s[1] != '[') return if (s[1] == '=' or s[1] == '>') 2 else 1;
+        for (s[2..], 3..) |ch, n| if (ch < 0x20 or ch > 0x3f) return n;
+        return null;
+    }
+};
+
 pub const Stream = struct {
     gpa: Allocator,
     /// Lives until the end of the run.
@@ -115,6 +158,7 @@ pub const Stream = struct {
     hooking: bool = false,
     /// The cursor stands behind a question, sudo's for example, and its line has no end yet.
     asking: bool = false,
+    guest: Guest = .{},
     /// The transition of the cycle framing has been shown.
     parted: bool = false,
     pacnew: []const []const u8 = &.{},
@@ -234,15 +278,36 @@ pub const Stream = struct {
         s.pending.shrinkRetainingCapacity(whole);
         const data = try s.tmp.allocator().dupe(u8, s.pending.items);
         var at: usize = 0;
-        while (nextDelim(data, at)) |d| {
+        while (true) {
+            if (s.guest.here()) {
+                const esc = std.mem.indexOfScalarPos(u8, data, at, 0x1b) orelse data.len;
+                try s.put(data[at..esc]);
+                at = esc;
+                const n = Guest.sequence(data[at..]) orelse break;
+                try s.put(data[at..][0..n]);
+                s.guest.see(data[at..][0..n]);
+                at += n;
+                continue;
+            }
+            const d = nextDelim(data, at) orelse break;
+            const seq = data[d.start..d.end];
+            if (s.guest.comesWith(seq)) {
+                if (d.start > at) try s.route(data[at..d.start], "");
+                try s.endPlan();
+                try s.endStage();
+                try s.put(seq);
+                s.guest.see(seq);
+                at = d.end;
+                continue;
+            }
             // a lone CR at the very end may still become CRLF; progress must not wait for that
-            if (d.end == data.len and std.mem.eql(u8, data[d.start..d.end], "\r") and
+            if (d.end == data.len and std.mem.eql(u8, seq, "\r") and
                 text.trim(data[at..d.start]).len > 0 and lines.bar(data[at..d.start]) == null) break;
-            try s.route(data[at..d.start], data[d.start..d.end]);
+            try s.route(data[at..d.start], seq);
             at = d.end;
         }
         var rest = data[at..];
-        if (rest.len > 0 and s.plan == null and lines.bar(try text.plain(s.tmp.allocator(), rest)) != null) {
+        if (rest.len > 0 and s.plan == null and !s.guest.here() and lines.bar(try text.plain(s.tmp.allocator(), rest)) != null) {
             try s.route(rest, "");
             rest = "";
         }
@@ -351,6 +416,10 @@ pub const Stream = struct {
     /// True when the held piece is done with. The caller drops it, so that a failure in here can still show it.
     fn flushPending(s: *Stream, force: bool) Error!bool {
         if (s.pending.items.len == 0) return false;
+        if (s.guest.here()) {
+            try s.put(s.pending.items);
+            return true;
+        }
         const a = s.tmp.allocator();
         const seg = try a.dupe(u8, s.pending.items);
         const plain = try text.plain(a, seg);
@@ -764,6 +833,50 @@ test "unknown lines keep every byte" {
     const out = try play(&.{.{ .bytes = odd, .pause = 0 }}, null, .{});
     defer testing.allocator.free(out);
     try testing.expectEqualStrings(odd, out);
+}
+
+test "a pager or an editor has the terminal to itself" {
+    const page = "\r# Maintainer\r\n\r\n==> no build\r\n:: no phase\r\n\r\nerror: no error\r\n(1/2) upgrading linux [####----]  50%\r\n";
+    // as recorded from git with less and delta, from less and from vim
+    const guests = [_][]const u8{
+        "\x1b[?1h\x1b=" ++ page ++ "\r\x1b[K\x1b[?1l\x1b>",
+        "\x1b[?1h" ++ page ++ ":\x1b[K\r\x1b[K\x1b[?1l",
+        "\x1b[?1049h\x1b[22;0;0t\x1b[30;1H\x1b[?1h\x1b=" ++ page ++ "\x1b[?1l\x1b>\x1b[?1049l",
+        "\x1b[?1049h\x1b[>4;2m\x1b[?1h\x1b=\x1b[?2004h\x1b[1;30r" ++ page ++ "\x1b[?2004l\x1b[?1l\x1b>" ++ page ++ "\x1b[?1049l",
+    };
+    for ([_]theme.Theme{ .mohawk_ii, .mohawk, .arcade }) |t| for (guests) |guest| {
+        const tape = ":: Synchronizing package databases...\r\n" ++ " core is up to date\r\n";
+        const all = try std.mem.concat(testing.allocator, u8, &.{ tape, guest, ":: Starting full system upgrade...\r\n" });
+        defer testing.allocator.free(all);
+        for (1..guest.len + 2) |size| { // sequences may arrive in pieces
+            var pieces: std.ArrayList(demo.Piece) = .empty;
+            defer pieces.deinit(testing.allocator);
+            var it = std.mem.window(u8, all, size, size);
+            while (it.next()) |w| try pieces.append(testing.allocator, .{ .bytes = w, .pause = 0 });
+            const out = try play(pieces.items, null, .{ .theme = t });
+            defer testing.allocator.free(out);
+            errdefer std.debug.print("{t}, {d} bytes at a time:\n{s}\n", .{ t, size, out });
+            const at = std.mem.indexOf(u8, out, guest) orelse return error.TestUnexpectedResult;
+            try testing.expect(std.mem.indexOf(u8, out[0..at], ":: Sync") == null); // drawn before
+            try testing.expect(std.mem.indexOf(u8, out[at..], "Starting full") != null);
+            try testing.expect(std.mem.indexOf(u8, out[at..], ":: Starting") == null); // and after
+        }
+    };
+}
+
+test "what was held back comes before the pager" {
+    const table = "Package (1)  Old Version  New Version  Net Change  Download Size\r\n\r\ncore/alpha   1-1          2-1            0.1 MiB        1.0 MiB\r\n";
+    const pager = "\x1b[?1049h\r\n==> text\r\n\x1b[?1049l";
+    const hooks = ":: Running post-transaction hooks...\r\n(1/1) Reloading system manager configuration\r\n";
+    for ([_][]const u8{ table, hooks }, [_][]const u8{ "alpha", "Reloading" }) |held, word| {
+        const s: *Stream = try .create(testing.allocator, null, .{});
+        defer s.destroy();
+        _ = try s.feed(held, 0);
+        const out = try s.feed(pager, 0.01);
+        const at = std.mem.indexOf(u8, out, pager) orelse return error.TestUnexpectedResult;
+        try testing.expect(std.mem.indexOf(u8, out[0..at], word) != null);
+        try testing.expectEqualStrings("", try s.tick(1)); // nothing is drawn over what follows
+    }
 }
 
 test "characters may arrive in halves" {
