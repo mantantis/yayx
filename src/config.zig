@@ -135,52 +135,6 @@ pub const Theme = enum {
     }
 };
 
-pub const Icons = enum {
-    off,
-    owl,
-    small,
-    large,
-
-    pub fn keyName(self: Icons) []const u8 {
-        return @tagName(self);
-    }
-
-    pub fn label(self: Icons, l: Lang) []const u8 {
-        return switch (self) {
-            .off => Text.in(.{ .en = "Off", .de = "Aus" }, l),
-            .owl => Text.in(.{ .en = "Owl only", .de = "Nur Eule" }, l),
-            .small => Text.in(.{ .en = "Small (inline)", .de = "Klein (in der Zeile)" }, l),
-            .large => Text.in(.{ .en = "Large (2 rows)", .de = "Groß (2 Zeilen)" }, l),
-        };
-    }
-
-    pub fn next(self: Icons) Icons {
-        return switch (self) {
-            .off => .owl,
-            .owl => .small,
-            .small => .large,
-            .large => .off,
-        };
-    }
-
-    pub fn prev(self: Icons) Icons {
-        return switch (self) {
-            .off => .large,
-            .owl => .off,
-            .small => .owl,
-            .large => .small,
-        };
-    }
-
-    pub fn parse(raw: []const u8) ?Icons {
-        if (std.ascii.eqlIgnoreCase(raw, "off") or std.ascii.eqlIgnoreCase(raw, "aus")) return .off;
-        if (std.ascii.eqlIgnoreCase(raw, "owl") or std.ascii.eqlIgnoreCase(raw, "eule")) return .owl;
-        if (std.ascii.eqlIgnoreCase(raw, "small") or std.ascii.eqlIgnoreCase(raw, "klein")) return .small;
-        if (std.ascii.eqlIgnoreCase(raw, "large") or std.ascii.eqlIgnoreCase(raw, "gross") or std.mem.eql(u8, raw, "groß")) return .large;
-        return null;
-    }
-};
-
 pub const Config = struct {
     language: lang_mod.Setting = .auto,
     theme: Theme = .mohawk_ii,
@@ -191,8 +145,6 @@ pub const Config = struct {
     report: bool = true,
     report_always_full: bool = false,
     cycles: bool = false,
-    icons: Icons = .small,
-    greek_names: bool = false,
 
     /// The profile these switches add up to, null for a choice of one's own.
     pub fn profile(self: Config) ?Profile {
@@ -243,8 +195,6 @@ pub const Config = struct {
     /// Environment variables hold for one call; never save the result.
     pub fn applyEnv(self: *Config, env: *const std.process.Environ.Map) void {
         if (envBool(env, "YAYX_CYCLES")) |v| self.cycles = v;
-        if (envBool(env, "YAYX_PANTHEON")) |v| self.greek_names = v;
-        if (Icons.parse(env.get("YAYX_ICONS") orelse "")) |v| self.icons = v;
     }
 
     pub fn eql(a: Config, b: Config) bool {
@@ -295,10 +245,6 @@ pub const Config = struct {
                 if (parseBool(val)) |v| cfg.report_always_full = v;
             } else if (std.mem.eql(u8, key, "cycles")) {
                 if (parseBool(val)) |v| cfg.cycles = v;
-            } else if (std.mem.eql(u8, key, "icons")) {
-                if (Icons.parse(val)) |v| cfg.icons = v;
-            } else if (std.mem.eql(u8, key, "greek_names")) {
-                if (parseBool(val)) |v| cfg.greek_names = v;
             }
         }
         return cfg;
@@ -317,8 +263,6 @@ pub const Config = struct {
             \\report = {s}
             \\report_always_full = {s}
             \\cycles = {s}
-            \\icons = {s}
-            \\greek_names = {s}
             \\
         , .{
             self.language.keyName(),
@@ -331,8 +275,6 @@ pub const Config = struct {
             boolStr(self.report),
             boolStr(self.report_always_full),
             boolStr(self.cycles),
-            self.icons.keyName(),
-            boolStr(self.greek_names),
         });
     }
 };
@@ -404,8 +346,6 @@ test "config roundtrip preserves all fields" {
     orig.theme = .boss_hp;
     orig.applyProfile(.cinema);
     orig.report_always_full = true;
-    orig.icons = .large;
-    orig.greek_names = false;
 
     const text = try orig.format(testing.allocator);
     defer testing.allocator.free(text);
@@ -421,11 +361,9 @@ test "the environment wins over the file" {
     try testing.expect(cfg.eql(.{ .theme = .konsens }) and envTheme(&env) == null);
     try env.put("YAYX_THEME", "Katana");
     try env.put("YAYX_CYCLES", "1");
-    try env.put("YAYX_PANTHEON", "nein");
-    try env.put("YAYX_ICONS", "groß");
     cfg.applyEnv(&env);
     try testing.expectEqual(Theme.katana, envTheme(&env).?);
-    try testing.expect(cfg.eql(.{ .theme = .konsens, .cycles = true, .greek_names = false, .icons = .large }));
+    try testing.expect(cfg.eql(.{ .theme = .konsens, .cycles = true }));
 }
 
 test "config ignores unknown keys and comments" {
@@ -452,7 +390,7 @@ test "switches win over the profile, and the profile tells the truth" {
     try testing.expect(std.mem.indexOf(u8, text, "profile = custom\n") != null);
     try testing.expect(cfg.eql(Config.parse(text)));
     cfg.applyProfile(.cinema);
-    cfg.icons = .owl;
+    cfg.report_always_full = true;
     try testing.expectEqual(Profile.cinema, cfg.profile().?);
 }
 

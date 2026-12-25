@@ -1,8 +1,8 @@
 == --report before the first run · 100x1, 0 wraps
-3fd2fe03 REPORT ΑΡΓΟΣ No report saved yet. The next upgrade creates one.
+f42c45eb REPORT No report saved yet. The next upgrade creates one.
 
 == an upgrade with news · 100x40, 0 wraps
-cce51319 ╭─ REPORT ΑΡΓΟΣ · 439.0 MiB reclaimable ─────────────────────────────────────╮
+e88ad254 ╭─ REPORT · 439.0 MiB reclaimable ───────────────────────────────────────────╮
 ad19e841 │   PACKAGE             STATUS                          ACTION          AGE  │
 945822e5 │   ─────────────────── ─────────────────────────────── ─────────────── ──── │
 42dc1bf3 │ ! /etc/pacman.conf    .pacnew pending                 sudo pacdiff    new  │
@@ -16,7 +16,7 @@ aa5815d5 │ ✓ /etc/none           .pacnew pending                 resolved   
 42c4c518 ╰─ ! check  ↓ clean up  ○ wait  · info  ✓ resolved ──────────────────────────╯
 
 == a query · 100x40, 0 wraps
-a6fa081d ╭─ REPORT ΑΡΓΟΣ ────────────────────────────────────────────────────────╮
+7a309d8e ╭─ REPORT ──────────────────────────────────────────────────────────────╮
 46a909b6 │   PACKAGE             STATUS                          ACTION          │
 b8a9b9ef │   ─────────────────── ─────────────────────────────── ─────────────── │
 210f7b0a │ ! /etc/pacman.conf    .pacnew pending                 sudo pacdiff    │
@@ -26,10 +26,10 @@ b3ee8be5 │ · libretro-mrboom-git flagged out of date             fine for -gi
 2f60d414 ╰─ ! check  ○ wait  · info ─────────────────────────────────────────────╯
 
 == an upgrade without news · 100x40, 0 wraps
-90217d6a ╶─ REPORT ΑΡΓΟΣ ─ quiet · 6 known notes · ! 2 to check · ↓ 1 to clean up (439.0 MiB) · table: yayx
+a3673964 ╶─ REPORT ─ quiet · 6 known notes · ! 2 to check · ↓ 1 to clean up (439.0 MiB) · table: yayx --repo
 
 == --report, mohawk-ii · 50x10, 0 wraps
-90efd808 ╭─ REPORT ΑΡΓΟΣ · as of 12/20 18:30 ────────────╮
+08689dd1 ╭─ REPORT · as of 12/20 18:30 ──────────────────╮
 9ff93b7d │   PACKAGE     STATUS       ACTION       AGE   │
 22ea23f0 │   ─────────── ──────────── ──────────── ───── │
 84e79fab │ ! /etc/pacma… .pacnew pen… sudo pacdiff today │
@@ -53,7 +53,7 @@ fe9d5e82 │ · libretro-m… flagged out… fine for -g… today │
 e0e1d7d4 ╰─ ! check  ↓ clean up  ○ wait  · info ─────────╯
 
 == --report, mohawk-ii · 78x10, 0 wraps
-dfb25735 ╭─ REPORT ΑΡΓΟΣ · as of 12/20 18:30 · 439.0 MiB reclaimable ────────────────╮
+dec6f9bf ╭─ REPORT · as of 12/20 18:30 · 439.0 MiB reclaimable ──────────────────────╮
 e610c69f │   PACKAGE             STATUS                        ACTION          AGE   │
 0e39abfc │   ─────────────────── ───────────────────────────── ─────────────── ───── │
 ecedae55 │ ! /etc/pacman.conf    .pacnew pending               sudo pacdiff    today │
@@ -77,7 +77,7 @@ dbcaf9fa │ · libretro-mrboom-git flagged out of date           fine for -git 
 15281ba2 ╰─ ! check  ↓ clean up  ○ wait  · info ─────────────────────────────────────╯
 
 == --report, mohawk-ii · 140x10, 0 wraps
-e4001dcc ╭─ REPORT ΑΡΓΟΣ · as of 12/20 18:30 · 439.0 MiB reclaimable ──────────────────╮
+fa2d7a2c ╭─ REPORT · as of 12/20 18:30 · 439.0 MiB reclaimable ────────────────────────╮
 4c4e1533 │   PACKAGE             STATUS                          ACTION          AGE   │
 a1395e40 │   ─────────────────── ─────────────────────────────── ─────────────── ───── │
 8cc7eb4a │ ! /etc/pacman.conf    .pacnew pending                 sudo pacdiff    today │

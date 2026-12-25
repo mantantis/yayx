@@ -123,37 +123,6 @@ pub fn main(init: std.process.Init) !void {
                 const x, const y = corner(m, t.w, t.h, i, name);
                 try letters(a, &out, m, x, y, t.w, t.h);
             },
-            .words => |t| {
-                var x: usize = 0;
-                var y: usize = 0;
-                for (t.list) |word| {
-                    const w = word.cells * 16;
-                    if (x + w > atlas.line_width) {
-                        x = 0;
-                        y += t.h;
-                    }
-                    if (x + w > m.w or y + t.h > m.h) fail("{s} is too small for {s}", .{ name, word.s });
-                    try letters(a, &out, m, x, y, w, t.h);
-                    x += w;
-                }
-            },
-            // a table of all mixtures, then an index per pixel
-            .mixed => |t| {
-                var known: std.AutoArrayHashMapUnmanaged([4]u8, void) = .empty;
-                var index: Bytes = .empty;
-                for (0..t.n) |i| {
-                    const x, const y = corner(m, t.w * 4, t.h, i, name);
-                    for (y..y + t.h) |row| for (x..x + t.w) |col| {
-                        var mix: [4]u8 = undefined;
-                        for (&mix, 0..) |*v, layer| v.* = m.at(col + layer * t.w, row)[0] / 4;
-                        const e = try known.getOrPut(a, mix);
-                        try index.appendSlice(a, &std.mem.toBytes(std.mem.nativeToLittle(u16, @intCast(e.index))));
-                    };
-                }
-                try out.appendSlice(a, &std.mem.toBytes(std.mem.nativeToLittle(u16, @intCast(known.count()))));
-                for (known.keys()) |mix| try out.appendSlice(a, &mix);
-                try out.appendSlice(a, index.items);
-            },
         }
     }
     var file: std.Io.Writer.Allocating = try .initCapacity(a, 1 << 16);

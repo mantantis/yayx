@@ -186,7 +186,7 @@ fn vivid(c: Rgb) Rgb {
     return rgb(out[0], out[1], out[2]);
 }
 
-/// Phase names of the three themes that bow to Japan are kanji, whatever `greek_names` says.
+/// Phase names of the three themes that bow to Japan are kanji.
 pub fn kanji(t: Theme) bool {
     return t == .synchro or t == .thermoptik or t == .nachleuchten;
 }
@@ -205,15 +205,11 @@ pub const Kit = struct {
     tones: Tones = .from(.{}),
     /// Null outside Kitty.
     sheet: ?*Sheet = null,
-    greek: bool = true,
-    icons: config.Icons = .off,
     ticks: usize = 0,
-    /// Phase of the previous line, for the icons.
-    last: ?lines.Phase = null,
     /// `arcade` awards more for every further package.
     scores: std.AutoHashMapUnmanaged(u64, u8) = .empty,
 
-    pub fn init(gpa: Allocator, t: Theme, p: Palette, c: Roles, sheet: ?*Sheet, greek: bool, icons: config.Icons) Kit {
+    pub fn init(gpa: Allocator, t: Theme, p: Palette, c: Roles, sheet: ?*Sheet) Kit {
         return .{
             .gpa = gpa,
             .theme = t,
@@ -221,8 +217,6 @@ pub const Kit = struct {
             .roles = c,
             .tones = .of(t, p, c),
             .sheet = sheet,
-            .greek = greek,
-            .icons = if (t == .mohawk and sheet != null) icons else .off,
         };
     }
 
@@ -230,10 +224,9 @@ pub const Kit = struct {
         k.scores.deinit(k.gpa);
     }
 
-    /// The name of a phase in this theme, empty when switched off.
+    /// The second name of a phase, empty where the theme has none.
     pub fn word(k: *const Kit, w: lines.Word) []const u8 {
-        if (kanji(k.theme)) return w.kanji();
-        return if (k.greek) w.greek() else "";
+        return if (kanji(k.theme)) w.kanji() else "";
     }
 
     pub fn score(k: *Kit, key: []const u8) text.Error!usize {

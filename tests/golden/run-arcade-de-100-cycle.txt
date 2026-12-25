@@ -1,25 +1,23 @@
 == yay -Syu · 100x40, 0 wraps
-948a ed40 b46e 16d9 59ec 550d 41cd 2299 9317 999a b79b 42e2 294d f34b 36d0 88b6 f375 3afd 9f13 7522 5f86 2b1d d690 33f4
-2e8b d8a2 b963 c05b 106b 4f14 88b8 a2a9 9543 fb76 f207 5f02 45b7 a21e 2f6c c8dc 8986 597b 1a0a 640b 9f1a b8e4 2253 6889
-b872 3f06 4cac 5ccd 2344 d9e8 c792 9339 591c 5e1f 1ecf 5e40 5a6a ceae 9cd3 7b68 fd8d fd8d 0b19 9f14 7dc6 1515 c5a7 001c
-d183 991b 53f5 566c 8e12 72f6 d7c3 bdc9 dac1 0ba1 8a7c 55f4 d0f1 d444 9b42 92ec cf99 2012 149b 457f b6a5 2d45 92ec cc68
-f7dd fde4 1eb0 d874 a3f8 2e1e c07c f4a3 d3f8 924f 4053 26b8 dbd2 fc44 bfc1 63f1 48aa 5b02 6cac 08d5 8755 653e b372 bd2d
-2f41 e94e 4bca 2e07 3796 c633 1b86 0029 0cd5 693b 3fc9 64ae 8595 f49a ce53 52e6 1614 7e5c 8296 5dd9 da34 deb8 1bd0 aced
-4ea9 3ad4 04e2 09ed 8279 0fc7 cd39 bbf5 5281 304a 7404 3b6e a53f bbf1 1080 b3ed d49e 6b2a 0908 5210 76af c7f4 16f3 d939
-2804 4fde 40a8 b3a5 6edd c227 f4b8 863b b5a6 adeb 2f80 2af8 2bdf 1ec9 397a d39c 7eb5 be56 abfd 989a 3d30 33cf a908 993d
-e62d 80e1 44ff a87e 3e9d 0c6b 18b2 fd8a 2fbb 73a4 2a64 b716 ad2e 8775 26e1 868f 2446 80f7 45ab 79df 9296 8a78 b442 7f78
-0bb8 2a1d e87c 8a2e d18f 3fd0 fbc4 7015 9ecd 94ad 6e01 f3ae e33a a041 a4dc 4665 ae1e 7334 b605 e3be 4815 4f07 f59e c9cb
-f10c 643f 3268 36ff 5838 b4d2 1963 eb5a a5ff eb77 ebf5 a27c 1496 7b85 84e2 6ed1 3c4a a090 c0be c6ab 6c73 e664 4262 dd0a
-ad8a 4d09 e131 247f c0a9 b501 1ff8 f342 3a6a 077c 062c 37b1 c078 0d71 8741 8cb4 1afc 5e51 2e08 e1f1 ec11 c941 f96c 0acc
-f3c8 0bc4 67fe 2e2d ebcb 38de 4120 78de 6937 6ee9 ac56 a664 0a24 2d1a 0346 a9cc af19 9247 64c8 f482 1b26 e34d f270 81c1
-bfc0 b56c df82 7953 a542 a597 c004 9e47 d1a6 5253 5253 7113 7113 7fa9 7fa9 c1de c1de 2d85 90d0 ea08 7ec2 70e1 e14c 7665
-3a26 828e e15f 8557 a2fd 07ad 16d2 b7a7 7bcd fe14 09a1 f9d2 c57d bf66 455f 5c80 ee7b a24a cada
+d037 cf0f 50c3 5e81 f6e0 6786 9a21 2557 7741 83eb 8a59 b39a b802 cc9e cba3 ead0 00c4 ec38 6b35 8c80 bac6 3381 bb00 5a9d
+5af8 c4f6 3ec2 4874 07ad e795 db6c 08ab b26c 13c1 5ede 5261 0e0e 0a05 fcdb 22eb ceb7 7801 9d38 7383 17f9 d3a6 afc0 7ff7
+912d edc8 dd7e 3e0d e087 777d 62a5 ee16 d7da 085c e241 bc6f 6605 728e 10f6 a9a4 055d 055d 8b23 810c 253d 5e8b 6e93 248b
+d32e 0498 8d4b d476 81f3 6cc3 86f9 2679 04d1 f494 120b 450b db3e dc4a 8589 b3cc d18c f5c4 bdec c5f3 d75e 0100 633b bf5a
+f6b9 2de6 6235 cb09 b907 50a6 f3d3 df6e abdf f91c 5bff c45c b8e1 b9be ede7 50c9 d9d3 baae 5dc7 22f3 7683 89d3 0ed7 293c
+bc21 64b1 810d 28cd d3a4 793b 960b 349f 4e90 4336 1b60 6d41 f537 749b 6730 f03e 8b70 5a19 46b1 46fd b76a d0f0 ae93 9a64
+5607 e697 804d d466 2ae5 4aa3 442a f4e5 eb8a f62a 3b3e 6e51 000a e4bd 115f 6133 c67a 763a c5b6 0711 9e79 d9c7 6a3b 5e1d
+2544 db59 510c f6a6 7146 f5a5 72e1 dc09 bd0b 36b8 a73c 616a 0591 b1e1 632a cbf5 b0fb bbb1 af32 b05c 97e3 2ebb 982f 4c8a
+b27d c1b4 51a4 e231 55e4 99f5 2199 fdd2 017c 8911 b1ba 8a6a faf8 25cb a016 f74d 1910 8648 434b 8fa5 42f7 7a95 6fdb 8596
+7a21 90d2 d72b 6d48 89ca ec20 efe0 f24b 625e bbca d4c3 8380 2b4b c941 3007 1bfa efe2 fc5b cca8 3bfd 74e8 a9fb 3ebb 14a0
+ca78 f6e2 aca9 95a8 1812 9836 2410 1f7e 717b 7d0d 7808 b91d b65d 8dcf ea8c 5428 3ee4 0905 787f c587 4cc1 7974 8c2e abbd
+9b2d e09a 5d1f 04db 1ce0 7964 ed1c 4b2a 3f77 df6e 5dbc 9ecc 0b26 a68d fe9f 05af 43a7 02d1 67b8 a496 9c07 bac2 8292 8db7
+513f be36 f909 9a42 5ab1 1060 e13e 25e6 f2b2 6ed9 1036 7fe5 44b4 4bc1 d9ff 1906 3fa1 ae83 dd72 81b0 f56a 6f4e 3fd1 3f28
+8ea1 8163 4e0f ca83 1ee9 44ce 48de e334 15d3 66fb 66fb 40f7 40f7 c503 c503 b6af b6af fdd6 7d30 f566 62b4 af73 fab0 acb0
+2127 e6dc 585c 47d8 2f4c 0bde c980 b560 600f 5b33 2566 e46d 064b ecb0 b0c6 62fd 6891 c6c7 fd87
 e2bde459
 ad2951af   ▍ZYKLUS 26 ──────────────────────────────────────────── ARCH 7.3.7 · 18:30
-16bde75c   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒
-b2e3546d   ▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒
 89c4ae64   Systemaktualisierung
-39f6dcac   „Alle Signaturen im grünen Bereich. Noch.“
+19c0a902   „Abhängigkeiten aufgelöst. Weiter im Text.“
 c0b28463   ───────────────────────────────────────────────────────────────── yay -Syu
 e2bde459
 151673c9 ◈ [SYNC] Paketdatenbanken werden synchronisiert …
@@ -82,12 +80,12 @@ dba8740e    ⏻ Arming ConditionNeedsUpdate
 ae6d0b39    ⏻ Reloading system manager configurat…
 f1df047d    ⊞ Updating module dependencies
 e711a6a5    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.3.8-arch1-1
-79878bb2    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ▒▒▒▒ ◉ versiegelt · 3 s
-9bde8a23    ⊙ Signing EFI binaries                  ▒▒▒▒ ◉ versiegelt
+0af9d7cb    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
+729619ec    ⊙ Signing EFI binaries                  ◉ versiegelt
 77a12a07    ◎ Performing snapper post snapshots f…  Schnappschuss #2432 root
 4bc215d0    ✓ 7 Hooks in 6 s
 c3bf04cc ⚡ [AUR] Erstelle Paket: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)
-aefc8336 ╭─ REPORT ΑΡΓΟΣ · 1,7 GiB frei machbar ─────────────────────────────────────╮
+282b0632 ╭─ REPORT · 1,7 GiB frei machbar ───────────────────────────────────────────╮
 80986a5d │   PACKAGE               STATUS                          ACTION        AGE │
 e34ada8e │   ───────────────────── ─────────────────────────────── ───────────── ─── │
 2208a82a │ ! /etc/pacman.conf      .pacnew wartet                  sudo pacdiff      │
@@ -99,12 +97,10 @@ b07a8988 │ ○ makemkv               als veraltet markiert           abwarten 
 dfe14a58 │ ✓ antigravity-cli       als veraltet markiert           erledigt      4 T │
 7e290c06 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info  ✓ erledigt ───────────────────╯
 e2bde459
-9b04fc47   ▒▒▒▒▒▒▒  PROGNOSE
+9b6c8bda   PROGNOSE
 5faf0702   ⏻ Neuer Kernel (linux): Neustart empfohlen.
 9ee30a64   ↪ Hyprland-Stack frisch (hyprland): bei Gelegenheit neu anmelden.
 5b22ed4a   ! 1 .pacnew-Datei wartet auf dich: /etc/pacman.conf
 5afb450d   ▸ Bilanz: 11 aktualisiert · Laufzeit 30,6 s.
 e2bde459
-922175c8     ▒▒▒▒▒▒▒▒▒▒▒
-99873875     ▒▒▒▒▒▒▒▒▒▒▒
 e9089867   ────────────────────────────────────

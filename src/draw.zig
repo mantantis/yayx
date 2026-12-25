@@ -34,7 +34,6 @@ pub const Ctx = struct {
     a: Allocator,
     c: Roles,
     l: lang.Lang,
-    greek: bool,
     px: ?*kitty.Pixels,
     cols: usize,
     rows: usize,
@@ -78,9 +77,8 @@ pub fn onRidge(x: Ctx, line: []const u8) Error![]const u8 {
     return fmt(x.a, "{s}{s}  {s}", .{ try x.ridge(), line[0..i], line[i + 3 ..] });
 }
 
-pub fn pad(x: Ctx) usize {
-    return if (x.greek) 14 else 7;
-}
+/// Room for the name of a phase.
+pub const pad = 7;
 
 pub const PhaseOpts = struct { again: bool = false, clock: []const u8 = "", width: usize = 0 };
 
@@ -98,11 +96,9 @@ pub fn phaseLine(x: Ctx, p: lines.Phase, body: []const u8, o: PhaseOpts) Error![
     };
     const tag = @tagName(p);
     const head = if (o.again)
-        try fmt(x.a, "{s}  {s}", .{ try x.ridge(), try text.spaces(x.a, pad(x)) })
-    else if (x.greek)
-        try fmt(x.a, "{f}{s}  {s} {f}{s}", .{ hot, node, tag, x.c.faint(), try text.pad(x.a, p.greek(), pad(x) -| tag.len -| 1) })
+        try fmt(x.a, "{s}  {s}", .{ try x.ridge(), try text.spaces(x.a, pad) })
     else
-        try fmt(x.a, "{f}{s}  {s}", .{ hot, node, try text.pad(x.a, tag, pad(x)) });
+        try fmt(x.a, "{f}{s}  {s}", .{ hot, node, try text.pad(x.a, tag, pad) });
     const out = try fmt(x.a, "{s}  {f}{s}" ++ reset, .{ head, if (o.again) x.c.text_dim else x.c.text, body });
     const gap = o.width -| text.width(out) -| o.clock.len;
     if (o.clock.len == 0 or gap < 2) return out;
@@ -704,7 +700,7 @@ test "bars keep pacman's width" {
     var forms: Forms = .{ .gpa = testing.allocator };
     defer forms.deinit();
     var kit: Kit = .{ .gpa = testing.allocator };
-    const x: Ctx = .{ .a = arena.allocator(), .c = .{}, .l = .en, .greek = true, .px = null, .cols = 100, .rows = 40, .forms = &forms, .k = &kit };
+    const x: Ctx = .{ .a = arena.allocator(), .c = .{}, .l = .en, .px = null, .cols = 100, .rows = 40, .forms = &forms, .k = &kit };
     for (6..80) |w| for ([_]usize{ 0, 1, 33, 99, 100 }) |pct|
         try testing.expectEqual(w + 7, text.width(try bar(x, w, pct, pct)));
     for ([_]bool{ true, false }) |large| for (0..11) |i| {
@@ -722,7 +718,7 @@ test "the opening fits every window" {
     const sys: sysinfo.Sys = .{ .keep = arena.allocator(), .io = undefined, .host = "arch", .device = "Atlas 14 HX AI", .kernel = "7.3.9-arch1-1", .packages = 1700, .pulse = .{ .ago = 12, .packages = 9 } };
     for (20..160) |cols| for ([_][]const u8{ "yay -Syu", "yay -S a-very-long-package-name another-very-long-package-name" }) |cmd| {
         var kit: Kit = .{ .gpa = testing.allocator };
-        const x: Ctx = .{ .a = arena.allocator(), .c = .{}, .l = .de, .greek = true, .px = null, .cols = cols, .rows = 40, .forms = &forms, .k = &kit };
+        const x: Ctx = .{ .a = arena.allocator(), .c = .{}, .l = .de, .px = null, .cols = cols, .rows = 40, .forms = &forms, .k = &kit };
         var it = std.mem.splitSequence(u8, try opening(x, cmd, &sys, true), "\r\n");
         while (it.next()) |line| try testing.expect(text.width(line) < cols);
     };

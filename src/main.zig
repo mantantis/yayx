@@ -53,12 +53,9 @@ const usage: Text = .{
     \\  --set-lang <auto|en|de> Default UI language
     \\  --cycles, --episodes <on|off>
     \\                         Cycle framing
-    \\  --pantheon <on|off>    Greek names behind the phases
-    \\  --icons, --symbole [off|owl|small|large]
-    \\                         Pantheon icons; without a value: show the setting
     \\
-    \\Environment, for one call: YAYX_THEME, YAYX_CYCLES, YAYX_PANTHEON,
-    \\YAYX_ICONS, YAYX_STILL. YAYX_PULSE=still keeps the 30-day line from moving.
+    \\Environment, for one call: YAYX_THEME, YAYX_CYCLES, YAYX_STILL.
+    \\YAYX_PULSE=still keeps the 30-day line from moving.
     \\
     \\Every other argument is passed straight through to /usr/bin/yay.
     \\Independent project — not affiliated with yay or Arch Linux.
@@ -99,12 +96,9 @@ const usage: Text = .{
     \\  --set-lang <auto|en|de> Standard-Sprache
     \\  --episodes, --cycles <on|off>
     \\                         Zyklus-Rahmen
-    \\  --pantheon <on|off>    Griechische Namen hinter den Phasen
-    \\  --symbole, --icons [aus|eule|klein|gross]
-    \\                         Göttersymbole, ohne Wert: Einstellung zeigen
     \\
-    \\Umgebung, für einen Aufruf: YAYX_THEME, YAYX_CYCLES, YAYX_PANTHEON,
-    \\YAYX_ICONS, YAYX_STILL. Mit YAYX_PULSE=still ruht die 30-Tage-Linie.
+    \\Umgebung, für einen Aufruf: YAYX_THEME, YAYX_CYCLES, YAYX_STILL.
+    \\Mit YAYX_PULSE=still ruht die 30-Tage-Linie.
     \\
     \\Alle anderen Argumente gehen unverändert an /usr/bin/yay weiter.
     \\Eigenständiges Projekt — nicht verbunden mit yay oder Arch Linux.
@@ -175,13 +169,8 @@ pub fn main(init: std.process.Init) !void {
             writeStderr(io, Text.in(.{ .en = "yayx: --setup-window needs kitty.\n", .de = "yayx: --setup-window braucht kitty.\n" }, active_lang));
             std.process.exit(2);
         },
-        .icons => if (parsed.save.icons == null) try writeStdout(io, try std.fmt.allocPrint(arena, "{s}: {s}  ({s})\n", .{
-            Text.in(.{ .en = "Pantheon icons", .de = "Göttersymbole" }, active_lang),
-            cfg.icons.label(active_lang),
-            Text.in(.{ .en = "yayx --icons off|owl|small|large, theme mohawk in Kitty only", .de = "yayx --symbole aus|eule|klein|gross, nur Theme mohawk in Kitty" }, active_lang),
-        })),
         .report => {
-            try printLines(io, arena, try yayx.report.fromMemory(try runner.withOwl(app, run_cfg, pixels, runner.tableView(app, run_cfg, active_lang)), .{ .io = io, .env = env }));
+            try printLines(io, arena, try yayx.report.fromMemory(runner.tableView(app, run_cfg, active_lang), .{ .io = io, .env = env }));
         },
         .case_study => {
             const rows = yayx.pty.Window.get().ws.row;
@@ -235,8 +224,6 @@ fn saveChanges(init: std.process.Init, cfg: *config_mod.Config, parsed: yayx.cli
     if (new.theme) |v| cfg.wear(v);
     if (new.language) |v| cfg.language = v;
     if (new.cycles) |v| cfg.cycles = v;
-    if (new.greek_names) |v| cfg.greek_names = v;
-    if (new.icons) |v| cfg.icons = v;
     try config_mod.save(init.gpa, init.io, init.environ_map, cfg.*);
 
     const spoken: lang_mod.Setting = new.language orelse parsed.lang_override orelse cfg.language;
@@ -247,8 +234,6 @@ fn saveChanges(init: std.process.Init, cfg: *config_mod.Config, parsed: yayx.cli
         .{ .{ .en = "theme saved", .de = "Theme gespeichert" }, if (new.theme) |v| v.keyName() else null },
         .{ .{ .en = "language saved", .de = "Sprache gespeichert" }, if (new.language) |v| v.label(l) else null },
         .{ .{ .en = "cycle framing saved", .de = "Zyklus-Rahmen gespeichert" }, if (new.cycles) |v| (if (v) on else off).in(l) else null },
-        .{ .{ .en = "Greek names saved", .de = "Griechische Namen gespeichert" }, if (new.greek_names) |v| (if (v) on else off).in(l) else null },
-        .{ .{ .en = "pantheon icons saved", .de = "Göttersymbole gespeichert" }, if (new.icons) |v| v.label(l) else null },
     };
     var out: std.ArrayList(u8) = .empty;
     for (said) |line| if (line[1]) |value| try out.print(init.arena.allocator(), "yayx: {s}: {s}\n", .{ line[0].in(l), value });

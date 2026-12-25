@@ -1,8 +1,8 @@
 == --report before the first run · 100x1, 0 wraps
-790616c8 REPORT ΑΡΓΟΣ Noch kein Lagebericht gespeichert. Er entsteht beim nächsten Update.
+1898175a REPORT Noch kein Lagebericht gespeichert. Er entsteht beim nächsten Update.
 
 == an upgrade with news · 100x40, 0 wraps
-279f9efe ╭─ REPORT ΑΡΓΟΣ · 439,0 MiB frei machbar ───────────────────────────────────╮
+7c5eaa01 ╭─ REPORT · 439,0 MiB frei machbar ─────────────────────────────────────────╮
 17f6cb2c │   PACKAGE             STATUS                          ACTION        AGE   │
 24a3e792 │   ─────────────────── ─────────────────────────────── ───────────── ───── │
 3f2a6f11 │ ! /etc/pacman.conf    .pacnew wartet                  sudo pacdiff  neu   │
@@ -16,7 +16,7 @@ eec16c09 │ · quickshell          lokal 0.3.2-1.1 > extra 0.3.2-1 erledigt sic
 2fe16bb6 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info  ✓ erledigt ───────────────────╯
 
 == a query · 100x40, 0 wraps
-ca70a1b3 ╭─ REPORT ΑΡΓΟΣ ──────────────────────────────────────────────────────╮
+63d192a3 ╭─ REPORT ────────────────────────────────────────────────────────────╮
 fe6daaf5 │   PACKAGE             STATUS                          ACTION        │
 f106bdfa │   ─────────────────── ─────────────────────────────── ───────────── │
 c0ff49f5 │ ! /etc/pacman.conf    .pacnew wartet                  sudo pacdiff  │
@@ -26,10 +26,10 @@ f3052bc1 │ ○ makemkv             als veraltet markiert           abwarten   
 1d30468d ╰─ ! prüfen  ○ abwarten  · Info ──────────────────────────────────────╯
 
 == an upgrade without news · 100x40, 0 wraps
-7e783b86 ╶─ REPORT ΑΡΓΟΣ ─ ruhig · 6 bekannte Hinweise · ! 2 prüfen · ↓ 1 aufräumen (439,0 MiB) · Tafel: yay
+3d3fd7ca ╶─ REPORT ─ ruhig · 6 bekannte Hinweise · ! 2 prüfen · ↓ 1 aufräumen (439,0 MiB) · Tafel: yayx --la
 
 == --report, mohawk-ii · 50x10, 0 wraps
-ce680a10 ╭─ REPORT ΑΡΓΟΣ · Stand 20.12. 18:30 ───────────╮
+a59685e6 ╭─ REPORT · Stand 20.12. 18:30 ─────────────────╮
 9ff93b7d │   PACKAGE     STATUS       ACTION       AGE   │
 22ea23f0 │   ─────────── ──────────── ──────────── ───── │
 06fdd297 │ ! /etc/pacma… .pacnew war… sudo pacdiff heute │
@@ -53,7 +53,7 @@ aa4bec7f │ · quickshell  lokal 0.3.2… erledigt si… 2 Mon │
 9427da2c ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info ───╯
 
 == --report, mohawk-ii · 78x10, 0 wraps
-b009a54d ╭─ REPORT ΑΡΓΟΣ · Stand 20.12. 18:30 · 439,0 MiB frei machbar ──────────────╮
+00ea56d2 ╭─ REPORT · Stand 20.12. 18:30 · 439,0 MiB frei machbar ────────────────────╮
 17f6cb2c │   PACKAGE             STATUS                          ACTION        AGE   │
 24a3e792 │   ─────────────────── ─────────────────────────────── ───────────── ───── │
 8b313ed7 │ ! /etc/pacman.conf    .pacnew wartet                  sudo pacdiff  heute │
@@ -77,7 +77,7 @@ e8057d68 │ · libretro-mrboom-git als veraltet markiert           bei -git ega
 d2330859 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info ───────────────────────────────╯
 
 == --report, mohawk-ii · 140x10, 0 wraps
-b009a54d ╭─ REPORT ΑΡΓΟΣ · Stand 20.12. 18:30 · 439,0 MiB frei machbar ──────────────╮
+00ea56d2 ╭─ REPORT · Stand 20.12. 18:30 · 439,0 MiB frei machbar ────────────────────╮
 17f6cb2c │   PACKAGE             STATUS                          ACTION        AGE   │
 24a3e792 │   ─────────────────── ─────────────────────────────── ───────────── ───── │
 8b313ed7 │ ! /etc/pacman.conf    .pacnew wartet                  sudo pacdiff  heute │

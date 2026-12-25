@@ -13,7 +13,6 @@ Everything that will be in 0.1.0.
 - Ten classic themes: `mohawk`, `arcade`, `railgun`, `katana`, `boss-hp`, `matrix`, `synchro`, `thermoptik`, `konsens`, `nachleuchten`, and `random`. Pixel sprites in kitty, text elsewhere.
 - `arcade` has a cast of its own: a yak eats the packages, Segfault, Race, Leak and Deadlock get in its way, and coffee turns them over.
 - Profiles `quiet`, `standard` and `cinema`. `standard`, the default, follows the theme: `mohawk-ii` draws downloads and installation as one picture, the others show their bars.
-- Pantheon icons for `mohawk`, and Greek names behind the phases for those who ask (`--pantheon on`).
 - Cycle framing (`--cycles on`, or profile `cinema`): title card, transition before the installation, forecast after yay's exit.
 - Reads yay and pacman in English and German.
 

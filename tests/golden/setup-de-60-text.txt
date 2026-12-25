@@ -126,7 +126,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features · 60x18, 0 wraps
-8a0a
+e657
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
 db9f8af1 ╭──────────────────────────────────────────────────────────╮
@@ -142,12 +142,12 @@ b02747c4 │ ──• Manifest vor dem „Ja“      an                        
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
-abfee4d7 │     Göttersymbole               • klein                  │
+516ae768 │                                                          │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: standard · 60x18, 0 wraps
-37f0 3092 3092 3092
+3c8e 86e6 86e6 86e6
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
 2f394ba1 ╭──────────────────────────────────────────────────────────╮
@@ -163,12 +163,12 @@ b02747c4 │ ──• Manifest vor dem „Ja“      an                        
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
-abfee4d7 │     Göttersymbole               • klein                  │
+516ae768 │                                                          │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: cinema · 60x18, 0 wraps
-996f e911 e911 e911
+38b4 7f46 7f46 7f46
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
 2f394ba1 ╭──────────────────────────────────────────────────────────╮
@@ -184,12 +184,12 @@ b02747c4 │ ──• Manifest vor dem „Ja“      an                        
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
-abfee4d7 │     Göttersymbole               • klein                  │
+516ae768 │                                                          │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: manifest · 60x18, 0 wraps
-f950 1eb8 1eb8 1eb8
+8906 a2b6 a2b6 a2b6
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
 2f394ba1 ╭──────────────────────────────────────────────────────────╮
@@ -205,12 +205,12 @@ c73b3fb4 │▎──• Manifest vor dem „Ja“      an                      
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
-abfee4d7 │     Göttersymbole               • klein                  │
+516ae768 │                                                          │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: download_graph · 60x18, 0 wraps
-499e 98ef 98ef 98ef
+5588 efad efad efad
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
 2f394ba1 ╭──────────────────────────────────────────────────────────╮
@@ -226,12 +226,12 @@ d7a8f7b4 │▎•── Download-Gesamtbild        aus                       �
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
-abfee4d7 │     Göttersymbole               • klein                  │
+516ae768 │                                                          │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: install_mosaic · 60x18, 0 wraps
-618d 1ff8 1ff8 1ff8
+6043 61d5 61d5 61d5
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
 2f394ba1 ╭──────────────────────────────────────────────────────────╮
@@ -247,12 +247,12 @@ fb84f5bf │▎•── Installations-Mosaik       aus                       �
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
-abfee4d7 │     Göttersymbole               • klein                  │
+516ae768 │                                                          │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: hook_stage · 60x18, 0 wraps
-7975 493c 493c 493c
+9eb0 17b6 17b6 17b6
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
 2f394ba1 ╭──────────────────────────────────────────────────────────╮
@@ -268,12 +268,12 @@ b02747c4 │ ──• Manifest vor dem „Ja“      an                        
 2d0c4c98 │▎──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
-abfee4d7 │     Göttersymbole               • klein                  │
+516ae768 │                                                          │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: report · 60x18, 0 wraps
-9e0e 557c 557c 557c
+71ed 9e3f 9e3f 9e3f
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
 2f394ba1 ╭──────────────────────────────────────────────────────────╮
@@ -289,12 +289,12 @@ b02747c4 │ ──• Manifest vor dem „Ja“      an                        
 01bb047b │ ──• Hook-Bühne                 an                        │
 b29b885f │▎──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
-abfee4d7 │     Göttersymbole               • klein                  │
+516ae768 │                                                          │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: table · 60x18, 0 wraps
-685f 96d4 96d4 96d4
+3e09 35c9 35c9 35c9
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
 2f394ba1 ╭──────────────────────────────────────────────────────────╮
@@ -310,12 +310,12 @@ b02747c4 │ ──• Manifest vor dem „Ja“      an                        
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 07a38c61 │▎  ╰ Tafel                       • nur bei Änderungen  ·  │
-abfee4d7 │     Göttersymbole               • klein                  │
+516ae768 │                                                          │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
-== features: icons · 60x18, 0 wraps
-b402 e70a e70a e70a
+== table always full · 60x18, 0 wraps
+2122
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
 2f394ba1 ╭──────────────────────────────────────────────────────────╮
@@ -330,55 +330,13 @@ b02747c4 │ ──• Manifest vor dem „Ja“      an                        
 7363fcfd │·•── Installations-Mosaik       aus                       │
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
-56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
-932f5a7e │▎    Göttersymbole               • klein                  │
-f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
-628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
-
-== features: greek · 60x18, 0 wraps
-543e 2180 2180 2180
-d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-2f394ba1 ╭──────────────────────────────────────────────────────────╮
-294da996 │ Profil                                        [Standard] │
+7255c646 │▎  ╰ Tafel                       · nur bei Änderungen  •  │
 516ae768 │                                                          │
-2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-dfaeb91b │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen   │
-205dc929 │  · Kino        alles an, mit Zyklus-Rahmen               │
-adfac15b │ Funktionen                                               │
-b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
-282046d5 │·•── Download-Gesamtbild        aus                       │
-7363fcfd │·•── Installations-Mosaik       aus                       │
-01bb047b │ ──• Hook-Bühne                 an                        │
-beddffe3 │ ──• Lagebericht am Ende        an                        │
-56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
-abfee4d7 │     Göttersymbole               • klein                  │
-f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
-628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
-
-== greek names on · 60x18, 0 wraps
-543e
-d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-2f394ba1 ╭──────────────────────────────────────────────────────────╮
-294da996 │ Profil                                        [Standard] │
-516ae768 │                                                          │
-2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-dfaeb91b │  • Standard    das Bild des Themes, ohne Zyklus-Rahmen   │
-205dc929 │  · Kino        alles an, mit Zyklus-Rahmen               │
-adfac15b │ Funktionen                                               │
-b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
-282046d5 │·•── Download-Gesamtbild        aus                       │
-7363fcfd │·•── Installations-Mosaik       aus                       │
-01bb047b │ ──• Hook-Bühne                 an                        │
-beddffe3 │ ──• Lagebericht am Ende        an                        │
-56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
-abfee4d7 │     Göttersymbole               • klein                  │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == quiet · 60x18, 0 wraps
-b6d0
+98db
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 4e5b3abc    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
 2f394ba1 ╭──────────────────────────────────────────────────────────╮
@@ -393,8 +351,8 @@ addad046 │·•── Manifest vor dem „Ja“      aus                      
 7363fcfd │·•── Installations-Mosaik       aus                       │
 5cf7f72b │·•── Hook-Bühne                 aus                       │
 a3140d1f │·•── Lagebericht am Ende        aus                       │
-2c64ec6c │   ╰ Tafel                       • nur bei Änderungen  ·  │
-abfee4d7 │     Göttersymbole               • klein                  │
+c7ad4a66 │·  ╰ Tafel                       · nur bei Änderungen  •  │
+516ae768 │                                                          │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
@@ -441,49 +399,49 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == question · 60x18, 0 wraps
-48d5
+4f6f
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 c4b62708    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-56559cd1 ╭─── ╭─ Speichern & Beenden ─────────────────────────╮ ────╮
-02214fd9 │ Sp │                                               │     │
-fde7d6ab │    │  Konfiguration speichern und beenden?         │     │
-0ae9563a │▎Än │                                               │     │
-3b5dbfa0 │ Än │  Update-Theme           mohawk-ii → arcade    │     │
-4d9aaec7 │ Än │  Manifest vor dem „Ja“  an → aus              │     │
-f7bff034 │ St │  Download-Gesamtbild    an → aus              │     │
-0ac42d45 │    │  Installations-Mosaik   an → aus              │     │
-86d61ede │ Än │  Hook-Bühne             an → aus              │ ─── │
-7c08e2ef │ Up │  Lagebericht am Ende    an → aus              │     │
-a041b859 │ Ma │  Griechische Namen      aus → an              │     │
-4446b575 │ Do │                                               │     │
-c6e5c789 │ In │              [ Ja ]    [ Nein ]               │     │
-13390bf2 │ Ho ╰───────────────────────────────────────────────╯     │
+05d055b3 ╭─ Speichern & Beenden ────────────────────────────────────╮
+977352d3 │                                                          │
+fd58284c │  Konfiguration speichern und beenden?                    │
+977352d3 │                                                          │
+e342d37b │  Update-Theme           mohawk-ii → arcade               │
+b760dcb6 │  Manifest vor dem „Ja“  an → aus                         │
+758f0752 │  Download-Gesamtbild    an → aus                         │
+d1179e3e │  Installations-Mosaik   an → aus                         │
+4edc22cb │  Hook-Bühne             an → aus                         │
+63965766 │  Lagebericht am Ende    an → aus                         │
+81d7de7e │  Tafel im Lagebericht   nur bei Änderungen → immer voll  │
+977352d3 │                                                          │
+f6836b51 │                    [ Ja ]    [ Nein ]                    │
+4a31462a ╰──────────────────────────────────────────────────────────╯
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == defaults? · 60x18, 0 wraps
-a2f1
+f91b
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 c4b62708    Themes  Zyklus  Funktionen  Info  Speichern & Beenden
-fb642d5e ╭─── ╭─ Standardwerte ───────────────────────────────╮ ────╮
-02214fd9 │ Sp │                                               │     │
-c88ffd26 │    │  Standardwerte laden?                         │     │
-0ae9563a │▎Än │                                               │     │
-2fb51cca │ Än │  Update-Theme           arcade → mohawk-ii    │     │
-e5c7fe57 │ Än │  Manifest vor dem „Ja“  aus → an              │     │
-7b21b3bf │ St │  Download-Gesamtbild    aus → an              │     │
-57f41c85 │    │  Installations-Mosaik   aus → an              │     │
-ecf0c1d2 │ Än │  Hook-Bühne             aus → an              │ ─── │
-2c97fc04 │ Up │  Lagebericht am Ende    aus → an              │     │
-0831e237 │ Ma │  Griechische Namen      an → aus              │     │
-4446b575 │ Do │                                               │     │
-c6e5c789 │ In │              [ Ja ]    [ Nein ]               │     │
-13390bf2 │ Ho ╰───────────────────────────────────────────────╯     │
+4beafb96 ╭─ Standardwerte ──────────────────────────────────────────╮
+977352d3 │                                                          │
+092edc0c │  Standardwerte laden?                                    │
+977352d3 │                                                          │
+0f5ab752 │  Update-Theme           arcade → mohawk-ii               │
+d41b59a0 │  Manifest vor dem „Ja“  aus → an                         │
+cdf9d502 │  Download-Gesamtbild    aus → an                         │
+8bc7a299 │  Installations-Mosaik   aus → an                         │
+3eb9d54c │  Hook-Bühne             aus → an                         │
+c03c64fa │  Lagebericht am Ende    aus → an                         │
+5be129a6 │  Tafel im Lagebericht   immer voll → nur bei Änderungen  │
+977352d3 │                                                          │
+f6836b51 │                    [ Ja ]    [ Nein ]                    │
+4a31462a ╰──────────────────────────────────────────────────────────╯
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == saved, half a second later · 60x18, 0 wraps
-b674 164e
+c4ab 86f9
 e2bde459
 e2bde459
 e2bde459
@@ -498,7 +456,7 @@ e2bde459
 6471cf7d      Kein Neustart nötig. Das nächste yay läuft damit.
 
 == saved · 60x18, 0 wraps
-166a 59b4 b6c6 28f5 28f5 28f5
+64df 036d 8138 28f5 28f5 28f5
 e2bde459
 e2bde459
 e2bde459
