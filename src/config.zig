@@ -144,7 +144,8 @@ pub const Config = struct {
     hook_stage: bool = true,
     report: bool = true,
     report_always_full: bool = false,
-    cycles: bool = false,
+    /// The tube before and after a run, or the episode of a kanji theme.
+    tube: bool = false,
 
     /// The profile these switches add up to, null for a choice of one's own.
     pub fn profile(self: Config) ?Profile {
@@ -164,7 +165,7 @@ pub const Config = struct {
                 self.install_mosaic = false;
                 self.hook_stage = false;
                 self.report = false;
-                self.cycles = false;
+                self.tube = false;
             },
             .standard => {
                 self.manifest = true;
@@ -172,7 +173,7 @@ pub const Config = struct {
                 self.install_mosaic = self.theme.paints();
                 self.hook_stage = true;
                 self.report = true;
-                self.cycles = false;
+                self.tube = false;
             },
             .cinema => {
                 self.manifest = true;
@@ -180,7 +181,7 @@ pub const Config = struct {
                 self.install_mosaic = true;
                 self.hook_stage = true;
                 self.report = true;
-                self.cycles = true;
+                self.tube = true;
             },
         }
     }
@@ -194,7 +195,7 @@ pub const Config = struct {
 
     /// Environment variables hold for one call; never save the result.
     pub fn applyEnv(self: *Config, env: *const std.process.Environ.Map) void {
-        if (envBool(env, "YAYX_CYCLES")) |v| self.cycles = v;
+        if (envBool(env, "YAYX_TUBE")) |v| self.tube = v;
     }
 
     pub fn eql(a: Config, b: Config) bool {
@@ -243,8 +244,8 @@ pub const Config = struct {
                 if (parseBool(val)) |v| cfg.report = v;
             } else if (std.mem.eql(u8, key, "report_always_full")) {
                 if (parseBool(val)) |v| cfg.report_always_full = v;
-            } else if (std.mem.eql(u8, key, "cycles")) {
-                if (parseBool(val)) |v| cfg.cycles = v;
+            } else if (std.mem.eql(u8, key, "tube") or std.mem.eql(u8, key, "cycles")) { // its name before 0.1.0
+                if (parseBool(val)) |v| cfg.tube = v;
             }
         }
         return cfg;
@@ -262,7 +263,7 @@ pub const Config = struct {
             \\hook_stage = {s}
             \\report = {s}
             \\report_always_full = {s}
-            \\cycles = {s}
+            \\tube = {s}
             \\
         , .{
             self.language.keyName(),
@@ -274,7 +275,7 @@ pub const Config = struct {
             boolStr(self.hook_stage),
             boolStr(self.report),
             boolStr(self.report_always_full),
-            boolStr(self.cycles),
+            boolStr(self.tube),
         });
     }
 };
@@ -360,10 +361,10 @@ test "the environment wins over the file" {
     cfg.applyEnv(&env);
     try testing.expect(cfg.eql(.{ .theme = .konsens }) and envTheme(&env) == null);
     try env.put("YAYX_THEME", "Katana");
-    try env.put("YAYX_CYCLES", "1");
+    try env.put("YAYX_TUBE", "1");
     cfg.applyEnv(&env);
     try testing.expectEqual(Theme.katana, envTheme(&env).?);
-    try testing.expect(cfg.eql(.{ .theme = .konsens, .cycles = true }));
+    try testing.expect(cfg.eql(.{ .theme = .konsens, .tube = true }));
 }
 
 test "config ignores unknown keys and comments" {

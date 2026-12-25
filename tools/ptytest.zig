@@ -5,7 +5,8 @@
 //!
 //! Usage: ptytest <none|raw|error|panic|segv|stack|late> <word> <error log> <program> [args...]
 //! The failure happens while the line containing <word> is being drawn, or with
-//! "late" after the run, where crashes are noted and the forecast is drawn.
+//! "late" after the run, where crashes are noted and the preview is drawn. "the curtain"
+//! as <word> means the closing line. With TUBE in the environment the picture tube is on.
 
 const std = @import("std");
 const yayx = @import("yayx");
@@ -46,12 +47,16 @@ pub fn main(init: std.process.Init) !void {
     kind = std.meta.stringToEnum(Kind, args[1]).?;
     word = args[2];
     const w: yayx.pty.Window = .get();
-    const s: *yayx.stream.Stream = try .create(init.gpa, null, .{
+    const tube = init.environ_map.get("TUBE") != null;
+    var px: yayx.kitty.Pixels = try .init(init.gpa, .{}, .{ .w = 6, .h = 13 }, 1);
+    const s: *yayx.stream.Stream = try .create(init.gpa, if (tube) &px else null, .{
+        .tube = tube,
         .cols = w.ws.col,
         .rows = w.ws.row,
         .now = yayx.pty.clock(),
         .probe = &sabotage,
     });
+    if (tube) yayx.pty.toScreen(try s.opening("yay -Syu", true, true, yayx.pty.clock()));
     var rest: std.ArrayList([]const u8) = .empty;
     for (args[5..]) |a| try rest.append(init.arena.allocator(), a);
     const code = yayx.pty.run(init.gpa, rest.items, .{

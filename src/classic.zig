@@ -146,6 +146,15 @@ pub fn asked(x: Ctx, body: []const u8) Error![]const u8 {
     return fmt(x.a, bold ++ "{f}▸" ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset, .{ x.k.p.gold, x.k.p.white, body });
 }
 
+/// Last line of a demo without a frame.
+pub fn demoDone(x: Ctx) Error![]const u8 {
+    const c = x.k.p;
+    return fmt(x.a, bold ++ "{f}{s} [DONE]" ++ reset ++ " {f}{s}" ++ reset ++ "\r\n\r\n", .{
+        c.accent, try bars.trophy(x.a, x.k), c.primary,
+        x.t("Demo finished — no real packages were touched.", "Demo abgeschlossen — echte Pakete wurden nicht angefasst."),
+    });
+}
+
 /// Command and theme, before yay starts.
 pub fn banner(x: Ctx, cmd: []const u8) Error![]const u8 {
     const c = x.k.p;

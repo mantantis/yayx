@@ -8,9 +8,9 @@ const bars = @import("bars.zig");
 const case = @import("case.zig");
 const classic = @import("classic.zig");
 const config = @import("config.zig");
-const cycle = @import("cycle.zig");
 const demo = @import("demo.zig");
 const draw = @import("draw.zig");
+const episode = @import("episode.zig");
 const facts = @import("facts.zig");
 const lang = @import("lang.zig");
 const lines = @import("lines.zig");
@@ -21,6 +21,7 @@ const stream = @import("stream.zig");
 const sysinfo = @import("sysinfo.zig");
 const text = @import("text.zig");
 const theme = @import("theme.zig");
+const tube = @import("tube.zig");
 const Config = config.Config;
 const Error = text.Error;
 const Item = setup.Item;
@@ -61,7 +62,7 @@ pub fn all(s: *Setup, cols: usize, rows: usize) Error!void {
         try paperPage(s, area, p);
     } else switch (s.tab) {
         .themes => try themesPage(s, area),
-        .cycle => try cyclePage(s, area),
+        .tube => try tubePage(s, area),
         .features => try featuresPage(s, area),
         .info => try infoPage(s, area),
         .finish => try finishPage(s, area),
@@ -238,7 +239,7 @@ const bodies = struct {
 
 const tab_names = std.EnumArray(setup.Tab, Text).init(.{
     .themes = .{ .en = "Themes", .de = "Themes" },
-    .cycle = .{ .en = "Cycle", .de = "Zyklus" },
+    .tube = .{ .en = "Tube", .de = "Röhre" },
     .features = .{ .en = "Features", .de = "Funktionen" },
     .info = .{ .en = "Info", .de = "Info" },
     .finish = .{ .en = "Save & Exit", .de = "Speichern & Beenden" },
@@ -433,28 +434,35 @@ fn series(th: Theme) Text {
     };
 }
 
-// -- cycle ------------------------------------------------------------------------
+// -- tube -------------------------------------------------------------------------
 
-fn cyclePage(s: *Setup, r: Area) Error!void {
-    const framing = say(s, fieldName(.cycles));
-    const on = s.pend.cycles;
-    const x = ctx(s, s.shown(s.pend.theme), r.w + 1);
-    try section(s, r, r.top + 1, framing, "");
+fn tubePage(s: *Setup, r: Area) Error!void {
+    const name = say(s, fieldName(.tube));
+    const on = s.pend.tube;
+    const th = s.shown(s.pend.theme);
+    const told = theme.kanji(th);
+    const x = ctx(s, th, r.w + 1);
+    try section(s, r, r.top + 1, name, "");
     const y = r.top + 3;
-    try margin(s, r, y, true, changed(s, .cycles));
-    try put(s, r, y, try paint(s, &.{ .{ null, try slider(s, .cycles, on, true) }, .{ null, " " }, .{ null, try entry(s, try padded(s, framing, 19), true) }, .{ if (on) s.c.signal else s.c.text_dim, onOff(s, on) } }));
-    try hit(s, y, x0, r.w, .cycle);
+    try margin(s, r, y, true, changed(s, .tube));
+    try put(s, r, y, try paint(s, &.{ .{ null, try slider(s, .tube, on, true) }, .{ null, " " }, .{ null, try entry(s, try padded(s, name, 19), true) }, .{ if (on) s.c.signal else s.c.text_dim, onOff(s, on) } }));
+    try hit(s, y, x0, r.w, .tube);
     for ([_][2][]const u8{
-        .{ t(s, "Next cycle", "Nächster Zyklus"), try cycle.name(x, s.next_cycle) },
-        .{ t(s, "Applies to", "Gilt für"), t(s, "Update · Install · Remove · Search", "Update · Installation · Entfernen · Suche") },
+        if (told) .{ t(s, "Next episode", "Nächste Folge"), try episode.name(x, s.next_episode) } else .{ t(s, "Costs", "Kostet"), t(s, "nothing at the start, two seconds at the end", "am Anfang nichts, am Ende zwei Sekunden") },
+        .{ t(s, "Applies to", "Gilt für"), t(s, "Update · Install · Remove", "Update · Installation · Entfernen") },
     }, y + 1..) |p, row| try put(s, r, row, try paint(s, &.{ .{ null, "    " }, .{ calm(s), try padded(s, p[0], 19) }, .{ s.c.text_dim, p[1] } }));
     try preview(s, r, y + 4, t(s, "Preview", "Vorschau"));
-    if (!on) return put(s, r, y + 6, try paint(s, &.{.{ s.c.text_dim, t(s, "Off: updates run without title card, divider and forecast.", "Aus: Updates laufen ohne Titelkarte, Phasen-Trenner und Prognose.") }}));
-    const card = (try cycle.cardFor(ar(s), &.{"-Syu"})).?;
-    var it = std.mem.splitSequence(u8, try cycle.title(x, card, s.next_cycle, "yay -Syu", null, true), "\r\n");
-    _ = it.next(); // starts with an empty line
-    var at = y + 5;
-    while (it.next()) |line| : (at += 1) try put(s, r, at, line);
+    if (!on) return put(s, r, y + 6, try paint(s, &.{.{ s.c.text_dim, t(s, "Off: a run begins with its head and ends with its report.", "Aus: Ein Lauf beginnt mit dem Kopf und endet mit dem Lagebericht.") }}));
+    if (told) {
+        const card = (try episode.cardFor(ar(s), &.{"-Syu"})).?;
+        var it = std.mem.splitSequence(u8, try episode.title(x, card, s.next_episode, "yay -Syu", true), "\r\n");
+        _ = it.next(); // starts with an empty line
+        var at = y + 5;
+        while (it.next()) |line| : (at += 1) try put(s, r, at, line);
+        return;
+    }
+    const px = s.px orelse return put(s, r, y + 6, try paint(s, &.{.{ s.c.text_dim, t(s, "The tube needs kitty. Elsewhere only the closing line knows more.", "Die Röhre braucht kitty. Sonst weiß nur die Schlusszeile mehr.") }}));
+    for (try tube.picture(ar(s), px, s.c, r.w + 1, r.bottom -| (y + 5), s.lit, s.lit > 0), y + 5..) |line, row| try put(s, r, row, line);
 }
 
 // -- features ---------------------------------------------------------------------
@@ -462,8 +470,8 @@ fn cyclePage(s: *Setup, r: Area) Error!void {
 const Words = struct { name: Text, short: Text = .{ .en = "", .de = "" }, help: Text };
 const words = std.EnumArray(Item, Words).init(.{
     .quiet = .{ .name = .{ .en = "Quiet", .de = "Still" }, .help = .{ .en = "headers and bars only", .de = "nur Kopfzeilen und Balken" } },
-    .standard = .{ .name = .{ .en = "Standard", .de = "Standard" }, .help = .{ .en = "the theme's own picture, without cycles", .de = "das Bild des Themes, ohne Zyklus-Rahmen" } },
-    .cinema = .{ .name = .{ .en = "Cinema", .de = "Kino" }, .help = .{ .en = "everything on, with cycle framing", .de = "alles an, mit Zyklus-Rahmen" } },
+    .standard = .{ .name = .{ .en = "Standard", .de = "Standard" }, .help = .{ .en = "the theme's own picture, without the tube", .de = "das Bild des Themes, ohne Bildröhre" } },
+    .cinema = .{ .name = .{ .en = "Cinema", .de = "Kino" }, .help = .{ .en = "everything on, with the picture tube", .de = "alles an, mit Bildröhre" } },
     .manifest = .{ .name = .{ .en = "Pre-upgrade manifest", .de = "Manifest vor dem „Ja“" }, .short = .{ .en = "Manifest", .de = "Manifest" }, .help = .{
         .en = "The package list before the confirmation becomes a manifest, grouped by kernel & boot, base system, graphics, Hyprland & desktop, libraries, applications and AUR. Major version jumps stand out, small ones stay muted. Reboot and re-login hints appear before you say yes.",
         .de = "Die Paketliste vor der Bestätigung wird zum Manifest, gruppiert nach Kernel & Boot, Systembasis, Grafik, Hyprland & Desktop, Bibliotheken, Anwendungen und AUR. Große Versionssprünge fallen auf, kleine bleiben gedämpft. Neustart- und Anmelde-Hinweise kommen schon vor dem „Ja“.",
@@ -496,7 +504,7 @@ fn fieldName(f: setup.Field) Text {
     return switch (f) {
         .language => .{ .en = "Language", .de = "Sprache" },
         .theme => .{ .en = "Update theme", .de = "Update-Theme" },
-        .cycles => .{ .en = "Cycle framing", .de = "Zyklus-Rahmen" },
+        .tube => .{ .en = "Picture tube", .de = "Bildröhre" },
         .manifest => words.get(.manifest).name,
         .download_graph => words.get(.download_graph).name,
         .install_mosaic => words.get(.install_mosaic).name,
@@ -643,9 +651,9 @@ fn profileCard(s: *Setup, i: Item) Error![]const []const u8 {
     var out: draw.List = .empty;
     var cfg = s.pend;
     cfg.applyProfile(i.profile().?);
-    for ([_]setup.Field{ .manifest, .download_graph, .install_mosaic, .hook_stage, .report, .cycles }) |f| {
+    for ([_]setup.Field{ .manifest, .download_graph, .install_mosaic, .hook_stage, .report, .tube }) |f| {
         const on = switch (f) {
-            inline .manifest, .download_graph, .install_mosaic, .hook_stage, .report, .cycles => |v| @field(cfg, @tagName(v)),
+            inline .manifest, .download_graph, .install_mosaic, .hook_stage, .report, .tube => |v| @field(cfg, @tagName(v)),
             else => unreachable,
         };
         const new = setup.differs(cfg, s.pend, f);
@@ -762,7 +770,7 @@ fn infoPage(s: *Setup, r: Area) Error!void {
     y += 1;
     const v = s.saved;
     const set = [_][2][]const u8{
-        .{ say(s, fieldName(.theme)), try paint(s, &.{ .{ s.c.accent, themeName(s, v.theme) }, .{ dim, " · " }, .{ null, say(s, fieldName(.cycles)) }, .{ null, " " }, .{ null, onOff(s, v.cycles) } }) },
+        .{ say(s, fieldName(.theme)), try paint(s, &.{ .{ s.c.accent, themeName(s, v.theme) }, .{ dim, " · " }, .{ null, say(s, fieldName(.tube)) }, .{ null, " " }, .{ null, onOff(s, v.tube) } }) },
         .{ t(s, "Features", "Funktionen"), try summary(s, v) },
         .{ say(s, fieldName(.language)), languageName(s, v.language) },
     };
@@ -816,7 +824,7 @@ const actions = std.EnumArray(setup.Action, struct { name: Text, title: Text, as
         .name = .{ .en = "Save changes and exit", .de = "Änderungen speichern und beenden" },
         .title = .{ .en = "Save & Exit", .de = "Speichern & Beenden" },
         .ask = .{ .en = "Save configuration and exit?", .de = "Konfiguration speichern und beenden?" },
-        .help = .{ .en = "Saves theme, language, cycle framing and features and closes the setup.", .de = "Speichert Theme, Sprache, Zyklus-Rahmen und Funktionen und schließt das Setup." },
+        .help = .{ .en = "Saves theme, language, picture tube and features and closes the setup.", .de = "Speichert Theme, Sprache, Bildröhre und Funktionen und schließt das Setup." },
     },
     .discard_exit = .{
         .name = .{ .en = "Discard changes and exit", .de = "Änderungen verwerfen und beenden" },
@@ -835,8 +843,8 @@ const actions = std.EnumArray(setup.Action, struct { name: Text, title: Text, as
         .title = .{ .en = "Defaults", .de = "Standardwerte" },
         .ask = .{ .en = "Load defaults?", .de = "Standardwerte laden?" },
         .help = .{
-            .en = "Sets the selection to mohawk-ii with the Standard profile: everything on but the cycle framing. Language automatic. Nothing is saved until F10.",
-            .de = "Setzt die Auswahl auf mohawk-ii mit dem Profil Standard: alles an bis auf den Zyklus-Rahmen. Sprache automatisch. Gespeichert wird erst mit F10.",
+            .en = "Sets the selection to mohawk-ii with the Standard profile: everything on but the picture tube. Language automatic. Nothing is saved until F10.",
+            .de = "Setzt die Auswahl auf mohawk-ii mit dem Profil Standard: alles an bis auf die Bildröhre. Sprache automatisch. Gespeichert wird erst mit F10.",
         },
     },
 });
@@ -924,10 +932,13 @@ fn help(s: *Setup) Error![]const []const u8 {
             } else if (th != s.pend.theme) try out.append(a, t(s, "Enter or click selects it.", "Enter oder Klick wählt es aus."));
             if (s.dirty()) try out.appendSlice(a, &.{ "", t(s, "F10 saves the selection.", "F10 speichert die Auswahl.") });
         },
-        .cycle => try out.appendSlice(a, &.{
-            t(s, "Every update becomes a cycle: title card with counter and system telemetry, phase divider (lead-in / engage) and a forecast with totals, runtime, reboot hint and .pacnew files.", "Jedes Update wird ein Zyklus: Titelkarte mit Zähler und System-Telemetrie, Phasen-Trenner (Vorlauf / Eingriff) und eine Prognose mit Bilanz, Laufzeit, Neustart-Hinweis und .pacnew-Dateien."),
+        .tube => try out.appendSlice(a, &.{
+            if (theme.kanji(s.shown(s.pend.theme)))
+                t(s, "In this theme every run is an episode: a title card with its number, a transition before the installation and a preview at the end.", "In diesem Theme ist jeder Lauf eine Folge: Titelkarte mit Nummer, ein Trenner vor der Installation und eine Vorschau am Ende.")
+            else
+                t(s, "The screen of 1984: it lights up before a run while yay already works underneath, and goes dark at the end. If the run failed, the picture tears. If there was nothing to do, a test card stands in.", "Der Bildschirm von 1984: Er geht vor einem Lauf an, während yay darunter schon arbeitet, und erlischt am Ende. Ist der Lauf gescheitert, reißt das Bild. Gab es nichts zu tun, steht dort ein Testbild."),
             "",
-            t(s, "Kanji themes keep their anime episodes. Queries, pipes and scripts stay untouched.", "Kanji-Themes behalten ihre Anime-Episoden. Abfragen, Pipes und Skripte bleiben unberührt."),
+            t(s, "A question or a key ends it early. Kanji themes tell an episode instead. Queries, pipes and scripts stay untouched.", "Eine Rückfrage oder eine Taste beendet es vorzeitig. Kanji-Themes erzählen stattdessen eine Folge. Abfragen, Pipes und Skripte bleiben unberührt."),
             "",
             t(s, "Enter toggles it.", "Enter schaltet um."),
         }),
@@ -941,7 +952,7 @@ fn help(s: *Setup) Error![]const []const u8 {
                     if (i == .standard)
                         t(s, "mohawk-ii draws downloads and installation as one picture, the other themes show their bars.", "mohawk-ii zeichnet Downloads und Installation als ein Bild, die anderen Themes zeigen ihre Balken.")
                     else
-                        t(s, "A profile sets all switches at once, including the cycle framing. Afterwards each feature can be toggled on its own.", "Ein Profil setzt alle Schalter auf einmal, auch den Zyklus-Rahmen. Danach lässt sich jede Funktion einzeln umschalten."),
+                        t(s, "A profile sets all switches at once, including the picture tube. Afterwards each feature can be toggled on its own.", "Ein Profil setzt alle Schalter auf einmal, auch die Bildröhre. Danach lässt sich jede Funktion einzeln umschalten."),
                     "",
                     t(s, "Enter applies the profile.", "Enter übernimmt das Profil."),
                 }),

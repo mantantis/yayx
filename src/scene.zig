@@ -161,7 +161,10 @@ pub const Scene = struct {
             sc.at += 1;
             sc.due += p.pause;
             if (sc.at < sc.pieces.len) continue;
-            if (sc.which != .manifest) try sc.screen.write(try s.finish(now), a, uploads);
+            if (sc.which != .manifest) {
+                try sc.screen.write(try s.finish(now), a, uploads);
+                try sc.screen.write(try s.close(0, now), a, uploads);
+            }
             sc.due = now + pause;
         }
         try sc.screen.write(try s.tick(now), a, uploads);

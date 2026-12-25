@@ -13,13 +13,13 @@ Everything that will be in 0.1.0.
 - Ten classic themes: `mohawk`, `arcade`, `railgun`, `katana`, `boss-hp`, `matrix`, `synchro`, `thermoptik`, `konsens`, `nachleuchten`, and `random`. Pixel sprites in kitty, text elsewhere.
 - `arcade` has a cast of its own: a yak eats the packages, Segfault, Race, Leak and Deadlock get in its way, and coffee turns them over.
 - Profiles `quiet`, `standard` and `cinema`. `standard`, the default, follows the theme: `mohawk-ii` draws downloads and installation as one picture, the others show their bars.
-- Cycle framing (`--cycles on`, or profile `cinema`): title card, transition before the installation, forecast after yay's exit.
+- The picture tube (`--tube on`, or profile `cinema`): it lights up before a run while yay already works underneath, collapses into the head and goes dark into the closing line. A failed run tears the picture and leaves `SIGNAL LOST`, and with nothing to do there is a test card. A question or a key ends it early. The kanji themes tell an episode instead, with title card, transition and preview.
 - Reads yay and pacman in English and German.
 
 ### Around it
 - End-of-run report with a memory, after every run and with `--report`.
 - Case study `--case`: crashes against the upgrade history, by package or topic, with graded leads and a described way back. Crashes are noted after every run that changes the system, before the journal forgets them.
-- Setup `--setup`: themes, cycle, features and info, with mouse, help and live previews drawn by the same code as a real run. `--setup-window` opens it in a kitty window of its own.
+- Setup `--setup`: themes, tube, features and info, with mouse, help and live previews drawn by the same code as a real run. `--setup-window` opens it in a kitty window of its own.
 - `--demo` plays a sample upgrade and changes nothing, `--demo-all` races the bars of all themes.
 - English and German everywhere, switchable while the setup is open.
 

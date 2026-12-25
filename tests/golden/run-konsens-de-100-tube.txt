@@ -1,25 +1,20 @@
 == yay -Syu · 100x40, 0 wraps
-b0c8 db59 5250 64f1 1cf5 208d 9764 aa63 5af9 e851 6874 2183 682f 26b7 e1ac 8774 2f7a 50dc 997d 64d0 6238 b1b5 5f46 2a77
-b18c 8dfb f3e9 d7ae 2b9d fe61 6cca 695a 0a7f 8313 5cfd 4a72 ce52 4edb 18ff 2f16 a7e1 1ce1 fe1e 7b2b 1900 5d6c e5f1 af87
-dfd1 138d 4378 6995 ae8d c3a7 c976 462f bcaf 0018 ec87 8c45 e81d 34a0 0888 e8e9 f87e f87e 0bb6 1fa5 f9a8 4be2 71d3 fb6b
-bba2 d41e c3c0 4d2c 4c5e 464f c5b2 8bcb fb3b 5f21 f01d efbc 4818 b046 db3f 17e1 8e13 6bf2 747b b6f0 66f7 6108 b9c3 5939
-c83e fc36 9a71 b34e 9d33 56d4 2f87 1dc3 c564 2491 63e7 e52e 5509 2b5f 9372 7d85 d8c6 c9d7 f434 a2ba 6418 6906 db30 61d6
-eec1 3e14 22e3 16ce d10e 39f4 ac9e f0b7 1221 48ee f485 cb5f f27b 4be8 6905 16b0 bf6d 53e1 9e7b a51a 2ef5 8cc9 53ba e3ee
-528c 5c37 b643 f48c 8b44 e0cf cc82 74c5 79c2 6a23 5d5f 8adf 6f4a 4cbb d73c edcf 2399 5471 b4bb fe46 bdeb 2335 9b21 c729
-1ac1 a009 ccde 1bf8 a1d1 2961 9ade ba7f 5362 579d 32bb 8158 bce9 8ef6 2c55 192e a190 0131 8f29 ab60 be4c 07f2 b492 ae76
-fc97 cc34 c5fe ee82 57f9 0d30 6612 777a 340a 474f 10fe 3d84 9d10 09c4 0f29 2356 6603 c1e5 58f6 71d0 0025 d7a5 df2e 07f6
-b9a2 82fe ca32 5770 e245 7c1f 25cf 47b7 e4a2 5835 1166 7831 aea3 ef22 60f4 7cd2 35c2 0316 4f7a 9c40 f3f9 2126 fa2d 13d2
-5293 e6ff 11c4 7f3e 4ef8 4be4 8c8b d031 816b 2358 731a d06b f972 7ccd a9b7 0ebd 902b a046 5ecb 5b24 d0e8 8947 47ba dc8c
-6bef 6d3d 45f2 d313 69df 6d36 ba15 66bd fc8d a55a 4e75 2b75 7528 889b 7563 71f9 106b 9090 73f3 7878 5f9b a9fc 3c34 1850
-fbf8 44fb 1b45 44dd 686b 9ec1 0b7a 6c7a 50a0 4505 671a 28eb 958e ebe5 b7bd 87c6 2cdb 3507 3736 40f0 2129 c226 1a64 bedc
-3dae fa15 ac8d 554e fe92 91a6 cb80 9afd 8bee 4aa3 4aa3 a472 a472 bd73 bd73 b73e b73e 92e5 d756 e623 eadc 7bb5 d3dc a8bf
-ee92 7b7f 2a15 7595 bcd6 e294 a9fd bb7f 913b 0286 cf9c 054f 04bd 798a c783 25ba f394 5f9e 878f
-e2bde459
-625045d7   ▍ZYKLUS 26 ──────────────────────────────────────────── ARCH 7.3.7 · 18:30
-fdc33425   Systemaktualisierung
-19c0a902   „Abhängigkeiten aufgelöst. Weiter im Text.“
-c0b28463   ───────────────────────────────────────────────────────────────── yay -Syu
-e2bde459
+96c1 2e40 f93c 5840 a793 e865 4b56 b794 d5a2 bf4d d93c ba33 16ff 3f05 dc23 439b e574 236c 3c1e d2c6 db0e 880d 20a2 2021
+65ab 3a4f e666 5a63 d2a3 a2be c23c d089 c855 56cf cdd4 3f76 5c0c efb5 bb9c 94a8 d073 c7be 51c1 efe7 b26d e8a8 be1c af09
+81d7 2044 0d4d b3c1 5eb9 e3a6 4b97 fedb 04af 0272 f7aa 3a11 adfc b52a 783b 846b 31be 31be f12e 81a7 538a dabd ba68 5aee
+04c3 303b 843b 0d12 8fe0 6477 9016 5280 1532 d23d 6115 1271 d05d 801d e87c 8ae8 897d e70d 320e 9018 7767 9ef7 67a9 70b5
+1b65 66b7 648d 10ab 7752 9282 f8de 09ed f076 91a5 c3a6 88b2 7652 dd11 6ffe daa6 06c0 c055 75ff a326 6652 d018 5ebc d736
+c803 66b7 2b62 b271 f75e 63f0 944a f16a 0f82 820b a9b1 8e91 a80c 806b 5b61 6803 2669 a654 b24a 374f fe69 35b1 7943 342f
+e55d 2461 59a5 dd24 8fca 0564 398e eff4 eaaa 72c8 8c8a 6e52 ecdb 9704 ed85 ac36 dfca 18e1 52cc 24bf 52a5 121a 8843 c253
+5b2e cff7 86ae 2e82 d024 92eb d462 69c8 c126 5f66 e11f 0718 d847 d89c 6713 56c6 f935 3b05 72e8 9911 9822 27b6 a2e4 3d2a
+4073 ba9f 3ec3 07e8 84a1 3632 608e 3225 582f bc1b 964f 7f44 ff2f e09c 6d65 bcc2 fc68 6e91 1e18 546a 856f 0c08 54e0 dc2f
+ef87 5663 bc61 b6f3 b940 44ed 1446 5370 ee74 1e87 0bc0 4c23 4322 594f 5915 ca24 cbe7 3250 c688 8938 431d 1887 b51f 89a6
+6f6c 7e3a 5635 1fcd 7320 8891 3d12 86f7 492c f777 4855 d2b5 2363 0ad5 5946 456b 7f57 032f e45e 9f11 ac5d 0fb0 aae9 5950
+0d1e 9df4 76bf 4ea3 edeb a347 ae85 d4a7 a6a7 bdf0 3664 0349 ea3f 402d 4af5 435c fd51 d357 ee03 7e54 acef 8894 434d 33f5
+c9df 5cb3 1863 6a21 6729 3b3c da14 233d 58b7 0675 9704 863b bb89 cbba f278 dd86 08ba 5e12 4d24 1ca0 7748 8ad4 a400 03a1
+a2a4 f945 c447 2ae1 6798 6688 4ef2 d07b be57 3a97 3a97 3a67 3a67 5a74 5a74 46ac 46ac 37db 0ca2 8072 84e2 9f00 4d0f ded6
+9401 f9f1 7b29 8e6c a122 e6ee 44a2 1995 7aa3 25fe 6bd7 df5f fc1b 2778 f61f bf4b a5ec ab25 9976
+d1c33c3d ╭─ ▒▒▒▒▒▒ Λ YAYX │ konsens │ 16px-KITTY │ yay -Syu
 f4d69568 ▐ SYNC    ▌ Paketdatenbanken werden synchronisiert …
 6baea2b1  core                 842,1 KiB  38,4 MiB/s 00:00 ▕━━━━━━━━━━━┃━━━━━━━━━━┃━━━━━━━━━━ ▒▒▒▒▒▒▏ 100%
 b5fe5318  extra                842,1 KiB  38,4 MiB/s 00:00 ▕━━━━━━━━━━━┃━━━━━━━━━━┃━━━━━━━━━━ ▒▒▒▒▒▒▏ 100%
@@ -66,9 +61,6 @@ bdcfbcc2 ( 4/11) Auf Dateikonflikte wird geprüft                ▕━━━━
 1d57d6bd    ◎ Performing snapper pre snapshots fo…  Schnappschuss #2431 root
 c9eb716a    ◎ Waiting for limine-snapper-sync to …
 93ea88d4    ✓ 2 Pre-Hooks in 1 s
-e2bde459
-1890d35b   ──────────╴ VORLAUF  ▒▒▒▒▒▒  EINGRIFF ╶──────────
-e2bde459
 0c17eb30 ▐ INSTALL ▌ Paketänderungen werden verarbeitet …
 c79a1ac1 ▐ WARN    ▌ Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
 bc57c4ef Optionale Abhängigkeiten für kitty
@@ -85,6 +77,8 @@ e711a6a5    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.
 77a12a07    ◎ Performing snapper post snapshots f…  Schnappschuss #2432 root
 4bc215d0    ✓ 7 Hooks in 6 s
 7f5acb40 ▐ AUR     ▌ Erstelle Paket: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)
+c0ba5be9 ╰──● 00:30 · 11 Pakete · 305,01 MiB · Neustart: linux ─────────────────────────────────────────────
+e2bde459
 64e00b94 ╭─ REPORT · 1,7 GiB frei machbar ───────────────────────────────────────────╮
 80986a5d │   PACKAGE               STATUS                          ACTION        AGE │
 e34ada8e │   ───────────────────── ─────────────────────────────── ───────────── ─── │
@@ -96,11 +90,3 @@ b07a8988 │ ○ makemkv               als veraltet markiert           abwarten 
 587126cb │ · libretro-mrboom-git   als veraltet markiert           bei -git egal     │
 dfe14a58 │ ✓ antigravity-cli       als veraltet markiert           erledigt      4 T │
 7e290c06 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info  ✓ erledigt ───────────────────╯
-e2bde459
-7dfa18c0   PROGNOSE
-5faf0702   ⏻ Neuer Kernel (linux): Neustart empfohlen.
-9ee30a64   ↪ Hyprland-Stack frisch (hyprland): bei Gelegenheit neu anmelden.
-5b22ed4a   ! 1 .pacnew-Datei wartet auf dich: /etc/pacman.conf
-5afb450d   ▸ Bilanz: 11 aktualisiert · Laufzeit 30,6 s.
-e2bde459
-6bbbf348   ────────────────────────────────────

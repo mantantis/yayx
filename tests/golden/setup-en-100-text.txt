@@ -1,8 +1,8 @@
 == themes · 100x40, 0 wraps
-427e 839a 1788 570e d90e 07f9 1aaf ab18 374b eb66 157a 84d6 a280 a01e ab75 9895 b66b 4eba eb73 5cfe a36c 2fe3 4078 cfc3
-a6c9 7dc6 b680 5dc4 ba97 e2b9
+fb43 bad4 73ec 3207 3525 4c43 f131 7d31 e45c ef0f 5a35 188a d822 fac4 0dfa 797a 9e66 e4d6 c631 1944 ddfc 299d 8823 418d
+9d5f a169 08ba 7911 52b0 e1d9
 af4e740e   F2 Auto · English                      yayx Setup Utility
-8111ed63    Themes   Cycle   Features   Info   Save & Exit
+dfbe3358    Themes   Tube   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 7cfbfb1b │ Update theme                                         [mohawk-ii] │ One run, one drawing:         │
 eea9e402 │                                                                  │ downloads as mountains of     │
@@ -43,9 +43,9 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == arcade marked · 100x40, 0 wraps
-ba0b b0af 625e 2784 dd10 d860 6ef6 d706 6b2c 9d09 5f56 2638
+7640 086c e3f4 ada4 799b 7a64 fb2a af58 b342 c87f d610 55e4
 af4e740e   F2 Auto · English                      yayx Setup Utility
-8111ed63    Themes   Cycle   Features   Info   Save & Exit
+dfbe3358    Themes   Tube   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 89a85d68 │ Update theme                                         [mohawk-ii] │ Arcade: a pixel yak eats      │
 1f16b66d │                                                                  │ your packages. Segfault,      │
@@ -86,9 +86,9 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 100x40, 0 wraps
-a501
+2aef
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-8111ed63    Themes   Cycle   Features   Info   Save & Exit
+dfbe3358    Themes   Tube   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 802144a6 │ Update theme                                            [arcade] │ Arcade: a pixel yak eats      │
 1f16b66d │                                                                  │ your packages. Segfault,      │
@@ -128,27 +128,27 @@ ad227a1b │    • • • • • · ·  4/7                                  
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
-== cycle · 100x40, 0 wraps
-e7ef 5590
+== tube · 100x40, 0 wraps
+258b 4447
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-f3004063    Themes   Cycle   Features   Info   Save & Exit
-c676e9fe ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
-e7230a1b │ Cycle framing                                                    │ Every update becomes a        │
-9d12350d │                                                                  │ cycle: title card with        │
-66d8030a │▎•── Cycle framing      off                                       │ counter and system            │
-a887bdb7 │     Next cycle         CYCLE 01                                  │ telemetry, phase divider      │
-e6df155e │     Applies to         Update · Install · Remove · Search        │ (lead-in / engage) and a      │
-7ee3fa13 │                                                                  │ forecast with totals,         │
-1fdc6459 │ Preview ──────────────────────────────────────────────────────── │ runtime, reboot hint and      │
-e41aa603 │                                                                  │ .pacnew files.                │
-d624026b │ Off: updates run without title card, divider and forecast.       │                               │
-357504a9 │                                                                  │ Kanji themes keep their       │
-6fcf61c2 │                                                                  │ anime episodes. Queries,      │
+03bd758a    Themes   Tube   Features   Info   Save & Exit
+6a104f4f ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+ffa3f632 │ Picture tube                                                     │ The screen of 1984: it        │
+6a76f273 │                                                                  │ lights up before a run        │
+59b4bcd8 │▎•── Picture tube       off                                       │ while yay already works       │
+04afd1af │     Costs              nothing at the start, two seconds at the  │ underneath, and goes dark     │
+725a7a76 │     Applies to         Update · Install · Remove                 │ at the end. If the run        │
+e7397200 │                                                                  │ failed, the picture tears.    │
+e259ecbf │ Preview ──────────────────────────────────────────────────────── │ If there was nothing to do,   │
+cb762c17 │                                                                  │ a test card stands in.        │
+49732647 │ Off: a run begins with its head and ends with its report.        │                               │
+407198ed │                                                                  │ A question or a key ends it   │
+25d4b831 │                                                                  │ early. Kanji themes tell an   │
+b408597c │                                                                  │ episode instead. Queries,     │
 def35188 │                                                                  │ pipes and scripts stay        │
 993ff901 │                                                                  │ untouched.                    │
 8035fd83 │                                                                  │                               │
 9f3cc0ee │                                                                  │ Enter toggles it.             │
-8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -171,27 +171,27 @@ a2a439bf │                                                                  �
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
-== cycle on · 100x40, 0 wraps
-e4bd b1af
+== tube on · 100x40, 0 wraps
+a5d7 38af
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-f3004063    Themes   Cycle   Features   Info   Save & Exit
-43d646d2 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
-e7230a1b │ Cycle framing                                                    │ Every update becomes a        │
-9d12350d │                                                                  │ cycle: title card with        │
-f1873cfe │▎──• Cycle framing      on                                        │ counter and system            │
-a887bdb7 │     Next cycle         CYCLE 01                                  │ telemetry, phase divider      │
-e6df155e │     Applies to         Update · Install · Remove · Search        │ (lead-in / engage) and a      │
-7ee3fa13 │                                                                  │ forecast with totals,         │
-1fdc6459 │ Preview ──────────────────────────────────────────────────────── │ runtime, reboot hint and      │
-fab03c46 │   ▍CYCLE 01 · DEMO ────────────────────────────────────── 18:30  │ .pacnew files.                │
-3cbf5932 │   System upgrade                                                 │                               │
-695c1b00 │   “The mirrors whisper — the kernel listens.”                    │ Kanji themes keep their       │
-702669a2 │   ──────────────────────────────────────────────────── yay -Syu  │ anime episodes. Queries,      │
+03bd758a    Themes   Tube   Features   Info   Save & Exit
+540d3ac9 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+ffa3f632 │ Picture tube                                                     │ The screen of 1984: it        │
+6a76f273 │                                                                  │ lights up before a run        │
+c9737dd2 │▎──• Picture tube       on                                        │ while yay already works       │
+04afd1af │     Costs              nothing at the start, two seconds at the  │ underneath, and goes dark     │
+725a7a76 │     Applies to         Update · Install · Remove                 │ at the end. If the run        │
+e7397200 │                                                                  │ failed, the picture tears.    │
+e259ecbf │ Preview ──────────────────────────────────────────────────────── │ If there was nothing to do,   │
+cb762c17 │                                                                  │ a test card stands in.        │
+2ccd2d73 │ The tube needs kitty. Elsewhere only the closing line knows more │                               │
+407198ed │                                                                  │ A question or a key ends it   │
+25d4b831 │                                                                  │ early. Kanji themes tell an   │
+b408597c │                                                                  │ episode instead. Queries,     │
 def35188 │                                                                  │ pipes and scripts stay        │
 993ff901 │                                                                  │ untouched.                    │
 8035fd83 │                                                                  │                               │
 9f3cc0ee │                                                                  │ Enter toggles it.             │
-8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -214,27 +214,27 @@ a2a439bf │                                                                  �
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
-== cycle off · 100x40, 0 wraps
-79e0
+== tube off · 100x40, 0 wraps
+17ed
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-f3004063    Themes   Cycle   Features   Info   Save & Exit
-43d646d2 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
-e7230a1b │ Cycle framing                                                    │ Every update becomes a        │
-9d12350d │                                                                  │ cycle: title card with        │
-66d8030a │▎•── Cycle framing      off                                       │ counter and system            │
-a887bdb7 │     Next cycle         CYCLE 01                                  │ telemetry, phase divider      │
-e6df155e │     Applies to         Update · Install · Remove · Search        │ (lead-in / engage) and a      │
-7ee3fa13 │                                                                  │ forecast with totals,         │
-1fdc6459 │ Preview ──────────────────────────────────────────────────────── │ runtime, reboot hint and      │
-e41aa603 │                                                                  │ .pacnew files.                │
-d624026b │ Off: updates run without title card, divider and forecast.       │                               │
-357504a9 │                                                                  │ Kanji themes keep their       │
-6fcf61c2 │                                                                  │ anime episodes. Queries,      │
+03bd758a    Themes   Tube   Features   Info   Save & Exit
+540d3ac9 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+ffa3f632 │ Picture tube                                                     │ The screen of 1984: it        │
+6a76f273 │                                                                  │ lights up before a run        │
+59b4bcd8 │▎•── Picture tube       off                                       │ while yay already works       │
+04afd1af │     Costs              nothing at the start, two seconds at the  │ underneath, and goes dark     │
+725a7a76 │     Applies to         Update · Install · Remove                 │ at the end. If the run        │
+e7397200 │                                                                  │ failed, the picture tears.    │
+e259ecbf │ Preview ──────────────────────────────────────────────────────── │ If there was nothing to do,   │
+cb762c17 │                                                                  │ a test card stands in.        │
+49732647 │ Off: a run begins with its head and ends with its report.        │                               │
+407198ed │                                                                  │ A question or a key ends it   │
+25d4b831 │                                                                  │ early. Kanji themes tell an   │
+b408597c │                                                                  │ episode instead. Queries,     │
 def35188 │                                                                  │ pipes and scripts stay        │
 993ff901 │                                                                  │ untouched.                    │
 8035fd83 │                                                                  │                               │
 9f3cc0ee │                                                                  │ Enter toggles it.             │
-8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -258,16 +258,16 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features · 100x40, 0 wraps
-201e
+cbaa
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-a948a8e9    Themes   Cycle   Features   Info   Save & Exit
-9a7fe6ab ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
+e816a0e3 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 f48b27d0 │ Profile                                               [Standard] │ Profile Quiet: headers and    │
 60bbfdfc │                                                                  │ bars only.                    │
 4bbee030 │▎ · Quiet       headers and bars only                             │                               │
-3aef14c6 │  • Standard    the theme's own picture, without cycles           │ A profile sets all switches   │
-87f996a8 │  · Cinema      everything on, with cycle framing                 │ at once, including the        │
-13ce1545 │                                                                  │ cycle framing. Afterwards     │
+81675a1f │  • Standard    the theme's own picture, without the tube         │ A profile sets all switches   │
+9add4f0f │  · Cinema      everything on, with the picture tube              │ at once, including the        │
+bd9e5d0f │                                                                  │ picture tube. Afterwards      │
 71c18bc3 │ Features                                                         │ each feature can be toggled   │
 274ea613 │ ──• Pre-upgrade manifest       on                                │ on its own.                   │
 0897e505 │·•── Download graph             off                               │                               │
@@ -282,7 +282,7 @@ f57a6bff │   ╰ Table                       • only on changes  · always fu
 5c2d3a43 │  · Installation mosaic                                           │                               │
 761ab887 │  · Hook stage                  goes off                          │                               │
 314e9748 │  · End-of-run report           goes off                          │                               │
-d04573c2 │  · Cycle framing                                                 │                               │
+65e8136a │  · Picture tube                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -301,15 +301,15 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: standard · 100x40, 0 wraps
-e67a 1781 1781 1781
+edcc 7c01 7c01 7c01
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-a948a8e9    Themes   Cycle   Features   Info   Save & Exit
-2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
+eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 9c9ad0a1 │ Profile                                               [Standard] │ Profile Standard: the         │
 99df99f5 │                                                                  │ theme's own picture,          │
-864f8375 │  · Quiet       headers and bars only                             │ without cycles.               │
-a9187faf │▎ • Standard    the theme's own picture, without cycles           │                               │
-b9b9bdbf │  · Cinema      everything on, with cycle framing                 │ mohawk-ii draws downloads     │
+46158672 │  · Quiet       headers and bars only                             │ without the tube.             │
+673fc183 │▎ • Standard    the theme's own picture, without the tube         │                               │
+be6d4569 │  · Cinema      everything on, with the picture tube              │ mohawk-ii draws downloads     │
 ccdf42cf │                                                                  │ and installation as one       │
 a16cce58 │ Features                                                         │ picture, the other themes     │
 3a7f4fcd │ ──• Pre-upgrade manifest       on                                │ show their bars.              │
@@ -325,7 +325,7 @@ f57a6bff │   ╰ Table                       • only on changes  · always fu
 5c2d3a43 │  · Installation mosaic                                           │                               │
 26604fab │  • Hook stage                                                    │                               │
 df391a30 │  • End-of-run report                                             │                               │
-d04573c2 │  · Cycle framing                                                 │                               │
+65e8136a │  · Picture tube                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -344,16 +344,16 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: cinema · 100x40, 0 wraps
-66f1 f998 f998 f998
+bd08 a341 a341 a341
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-a948a8e9    Themes   Cycle   Features   Info   Save & Exit
-2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
+eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 5a211811 │ Profile                                               [Standard] │ Profile Cinema: everything    │
-cc52aa7e │                                                                  │ on, with cycle framing.       │
+2461b204 │                                                                  │ on, with the picture tube.    │
 637b3923 │  · Quiet       headers and bars only                             │                               │
-3aef14c6 │  • Standard    the theme's own picture, without cycles           │ A profile sets all switches   │
-d9435e52 │▎ · Cinema      everything on, with cycle framing                 │ at once, including the        │
-13ce1545 │                                                                  │ cycle framing. Afterwards     │
+81675a1f │  • Standard    the theme's own picture, without the tube         │ A profile sets all switches   │
+4da8faf6 │▎ · Cinema      everything on, with the picture tube              │ at once, including the        │
+bd9e5d0f │                                                                  │ picture tube. Afterwards      │
 71c18bc3 │ Features                                                         │ each feature can be toggled   │
 274ea613 │ ──• Pre-upgrade manifest       on                                │ on its own.                   │
 0897e505 │·•── Download graph             off                               │                               │
@@ -368,7 +368,7 @@ f57a6bff │   ╰ Table                       • only on changes  · always fu
 694676e0 │  • Installation mosaic         comes on                          │                               │
 26604fab │  • Hook stage                                                    │                               │
 df391a30 │  • End-of-run report                                             │                               │
-a61e2576 │  • Cycle framing               comes on                          │                               │
+3c2223df │  • Picture tube                comes on                          │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -387,15 +387,15 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: manifest · 100x40, 0 wraps
-688b 7e5c 7e5c 7e5c
+7c9d ce79 ce79 ce79
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-a948a8e9    Themes   Cycle   Features   Info   Save & Exit
-2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
+eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 0ba8b01b │ Profile                                               [Standard] │ The package list before the   │
 b7ea46d2 │                                                                  │ confirmation becomes a        │
 c2753c53 │  · Quiet       headers and bars only                             │ manifest, grouped by kernel   │
-995ea675 │  • Standard    the theme's own picture, without cycles           │ & boot, base system,          │
-1b70f0af │  · Cinema      everything on, with cycle framing                 │ graphics, Hyprland &          │
+32e594f8 │  • Standard    the theme's own picture, without the tube         │ & boot, base system,          │
+659acad6 │  · Cinema      everything on, with the picture tube              │ graphics, Hyprland &          │
 b924db99 │                                                                  │ desktop, libraries,           │
 db2a18f0 │ Features                                                         │ applications and AUR. Major   │
 56fb56e7 │▎──• Pre-upgrade manifest       on                                │ version jumps stand out,      │
@@ -430,15 +430,15 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: download_graph · 100x40, 0 wraps
-b6aa b288 5315 98a2
+3c1c 14a3 770c 82d1
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-a948a8e9    Themes   Cycle   Features   Info   Save & Exit
-2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
+eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 6a4624f0 │ Profile                                               [Standard] │ One overall picture instead   │
 e3132e27 │                                                                  │ of separate bars:             │
 d6dc87a9 │  · Quiet       headers and bars only                             │ throughput as a fine curve,   │
-dba63770 │  • Standard    the theme's own picture, without cycles           │ total progress with time      │
-cbdea695 │  · Cinema      everything on, with cycle framing                 │ left, running downloads as    │
+644496ff │  • Standard    the theme's own picture, without the tube         │ total progress with time      │
+2b23ae46 │  · Cinema      everything on, with the picture tube              │ left, running downloads as    │
 b0c7d439 │                                                                  │ hairlines. The curve stays    │
 fbc2a0a6 │ Features                                                         │ with a summary at the end.    │
 59434a38 │ ──• Pre-upgrade manifest       on                                │                               │
@@ -473,15 +473,15 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 100x40, 0 wraps
-59fc 7d9b a372 2564
+1062 83e8 7e19 7ada
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-a948a8e9    Themes   Cycle   Features   Info   Save & Exit
-2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
+eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 d242190b │ Profile                                               [Standard] │ Each package is a dot in      │
 9bd9a909 │                                                                  │ the grid. It lights up        │
 8524e103 │  · Quiet       headers and bars only                             │ while being processed and     │
-385d8361 │  • Standard    the theme's own picture, without cycles           │ glows on. In the theme        │
-60fc07d4 │  · Cinema      everything on, with cycle framing                 │ mohawk-ii the packages        │
+cbcf8e86 │  • Standard    the theme's own picture, without the tube         │ glows on. In the theme        │
+b0b0a034 │  · Cinema      everything on, with the picture tube              │ mohawk-ii the packages        │
 28c16026 │                                                                  │ forge the Λ blade instead.    │
 7de8949f │ Features                                                         │ Messages such as .pacnew      │
 ac23d473 │ ──• Pre-upgrade manifest       on                                │ appear above as usual.        │
@@ -516,15 +516,15 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: hook_stage · 100x40, 0 wraps
-1803 3dd1 33ec b67b
+fda9 c663 2e66 c1f8
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-a948a8e9    Themes   Cycle   Features   Info   Save & Exit
-2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
+eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 8dceb60e │ Profile                                               [Standard] │ Every hook with icon and      │
 06e86773 │                                                                  │ status. Small scenes for      │
 18ec6685 │  · Quiet       headers and bars only                             │ the initramfs build           │
-0d3da8a1 │  • Standard    the theme's own picture, without cycles           │ (progress estimated from      │
-255b5fe8 │  · Cinema      everything on, with cycle framing                 │ earlier runs in               │
+c9901b2a │  • Standard    the theme's own picture, without the tube         │ (progress estimated from      │
+80c40ba3 │  · Cinema      everything on, with the picture tube              │ earlier runs in               │
 8c29927e │                                                                  │ pacman.log), the Secure       │
 8cacdbab │ Features                                                         │ Boot seal, snapper            │
 26b16e22 │ ──• Pre-upgrade manifest       on                                │ snapshots and DKMS modules.   │
@@ -559,15 +559,15 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: report · 100x40, 0 wraps
-ae57 e41a e41a e41a
+de03 9a58 9a58 9a58
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-a948a8e9    Themes   Cycle   Features   Info   Save & Exit
-2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
+eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 27fe8439 │ Profile                                               [Standard] │ yay's side notes (not in      │
 1385b399 │                                                                  │ the AUR, no maintainer,       │
 29720a87 │  · Quiet       headers and bars only                             │ flagged out of date, newer    │
-a128c86d │  • Standard    the theme's own picture, without cycles           │ locally) are collected at     │
-8ee17c76 │  · Cinema      everything on, with cycle framing                 │ the end in the REPORT         │
+de3c0912 │  • Standard    the theme's own picture, without the tube         │ locally) are collected at     │
+ab3357d7 │  · Cinema      everything on, with the picture tube              │ the end in the REPORT         │
 c7eb9d79 │                                                                  │ table, plus unneeded          │
 48d71997 │ Features                                                         │ packages, pending .pacnew     │
 10b9736c │ ──• Pre-upgrade manifest       on                                │ files and a full AUR cache.   │
@@ -602,15 +602,15 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == features: table · 100x40, 0 wraps
-917e cf74 cf74 cf74
+b679 714c 714c 714c
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-a948a8e9    Themes   Cycle   Features   Info   Save & Exit
-2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
+eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 24f04ae6 │ Profile                                               [Standard] │ Only on changes (default):    │
 a64b492b │                                                                  │ the full table appears when   │
 f34206a8 │  · Quiet       headers and bars only                             │ a finding is new or has       │
-c45a92c0 │  • Standard    the theme's own picture, without cycles           │ been resolved. Otherwise      │
-00839756 │  · Cinema      everything on, with cycle framing                 │ only the quiet line is        │
+5c34f00c │  • Standard    the theme's own picture, without the tube         │ been resolved. Otherwise      │
+105f6002 │  · Cinema      everything on, with the picture tube              │ only the quiet line is        │
 74b477fc │                                                                  │ shown at the end. Always      │
 73cf8df7 │ Features                                                         │ full: the whole table after   │
 965dcb1c │ ──• Pre-upgrade manifest       on                                │ every update, even without    │
@@ -645,15 +645,15 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == table always full · 100x40, 0 wraps
-1fd9
+db56
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-a948a8e9    Themes   Cycle   Features   Info   Save & Exit
-2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
+eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 24f04ae6 │ Profile                                               [Standard] │ Only on changes (default):    │
 a64b492b │                                                                  │ the full table appears when   │
 f34206a8 │  · Quiet       headers and bars only                             │ a finding is new or has       │
-c45a92c0 │  • Standard    the theme's own picture, without cycles           │ been resolved. Otherwise      │
-00839756 │  · Cinema      everything on, with cycle framing                 │ only the quiet line is        │
+5c34f00c │  • Standard    the theme's own picture, without the tube         │ been resolved. Otherwise      │
+105f6002 │  · Cinema      everything on, with the picture tube              │ only the quiet line is        │
 74b477fc │                                                                  │ shown at the end. Always      │
 73cf8df7 │ Features                                                         │ full: the whole table after   │
 965dcb1c │ ──• Pre-upgrade manifest       on                                │ every update, even without    │
@@ -688,16 +688,16 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == quiet · 100x40, 0 wraps
-3be2
+b60b
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-a948a8e9    Themes   Cycle   Features   Info   Save & Exit
-2a4ed2b0 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
+eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 b02c30da │ Profile                                                  [Quiet] │ Profile Quiet: headers and    │
 60bbfdfc │                                                                  │ bars only.                    │
 0cde9b5c │▎ • Quiet       headers and bars only                             │                               │
-59ae363f │  · Standard    the theme's own picture, without cycles           │ A profile sets all switches   │
-87f996a8 │  · Cinema      everything on, with cycle framing                 │ at once, including the        │
-13ce1545 │                                                                  │ cycle framing. Afterwards     │
+6d95eaca │  · Standard    the theme's own picture, without the tube         │ A profile sets all switches   │
+9add4f0f │  · Cinema      everything on, with the picture tube              │ at once, including the        │
+bd9e5d0f │                                                                  │ picture tube. Afterwards      │
 71c18bc3 │ Features                                                         │ each feature can be toggled   │
 d1a9b98f │·•── Pre-upgrade manifest       off                               │ on its own.                   │
 0897e505 │·•── Download graph             off                               │                               │
@@ -712,7 +712,7 @@ d4079f13 │·•── Hook stage                 off                          
 5c2d3a43 │  · Installation mosaic                                           │                               │
 d17253ee │  · Hook stage                                                    │                               │
 1ece8dab │  · End-of-run report                                             │                               │
-d04573c2 │  · Cycle framing                                                 │                               │
+65e8136a │  · Picture tube                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -731,10 +731,10 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == info · 100x40, 0 wraps
-ac27
+0897
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-a29c01dd    Themes   Cycle   Features   Info   Save & Exit
-6f0248b9 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+071cb6ab    Themes   Tube   Features   Info   Save & Exit
+d5e75d32 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 d2104bcc │ This machine                                                     │ The report as it was after    │
 51010ace │                                                                  │ the last run, from memory.    │
 1730ef1f │                                                                  │ yay does not start for it.    │
@@ -752,7 +752,7 @@ bbb0f57e │ Colors               ■ ■ ■ ■ ■ mohawk-ii   ■ ■ mohawk
 8035fd83 │                                                                  │                               │
 2bbd85cd │ Saved                                                            │                               │
 8035fd83 │                                                                  │                               │
-8199c2f0 │ Update theme         mohawk-ii · Cycle framing off               │                               │
+efb8f2e3 │ Update theme         mohawk-ii · Picture tube off                │                               │
 8eed1ac9 │ Features             Manifest, Download, Mosaic, Hooks, Report   │                               │
 ffe35710 │ Language             Auto · English                              │                               │
 8035fd83 │                                                                  │                               │
@@ -774,12 +774,12 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == save and exit · 100x40, 0 wraps
-9894
+4637
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-0973d05f    Themes   Cycle   Features   Info   Save & Exit
-0eba022f ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+bed5294e    Themes   Tube   Features   Info   Save & Exit
+3c01aa33 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 34a65651 │ Save & Exit                                                      │ Saves theme, language,        │
-fbe7bdc6 │                                                                  │ cycle framing and features    │
+29c6c1d7 │                                                                  │ picture tube and features     │
 a975cf10 │▎Save changes and exit                                            │ and closes the setup.         │
 d731a64b │ Discard changes and exit                                         │                               │
 6dc645ae │ Save changes                                                     │                               │
@@ -817,12 +817,12 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == question · 100x40, 0 wraps
-b2ff
+87ea
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-0973d05f    Themes   Cycle   Features   Info   Save & Exit
-0eba022f ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+bed5294e    Themes   Tube   Features   Info   Save & Exit
+3c01aa33 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 34a65651 │ Save & Exit                                                      │ Saves theme, language,        │
-fbe7bdc6 │                                                                  │ cycle framing and features    │
+29c6c1d7 │                                                                  │ picture tube and features     │
 a975cf10 │▎Save changes and exit                                            │ and closes the setup.         │
 d731a64b │ Discard changes and exit                                         │                               │
 6dc645ae │ Save changes                                                     │                               │
@@ -860,12 +860,12 @@ e6651060 ╰──────────────────────�
 f259dea1                               yayx 0.1.0-dev · © 2026 Mausmann · ARKHE
 
 == defaults? · 100x40, 0 wraps
-fd76
+ec37
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-0973d05f    Themes   Cycle   Features   Info   Save & Exit
-39f4a0d2 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+bed5294e    Themes   Tube   Features   Info   Save & Exit
+39a468f3 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 34a65651 │ Save & Exit                                                      │ Saves theme, language,        │
-fbe7bdc6 │                                                                  │ cycle framing and features    │
+29c6c1d7 │                                                                  │ picture tube and features     │
 a975cf10 │▎Save changes and exit                                            │ and closes the setup.         │
 d731a64b │ Discard changes and exit                                         │                               │
 6dc645ae │ Save changes                                                     │                               │
