@@ -126,6 +126,21 @@ pub fn isFresh(plain: []const u8) bool {
     return std.mem.endsWith(u8, t, " is up to date") or std.mem.endsWith(u8, t, " ist aktuell");
 }
 
+/// Why a run failed, as far as yay and pacman say so.
+pub const Trouble = enum { other, missing, conflict, locked, offline };
+
+pub fn trouble(s: []const u8) ?Trouble {
+    const Sign = struct { of: Trouble, words: []const []const u8 };
+    for ([_]Sign{
+        // a locked database also fails to synchronize, so it comes first
+        .{ .of = .locked, .words = &.{ "unable to lock database", "could not lock database", "Kann Datenbank nicht sperren", "Datenbank konnte nicht gesperrt werden" } },
+        .{ .of = .offline, .words = &.{ "failed to synchronize all databases", "Keine Datenbank konnte synchronisiert werden" } },
+        .{ .of = .conflict, .words = &.{ "conflicting files", "In Konflikt stehende Dateien" } },
+        .{ .of = .missing, .words = &.{ "target not found", "Ziel nicht gefunden", "no package found for targets", "No AUR package found for", "Kein AUR-Paket gefunden", "could not find or read package", "Konnte Paket nicht finden oder lesen" } },
+    }) |sign| for (sign.words) |w| if (std.ascii.findIgnoreCasePos(s, 0, w) != null) return sign.of;
+    return null;
+}
+
 /// The answer at the end of a question's line says no.
 pub fn isNo(s: []const u8) bool {
     const t = std.mem.trimEnd(u8, s, " ");

@@ -46,6 +46,8 @@ pub const Run = struct {
     nothing: bool = false,
     /// Databases that had nothing new, and whether anything was downloaded at all.
     fresh: usize = 0,
+    /// What the last error was about.
+    trouble: lines.Trouble = .other,
     moved: bool = false,
     /// What the plan wanted to download, as yay puts it.
     download: []const u8 = "",
