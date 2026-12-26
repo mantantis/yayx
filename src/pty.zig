@@ -35,6 +35,11 @@ fn onEnd(sig: posix.SIG) callconv(.c) void {
     pass_on.store(@intCast(@backingInt(sig)), .release);
 }
 
+/// Root, or on somebody else's rights by a setuid bit. yayx needs neither.
+pub fn privileged() bool {
+    return linux.geteuid() == 0 or linux.geteuid() != linux.getuid();
+}
+
 /// The yay to start: the one in its usual place, or else the first in `path`. A link that
 /// leads back to yayx is none, or yayx would start itself over and over.
 pub fn findYay(gpa: Allocator, path: []const u8) Allocator.Error!?[:0]const u8 {

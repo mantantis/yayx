@@ -135,6 +135,13 @@ pub fn main(init: std.process.Init) !void {
         writeStderr(io, msg);
         std.process.exit(2);
     }
+    if (parsed.action != .help and parsed.action != .version and yayx.pty.privileged()) {
+        writeStderr(io, Text.in(.{
+            .en = "yayx: not as root. Run it as yourself; yay asks for your password when it needs root.\n",
+            .de = "yayx: Nicht als root. Starte es als normaler Benutzer, yay fragt selbst nach dem Passwort, wenn es root braucht.\n",
+        }, active_lang));
+        std.process.exit(1);
+    }
     if (parsed.save.any()) try writeStdout(io, try saveChanges(init, &cfg, parsed, sys_lang));
     if (config_mod.envBool(env, "YAYX_STILL") orelse false) parsed.still = true;
     const run_cfg = forThisRun(init, cfg, parsed);

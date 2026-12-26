@@ -25,6 +25,7 @@ esac""",
 }
 if os.path.exists(YAY) and not shutil.which("bwrap"):
     sys.exit("run_test.py: yay is installed but bubblewrap is not; not risking a real upgrade")
+NAMESPACES = subprocess.run(["unshare", "-r", "true"], capture_output=True).returncode == 0
 bad = 0
 
 
@@ -35,7 +36,7 @@ def check(name, ok, info=""):
         print("FAILED", name, info)
 
 
-def run(args, *, tty=True, config=None, installed=True, bare=True, first=(), **more):
+def run(args, *, tty=True, config=None, installed=True, bare=True, first=(), root=False, **more):
     """→ exit status, output, calls of the stand-ins, saved configuration, remembered crashes.
 
     `first` goes to the front of PATH: "loop" has a yay that is yayx, "folder" one that is a directory, "other" a real one."""
@@ -59,6 +60,10 @@ def run(args, *, tty=True, config=None, installed=True, bare=True, first=(), **m
         cmd = [BIN, *args]
         if first:
             cmd = ["prlimit", "--cpu=5", "--", *cmd]  # ends a yayx that starts itself forever
+        if root:
+            cmd = ["unshare", "-r", *cmd] if NAMESPACES else ["sudo", "-n", "env", *(f"{k}={v}" for k, v in env.items()), *cmd]
+        if os.path.exists(YAY):
+            cmd = ["bwrap", "--dev-bind", "/", "/", "--ro-bind", str(d / "bin/yay"), YAY, "--die-with-parent", "--", *cmd]
         out = b""
         if tty:
             master, slave = pty.openpty()
@@ -136,6 +141,17 @@ def helpers():
     check("yay's terminal stays with yayx", "pacman holds the terminal" not in calls, calls)
 
 
+def as_root(tty):
+    if not NAMESPACES and "GITHUB_ACTIONS" not in os.environ:
+        return print("skipped: root, needs user namespaces")
+    for args in (["-Syu"], [], ["--set-theme=konsens"], ["--setup"]):
+        code, out, calls, cfg, got = run(args, tty=tty, root=True)
+        check(f"root, {args} tty={tty}", code == 1 and out.count("not as root") == 1 and not calls and not cfg and got is None, (code, out, calls, cfg))
+    for a in ("--yayx-version", "--yayx-help"):
+        code, out, *_ = run([a], tty=tty, root=True)
+        check(f"root, {a} tty={tty}", code == 0 and "Mausmann" in out, (code, out))
+
+
 def slip(typed, meant):
     code, out, calls, *_ = run([typed])
     check(f"{typed}: no yay", code == 2 and not calls, (code, calls))
@@ -193,7 +209,7 @@ jobs += [(passes, [f, "-Qu"], ["-Qu"], t) for f in flags + ["--theme=konsens", "
 jobs += [(passes, a, a, t) for a in ([], ["-Qu", "--quiet"], ["-S", "x", "--answerclean=None", "--noconfirm"]) for t in (True, False)]
 jobs += [(crashes, a, True) for a in ([], ["-Syu"], ["-S", "x"], ["-Rns", "x"], ["--still", "-Syu"], ["-Yc"])]
 jobs += [(crashes, a, False) for a in (["-Qu"], ["-Ss", "x"], ["-Sc"])]
-jobs += [(missing, t) for t in (True, False)]
+jobs += [(f, t) for f in (missing, as_root) for t in (True, False)]
 jobs += [(slip, *w) for w in (("--setpu", "--setup"), ("-setup", "--setup"), ("--raport", "--report"), ("--them=katana", "--theme"))]
 jobs += [(saving,), (lasting,), (shape,), (window,), (itself,), (helpers,)]
 with ThreadPoolExecutor(8) as pool:
