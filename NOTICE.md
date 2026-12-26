@@ -53,6 +53,16 @@ documentation and version information.
 that are distributed must use a different name and a different logo. Referring to the original in a factual
 way (“Based on yayx by Mausmann”) is allowed and required.
 
+**d) Packages (additional permission).** Whoever packages yayx for a
+distribution or a package collection, the AUR included, may change it and still
+ship it as “yayx” with its logo, without the marking of b), as long as the
+changes only serve to build, package, integrate, translate or repair it: build
+options, paths, dependencies, backports, fixes for bugs and security. For such
+packages b) and the ban in c) do not apply, and the name and the logo may be
+used. The author attributions of a) stay, and changes to the source should be
+published with the package. Changes that give yayx other features or another
+look make it a modified version again.
+
 ## 5. Third-party components & fonts
 
 yayx has no runtime dependencies beyond the system C library (`libc`). Some
@@ -102,6 +112,8 @@ seinen Vorgaben geschrieben.
 
 Es gelten die in der englischen Fassung genannten Bedingungen zu Autorennennung
 (§ 7 b), Kennzeichnung veränderter Fassungen (§ 7 c) und zu Name und Logo (§ 7 e).
+Distributionen und Paketsammlungen wie das AUR dürfen yayx unter seinem Namen und
+mit seinem Logo ausliefern, auch wenn sie es dafür anpassen oder Fehler beheben.
 
 ## 5. Schriften
 

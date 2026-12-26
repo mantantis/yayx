@@ -22,6 +22,7 @@ Everything that will be in 0.1.0.
 - Setup `--setup`: themes, tube, features and info, with mouse, help and live previews drawn by the same code as a real run. `--setup-window` opens it in a kitty window of its own.
 - `--demo` plays a sample upgrade and changes nothing, `--demo-all` races the bars of all themes.
 - English and German everywhere, switchable while the setup is open.
+- Distributions and the AUR may package yayx under its own name and logo, even with patches for packaging and fixes (NOTICE, 4 d).
 
 ### Safety
 - Failures while drawing (errors, panics, fatal signals) never reach yay: the run continues unadorned and the cause goes to `~/.local/state/yayx/error.log`.
