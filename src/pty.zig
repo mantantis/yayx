@@ -196,6 +196,7 @@ pub fn run(gpa: Allocator, yay: [:0]const u8, args: []const []const u8, o: Optio
     }
 
     session = .{ .master = master, .pid = pid, .before = before, .o = o };
+    _ = linux.fcntl(master, linux.F.SETFD, linux.FD_CLOEXEC); // the report's helpers have no business in yay's terminal
     _ = linux.prctl(@backingInt(linux.PR.SET_DUMPABLE), 0, 0, 0, 0); // typed passwords pass through this process
     if (before) |t| setTermios(posix.STDIN_FILENO, rawFrom(t)) catch {};
     watch(&.{.WINCH}, onWinch, 0);

@@ -17,7 +17,7 @@ FAKES = {
     "yay": 'echo ":: Synchronizing package databases..."; ${YAY_SAYS:+echo "$YAY_SAYS"}; echo "the end"; exit ${YAY_CODE:-0}',
     "kitty": "",
     "fc-list": 'echo "$1"',
-    "pacman": '[ "$1" = -Qqo ] && echo owner-of-it; exit 0',
+    "pacman": 'ls -l /proc/$$/fd | grep -q ptmx && echo "pacman holds the terminal" >> "$CALLS"; [ "$1" = -Qqo ] && echo owner-of-it; exit 0',
     "journalctl": """case "$*" in
 *MESSAGE_ID*) sleep ${JOURNAL_SLEEP:-0}; echo '{"__REALTIME_TIMESTAMP":"1800000000123000","COREDUMP_EXE":"/usr/bin/true","COREDUMP_SIGNAL_NAME":"SIGSEGV"}'; echo nonsense;;
 *) echo "1790000000.5 first line";;
@@ -129,6 +129,13 @@ def itself():
     check("yay behind yayx itself", code == 3 and yays(calls) == ["yay <-Qu>"], (code, out, calls))
 
 
+def helpers():
+    """yay's terminal is not for the programs the report asks."""
+    calls = run(["-Syu"])[2]
+    check("the report asks pacman", any(c.startswith("pacman <") for c in calls), calls)
+    check("yay's terminal stays with yayx", "pacman holds the terminal" not in calls, calls)
+
+
 def slip(typed, meant):
     code, out, calls, *_ = run([typed])
     check(f"{typed}: no yay", code == 2 and not calls, (code, calls))
@@ -188,7 +195,7 @@ jobs += [(crashes, a, True) for a in ([], ["-Syu"], ["-S", "x"], ["-Rns", "x"], 
 jobs += [(crashes, a, False) for a in (["-Qu"], ["-Ss", "x"], ["-Sc"])]
 jobs += [(missing, t) for t in (True, False)]
 jobs += [(slip, *w) for w in (("--setpu", "--setup"), ("-setup", "--setup"), ("--raport", "--report"), ("--them=katana", "--theme"))]
-jobs += [(saving,), (lasting,), (shape,), (window,), (itself,)]
+jobs += [(saving,), (lasting,), (shape,), (window,), (itself,), (helpers,)]
 with ThreadPoolExecutor(8) as pool:
     for f in [pool.submit(*j) for j in jobs]:
         f.result()
