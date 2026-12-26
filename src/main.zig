@@ -183,17 +183,17 @@ pub fn main(init: std.process.Init) !void {
         },
         .run_yay => {
             const args = parsed.yay_args.items;
-            if (!yayx.pty.yayExists(env.get("PATH") orelse "")) {
+            const yay = try yayx.pty.findYay(arena, env.get("PATH") orelse "") orelse {
                 writeStderr(io, Text.in(.{
                     .en = "yayx: yay is not installed, and without it there is nothing to see. Get it here: https://github.com/Jguer/yay\n",
                     .de = "yayx: yay ist nicht installiert, und ohne yay gibt es nichts zu sehen. Hier entlang: https://github.com/Jguer/yay\n",
                 }, active_lang));
                 std.process.exit(127);
-            }
-            if (!yayx.pty.interactive()) std.process.exit(yayx.pty.execRaw(arena, args));
+            };
+            if (!yayx.pty.interactive()) std.process.exit(yayx.pty.execRaw(arena, yay, args));
             const card = if (run_cfg.tube and yayx.theme.kanji(run_cfg.theme)) yayx.episode.cardFor(arena, args) catch null else null;
             const stream = openStream(init, run_cfg, pixels, active_lang, args, parsed, card) catch null;
-            const code = yayx.pty.run(arena, args, .{
+            const code = yayx.pty.run(arena, yay, args, .{
                 .stream = stream,
                 .lang = active_lang,
                 .error_log = errorLog(arena, io, env),

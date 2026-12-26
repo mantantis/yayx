@@ -35,8 +35,10 @@ def check(name, ok, info=""):
         print("FAILED", name, info)
 
 
-def run(args, *, tty=True, config=None, installed=True, bare=True, **more):
-    """→ exit status, output, calls of the stand-ins, saved configuration, remembered crashes."""
+def run(args, *, tty=True, config=None, installed=True, bare=True, first=(), **more):
+    """→ exit status, output, calls of the stand-ins, saved configuration, remembered crashes.
+
+    `first` goes to the front of PATH: "loop" has a yay that is yayx, "folder" one that is a directory, "other" a real one."""
     with tempfile.TemporaryDirectory() as d:
         d = pathlib.Path(d)
         for name, body in FAKES.items():
@@ -44,14 +46,19 @@ def run(args, *, tty=True, config=None, installed=True, bare=True, **more):
             f.parent.mkdir(exist_ok=True)
             f.write_text(STAND_IN + body + "\n")
             f.chmod(0o755 if installed or name != "yay" else 0o644)
+        for name in ("loop", "folder/yay", "other"):
+            (d / name).mkdir(parents=True)
+        (d / "loop/yay").symlink_to(BIN)
+        (d / "other/yay").write_text(STAND_IN + FAKES["yay"] + "\n")
+        (d / "other/yay").chmod(0o755)
         if config:
             (d / "config/yayx").mkdir(parents=True)
             (d / "config/yayx/config").write_text(config)
-        env = {"PATH": f"{d}/bin:/usr/bin:/bin", "HOME": str(d), "CALLS": str(d / "calls"), "TERM": "xterm-256color", "LANG": "en_US.UTF-8",
+        env = {"PATH": "".join(f"{d}/{n}:" for n in first) + f"{d}/bin:/usr/bin:/bin", "HOME": str(d), "CALLS": str(d / "calls"), "TERM": "xterm-256color", "LANG": "en_US.UTF-8",
                "XDG_CONFIG_HOME": str(d / "config"), "XDG_STATE_HOME": str(d / "state"), **more}
         cmd = [BIN, *args]
-        if os.path.exists(YAY):
-            cmd = ["bwrap", "--dev-bind", "/", "/", "--ro-bind", str(d / "bin/yay"), YAY, "--die-with-parent", "--", *cmd]
+        if first:
+            cmd = ["prlimit", "--cpu=5", "--", *cmd]  # ends a yayx that starts itself forever
         out = b""
         if tty:
             master, slave = pty.openpty()
@@ -114,6 +121,14 @@ def missing(tty):
     check(f"yay missing tty={tty}: leaves it at that", not calls and got is None, (calls, got))
 
 
+def itself():
+    """A link named yay that leads back to yayx is no yay. No terminal here: a relapse would nest one in the other."""
+    code, out, calls, *_ = run(["-Qu"], tty=False, installed=False, first=["loop"])
+    check("only yayx itself: says so", code == 127 and out.count("yay is not installed") == 1 and not calls, (code, out, calls))
+    code, out, calls, *_ = run(["-Qu"], tty=False, installed=False, first=["loop", "folder", "other"], YAY_CODE="3")
+    check("yay behind yayx itself", code == 3 and yays(calls) == ["yay <-Qu>"], (code, out, calls))
+
+
 def slip(typed, meant):
     code, out, calls, *_ = run([typed])
     check(f"{typed}: no yay", code == 2 and not calls, (code, calls))
@@ -173,7 +188,7 @@ jobs += [(crashes, a, True) for a in ([], ["-Syu"], ["-S", "x"], ["-Rns", "x"], 
 jobs += [(crashes, a, False) for a in (["-Qu"], ["-Ss", "x"], ["-Sc"])]
 jobs += [(missing, t) for t in (True, False)]
 jobs += [(slip, *w) for w in (("--setpu", "--setup"), ("-setup", "--setup"), ("--raport", "--report"), ("--them=katana", "--theme"))]
-jobs += [(saving,), (lasting,), (shape,), (window,)]
+jobs += [(saving,), (lasting,), (shape,), (window,), (itself,)]
 with ThreadPoolExecutor(8) as pool:
     for f in [pool.submit(*j) for j in jobs]:
         f.result()

@@ -28,6 +28,6 @@ Everything that will be in 0.1.0.
 - Failures while drawing (errors, panics, fatal signals) never reach yay: the run continues unadorned and the cause goes to `~/.local/state/yayx/error.log`.
 - Options of yayx never reach yay. Wrong values are turned down, and a name that is one letter off gets a “did you mean”.
 - Pagers and editors have the terminal to themselves: while `less`, `delta` or `vim` shows a diff or a PKGBUILD, yayx draws nothing and changes nothing.
-- Without yay, yayx says so and leaves it at that.
+- Without yay, yayx says so and leaves it at that. A link named `yay` that leads back to yayx does not count as one.
 - `SIGTERM`, `SIGHUP`, `SIGINT` and `SIGQUIT` are handed on to yay. Typed input is wiped from memory after forwarding, and yayx leaves no core dumps while yay runs.
 - `zig build golden` compares everything yayx draws, step by step, with `tests/golden`.

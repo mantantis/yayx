@@ -59,10 +59,9 @@ pub fn main(init: std.process.Init) !void {
     if (tube) yayx.pty.toScreen(try s.opening("yay -Syu", true, true, yayx.pty.clock()));
     var rest: std.ArrayList([]const u8) = .empty;
     for (args[5..]) |a| try rest.append(init.arena.allocator(), a);
-    const code = yayx.pty.run(init.gpa, rest.items, .{
+    const code = yayx.pty.run(init.gpa, args[4], rest.items, .{
         .stream = if (kind == .raw) null else s,
         .error_log = args[3],
-        .bin = args[4],
     });
     if (kind == .late) @panic("too late to matter");
     std.process.exit(code);

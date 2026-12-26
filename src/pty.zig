@@ -35,21 +35,32 @@ fn onEnd(sig: posix.SIG) callconv(.c) void {
     pass_on.store(@intCast(@backingInt(sig)), .release);
 }
 
-fn yayBinary() [*:0]const u8 {
-    if (access("/usr/bin/yay", 1) == 0) return "/usr/bin/yay"; // X_OK = 1
-    return "yay";
-}
-
-/// Is there a yay to start, in its usual place or elsewhere in `path`?
-pub fn yayExists(path: []const u8) bool {
-    if (access("/usr/bin/yay", 1) == 0) return true;
-    var buf: [std.fs.max_path_bytes]u8 = undefined;
+/// The yay to start: the one in its usual place, or else the first in `path`. A link that
+/// leads back to yayx is none, or yayx would start itself over and over.
+pub fn findYay(gpa: Allocator, path: []const u8) Allocator.Error!?[:0]const u8 {
+    const me = fileAt("/proc/self/exe");
+    if (isYay("/usr/bin/yay", me)) return "/usr/bin/yay";
     var it = std.mem.tokenizeScalar(u8, path, ':');
     while (it.next()) |dir| {
-        const file = std.fmt.bufPrintSentinel(&buf, "{s}/yay", .{dir}, 0) catch continue;
-        if (access(file, 1) == 0) return true;
+        const file = try std.fmt.allocPrintSentinel(gpa, "{s}/yay", .{dir}, 0);
+        if (isYay(file, me)) return file;
+        gpa.free(file);
     }
-    return false;
+    return null;
+}
+
+fn isYay(path: [:0]const u8, me: ?linux.Statx) bool {
+    if (access(path, 1) != 0) return false; // X_OK = 1
+    const st = fileAt(path) orelse return false;
+    if (!linux.S.ISREG(st.mode)) return false; // a directory passes for executable, too
+    const self = me orelse return true;
+    return st.ino != self.ino or st.dev_major != self.dev_major or st.dev_minor != self.dev_minor;
+}
+
+/// What `path` leads to, links followed.
+fn fileAt(path: [:0]const u8) ?linux.Statx {
+    var st: linux.Statx = undefined;
+    return if (linux.errno(linux.statx(linux.AT.FDCWD, path, 0, .{ .TYPE = true, .INO = true }, &st)) == .SUCCESS) st else null;
 }
 
 fn buildArgv(gpa: Allocator, args: []const []const u8) Allocator.Error![:null]?[*:0]u8 {
@@ -103,10 +114,10 @@ pub fn rawFrom(orig: posix.termios) posix.termios {
     return raw;
 }
 
-/// Replaces the current process with raw `/usr/bin/yay` (never returns on success).
-pub fn execRaw(gpa: Allocator, args: []const []const u8) u8 {
+/// Replaces the current process with the raw `yay` (never returns on success).
+pub fn execRaw(gpa: Allocator, yay: [:0]const u8, args: []const []const u8) u8 {
     const argv = buildArgv(gpa, args) catch return 1;
-    _ = execvp(yayBinary(), argv.ptr);
+    _ = execvp(yay, argv.ptr);
     return 127;
 }
 
@@ -150,8 +161,6 @@ pub const Options = struct {
     lang: Lang = .en,
     /// Where a failure is recorded.
     error_log: ?[:0]const u8 = null,
-    /// Other program than yay, for tests.
-    bin: ?[*:0]const u8 = null,
 };
 
 /// The running session. Global because panics and fatal signals have to find it.
@@ -169,21 +178,20 @@ var session: ?Session = null;
 /// Exit status of a run that is over. Nothing that comes later may change it.
 var ended: ?u8 = null;
 
-/// Runs yay attached to a PTY, returning its exact exit status.
-pub fn run(gpa: Allocator, args: []const []const u8, o: Options) u8 {
-    if (!interactive()) return execRaw(gpa, args);
+/// Runs `yay` attached to a PTY, returning its exact exit status.
+pub fn run(gpa: Allocator, yay: [:0]const u8, args: []const []const u8, o: Options) u8 {
+    if (!interactive()) return execRaw(gpa, yay, args);
 
     // everything the child needs is ready before the fork
-    const bin = o.bin orelse yayBinary();
     const argv = buildArgv(gpa, args) catch return 1;
     const ws = Window.get().ws;
     const before: ?posix.termios = getTermios(posix.STDIN_FILENO) catch null;
 
     var master: c_int = -1;
     const pid = forkpty(&master, null, null, &ws);
-    if (pid < 0) return execRaw(gpa, args);
+    if (pid < 0) return execRaw(gpa, yay, args);
     if (pid == 0) {
-        _ = execvp(bin, argv.ptr);
+        _ = execvp(yay, argv.ptr);
         std.c._exit(127);
     }
 
