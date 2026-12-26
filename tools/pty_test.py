@@ -53,9 +53,10 @@ def session(kind, word, code, *, after=None, limit=20, tube=False):
         p = subprocess.Popen([BIN, kind, word, log, sys.executable, script, mark], stdin=slave, stdout=slave, stderr=slave, start_new_session=True, env=os.environ | ({"TUBE": "1"} if tube else {}))
         out, end, answered = b"", time.time() + limit, False
         while time.time() < end:
+            gone = p.poll() is not None  # asked first, or its last words get lost
             if select.select([master], [], [], 0.05)[0]:
                 out += os.read(master, 65536)
-            elif p.poll() is not None:
+            elif gone:
                 break
             if not answered and b"[J/n]" in out:
                 answered = True

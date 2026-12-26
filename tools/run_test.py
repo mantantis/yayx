@@ -60,12 +60,13 @@ def run(args, *, tty=True, config=None, installed=True, bare=True, **more):
             os.close(slave)
             end = time.time() + 30
             while time.time() < end:
+                gone = p.poll() is not None  # asked first, or its last words get lost
                 if select.select([master], [], [], 0.05)[0]:
                     try:
                         out += os.read(master, 65536)
                     except OSError:
                         break
-                elif p.poll() is not None:
+                elif gone:
                     break
                 if b"Setup Utility" in out:
                     os.write(master, b"q")
