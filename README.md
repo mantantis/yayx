@@ -88,7 +88,8 @@ An upgrade is a bad moment for a pretty program to crash. So:
 
 ## Root, sudo and your password
 
-Run yayx as yourself, never with `sudo`. It has no special rights and wants none.
+Run yayx as yourself, never with `sudo`; as root it refuses to work. It has no special
+rights and wants none.
 
 - **The prompt is sudo's own.** When yay needs root, it calls `sudo`, exactly as it
   does without yayx.

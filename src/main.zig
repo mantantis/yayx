@@ -135,6 +135,13 @@ pub fn main(init: std.process.Init) !void {
         writeStderr(io, msg);
         std.process.exit(2);
     }
+    if (parsed.action != .help and parsed.action != .version and yayx.pty.privileged()) {
+        writeStderr(io, Text.in(.{
+            .en = "yayx: not as root. Run it as yourself; yay asks for your password when it needs root.\n",
+            .de = "yayx: Nicht als root. Starte es als normaler Benutzer, yay fragt selbst nach dem Passwort, wenn es root braucht.\n",
+        }, active_lang));
+        std.process.exit(1);
+    }
     if (parsed.save.any()) try writeStdout(io, try saveChanges(init, &cfg, parsed, sys_lang));
     if (config_mod.envBool(env, "YAYX_STILL") orelse false) parsed.still = true;
     const run_cfg = forThisRun(init, cfg, parsed);
@@ -183,17 +190,17 @@ pub fn main(init: std.process.Init) !void {
         },
         .run_yay => {
             const args = parsed.yay_args.items;
-            if (!yayx.pty.yayExists(env.get("PATH") orelse "")) {
+            const yay = try yayx.pty.findYay(arena, env.get("PATH") orelse "") orelse {
                 writeStderr(io, Text.in(.{
                     .en = "yayx: yay is not installed, and without it there is nothing to see. Get it here: https://github.com/Jguer/yay\n",
                     .de = "yayx: yay ist nicht installiert, und ohne yay gibt es nichts zu sehen. Hier entlang: https://github.com/Jguer/yay\n",
                 }, active_lang));
                 std.process.exit(127);
-            }
-            if (!yayx.pty.interactive()) std.process.exit(yayx.pty.execRaw(arena, args));
+            };
+            if (!yayx.pty.interactive()) std.process.exit(yayx.pty.execRaw(arena, yay, args));
             const card = if (run_cfg.tube and yayx.theme.kanji(run_cfg.theme)) yayx.episode.cardFor(arena, args) catch null else null;
             const stream = openStream(init, run_cfg, pixels, active_lang, args, parsed, card) catch null;
-            const code = yayx.pty.run(arena, args, .{
+            const code = yayx.pty.run(arena, yay, args, .{
                 .stream = stream,
                 .lang = active_lang,
                 .error_log = errorLog(arena, io, env),

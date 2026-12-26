@@ -17,7 +17,7 @@ FAKES = {
     "yay": 'echo ":: Synchronizing package databases..."; ${YAY_SAYS:+echo "$YAY_SAYS"}; echo "the end"; exit ${YAY_CODE:-0}',
     "kitty": "",
     "fc-list": 'echo "$1"',
-    "pacman": '[ "$1" = -Qqo ] && echo owner-of-it; exit 0',
+    "pacman": 'ls -l /proc/$$/fd | grep -q ptmx && echo "pacman holds the terminal" >> "$CALLS"; [ "$1" = -Qqo ] && echo owner-of-it; exit 0',
     "journalctl": """case "$*" in
 *MESSAGE_ID*) sleep ${JOURNAL_SLEEP:-0}; echo '{"__REALTIME_TIMESTAMP":"1800000000123000","COREDUMP_EXE":"/usr/bin/true","COREDUMP_SIGNAL_NAME":"SIGSEGV"}'; echo nonsense;;
 *) echo "1790000000.5 first line";;
@@ -25,6 +25,7 @@ esac""",
 }
 if os.path.exists(YAY) and not shutil.which("bwrap"):
     sys.exit("run_test.py: yay is installed but bubblewrap is not; not risking a real upgrade")
+NAMESPACES = subprocess.run(["unshare", "-r", "true"], capture_output=True).returncode == 0
 bad = 0
 
 
@@ -35,8 +36,10 @@ def check(name, ok, info=""):
         print("FAILED", name, info)
 
 
-def run(args, *, tty=True, config=None, installed=True, bare=True, **more):
-    """→ exit status, output, calls of the stand-ins, saved configuration, remembered crashes."""
+def run(args, *, tty=True, config=None, installed=True, bare=True, first=(), root=False, **more):
+    """→ exit status, output, calls of the stand-ins, saved configuration, remembered crashes.
+
+    `first` goes to the front of PATH: "loop" has a yay that is yayx, "folder" one that is a directory, "other" a real one."""
     with tempfile.TemporaryDirectory() as d:
         d = pathlib.Path(d)
         for name, body in FAKES.items():
@@ -44,12 +47,21 @@ def run(args, *, tty=True, config=None, installed=True, bare=True, **more):
             f.parent.mkdir(exist_ok=True)
             f.write_text(STAND_IN + body + "\n")
             f.chmod(0o755 if installed or name != "yay" else 0o644)
+        for name in ("loop", "folder/yay", "other"):
+            (d / name).mkdir(parents=True)
+        (d / "loop/yay").symlink_to(BIN)
+        (d / "other/yay").write_text(STAND_IN + FAKES["yay"] + "\n")
+        (d / "other/yay").chmod(0o755)
         if config:
             (d / "config/yayx").mkdir(parents=True)
             (d / "config/yayx/config").write_text(config)
-        env = {"PATH": f"{d}/bin:/usr/bin:/bin", "HOME": str(d), "CALLS": str(d / "calls"), "TERM": "xterm-256color", "LANG": "en_US.UTF-8",
+        env = {"PATH": "".join(f"{d}/{n}:" for n in first) + f"{d}/bin:/usr/bin:/bin", "HOME": str(d), "CALLS": str(d / "calls"), "TERM": "xterm-256color", "LANG": "en_US.UTF-8",
                "XDG_CONFIG_HOME": str(d / "config"), "XDG_STATE_HOME": str(d / "state"), **more}
         cmd = [BIN, *args]
+        if first:
+            cmd = ["prlimit", "--cpu=5", "--", *cmd]  # ends a yayx that starts itself forever
+        if root:
+            cmd = ["unshare", "-r", *cmd] if NAMESPACES else ["sudo", "-n", "env", *(f"{k}={v}" for k, v in env.items()), *cmd]
         if os.path.exists(YAY):
             cmd = ["bwrap", "--dev-bind", "/", "/", "--ro-bind", str(d / "bin/yay"), YAY, "--die-with-parent", "--", *cmd]
         out = b""
@@ -60,12 +72,13 @@ def run(args, *, tty=True, config=None, installed=True, bare=True, **more):
             os.close(slave)
             end = time.time() + 30
             while time.time() < end:
+                gone = p.poll() is not None  # asked first, or its last words get lost
                 if select.select([master], [], [], 0.05)[0]:
                     try:
                         out += os.read(master, 65536)
                     except OSError:
                         break
-                elif p.poll() is not None:
+                elif gone:
                     break
                 if b"Setup Utility" in out:
                     os.write(master, b"q")
@@ -111,6 +124,32 @@ def missing(tty):
     check(f"yay missing tty={tty}: exit status", code == 127, (code, out))
     check(f"yay missing tty={tty}: says so, once", out.count("yay is not installed") == 1 and len(out.strip().splitlines()) == 1, out)
     check(f"yay missing tty={tty}: leaves it at that", not calls and got is None, (calls, got))
+
+
+def itself():
+    """A link named yay that leads back to yayx is no yay. No terminal here: a relapse would nest one in the other."""
+    code, out, calls, *_ = run(["-Qu"], tty=False, installed=False, first=["loop"])
+    check("only yayx itself: says so", code == 127 and out.count("yay is not installed") == 1 and not calls, (code, out, calls))
+    code, out, calls, *_ = run(["-Qu"], tty=False, installed=False, first=["loop", "folder", "other"], YAY_CODE="3")
+    check("yay behind yayx itself", code == 3 and yays(calls) == ["yay <-Qu>"], (code, out, calls))
+
+
+def helpers():
+    """yay's terminal is not for the programs the report asks."""
+    calls = run(["-Syu"])[2]
+    check("the report asks pacman", any(c.startswith("pacman <") for c in calls), calls)
+    check("yay's terminal stays with yayx", "pacman holds the terminal" not in calls, calls)
+
+
+def as_root(tty):
+    if not NAMESPACES and "GITHUB_ACTIONS" not in os.environ:
+        return print("skipped: root, needs user namespaces")
+    for args in (["-Syu"], [], ["--set-theme=konsens"], ["--setup"]):
+        code, out, calls, cfg, got = run(args, tty=tty, root=True)
+        check(f"root, {args} tty={tty}", code == 1 and out.count("not as root") == 1 and not calls and not cfg and got is None, (code, out, calls, cfg))
+    for a in ("--yayx-version", "--yayx-help"):
+        code, out, *_ = run([a], tty=tty, root=True)
+        check(f"root, {a} tty={tty}", code == 0 and "Mausmann" in out, (code, out))
 
 
 def slip(typed, meant):
@@ -170,9 +209,9 @@ jobs += [(passes, [f, "-Qu"], ["-Qu"], t) for f in flags + ["--theme=konsens", "
 jobs += [(passes, a, a, t) for a in ([], ["-Qu", "--quiet"], ["-S", "x", "--answerclean=None", "--noconfirm"]) for t in (True, False)]
 jobs += [(crashes, a, True) for a in ([], ["-Syu"], ["-S", "x"], ["-Rns", "x"], ["--still", "-Syu"], ["-Yc"])]
 jobs += [(crashes, a, False) for a in (["-Qu"], ["-Ss", "x"], ["-Sc"])]
-jobs += [(missing, t) for t in (True, False)]
+jobs += [(f, t) for f in (missing, as_root) for t in (True, False)]
 jobs += [(slip, *w) for w in (("--setpu", "--setup"), ("-setup", "--setup"), ("--raport", "--report"), ("--them=katana", "--theme"))]
-jobs += [(saving,), (lasting,), (shape,), (window,)]
+jobs += [(saving,), (lasting,), (shape,), (window,), (itself,), (helpers,)]
 with ThreadPoolExecutor(8) as pool:
     for f in [pool.submit(*j) for j in jobs]:
         f.result()
