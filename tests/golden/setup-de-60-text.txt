@@ -1,6 +1,6 @@
 == themes · 60x18, 0 wraps
-e919 1f90 9c94 02b7 53a6 3332 186e a9cf 8da2 2d1b a5e5 ddca f409 b12e a8a4 d805 b97a 2d00 cdad 3d71 f414 26e4 be6e c240
-6210 d96b 1b39 aead 531e 79b8
+5774 0be9 0810 ff51 fe83 9dcd da3e 2db4 86fd 79df 4f96 1638 acb1 7608 404b 9eae fc83 77f0 7e93 87bf c7c4 5716 012b f6d6
+edfc d0cd ed65 68b8 a216 4a8b
 7a21719b   F2 Auto · Deutsch  yayx Setup Utility
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -8,7 +8,7 @@ e919 1f90 9c94 02b7 53a6 3332 186e a9cf 8da2 2d1b a5e5 ddca f409 b12e a8a4 d805 
 516ae768 │                                                          │
 c0e0b029 │▎ • mohawk-ii      ⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄    0%    │
 d47f0db2 │  · arcade         [━━━y  ▪ ●▪  ▪  ▪ ●▪  ▪ ж▪  ▪ ]  11%   │
-26a9c864 │  · railgun        ▕━━━━═━»·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄▏  23%   │
+d0a05089 │  · railgun         ⣀⠤⠤⠔⠒⠒⠊⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠂⠂⠂⠄⠄⡀   23%   │
 099344df │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━────────   35%   │
 248b30b8 │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆ───────────────·  47%   │
 bf98bb91 │  · nachleuchten    ────────────━━━━━────────────   59%   │
@@ -21,7 +21,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade marked · 60x18, 0 wraps
-c882 ba05 911a 4070 2f37 bd0d 94ad 2cef 3614 c5dc e2af 9bff
+e2cf 229a ca6a 6cd4 1e5f c6b9 bf5d e5ee 08a1 2be4 5bc0 1e86
 7a21719b   F2 Auto · Deutsch  yayx Setup Utility
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -29,7 +29,7 @@ c882 ba05 911a 4070 2f37 bd0d 94ad 2cef 3614 c5dc e2af 9bff
 516ae768 │                                                          │
 2890816e │  • mohawk-ii      ⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄    2%    │
 b6f641c6 │▎ · arcade         [━━━━y ▪ ●▪  ▪  ▪ ●▪  ▪ ж▪  ▪ ]  13%   │
-b78ba651 │  · railgun        ▕━━═━━━━▎┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄▏  25%   │
+139a2435 │  · railgun         ⣀⠤⠤⠔⠒⠒⠊⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠂⠂⠂⠄⠄⡀   25%   │
 6f88f345 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━────────   37%   │
 aa5eea39 │  · matrix          ﾁﾃﾝﾖﾘﾅｾﾀﾚﾓﾕﾂｻｽ───────────────·  49%   │
 dbb892f7 │  · nachleuchten    ─────────────━━━━━───────────   61%   │
@@ -42,7 +42,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade chosen · 60x18, 0 wraps
-e6e8
+dc06
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -50,7 +50,7 @@ fb5a83d9 │ Update-Theme                                    [arcade] │
 516ae768 │                                                          │
 63729386 │  · mohawk-ii      ⠵⠵⠵⠵⠵⠶⠦⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄   25%    │
 152b4dca │▎ • arcade         [══════════y ▪  ▪ ●▪  ▪  ▪  ▪ж]  37%   │
-1de60169 │  · railgun        ▕═━━━━═━━━━═━━━▏┄┄┄┄·┄┄┄┄┄·┄┄┄▏  49%   │
+d02d9b9f │  · railgun         ⣀⠤⠤⠔⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠁⠁⠁⠁⠁⠁⠁⠁⠁⠂⠂⠂⠄⠄⡀   49%   │
 ed60cdd3 │  · boss-hp         ━━━━━━━━━━━━━━───────────────   61%   │
 8d80e12e │  · matrix          ﾌﾊｶｴｲﾋﾉﾇｳｱﾜﾈﾆﾄﾝﾛﾙﾅﾃﾁﾚ────────·  73%   │
 36e0b211 │  · nachleuchten    ───────────────────━━━━━─────   84%   │
@@ -126,7 +126,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == matrix chosen · 60x18, 0 wraps
-4708 5b5e c52f 5d5a
+8081 7062 5536 18d6
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -134,7 +134,7 @@ adbe129b │ Update-Theme                                    [matrix] │
 516ae768 │                                                          │
 722a9bbc │  · mohawk-ii      ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%    │
 5c3918f1 │  · arcade         [══════════ +200 ★ ═══════════] 100%   │
-121e6045 │  · railgun        ▕━━━━━━━━━━━━━━━━━━━━━━━━━━━━✦▏ 100%   │
+450ba2c7 │  · railgun         ⣀⠤⠤⠔⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠑⠒⠒⠢⠤⠤⣀  100%   │
 c444d8e3 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    9%   │
 39cd1d3e │▎ • matrix          ﾒﾝｹｺﾅﾎ───────────────────────·  21%   │
 b9f5460d │  · nachleuchten    ─────━━━━━───────────────────   33%   │
@@ -336,7 +336,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade again · 60x18, 0 wraps
-ee81
+31c8
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 4c3a2013 ╭──────────────────────────────────────────────────────────╮

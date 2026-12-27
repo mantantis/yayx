@@ -413,7 +413,7 @@ fn aboutTheme(th: Theme) Text {
             .de = "Ein Lauf, eine Zeichnung: Downloads als Lichtgebirge, die Installation schmiedet die Λ-Klinge, Farben aus ICHOR",
         },
         .arcade => .{ .en = "Arcade: a pixel yak eats your packages. Segfault, Race, Leak and Deadlock get in its way until it finds the coffee. Combo +200 to +3200", .de = "Arcade: Ein Pixel-Yak frisst deine Pakete. Segfault, Race, Leak und Deadlock stehen im Weg, bis er den Kaffee findet. Combo +200 bis +3200" },
-        .railgun => .{ .en = "Plasma cannon, animated projectile head, lock-on reticle & detonation", .de = "Plasma-Kanone, animierter Projektil-Kopf, Lock-On-Reticle & Detonation" },
+        .railgun => .{ .en = "1984 fire control computer on amber phosphor: downloads charge a bank of capacitors over an oscilloscope, every package lands at its real size in KiB/MiB on a logarithmic firing table, every hook draws a range ring", .de = "Feuerleitrechner von 1984 auf bernsteinfarbenem Phosphor: Downloads laden eine Kondensatorbank über einem Oszilloskop, jedes Paket landet auf seiner echten Größe in KiB/MiB auf einer logarithmischen Schusstafel, jeder Hook zieht einen Entfernungsring" },
         .boss_hp => .{ .en = "The most important package waits under an eclipse. Downloads become spears, packages strikes, hooks wake its second form. What is left to do is its health: three bars, then ash", .de = "Das wichtigste Paket wartet unter einer Finsternis. Downloads werden zu Speeren, Pakete zu Hieben, die Hooks wecken seine zweite Form. Was noch zu tun ist, ist sein Leben: drei Balken, dann Asche" },
         .matrix => .{ .en = "Rain as fast as the line delivers, names that decode while they arrive, and a white rabbit that every package makes clearer", .de = "Regen, so schnell wie die Leitung liefert, Namen, die sich beim Laden entschlüsseln, und ein weißes Kaninchen, das mit jedem Paket klarer wird" },
         .synchro => .{ .en = "Two waves find each other: orange chaos → green sync, Mincho warning panels", .de = "Zwei Wellen finden zueinander: Orange-Chaos → grüner Gleichlauf, Mincho-Warnpanels" },
@@ -454,6 +454,7 @@ fn effectsPage(s: *Setup, r: Area) Error!void {
         .matrix = .{ .rabbit = s.pend.matrix_rabbit, .burst = false, .wave = false },
         .nachleuchten = .{ .paint = false, .tunnel = s.pend.nachleuchten_tunnel, .slide = false },
         .boss_hp = .{ .gate = false, .phase = s.pend.boss_hp_phase, .felled = false, .death = false },
+        .railgun = .{ .rings = false },
     };
     const which: demo.Scene = switch (f) {
         .matrix_rabbit => scene: {
@@ -522,6 +523,18 @@ fn effectsPage(s: *Setup, r: Area) Error!void {
         },
         .boss_hp_messages => scene: {
             fx.boss_hp.messages = true;
+            break :scene .install;
+        },
+        .railgun_rings => scene: {
+            fx.railgun.rings = true;
+            break :scene .hooks;
+        },
+        .railgun_mrsi => scene: {
+            fx.railgun.mrsi = true;
+            break :scene .finale;
+        },
+        .railgun_mach => scene: {
+            fx.railgun.mach = true;
             break :scene .install;
         },
         else => scene: {
@@ -658,6 +671,18 @@ fn aboutEffect(f: setup.Field) Text {
             .en = "Messages on the floor, left by those who upgraded before you. Some of them lie.",
             .de = "Botschaften am Boden, hinterlassen von denen, die vor dir aktualisiert haben. Manche lügen.",
         },
+        .railgun_rings => .{
+            .en = "Every hook draws a range ring across the firing table — half drawn while it runs, faint when done, pink on error.",
+            .de = "Jeder Hook zieht einen Entfernungsring über die Schusstafel — halb gezeichnet solange er läuft, blass wenn fertig, pink bei Fehlern.",
+        },
+        .railgun_mrsi => .{
+            .en = "Multiple Rounds Simultaneous Impact: once everything is installed, all packages are fired once more, timed so every shot comes down at the same instant.",
+            .de = "Multiple Rounds Simultaneous Impact: Ist alles installiert, werden alle Pakete noch einmal abgefeuert — so getaktet, dass alle Schüsse gleichzeitig einschlagen.",
+        },
+        .railgun_mach => .{
+            .en = "Draws the Mach cone behind each dart in flight, opening wider as it slows and fading in thin air.",
+            .de = "Zeichnet den Machkegel hinter jedem Geschoss im Flug — weiter geöffnet je langsamer es wird, verblassend in dünner Luft.",
+        },
         else => .{
             .en = "The screen of 1984: it lights up before a run while yay already works underneath, and goes dark at the end. If the run failed, the picture tears. If there was nothing to do, a test card stands in.",
             .de = "Der Bildschirm von 1984: Er geht vor einem Lauf an, während yay darunter schon arbeitet, und erlischt am Ende. Ist der Lauf gescheitert, reißt das Bild. Gab es nichts zu tun, steht dort ein Testbild.",
@@ -681,8 +706,8 @@ const words = std.EnumArray(Item, Words).init(.{
         .de = "Statt einzelner Balken ein Gesamtbild: Durchsatz als feiner Verlauf, Gesamtfortschritt mit Restzeit, die laufenden Downloads als Haarlinien. Am Ende bleibt der Verlauf mit Bilanz stehen.",
     } },
     .install_mosaic = .{ .name = .{ .en = "Installation mosaic", .de = "Installations-Mosaik" }, .short = .{ .en = "Mosaic", .de = "Mosaik" }, .help = .{
-        .en = "Each package is a dot in the grid. It lights up while being processed and glows on. In mohawk-ii the packages forge the Λ blade instead, in matrix they draw a white rabbit out of the rain, in nachleuchten they light the windows of a town, in boss-hp each one is a strike. Messages such as .pacnew appear above as usual.",
-        .de = "Jedes Paket ist ein Punkt im Raster. Er leuchtet beim Verarbeiten auf und glüht nach. In mohawk-ii schmieden die Pakete stattdessen die Λ-Klinge, in matrix holen sie ein weißes Kaninchen aus dem Regen, in nachleuchten machen sie die Fenster einer Stadt hell, in boss-hp ist jedes ein Hieb. Meldungen wie .pacnew erscheinen wie gewohnt darüber.",
+        .en = "Each package is a dot in the grid. It lights up while being processed and glows on. In mohawk-ii the packages forge the Λ blade instead, in matrix they draw a white rabbit out of the rain, in nachleuchten they light the windows of a town, in boss-hp each one is a strike, in railgun a shot on the firing table. Messages such as .pacnew appear above as usual.",
+        .de = "Jedes Paket ist ein Punkt im Raster. Er leuchtet beim Verarbeiten auf und glüht nach. In mohawk-ii schmieden die Pakete stattdessen die Λ-Klinge, in matrix holen sie ein weißes Kaninchen aus dem Regen, in nachleuchten machen sie die Fenster einer Stadt hell, in boss-hp ist jedes ein Hieb, in railgun ein Schuss in der Schusstafel. Meldungen wie .pacnew erscheinen wie gewohnt darüber.",
     } },
     .hook_stage = .{ .name = .{ .en = "Hook stage", .de = "Hook-Bühne" }, .short = .{ .en = "Hooks", .de = "Hooks" }, .help = .{
         .en = "Every hook with icon and status. Small scenes for the initramfs build (progress estimated from earlier runs in pacman.log), the Secure Boot seal, snapper snapshots and DKMS modules.",
@@ -723,6 +748,9 @@ fn fieldName(f: setup.Field) Text {
         .boss_hp_death => .{ .en = "YOU DIED", .de = "YOU DIED" },
         .boss_hp_phantoms => .{ .en = "Phantoms", .de = "Phantome" },
         .boss_hp_messages => .{ .en = "Messages", .de = "Botschaften" },
+        .railgun_rings => .{ .en = "Range rings", .de = "Entfernungsringe" },
+        .railgun_mrsi => .{ .en = "MRSI salvo", .de = "MRSI-Salve" },
+        .railgun_mach => .{ .en = "Mach cone", .de = "Machkegel" },
         .manifest => words.get(.manifest).name,
         .download_graph => words.get(.download_graph).name,
         .install_mosaic => words.get(.install_mosaic).name,
@@ -1187,7 +1215,7 @@ fn help(s: *Setup) Error![]const []const u8 {
                     try paint(s, &.{ .{ null, t(s, "Profile ", "Profil ") }, .{ null, say(s, w.name) }, .{ null, ": " }, .{ null, say(s, w.help) }, .{ null, "." } }),
                     "",
                     if (i == .standard)
-                        t(s, "mohawk-ii, boss-hp, matrix and nachleuchten draw downloads and installation as one picture, the other themes show their bars.", "mohawk-ii, boss-hp, matrix und nachleuchten zeichnen Downloads und Installation als ein Bild, die anderen Themes zeigen ihre Balken.")
+                        t(s, "mohawk-ii, railgun, boss-hp, matrix and nachleuchten draw downloads and installation as one picture, the other themes show their bars.", "mohawk-ii, railgun, boss-hp, matrix und nachleuchten zeichnen Downloads und Installation als ein Bild, die anderen Themes zeigen ihre Balken.")
                     else
                         t(s, "A profile sets all switches at once, including the effects. Afterwards each feature can be toggled on its own.", "Ein Profil setzt alle Schalter auf einmal, auch die Effekte. Danach lässt sich jede Funktion einzeln umschalten."),
                     "",

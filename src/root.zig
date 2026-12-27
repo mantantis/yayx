@@ -29,6 +29,8 @@ pub const reel = @import("reel.zig");
 pub const serif = @import("serif.zig");
 pub const arena = @import("arena.zig");
 pub const boss = @import("boss.zig");
+pub const range = @import("range.zig");
+pub const rails = @import("rails.zig");
 
 pub const rabbit = @import("rabbit.zig");
 pub const episode = @import("episode.zig");
@@ -65,6 +67,8 @@ test {
     _ = serif;
     _ = arena;
     _ = boss;
+    _ = range;
+    _ = rails;
 
     _ = episode;
     _ = tube;

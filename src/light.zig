@@ -54,18 +54,25 @@ pub const Canvas = struct {
     uw: f32,
     uh: f32,
     px: []V,
+    /// Made of dots: a line is one of them wide and never dimmer for being thin.
+    dots: bool = false,
+
+    /// Height of one cell in units (where one column is one unit).
+    pub fn aspect(cell: ?kitty.Cell) f32 {
+        return if (cell) |c| std.math.clamp(f(c.h) / f(@max(1, c.w)), 1.4, 3) else 2.1;
+    }
 
     pub fn init(a: Allocator, cols: usize, rows: usize, cell: ?kitty.Cell, sharp: bool) Error!Canvas {
         // less than the screen has is plenty for light, Kitty smooths it
         const fine: usize = if (cell) |c| std.math.clamp(c.w, 2, @as(usize, if (sharp) 8 else 6)) else 2;
         const w = cols * fine;
         const h = if (cell) |c| @max(rows * 2, rows * c.h * fine / @max(1, c.w)) else rows * 2;
-        const tall: f32 = if (cell) |c| std.math.clamp(f(c.h) / f(@max(1, c.w)), 1.4, 3) else 2.1;
+        const tall = aspect(cell);
         const px = try a.alloc(V, w * h);
         @memset(px, splat(0));
         const uw = f(cols);
         const uh = f(rows) * tall;
-        return .{ .a = a, .cols = cols, .rows = rows, .w = w, .h = h, .sx = f(w) / uw, .sy = f(h) / uh, .uw = uw, .uh = uh, .px = px };
+        return .{ .a = a, .cols = cols, .rows = rows, .w = w, .h = h, .sx = f(w) / uw, .sy = f(h) / uh, .uw = uw, .uh = uh, .px = px, .dots = if (cell) |c| std.meta.eql(c, dotted) else false };
     }
 
     /// Pixels from `lo` to `hi` units, cut to the canvas.
@@ -118,7 +125,7 @@ pub const Canvas = struct {
 
     fn draw(c: Canvas, from: P, to: P, wide: f32, a: V, b: V, comptime linked: bool) void {
         const r = @max(wide, 0.6 / @min(c.sx, c.sy));
-        const thin = splat(@min(1, wide / r)); // thinner than a pixel is dimmer than one
+        const thin = splat(if (c.dots) 1 else @min(1, wide / r)); // thinner than a pixel is dimmer than one
         const xs = span(@min(from[0], to[0]) - r, @max(from[0], to[0]) + r, c.sx, c.w);
         const ys = span(@min(from[1], to[1]) - r, @max(from[1], to[1]) + r, c.sy, c.h);
         const dx = to[0] - from[0];
@@ -267,6 +274,42 @@ pub const Canvas = struct {
                 if (!std.meta.eql(front, fg)) try b.print(c.a, "{f}", .{v});
                 fg = front;
                 try b.appendSlice(c.a, quarters[mask]);
+            }
+            try b.appendSlice(c.a, text.reset);
+            line.* = b.items;
+        }
+        return out;
+    }
+
+    /// What a cell of Braille is made of, for a picture of nothing but fine lines.
+    pub const dotted: kitty.Cell = .{ .w = 2, .h = 4 };
+
+    /// Two dots by four in every cell, which has one color for them. Needs a canvas of `dotted` cells.
+    pub fn braille(c: Canvas) Error![]const []const u8 {
+        const out = try c.a.alloc([]const u8, c.rows);
+        for (out, 0..) |*line, r| {
+            var b: text.Buf = .empty;
+            var fg: ?Rgb = null;
+            for (0..c.cols) |x| {
+                var bits: u8 = 0;
+                var best: [3]f32 = @splat(0);
+                for (0..4) |dy| for (0..2) |dx| {
+                    const py = r * 4 + dy;
+                    const e = develop(c.px[py * c.w + x * 2 + dx]);
+                    const peak = @max(e[0], e[1], e[2]);
+                    // soft light becomes fewer dots, a line stays one
+                    if (peak < 0.10 + 0.014 * @as(f32, @floatCast(kitty.bayer[py & 3][(x * 2 + dx) & 3]))) continue;
+                    bits |= @import("draw.zig").dots[dy][dx];
+                    if (peak > @max(best[0], best[1], best[2])) best = e;
+                };
+                if (bits == 0) {
+                    try b.append(c.a, ' ');
+                    continue;
+                }
+                const col: Rgb = .{ .r = @intFromFloat(best[0] * 255), .g = @intFromFloat(best[1] * 255), .b = @intFromFloat(best[2] * 255) };
+                if (!std.meta.eql(@as(?Rgb, col), fg)) try b.print(c.a, "{f}", .{col});
+                fg = col;
+                try text.braille(c.a, &b, bits);
             }
             try b.appendSlice(c.a, text.reset);
             line.* = b.items;

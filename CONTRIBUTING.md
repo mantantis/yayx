@@ -51,7 +51,7 @@ The pictures of the themes live in `art/`: PNG for any image editor, and
   [CHANGELOG.md](CHANGELOG.md).
 - Every UI text needs English and German; the compiler insists. Shaky German gets
   polished in review.
-- No dependencies beyond libc, and the stripped binary stays below 2 MiB.
+- No dependencies beyond libc, and the stripped binary stays below 2.5 MiB.
 - Keep the surrounding style and don't reformat code you didn't touch. New files
   get the SPDX header.
 

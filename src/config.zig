@@ -116,7 +116,7 @@ pub const Theme = enum {
         return switch (self) {
             .mohawk_ii => Text.in(.{ .en = "One run, one drawing: mountains of light, the Λ blade", .de = "Ein Lauf, eine Zeichnung: Lichtgebirge, Λ-Klinge" }, l),
             .arcade => Text.in(.{ .en = "A pixel yak, four bugs, coffee & a combo", .de = "Ein Pixel-Yak, vier Bugs, Kaffee & Combo" }, l),
-            .railgun => Text.in(.{ .en = "Plasma railgun & target lock", .de = "Plasma-Railgun mit Zielkreuz" }, l),
+            .railgun => Text.in(.{ .en = "1984 fire control computer: capacitor bank and ballistic firing table", .de = "Feuerleitrechner von 1984: Kondensatorbank und Schusstafel" }, l),
             .boss_hp => Text.in(.{ .en = "Your packages, a fog gate and a boss with three bars", .de = "Deine Pakete, eine Nebelwand und ein Boss mit drei Balken" }, l),
             .matrix => Text.in(.{ .en = "Rain that knows something, and a white rabbit", .de = "Regen, der etwas weiß, und ein weißes Kaninchen" }, l),
             .synchro => Text.in(.{ .en = "Dual Braille oscilloscope waves", .de = "Doppel-Braille-Oszilloskop-Wellen" }, l),
@@ -157,6 +157,9 @@ pub const Config = struct {
     boss_hp_death: bool = true,
     boss_hp_phantoms: bool = false,
     boss_hp_messages: bool = false,
+    railgun_rings: bool = true,
+    railgun_mrsi: bool = false,
+    railgun_mach: bool = false,
 
     /// Every effect: whose it is, its name there and its key here.
     const effects = blk: {
@@ -197,9 +200,9 @@ pub const Config = struct {
 
     pub fn applyProfile(self: *Config, p: Profile) void {
         self.setFx(switch (p) {
-            .quiet => .{ .matrix = .{ .rabbit = false, .burst = false, .wave = false }, .nachleuchten = .{ .paint = false, .tunnel = false, .slide = false }, .boss_hp = .{ .gate = false, .phase = false, .felled = false, .death = false } },
+            .quiet => .{ .matrix = .{ .rabbit = false, .burst = false, .wave = false }, .nachleuchten = .{ .paint = false, .tunnel = false, .slide = false }, .boss_hp = .{ .gate = false, .phase = false, .felled = false, .death = false }, .railgun = .{ .rings = false } },
             .standard => .{},
-            .cinema => .{ .matrix = .{ .bolts = true, .freeze = true, .rockets = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true }, .boss_hp = .{ .phantoms = true, .messages = true } },
+            .cinema => .{ .matrix = .{ .bolts = true, .freeze = true, .rockets = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true }, .boss_hp = .{ .phantoms = true, .messages = true }, .railgun = .{ .mrsi = true, .mach = true } },
         });
         switch (p) {
             .quiet => {
@@ -332,6 +335,9 @@ pub const Config = struct {
         boss_hp_death,
         boss_hp_phantoms,
         boss_hp_messages,
+        railgun_rings,
+        railgun_mrsi,
+        railgun_mach,
 
         fn of(name: []const u8) ?Key {
             if (std.mem.eql(u8, name, "cycles")) return .tube; // its name before 0.1.0
@@ -657,10 +663,10 @@ test "saving keeps what somebody else has written" {
         \\tube = false
         \\report = off
     );
-    try save(testing.allocator, testing.io, &h.env, .{ .theme = .railgun, .tube = true, .language = .de });
+    try save(testing.allocator, testing.io, &h.env, .{ .theme = .arcade, .tube = true, .language = .de });
     try h.expect("yayx/config",
         \\# my own words
-        \\theme = railgun
+        \\theme = arcade
         \\  future_key=42
         \\
         \\not a setting

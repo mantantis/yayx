@@ -110,6 +110,9 @@ pub const boss_gold = rgb(226, 184, 118);
 pub const boss_red = rgb(206, 32, 40);
 /// Where a line of light is being drawn right now.
 pub const night_glow = rgb(255, 150, 130);
+/// Of `railgun`: phosphor amber, and where the beam is fresh.
+pub const rail_amber = rgb(255, 148, 28);
+pub const rail_glow = rgb(255, 214, 118);
 
 /// Colors by meaning. `signal` = your turn, `system` = commands, `time` = wait,
 /// `ok` = done, `info` = good to know.
@@ -155,6 +158,7 @@ pub const Tones = struct {
             .matrix => matrix_green,
             .nachleuchten => rgb(214, 128, 118),
             .boss_hp => rgb(206, 176, 128),
+            .railgun => rgb(214, 162, 84),
             else => p.secondary,
         };
         const hue = vivid(second);
@@ -165,6 +169,7 @@ pub const Tones = struct {
                 .thermoptik => rgb(90, 225, 255),
                 .nachleuchten => night_red,
                 .boss_hp => boss_gold,
+                .railgun => rail_amber,
                 .matrix => matrix_green,
                 else => p.accent,
             },

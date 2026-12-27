@@ -90,7 +90,7 @@ pub fn differs(a: Config, b: Config, f: Field) bool {
 }
 
 /// What a profile sets.
-const profiled = [_]Field{ .manifest, .download_graph, .install_mosaic, .hook_stage, .report, .tube } ++ matrix_effects ++ night_effects ++ boss_effects;
+const profiled = [_]Field{ .manifest, .download_graph, .install_mosaic, .hook_stage, .report, .tube } ++ matrix_effects ++ night_effects ++ boss_effects ++ rail_effects;
 
 const matrix_effects = [_]Field{ .matrix_rabbit, .matrix_burst, .matrix_wave, .matrix_bolts, .matrix_freeze, .matrix_rockets, .matrix_pills };
 
@@ -98,12 +98,15 @@ const night_effects = [_]Field{ .nachleuchten_paint, .nachleuchten_tunnel, .nach
 
 const boss_effects = [_]Field{ .boss_hp_gate, .boss_hp_phase, .boss_hp_felled, .boss_hp_death, .boss_hp_phantoms, .boss_hp_messages };
 
+const rail_effects = [_]Field{ .railgun_rings, .railgun_mrsi, .railgun_mach };
+
 /// What the tab "Effects" offers for a theme: its own ones first.
 pub fn effectsOf(t: Theme) []const Field {
     return switch (t) {
         .matrix => &(matrix_effects ++ [_]Field{.tube}),
         .nachleuchten => &(night_effects ++ [_]Field{.tube}),
         .boss_hp => &(boss_effects ++ [_]Field{.tube}),
+        .railgun => &(rail_effects ++ [_]Field{.tube}),
         else => &.{.tube},
     };
 }
