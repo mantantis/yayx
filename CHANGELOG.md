@@ -34,6 +34,10 @@ Everything that will be in 0.1.0.
 - A setting in front of a command (`yay --tube on -Syu`) is kept, and the command runs. It runs even if the setting cannot be kept.
 - Behind `--` everything belongs to yay, even a name that looks like an option of yayx.
 - Saving leaves comments and unknown lines of the configuration alone, and a link to a file elsewhere stays a link.
+- `--sync --refresh --sysupgrade` gets the full picture like `-Syu`, and so does `yay --noconfirm`, which upgrades as well.
+- The memory of the report and of the crashes in `~/.local/state/yayx` is readable by its owner only. `error.log` starts over beyond 64 KB.
+- pacman takes the names the report asks about as names, whatever they look like.
+- The program is position-independent (PIE).
 - Options of yayx never reach yay. Wrong values are turned down, and a name that is one letter off gets a “did you mean”.
 - Pagers and editors have the terminal to themselves: while `less`, `delta` or `vim` shows a diff or a PKGBUILD, yayx draws nothing and changes nothing.
 - Without yay, yayx says so and leaves it at that. A link named `yay` that leads back to yayx does not count as one.
