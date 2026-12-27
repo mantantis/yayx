@@ -12,7 +12,9 @@ const lines = @import("lines.zig");
 const draw = @import("draw.zig");
 const sysinfo = @import("sysinfo.zig");
 const classic = @import("classic.zig");
+const film = @import("film.zig");
 const matrix = @import("matrix.zig");
+const night = @import("night.zig");
 const Ctx = draw.Ctx;
 const List = draw.List;
 const Rgb = text.Rgb;
@@ -58,6 +60,7 @@ pub const Run = struct {
     /// The hooks may stay in the picture of the installation.
     hooks: bool = false,
     den: ?*matrix.Den = null,
+    town: ?night.Town = null,
 
     pub fn note(r: *Run, line: []const u8) Error!void {
         try r.commit.append(r.keep, try r.keep.dupe(u8, line));
@@ -273,6 +276,7 @@ pub const Download = struct {
     ticks: usize = 0,
     got: bool = false,
     rain: matrix.Rain = .{},
+    ride: night.Ride = .{},
 
     pub fn init(gpa: Allocator, now: f64) Download {
         return .{ .screen = .{ .gpa = gpa }, .t0 = now };
@@ -350,8 +354,28 @@ pub const Download = struct {
         try s.samples.append(gpa, v.rate);
     }
 
+    /// All that remains of the downloads in the films: one line.
+    pub fn bill(s: *Download, x: Ctx, now: f64, ok: Rgb, ink: Rgb) Error!List {
+        const a = x.a;
+        if (!s.got) return .empty;
+        const v = try s.view(a);
+        const el = @max(0.1, now - s.t0);
+        const complete = v.pct >= 100;
+        const peak = if (s.peak > 0) try fmt(a, " · {s} {s}", .{ x.t("peak", "Spitze"), try x.rate(s.peak) }) else "";
+        return single(x, try fmt(a, "   {f}{s}" ++ reset ++ " {f}{d} {s} · {s} in {s}" ++ reset ++ " {s}" ++ reset, .{
+            if (complete) ok else x.k.tones.time,
+            if (complete) "✓" else try fmt(a, "◌ {d} %", .{v.pct}),
+            ink,
+            v.all,
+            text.plural(v.all, x.t("package", "Paket"), x.t("packages", "Pakete")),
+            try x.size(v.xfer),
+            try text.mmss(a, el),
+            try x.hl(try fmt(a, "· Ø {s}{s}", .{ try x.rate(v.xfer / el), peak }), x.k.tones.dim, x.k.tones.val),
+        }));
+    }
+
     /// `n` heights, nothing to the right of the point of light yet.
-    fn terrain(s: *Download, a: Allocator, pct: usize, n: usize) Error![]const f64 {
+    pub fn terrain(s: *Download, a: Allocator, pct: usize, n: usize) Error![]const f64 {
         const out = try a.alloc(f64, n);
         @memset(out, 0);
         const head = if (pct >= 100) n else pct * n / 100;
@@ -377,7 +401,7 @@ pub const Download = struct {
         return out;
     }
 
-    fn mark(s: *Download, pct: usize) Error!void {
+    pub fn mark(s: *Download, pct: usize) Error!void {
         if (s.samples.items.len == 0) return;
         const v = s.samples.items[s.samples.items.len - 1];
         const m = s.marks.items;
@@ -388,14 +412,14 @@ pub const Download = struct {
         }
     }
 
-    fn frame(s: *Download, x: Ctx, _: *Run, now: f64) Error!List {
-        if (x.k.theme == .matrix) return matrix.transfers(s, x, now, false);
+    fn frame(s: *Download, x: Ctx, run: *Run, now: f64) Error!List {
+        if (film.plays(x.k.theme)) return film.transfers(s, x, run, now, false);
         if (x.k.theme != .mohawk_ii) return classic.transfers(s, x, now, false);
         return s.render(x, now, false);
     }
 
-    fn finish(s: *Download, x: Ctx, _: *Run, now: f64) Error!List {
-        if (x.k.theme == .matrix) return matrix.transfers(s, x, now, true);
+    fn finish(s: *Download, x: Ctx, run: *Run, now: f64) Error!List {
+        if (film.plays(x.k.theme)) return film.transfers(s, x, run, now, true);
         if (x.k.theme != .mohawk_ii) return classic.transfers(s, x, now, true);
         return s.render(x, now, true);
     }
@@ -479,9 +503,10 @@ pub const Forge = struct {
     n: usize = 0,
     cur: usize = 0,
     items: std.AutoArrayHashMapUnmanaged(usize, Item) = .empty,
-    /// In `matrix` the hooks run beside the rabbit.
+    /// In the films the hooks belong to the same picture.
     after: ?Hooks = null,
     show: matrix.Show = .{},
+    ride: night.Ride = .{},
 
     fn feed(s: *Forge, x: Ctx, run: *Run, seg: Seg, now: f64) Error!Take {
         const t = text.trim(seg.plain);
@@ -509,7 +534,7 @@ pub const Forge = struct {
             return .yes;
         }
         if (std.mem.startsWith(u8, t, "::")) {
-            if (x.k.theme != .matrix or !run.hooks or !seg.eol() or matrix.pictureRows(x) == null or !s.complete() or !lines.isHooks(text.trim(t[2..]))) return .no;
+            if (!run.hooks or !seg.eol() or film.rows(x) == null or !s.complete() or !lines.isHooks(text.trim(t[2..]))) return .no;
             s.after = .{ .t0 = now, .pre = false };
             return .note;
         }
@@ -550,16 +575,16 @@ pub const Forge = struct {
     }
 
     fn frame(s: *Forge, x: Ctx, run: *Run, now: f64) Error!List {
-        if (x.k.theme == .matrix and matrix.pictureRows(x) != null) return matrix.forge(s, x, run, now, null);
+        if (film.rows(x) != null) return film.forge(s, x, run, now, null);
         if (x.k.theme != .mohawk_ii) return classic.mosaic(s, x, run, now, false);
         return s.render(x, run, now, false);
     }
 
     fn finish(s: *Forge, x: Ctx, run: *Run, now: f64) Error!List {
         if (s.items.count() == 0) return .empty;
-        if (x.k.theme == .matrix and (s.after != null or matrix.pictureRows(x) != null)) {
+        if (s.after != null or film.rows(x) != null) {
             const failed = if (s.after) |*hooks| try hooks.finish(x, run, now) else List.empty;
-            var out = try matrix.forge(s, x, run, now, 1e3);
+            var out = try film.forge(s, x, run, now, 1e3);
             if (s.after) |hooks| if (hooks.failed > 0) try out.appendSlice(x.a, failed.items);
             return out;
         }
@@ -659,7 +684,7 @@ pub const Forge = struct {
 // -- hooks ------------------------------------------------------------------
 
 pub const Hooks = struct {
-    const Hook = struct {
+    pub const Hook = struct {
         i: usize,
         desc: []const u8,
         icon: []const u8,

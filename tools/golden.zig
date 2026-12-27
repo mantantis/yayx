@@ -403,7 +403,10 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
         .theme = r.theme,
         .sheet = if (r.pixels) &sheet else null,
         .tube = r.tube,
-        .fx = if (r.all) .{ .rabbit = r.rabbit, .bolts = true, .freeze = true, .rockets = true, .pills = true } else .{ .rabbit = r.rabbit },
+        .fx = .{
+            .matrix = if (r.all) .{ .rabbit = r.rabbit, .bolts = true, .freeze = true, .rockets = true, .pills = true } else .{ .rabbit = r.rabbit },
+            .nachleuchten = if (r.all) .{ .rain = true, .traffic = true } else .{},
+        },
         .features = .{ .manifest = on, .download = on, .forge = on, .hooks = on },
         .cols = r.cols,
         .rows = r.rows,
@@ -482,7 +485,7 @@ fn caseStudy(s: *Shots, w: *const World, l: Lang) !void {
         const r = try yayx.case.show(w.view(l, .mohawk_ii, cols), w.host(), q, 30, 45);
         try s.lines(try text.fmt(s.a, "--case {s} → {d}", .{ q, r.code }), cols, r.lines);
     }
-    try s.lines("--case in 50 cells", 50, (try yayx.case.show(w.view(l, .konsens, 50), w.host(), "", 30, 14)).lines);
+    try s.lines("--case in 50 cells", 50, (try yayx.case.show(w.view(l, .synchro, 50), w.host(), "", 30, 14)).lines);
 }
 
 /// A run that finds known, resolved and changed notes, then `--report`.
@@ -520,16 +523,16 @@ fn menu(s: *Shots, l: Lang, cols: usize, rows: usize, pixels: bool) !void {
     const Step = struct { what: []const u8, keys: []const yayx.setup.Key = &.{}, seconds: f64 = 1 };
     var steps: std.ArrayList(Step) = .empty;
     try steps.append(a, .{ .what = "themes", .seconds = 30 });
-    try steps.append(a, .{ .what = "arcade marked", .keys = &.{ .down, .down }, .seconds = 12 });
+    try steps.append(a, .{ .what = "arcade marked", .keys = &.{.down}, .seconds = 12 });
     try steps.append(a, .{ .what = "arcade chosen", .keys = &.{.enter} });
     try steps.append(a, .{ .what = "effects", .keys = &.{.right}, .seconds = 2 });
     try steps.append(a, .{ .what = "tube on", .keys = &.{.enter}, .seconds = 2 });
     try steps.append(a, .{ .what = "tube off", .keys = &.{.enter} });
-    try steps.append(a, .{ .what = "matrix chosen", .keys = &.{ .left, .down, .down, .down, .down, .enter }, .seconds = 4 });
+    try steps.append(a, .{ .what = "matrix chosen", .keys = &.{ .left, .down, .down, .down, .enter }, .seconds = 4 });
     try steps.append(a, .{ .what = "effects of matrix", .keys = &.{ .right, .home }, .seconds = 4 });
     for (1..yayx.setup.effectsOf(.matrix).len) |_| try steps.append(a, .{ .what = "next effect", .keys = &.{.down}, .seconds = 8 });
     try steps.append(a, .{ .what = "last effect switched", .keys = &.{.enter} });
-    try steps.append(a, .{ .what = "arcade again", .keys = &.{ .left, .up, .up, .up, .up, .enter, .right } });
+    try steps.append(a, .{ .what = "arcade again", .keys = &.{ .left, .up, .up, .up, .enter, .right } });
     try steps.append(a, .{ .what = "features", .keys = &.{ .right, .home } });
     for (std.enums.values(yayx.setup.Item)[1..]) |i| try steps.append(a, .{ .what = try text.fmt(a, "features: {t}", .{i}), .keys = &.{.down}, .seconds = 4 });
     try steps.append(a, .{ .what = "table always full", .keys = &.{.enter} });
@@ -681,8 +684,9 @@ pub fn main(init: std.process.Init) !void {
         .{ .run = .{ .theme = .mohawk_ii, .lang = .en } },
         .{ .run = .{ .theme = .mohawk_ii, .cols = 60, .rows = 20, .pixels = false, .still = true } },
         .{ .run = .{ .theme = .arcade, .lang = .en, .cols = 60, .rows = 20, .still = true } },
-        .{ .run = .{ .theme = .mohawk, .cols = 120, .rows = 50 } },
         .{ .run = .{ .theme = .matrix, .cols = 120, .all = true } },
+        .{ .run = .{ .theme = .nachleuchten, .cols = 120, .all = true } },
+        .{ .run = .{ .theme = .nachleuchten, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .run = .{ .theme = .matrix, .cols = 120, .rabbit = false } },
         .{ .run = .{ .theme = .matrix, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .signal = .mohawk_ii },

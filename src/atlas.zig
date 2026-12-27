@@ -7,8 +7,6 @@
 pub const Pack = enum {
     pixels,
     icons,
-    fates,
-    needle,
     kanji,
     kanji_big,
     figures,
@@ -25,8 +23,6 @@ pub const Pack = enum {
         return switch (p) {
             .pixels => .text,
             .icons => .{ .color = .{ .w = 32, .h = 32, .n = 9 } },
-            .fates => .{ .color = .{ .w = 32, .h = 32, .n = 15 } },
-            .needle => .{ .light = .{ .w = 32, .h = 32, .n = 8 } },
             .kanji => .{ .letters = .{ .w = 32, .h = 32, .n = 35 } },
             .kanji_big => .{ .letters = .{ .w = 64, .h = 64, .n = 11 } },
             .no_signal => .{ .light = .{ .w = 160, .h = 24, .n = 1 } },

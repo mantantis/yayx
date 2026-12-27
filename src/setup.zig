@@ -20,7 +20,7 @@ const ichor = @import("ichor.zig");
 const kitty = @import("kitty.zig");
 const lang = @import("lang.zig");
 const look = @import("look.zig");
-const Fx = @import("matrix.zig").Fx;
+const Fx = @import("film.zig").Fx;
 const pages = @import("pages.zig");
 const pty = @import("pty.zig");
 const runner = @import("runner.zig");
@@ -90,13 +90,19 @@ pub fn differs(a: Config, b: Config, f: Field) bool {
 }
 
 /// What a profile sets.
-const profiled = [_]Field{ .manifest, .download_graph, .install_mosaic, .hook_stage, .report, .tube } ++ matrix_effects;
+const profiled = [_]Field{ .manifest, .download_graph, .install_mosaic, .hook_stage, .report, .tube } ++ matrix_effects ++ night_effects;
 
 const matrix_effects = [_]Field{ .matrix_rabbit, .matrix_burst, .matrix_wave, .matrix_bolts, .matrix_freeze, .matrix_rockets, .matrix_pills };
 
+const night_effects = [_]Field{ .nachleuchten_paint, .nachleuchten_tunnel, .nachleuchten_slide, .nachleuchten_rain, .nachleuchten_traffic };
+
 /// What the tab "Effects" offers for a theme: its own ones first.
 pub fn effectsOf(t: Theme) []const Field {
-    return if (t == .matrix) &(matrix_effects ++ [_]Field{.tube}) else &.{.tube};
+    return switch (t) {
+        .matrix => &(matrix_effects ++ [_]Field{.tube}),
+        .nachleuchten => &(night_effects ++ [_]Field{.tube}),
+        else => &.{.tube},
+    };
 }
 
 pub const Action = enum { save_exit, discard_exit, save, defaults };
@@ -893,7 +899,7 @@ test "leaving asks only when something would be lost" {
     try testing.expectEqual(.quit, s.key(.esc));
     _ = s.key(.down);
     _ = s.key(.enter);
-    try testing.expect(s.dirty() and s.pend.theme == .mohawk and !s.pend.download_graph and s.pend.profile() == .standard);
+    try testing.expect(s.dirty() and s.pend.theme == .arcade and !s.pend.download_graph and s.pend.profile() == .standard);
     try testing.expectEqual(.stay, s.key(.{ .char = 'q' }));
     try testing.expectEqual(Action.discard_exit, s.dialog.?.action);
     _ = s.key(.right);
@@ -909,7 +915,7 @@ test "leaving asks only when something would be lost" {
 }
 
 test "a single entry can be taken back" {
-    var s: Setup = .init(testing.allocator, Config.parse("theme = katana\nreport_always_full = true\n"), .en, 0);
+    var s: Setup = .init(testing.allocator, Config.parse("theme = railgun\nreport_always_full = true\n"), .en, 0);
     defer s.deinit();
     try testing.expect(!s.undoable());
     _ = s.key(.home);
@@ -932,7 +938,7 @@ test "a single entry can be taken back" {
     _ = s.key(.{ .char = '3' });
     _ = s.key(.end);
     _ = s.key(.back);
-    try testing.expect(!s.dirty() and s.cursor.get(.themes) == Setup.themeIndex(.katana));
+    try testing.expect(!s.dirty() and s.cursor.get(.themes) == Setup.themeIndex(.railgun));
 }
 
 test "the first key after a rest only wakes it up" {

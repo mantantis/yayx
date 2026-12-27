@@ -44,6 +44,9 @@ its exit status comes back to you.
   Pending `.pacnew` files, orphans, full caches, packages flagged out of date. It
   suggests the command and never runs it.
 
+yayx stands on its own. In time it will also be an optional module of ARKHE, a Hyprland
+desktop in the making.
+
 ## On stage
 
 An upgrade has a plot: a plan, a delivery, some heavy work and a mess to clean up. yay
@@ -110,9 +113,10 @@ package adds to the Λ blade, and pink appears only where you should look twice.
   <img src="assets/mohawk-ii.webp" alt="mohawk-ii in the middle of an upgrade: the finished download mountain and the half-forged blade at package 8 of 11" width="880">
 </p>
 
-Ten more come along, each with bars of its own, and `random` draws lots. In kitty
-they are drawn with real pixels; other terminals, and kitty inside tmux, get Braille
-and text.
+Seven more come along, and `random` draws lots. Two of them are films of their own:
+`matrix` is code rain with a white rabbit in it, `nachleuchten` a night ride past a city
+whose windows are your packages. In kitty they are drawn with real pixels; other
+terminals, and kitty inside tmux, get blocks, Braille and text.
 
 <details>
 <summary>There is also one with a yak.</summary>
@@ -242,7 +246,6 @@ Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Credits
 
 Idea & design: **Mausmann**. Built with Claude Code & Antigravity.
-yayx is part of ARKHE, a desktop in the making, and runs happily without it.
 Nothing would happen here without [yay](https://github.com/Jguer/yay) and pacman.
 yayx is an independent project and not affiliated with yay or Arch Linux.
 

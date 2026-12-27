@@ -1,18 +1,18 @@
 == themes · 60x18, 0 wraps
-712d 228a c121 487f e395 b83c 5532 59ab eaf5 b538 f7af caa4 0709 a1e5 3b21 97a2 35b7 5000 aff5 ca97 ef06 6063 fd17 7a5a
-3112 0b5e 7d8c 1982 8f43 8825
+9c99 2512 0e95 436d d6a0 94eb 2754 e0d1 891d 2b1f f850 6ad2 222f e6a5 1550 6cda 579b 54a2 77c5 b65e 5093 374f 53ea 156e
+70db 6956 ec04 ccd1 9845 af64
 7a21719b   F2 Auto · Deutsch  yayx Setup Utility
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
 5c9d1f58 │ Update-Theme                                 [mohawk-ii] │
 516ae768 │                                                          │
 c0e0b029 │▎ • mohawk-ii      ⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄    0%    │
-e911a733 │  · mohawk         ▕───▸· · · · · · · · · · · · ·▏  11%   │
-92a1ae37 │  · arcade         [━━━━━━y ●▪  ▪  ▪ ●▪  ▪ ж▪  ▪ ]  23%   │
-2ded190a │  · railgun        ▕━━━━═━━━━═▏┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄▏  35%   │
-4279a02f │  · katana         ⟨━━━━━━━━━━▰▰▰❯░▫──▫──▫──▫──▫─⟩  47%   │
-f169de72 │  · boss-hp        ┃███████████▓▒░···············┃  59%   │
-53737424 │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆﾈｱﾛﾝﾆﾃ─────────·  70% ↓ │
+d47f0db2 │  · arcade         [━━━y  ▪ ●▪  ▪  ▪ ●▪  ▪ ж▪  ▪ ]  11%   │
+26a9c864 │  · railgun        ▕━━━━═━»·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄▏  23%   │
+24d51639 │  · boss-hp        ┃██████████████████▓▒░········┃  35%   │
+248b30b8 │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆ───────────────·  47%   │
+bf98bb91 │  · nachleuchten    ────────────━━━━━────────────   59%   │
+48f999b6 │  · synchro        ▕⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀⣀⠤⠊┃⠡⢄⡠⡠⠔⠒⠉⠑▏  70% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 8a02194c │ ◇  SYNC     Paketdatenbanken werden synchronisiert …     │
@@ -21,19 +21,19 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade marked · 60x18, 0 wraps
-4f9a ae90 dd02 6f8d 372a d6c3 a34d 01ba 23e8 22a8 27d3 e097
+4958 cfaf e134 6ed0 7156 d5b7 d2d0 e401 bced cd85 a356 0430
 7a21719b   F2 Auto · Deutsch  yayx Setup Utility
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
 5c9d1f58 │ Update-Theme                                 [mohawk-ii] │
 516ae768 │                                                          │
-3f411c69 │  • mohawk-ii      ⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄    3%    │
-aa29b03a │  · mohawk         ▕────▸· · · · · · · · · · · · ▏  15%   │
-c1edb770 │▎ · arcade         [━━━━━━━Y●▪  ▪  ▪ ●▪  ▪ ж▪  ▪ ]  26%   │
-58eb11cb │  · railgun        ▕━═━━━━═━━━━▏┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·▏  38%   │
-fc8a1e55 │  · katana         ⟨━━━━━━━━━━▰▰▰╱░▫──▫──▫──▫──▫─⟩  50%   │
-b408dc4a │  · boss-hp        ┃███████████▓▒░···············┃  62%   │
-0d99843c │  · matrix          ﾂﾃｱﾗﾘﾆｿﾀﾛﾔﾕﾃｼｽﾘﾑﾒﾀｹｺﾕ────────·  74% ↓ │
+2890816e │  • mohawk-ii      ⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄    2%    │
+b6f641c6 │▎ · arcade         [━━━━y ▪ ●▪  ▪  ▪ ●▪  ▪ ж▪  ▪ ]  13%   │
+b78ba651 │  · railgun        ▕━━═━━━━▎┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄▏  25%   │
+59024ff3 │  · boss-hp        ┃██████████████████▓▒░········┃  37%   │
+aa5eea39 │  · matrix          ﾁﾃﾝﾖﾘﾅｾﾀﾚﾓﾕﾂｻｽ───────────────·  49%   │
+dbb892f7 │  · nachleuchten    ─────────────━━━━━───────────   61%   │
+9e9fcbf4 │  · synchro        ▕⠒⠉⠉⠢⢄⣀⡠⠔⠊⠉⠑⠤⣀⣀⠤⠒⠉⠉⠢⢄⣀┃⠒⠊⠑⠢⣀⣀⡠▏  73% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 ae1c0b54 │ ◈ [SYNC] Paketdatenbanken werden synchronisiert …        │
@@ -42,19 +42,19 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade chosen · 60x18, 0 wraps
-3089
+441d
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
 fb5a83d9 │ Update-Theme                                    [arcade] │
 516ae768 │                                                          │
-7c98b74f │  · mohawk-ii      ⠮⠮⠮⠮⠮⠶⠶⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄   26%    │
-57028bd3 │  · mohawk         ▕───────────▸· · · · · · · · ·▏  38%   │
-29678a54 │▎ • arcade         [━━━━━━━━━━━━━━Y▪ ●▪  ▪ ж▪  ▪ ]  50%   │
-bd9ab4a7 │  · railgun        ▕━━━━═━━━━═━━━━═━━◈┄┄·┄┄┄┄┄·┄┄▏  62%   │
-ac360036 │  · katana         ⟨━━━━━━━━━━━━━━━━━▰▰▰⟩░──▫──▫─⟩  74%   │
-0cb2ba8f │  · boss-hp        ┃████▓▒░······················┃  86%   │
-2edbb905 │  · matrix          ﾍﾊｶｵｲﾋﾊﾇｳｲﾜﾈﾇﾄﾝﾜﾙﾅﾄﾁﾚﾙﾖﾂﾁｾﾗﾖ─·  97% ↓ │
+63729386 │  · mohawk-ii      ⠵⠵⠵⠵⠵⠶⠦⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄   25%    │
+152b4dca │▎ • arcade         [══════════y ▪  ▪ ●▪  ▪  ▪  ▪ж]  37%   │
+1de60169 │  · railgun        ▕═━━━━═━━━━═━━━▏┄┄┄┄·┄┄┄┄┄·┄┄┄▏  49%   │
+946b71d0 │  · boss-hp        ┃███████████▓▒░···············┃  61%   │
+8d80e12e │  · matrix          ﾌﾊｶｴｲﾋﾉﾇｳｱﾜﾈﾆﾄﾝﾛﾙﾅﾃﾁﾚ────────·  73%   │
+36e0b211 │  · nachleuchten    ───────────────────━━━━━─────   84%   │
+0de9b792 │  · synchro        ▕⣀⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒┃▏  96% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 ae1c0b54 │ ◈ [SYNC] Paketdatenbanken werden synchronisiert …        │
@@ -126,19 +126,19 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == matrix chosen · 60x18, 0 wraps
-dd6c 27af 6a7b aa57
+40bf 58b1 a1b2 2a87
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
 adbe129b │ Update-Theme                                    [matrix] │
 516ae768 │                                                          │
 722a9bbc │  · mohawk-ii      ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%    │
-ece84978 │  · mohawk         ▕────────────────────────────✧▏ 100%   │
-c617cae3 │  · arcade         [y  ▪  ▪ ●▪  ▪  ▪ ●▪  ▪ ж▪  ▪ ]   0%   │
-4443e241 │  · railgun        ▕━═━▏┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄▏  11%   │
-57af0d01 │  · katana         ⟨━━━▰▰▰✧░─▫──▫──▫──▫──▫──▫──▫─⟩  23%   │
-24d51639 │  · boss-hp        ┃██████████████████▓▒░········┃  35%   │
-7199bc26 │▎ • matrix          ﾓｱｹｻﾆﾎﾐﾛｶｸﾃﾋﾍﾘ───────────────·  47% ↓ │
+5c3918f1 │  · arcade         [══════════ +200 ★ ═══════════] 100%   │
+121e6045 │  · railgun        ▕━━━━━━━━━━━━━━━━━━━━━━━━━━━━✦▏ 100%   │
+3b7f0a87 │  · boss-hp        ┃██████████████████████████▓▒░┃   9%   │
+39cd1d3e │▎ • matrix          ﾒﾝｹｺﾅﾎ───────────────────────·  21%   │
+b9f5460d │  · nachleuchten    ─────━━━━━───────────────────   33%   │
+b0b471b0 │  · synchro        ▕⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀┃⠒⠉⠑⣀⠤⣀⠒⠢⠊⠑⠒⢄⣀⠔⠒▏  45% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 52255552 │ ▍SYNC    Paketdatenbanken werden synchronisiert …        │
@@ -336,7 +336,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade again · 60x18, 0 wraps
-8a9b
+5788
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 4c3a2013 ╭──────────────────────────────────────────────────────────╮
@@ -672,14 +672,14 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == saved, half a second later · 60x18, 0 wraps
-a78a 275b
+3ed8 6aa9
 e2bde459
 e2bde459
 e2bde459
 e2bde459
 e2bde459
 e2bde459
-d45477b3         [━━━━━━━━━━━━━━━━Y ▪  ▪● ▪  ▪ӂ ▪  ▪  ]  45%
+7e5d2e10         [━━━━━━━━━━━━━━━━y ▪  ▪● ▪  ▪ӂ ▪  ▪  ]  45%
 e2bde459
 995dcfbb                  Konfiguration gespeichert
 277c0036                        arcade · keine
@@ -687,7 +687,7 @@ e2bde459
 6471cf7d      Kein Neustart nötig. Das nächste yay läuft damit.
 
 == saved · 60x18, 0 wraps
-afc6 d9f4 c0ce 28f5 28f5 28f5
+5bbd 7a82 5253 28f5 28f5 28f5
 e2bde459
 e2bde459
 e2bde459

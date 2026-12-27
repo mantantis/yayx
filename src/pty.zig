@@ -381,7 +381,7 @@ pub fn curtain(st: *Stream, code: u8, write: *const fn ([]const u8) void) error{
     var none: [0]posix.pollfd = .{};
     while (try st.encore(code, clock(), hurry)) |picture| {
         write(picture);
-        const pause = 1000 / @import("matrix.zig").fps;
+        const pause = 1000 / @import("film.zig").fps;
         if (hurry) _ = std.c.poll(&none, 0, pause) else hurry = keyWithin(pause); // a key stays, and would not wait
     }
     write(try st.close(code, clock()));

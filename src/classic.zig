@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mausmann. Additional terms (GPLv3 section 7) apply, see NOTICE.md.
 
-//! The look shared by the ten classic themes: phase heads, manifest, download
+//! The look shared by the classic themes: phase heads, manifest, download
 //! curve, mosaic of packages. Their bars live in `bars.zig`; reading pacman's
 //! output is the same for all themes and lives in `stages.zig`.
 
@@ -58,19 +58,6 @@ pub fn lettering(x: Ctx, w: Word, dark: bool, c: Rgb) Error![]const u8 {
     return fmt(x.a, "{f}{s}", .{ c, s });
 }
 
-/// The two strokes and the point of light leading into a line of `mohawk`.
-fn needle(x: Ctx, hot: Rgb) Error![]const u8 {
-    return fmt(x.a, "{f}─{f}─{f}╴", .{ shade(hot, 0.35), shade(hot, 0.7), x.k.p.cyan });
-}
-
-fn heat(x: Ctx, p: Phase) Rgb {
-    return switch (p) {
-        .ERR => theme.alarm,
-        .WARN => theme.amber,
-        else => x.k.p.pink,
-    };
-}
-
 pub fn phaseLine(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
     const a = x.a;
     const tag = @tagName(p);
@@ -85,11 +72,6 @@ pub fn phaseLine(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
                 bg, try lettering(x, w, !err, ink), bg, ink, tag, hot, paper, body,
             });
         },
-        .konsens => {
-            const hot = if (err) rgb(255, 50, 50) else rgb(255, 170, 0);
-            const bg = try panel(a, if (err) rgb(60, 8, 8) else rgb(48, 30, 0));
-            return fmt(a, "{f}▐{s} " ++ bold ++ "{f}{s} " ++ reset ++ "{f}▌" ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset, .{ hot, bg, hot, try text.pad(a, tag, 7), hot, rgb(250, 240, 220), body });
-        },
         .thermoptik => {
             const hot = if (err) rgb(235, 20, 40) else if (p == .WARN) theme.amber else rgb(90, 225, 255);
             const deep = rgb(0, 105, 128);
@@ -97,13 +79,10 @@ pub fn phaseLine(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
                 deep, hot, x.k.word(w), deep, rgb(110, 140, 150), try text.pad(a, tag, 7), deep, rgb(205, 225, 230), body,
             });
         },
-        .nachleuchten => return fmt(a, "{f}━{f}━{f}╸" ++ reset ++ bold ++ "{f}{s}" ++ reset ++ " {f}{s}" ++ reset ++ " {f}{s}" ++ reset, .{
-            rgb(90, 0, 16),   rgb(235, 22, 44), rgb(255, 110, 90),  rgb(255, 236, 226), tag,
-            rgb(235, 22, 44), x.k.word(w),      rgb(235, 225, 225), body,
-        }),
-        .mohawk => return fmt(a, "{s}" ++ reset ++ " {f}{s}" ++ reset ++ " {f}{s}" ++ reset, .{
-            try needle(x, heat(x, p)), heat(x, p), try text.pad(a, tag, 7), theme.body_ink, body,
-        }),
+        .nachleuchten => { // a tail light in front of every phase
+            const hot = if (err) x.k.p.pink else if (p == .WARN) theme.amber else theme.night_red;
+            return fmt(a, "{f}━{f}━{f}╸" ++ reset ++ bold ++ "{f}{s}" ++ reset ++ " {f}{s}" ++ reset, .{ shade(hot, 0.35), shade(hot, 0.7), lerp(hot, .white, 0.45), hot, try text.pad(a, tag, 7), x.k.tones.ink, body });
+        },
         .matrix => {
             const hot = if (err) x.k.p.pink else if (p == .WARN) theme.amber else theme.matrix_green;
             return fmt(a, "{f}▍{s}" ++ reset ++ " {f}{s}" ++ reset, .{ hot, try text.pad(a, tag, 7), x.k.tones.ink, body });
@@ -131,14 +110,6 @@ pub fn phaseLine(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
 /// Lines of pacman beginning with "error:" or "warning:".
 pub fn alert(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
     const c = x.k.p;
-    if (p == .ERR and x.k.theme == .konsens) { // all three Fates refuse
-        const red = rgb(255, 50, 50);
-        var cores: text.Buf = .empty;
-        if (x.k.sheet) |s| {
-            for (0..3) |i| try cores.appendSlice(x.a, try s.cell(x.a, .{ .fate = .{ .who = @intCast(i), .state = .ng } }));
-        } else try cores.print(x.a, bold ++ "{f}Κ Λ Α" ++ reset, .{red});
-        return fmt(x.a, "{s}" ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset ++ " {f}{s}" ++ reset, .{ cores.items, red, x.t("REJECTED", "ABGELEHNT"), rgb(255, 150, 150), body });
-    }
     if (p == .ERR and !theme.quietHeads(x.k.theme)) return fmt(x.a, bold ++ "{s}{f} ✖ ERR " ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset, .{
         try panel(x.a, rgb(75, 12, 26)), c.white, c.danger, body,
     });
@@ -163,6 +134,7 @@ pub fn demoDone(x: Ctx) Error![]const u8 {
 pub fn banner(x: Ctx, cmd: []const u8) Error![]const u8 {
     const c = x.k.p;
     if (x.k.theme == .matrix) return fmt(x.a, bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}matrix · {s}" ++ reset ++ "\r\n", .{ theme.matrix_green, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 18)) });
+    if (x.k.theme == .nachleuchten) return fmt(x.a, "{f}━{f}━{f}╸" ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}nachleuchten · {s}" ++ reset ++ "\r\n", .{ shade(theme.night_red, 0.35), shade(theme.night_red, 0.7), lerp(theme.night_red, .white, 0.45), theme.night_red, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 27)) });
     const shown = if (text.count(cmd) > 44) try fmt(x.a, "{s}...", .{cmd[0..text.offset(cmd, 41)]}) else cmd;
     const bar = try fmt(x.a, "{f}│" ++ reset, .{c.track});
     return fmt(x.a, "{f}╭─" ++ reset ++ " {s} " ++ bold ++ "{f}Λ YAYX" ++ reset ++ " {s} {f}{s}" ++ reset ++ " {s} {s} {s} \x1b[2m{f}{s}" ++ reset ++ "\r\n", .{

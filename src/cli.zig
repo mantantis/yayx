@@ -302,10 +302,10 @@ fn keep(slot: anytype, value: @TypeOf(slot.*)) bool {
 const testing = std.testing;
 
 test "forwards yay flags untouched and strips yayx flags" {
-    var p = try parse(testing.allocator, &.{ "--theme", "mohawk", "--lang", "en", "-Syu", "--noconfirm" });
+    var p = try parse(testing.allocator, &.{ "--theme", "arcade", "--lang", "en", "-Syu", "--noconfirm" });
     defer p.deinit(testing.allocator);
     try testing.expectEqual(Action.run_yay, p.action);
-    try testing.expectEqual(config.Theme.mohawk, p.theme_override.?);
+    try testing.expectEqual(config.Theme.arcade, p.theme_override.?);
     try testing.expectEqual(lang_mod.Setting.en, p.lang_override.?);
     try testing.expectEqual(@as(usize, 2), p.yay_args.items.len);
     try testing.expectEqualStrings("-Syu", p.yay_args.items[0]);
@@ -358,12 +358,12 @@ test "no yayx option ends in a bare yay" {
 
 test "a slip of the finger does not reach yay" {
     const slips = [_][2][]const u8{
-        .{ "--setpu", "--setup" },    .{ "--raport", "--report" },       .{ "--them=katana", "--theme" }, .{ "--sett-theme", "--set-theme" },
-        .{ "-setup", "--setup" },     .{ "-demo", "--demo" },            .{ "--stil", "--still" },        .{ "--no-sprite", "--no-sprites" },
+        .{ "--setpu", "--setup" },    .{ "--raport", "--report" },       .{ "--them=railgun", "--theme" }, .{ "--sett-theme", "--set-theme" },
+        .{ "-setup", "--setup" },     .{ "-demo", "--demo" },            .{ "--stil", "--still" },         .{ "--no-sprite", "--no-sprites" },
         .{ "---report", "--report" }, .{ "--yayx-hlep", "--yayx-help" },
     };
     for (slips) |s| {
-        var p = try parse(testing.allocator, &.{ s[0], "mohawk" });
+        var p = try parse(testing.allocator, &.{ s[0], "arcade" });
         defer p.deinit(testing.allocator);
         try testing.expectEqualStrings(s[1], p.meant.?);
         try testing.expect(std.mem.startsWith(u8, s[0], p.bad_arg.?));
@@ -410,19 +410,19 @@ test "options of yay and pacman pass through" {
 }
 
 test "several settings are saved at once, whatever else is asked for" {
-    var a = try parse(testing.allocator, &.{ "--set-theme=konsens", "--tube", "on", "--set-lang", "de", "--themes" });
+    var a = try parse(testing.allocator, &.{ "--set-theme=synchro", "--tube", "on", "--set-lang", "de", "--themes" });
     defer a.deinit(testing.allocator);
-    try testing.expectEqual(Changes{ .theme = .konsens, .tube = true, .language = .de }, a.save);
+    try testing.expectEqual(Changes{ .theme = .synchro, .tube = true, .language = .de }, a.save);
     try testing.expectEqual(Action.themes, a.action);
 
     var b = try parse(testing.allocator, &.{ "--set-lang", "de" });
     defer b.deinit(testing.allocator);
     try testing.expectEqual(Action.save, b.action);
 
-    var c = try parse(testing.allocator, &.{ "--no-tube", "--no-banner", "--no-sprites", "--theme=katana", "-Syu" });
+    var c = try parse(testing.allocator, &.{ "--no-tube", "--no-banner", "--no-sprites", "--theme=railgun", "-Syu" });
     defer c.deinit(testing.allocator);
     try testing.expect(!c.tube and !c.banner and !c.pixels_override.?);
-    try testing.expectEqual(config.Theme.katana, c.theme_override.?);
+    try testing.expectEqual(config.Theme.railgun, c.theme_override.?);
     try testing.expectEqual(Action.run_yay, c.action);
     try testing.expectEqual(1, c.yay_args.items.len);
 }
@@ -443,7 +443,7 @@ test "a setting in front of a command does not swallow it" {
 }
 
 test "behind -- everything belongs to yay" {
-    const argv = [_][]const u8{ "--theme=katana", "-S", "--", "--setup", "--tube", "--raport", "--", "--still" };
+    const argv = [_][]const u8{ "--theme=railgun", "-S", "--", "--setup", "--tube", "--raport", "--", "--still" };
     var p = try parse(testing.allocator, &argv);
     defer p.deinit(testing.allocator);
     try testing.expectEqual(Action.run_yay, p.action);

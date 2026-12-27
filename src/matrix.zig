@@ -45,8 +45,6 @@ pub const Fx = struct {
     pills: bool = false,
 };
 
-pub const fps = 24;
-
 pub const green = theme.matrix_green;
 const pale = rgb(226, 255, 240);
 const deep = rgb(10, 52, 38);
@@ -507,25 +505,9 @@ pub fn transfers(s: *stages.Download, x: Ctx, now: f64, final: bool) Error!List 
     const a = x.a;
     const v = try s.view(a);
     try s.sample(if (final) now + 1 else now, v);
+    if (final) return s.bill(x, now, green, ink);
     var out: List = .empty;
     const word = text.plural(v.all, x.t("package", "Paket"), x.t("packages", "Pakete"));
-    if (final) {
-        if (!s.got) return out;
-        const el = @max(0.1, now - s.t0);
-        const whole_run = v.pct >= 100;
-        const peak = if (s.peak > 0) try fmt(a, " · {s} {s}", .{ x.t("peak", "Spitze"), try x.rate(s.peak) }) else "";
-        try out.append(a, try fmt(a, "   {f}{s}" ++ reset ++ " {f}{d} {s} · {s} in {s}" ++ reset ++ " {s}" ++ reset, .{
-            if (whole_run) green else x.k.tones.time,
-            if (whole_run) "✓" else try fmt(a, "◌ {d} %", .{v.pct}),
-            ink,
-            v.all,
-            word,
-            try x.size(v.xfer),
-            try text.mmss(a, el),
-            try x.hl(try fmt(a, "· Ø {s}{s}", .{ try x.rate(v.xfer / el), peak }), x.k.tones.dim, x.k.tones.val),
-        }));
-        return out;
-    }
     const w = span(x);
     const high: usize = if (x.rows >= 22) 9 else if (x.rows >= 14) 5 else 0;
     const list = @min(6, x.rows -| (high + 6));
@@ -582,7 +564,7 @@ const list_cols = 44;
 
 /// Rows of the picture that fit the window, null when there is no room for one.
 pub fn pictureRows(x: Ctx) ?usize {
-    if (x.k.fx.rabbit and x.rows >= 28 and span(x) >= 77) return 21; // with something beside it
+    if (x.k.fx.matrix.rabbit and x.rows >= 28 and span(x) >= 77) return 21; // with something beside it
     if (x.rows >= 18 and span(x) >= 44) return 13;
     return null;
 }
@@ -599,7 +581,7 @@ pub fn landing(fx: Fx) f64 {
 }
 
 /// What the run was about: the new kernel, else the first major update, else how much it was.
-fn headline(s: *const stages.Forge, x: Ctx, run: *stages.Run) Error![2][]const u8 {
+pub fn headline(s: *const stages.Forge, x: Ctx, run: *stages.Run) Error![2][]const u8 {
     for ([_]bool{ true, false }) |kernels| for (s.items.values()) |it| {
         if (it.kind == .remove) continue;
         if (if (kernels) !lines.isKernel(it.name) else !run.majors.contains(it.name)) continue;
@@ -638,7 +620,7 @@ pub fn forge(s: *stages.Forge, x: Ctx, run: *stages.Run, now: f64, bow: ?f64) Er
     }
     const den = run.den.?;
     const h = &den.rabbit;
-    const fx = x.k.fx;
+    const fx = x.k.fx.matrix;
     const w = span(x);
     const g: Grid = try .init(a, w, rows + 2);
     const n = @max(1, s.n);

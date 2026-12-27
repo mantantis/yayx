@@ -201,7 +201,7 @@ beb35740 │   ──────────── ─────── ──
 69331894 top, network, bluetooth, boot, power, input
 
 == --case in 50 cells · 50x10, 0 wraps
-d7ee05bd ╭─ CASE · 6 cases · traces since Nov 20 ────────╮
+bea752e5 ╭─ CASE 事件 · 6 cases · traces since Nov 20 ───╮
 e77405de │   PACKAGE    CRASHES    LEAD       VERDICT    │
 86267f89 │   ────────── ────────── ────────── ────────── │
 3f54ccad │ ! quickshell 3×, last … quickshel… strong le… │
