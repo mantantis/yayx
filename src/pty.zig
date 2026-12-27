@@ -7,8 +7,9 @@
 //! itself directly with `/usr/bin/yay` so an update is never blocked.
 //! Inside a terminal, `yay` runs in a pseudo-terminal and its output goes
 //! through a `Stream`. Should drawing ever fail, by error, panic or a fatal
-//! signal, the same loop carries on without the stream: closing the
-//! pseudo-terminal would hit pacman with SIGHUP in the middle of an update.
+//! signal, or by not coming to an end, the same loop carries on without the
+//! stream: closing the pseudo-terminal would hit pacman with SIGHUP in the
+//! middle of an update. If it fails before yay has started, yay starts bare.
 
 const std = @import("std");
 const Allocator = std.mem.Allocator;
@@ -17,11 +18,13 @@ const linux = std.os.linux;
 const Stream = @import("stream.zig").Stream;
 const Cell = @import("kitty.zig").Cell;
 const Lang = @import("lang.zig").Lang;
+const Text = @import("lang.zig").Text;
 
 extern "c" fn forkpty(amaster: *c_int, name: ?[*:0]u8, termp: ?*const anyopaque, winp: ?*const posix.winsize) c_int;
 extern "c" fn execvp(file: [*:0]const u8, argv: [*:null]const ?[*:0]u8) c_int;
 extern "c" fn access(path: [*:0]const u8, mode: c_int) c_int;
 extern "c" fn isatty(fd: c_int) c_int;
+extern "c" fn setitimer(which: c_int, new: *const [2]linux.timeval, old: ?*[2]linux.timeval) c_int;
 
 var winch_flag: std.atomic.Value(bool) = .init(false);
 /// Signal to hand on to yay, 0 = none.
@@ -178,13 +181,41 @@ const Session = struct {
     /// Raw wait status, as soon as yay is gone.
     status: ?u32 = null,
     failed: bool = false,
+    /// Sudo passwords come through here. `owed` is the part yay has not taken yet.
+    typed: [1024]u8 = undefined,
+    owed: []u8 = &.{},
+    /// Nothing more to read there.
+    stdin_closed: bool = false,
 };
 var session: ?Session = null;
 /// Exit status of a run that is over. Nothing that comes later may change it.
 var ended: ?u8 = null;
 
+/// How to start yay should yayx fail before `run`.
+var standby: ?struct { yay: [:0]const u8, argv: [:null]?[*:0]u8, o: Options } = null;
+
+/// From here on a failure starts yay without yayx. Call it before anything is drawn.
+pub fn standBy(gpa: Allocator, yay: [:0]const u8, args: []const []const u8, o: Options) Allocator.Error!void {
+    standby = .{ .yay = yay, .argv = try buildArgv(gpa, args), .o = o };
+    catchFatal();
+    timeLimit(drawing_max);
+}
+
+/// Seconds of processor time that one step of the drawing may take. Usually it is milliseconds.
+const drawing_max = 3;
+/// The same for everything after yay, which also adds up directories.
+const curtain_max = 30;
+
+/// Processor time, because a slow disk or a suspended computer is no endless loop. 0 = no limit.
+/// It would outlive an exec, so it has to be off by then.
+fn timeLimit(seconds: isize) void {
+    const never: linux.timeval = .{ .sec = 0, .usec = 0 };
+    _ = setitimer(@backingInt(linux.ITIMER.PROF), &.{ never, .{ .sec = seconds, .usec = 0 } }, null);
+}
+
 /// Runs `yay` attached to a PTY, returning its exact exit status.
 pub fn run(gpa: Allocator, yay: [:0]const u8, args: []const []const u8, o: Options) u8 {
+    timeLimit(0);
     if (!interactive()) return execRaw(gpa, yay, args);
 
     // everything the child needs is ready before the fork
@@ -201,16 +232,25 @@ pub fn run(gpa: Allocator, yay: [:0]const u8, args: []const []const u8, o: Optio
     }
 
     session = .{ .master = master, .pid = pid, .before = before, .o = o };
+    standby = null;
+    // yay may not read for a while, and what it prints has to get through all the same
+    const flags = linux.fcntl(master, linux.F.GETFL, 0);
+    _ = linux.fcntl(master, linux.F.SETFL, flags | @as(u32, @bitCast(linux.O{ .NONBLOCK = true })));
     _ = linux.fcntl(master, linux.F.SETFD, linux.FD_CLOEXEC); // the report's helpers have no business in yay's terminal
     _ = linux.prctl(@backingInt(linux.PR.SET_DUMPABLE), 0, 0, 0, 0); // typed passwords pass through this process
     if (before) |t| setTermios(posix.STDIN_FILENO, rawFrom(t)) catch {};
     watch(&.{.WINCH}, onWinch, 0);
     watch(&.{ .TERM, .HUP, .INT, .QUIT }, onEnd, 0);
+    catchFatal();
+    return pump();
+}
+
+fn catchFatal() void {
     // a stack overflow leaves no stack for its own handler
     var alt: linux.stack_t = .{ .sp = &alt_stack, .flags = 0, .size = alt_stack.len };
     _ = linux.sigaltstack(&alt, null);
     watch(&.{ .SEGV, .BUS, .ILL, .FPE }, onFatal, linux.SA.ONSTACK | linux.SA.NODEFER);
-    return pump();
+    watch(&.{.PROF}, onEndless, linux.SA.ONSTACK | linux.SA.NODEFER);
 }
 
 var alt_stack: [128 * 1024]u8 align(16) = undefined;
@@ -237,6 +277,8 @@ fn pump() u8 {
         const sig = pass_on.swap(0, .acq_rel);
         if (sig != 0) _ = std.c.kill(s.pid, @fromBackingInt(@intCast(sig)));
 
+        fds[0].events = if (s.owed.len > 0) posix.POLL.IN | posix.POLL.OUT else posix.POLL.IN;
+        fds[1].fd = if (s.stdin_closed or s.owed.len > 0) -1 else posix.STDIN_FILENO;
         const wait: c_int = if (s.status != null) 0 else if (s.o.stream) |st| st.patience() else 100;
         const n = std.c.poll(&fds, fds.len, wait);
         if (n < 0) {
@@ -251,23 +293,21 @@ fn pump() u8 {
             continue;
         }
         if (fds[1].revents != 0) {
-            var typed: [1024]u8 = undefined; // sudo passwords come through here
-            const got = if (fds[1].revents & posix.POLL.IN != 0) posix.system.read(posix.STDIN_FILENO, &typed, typed.len) else 0;
+            const got = if (fds[1].revents & posix.POLL.IN != 0) posix.system.read(posix.STDIN_FILENO, &s.typed, s.typed.len) else 0;
             if (got > 0) {
-                const bytes = typed[0..@intCast(got)];
+                s.owed = s.typed[0..@intCast(got)];
                 if (s.o.stream) |st| {
+                    if (std.mem.indexOfScalar(u8, s.owed, 0x03) != null) st.called_off = true;
                     toScreen(st.hush()); // whoever types wants to see what is there
-                    if (std.mem.indexOfScalar(u8, bytes, 0x03) != null) st.called_off = true;
                 }
-                writeAllFd(s.master, bytes);
-                std.crypto.secureZero(u8, bytes);
-            } else if (got == 0 or posix.errno(got) != .INTR) {
-                fds[1].fd = -1; // closed; poll would report that forever
+            } else if (got == 0 or !later(got)) {
+                s.stdin_closed = true; // poll would report that forever
             }
         }
-        if (fds[0].revents != 0) {
+        if (s.owed.len > 0) handOver(s);
+        if (fds[0].revents & ~@as(c_short, posix.POLL.OUT) != 0) {
             const got = posix.system.read(s.master, &buf, buf.len);
-            if (got < 0 and posix.errno(got) == .INTR) continue;
+            if (got < 0 and later(got)) continue;
             if (got <= 0) break; // EIO: yay has closed its side
             draw(.feed, buf[0..@intCast(got)]);
         }
@@ -276,24 +316,48 @@ fn pump() u8 {
     // before anything else is drawn, so that a crash there still ends with yay's own status
     if (s.status == null) s.status = reap(s.pid, 0) orelse 1 << 8;
     const code = exitCode(s.status.?);
-    if (s.o.stream) |st| curtain(st, code, &toScreen) catch |err| fallBack(@errorName(err));
-    if (s.o.stream != null or s.failed) toScreen("\x1b[0m\x1b[?25h");
-    if (s.failed) {
-        toScreen(switch (s.o.lang) {
-            .en => "yayx: drawing failed, the rest ran unadorned. yay itself was never affected.",
-            .de => "yayx: Anzeigefehler, der Rest lief ungeschminkt durch. yay selbst war nie betroffen.",
-        });
-        if (s.o.error_log) |path| {
-            toScreen(" Details: ");
-            toScreen(path);
-        }
-        toScreen("\r\n");
+    if (s.o.stream) |st| {
+        timeLimit(curtain_max);
+        curtain(st, code, &toScreen) catch |err| fallBack(@errorName(err));
+        timeLimit(0);
     }
+    if (s.o.stream != null or s.failed) toScreen("\x1b[0m\x1b[?25h");
+    if (s.failed) say(s.o, .{
+        .en = "yayx: drawing failed, the rest ran unadorned. yay itself was never affected.",
+        .de = "yayx: Anzeigefehler, der Rest lief ungeschminkt durch. yay selbst war nie betroffen.",
+    });
     if (s.before) |t| setTermios(posix.STDIN_FILENO, t) catch {};
     _ = posix.system.close(s.master);
     session = null;
     ended = code;
     return code;
+}
+
+/// Passes on what was typed, as far as yay takes it right now.
+fn handOver(s: *Session) void {
+    const w = posix.system.write(s.master, s.owed.ptr, s.owed.len);
+    if (w < 0 and later(w)) return;
+    const done = if (w < 0) s.owed.len else @as(usize, @intCast(w)); // on failure nobody is left to read it
+    std.crypto.secureZero(u8, s.owed[0..done]);
+    s.owed = s.owed[done..];
+}
+
+/// Not a failure of `read` or `write`, just not now.
+fn later(result: isize) bool {
+    return switch (posix.errno(result)) {
+        .INTR, .AGAIN => true,
+        else => false,
+    };
+}
+
+/// What went wrong, and where to read more.
+fn say(o: Options, what: Text) void {
+    toScreen(what.in(o.lang));
+    if (o.error_log) |path| {
+        toScreen(" Details: ");
+        toScreen(path);
+    }
+    toScreen("\r\n");
 }
 
 fn exitCode(status: u32) u8 {
@@ -330,11 +394,14 @@ fn reap(pid: posix.pid_t, flags: c_int) ?u32 {
 fn draw(what: enum { feed, tick, finish }, bytes: []const u8) void {
     const st = session.?.o.stream orelse return toScreen(bytes);
     const now = clock();
-    toScreen(switch (what) {
+    timeLimit(drawing_max);
+    const drawn = switch (what) {
         .feed => st.feed(bytes, now),
         .tick => st.tick(now),
         .finish => st.finish(now),
-    } catch |err| return fallBack(@errorName(err)));
+    };
+    timeLimit(0);
+    toScreen(drawn catch |err| return fallBack(@errorName(err)));
 }
 
 /// From here on without drawing; shows what was still held back.
@@ -343,7 +410,7 @@ fn fallBack(why: []const u8) void {
     s.failed = true;
     if (s.state == .drawing) {
         s.state = .rescuing;
-        note(why);
+        note(s.o, why);
         if (s.o.stream) |st| {
             st.broken = true;
             st.rescue(&toScreen);
@@ -358,12 +425,13 @@ pub var way_out: ?struct { before: posix.termios, bytes: []const u8 } = null;
 
 /// Called when the program cannot continue where it is. Returns only if there is nothing to save.
 fn emergency(why: []const u8) void {
+    timeLimit(0);
     if (way_out) |w| {
         way_out = null;
         toScreen(w.bytes);
         setTermios(posix.STDIN_FILENO, w.before) catch {};
     }
-    const s = if (session) |*x| x else if (ended) |code| std.c._exit(code) else return;
+    const s = if (session) |*x| x else if (ended) |code| std.c._exit(code) else return startBare(why);
     if (s.state == .raw) { // even the plain loop failed: at least leave a usable terminal
         if (s.before) |t| setTermios(posix.STDIN_FILENO, t) catch {};
         session = null;
@@ -371,6 +439,17 @@ fn emergency(why: []const u8) void {
     }
     fallBack(why);
     std.c._exit(pump());
+}
+
+/// yay has not started yet: it takes the place of yayx. Returns only if there is no yay to start.
+fn startBare(why: []const u8) void {
+    const b = standby orelse return;
+    standby = null;
+    note(b.o, why);
+    toScreen("\x1b[0m\x1b[?25h");
+    say(b.o, .{ .en = "yayx: drawing failed, yay runs unadorned.", .de = "yayx: Anzeigefehler, yay läuft ungeschminkt." });
+    _ = execvp(b.yay, b.argv.ptr);
+    std.c._exit(127);
 }
 
 /// For `std.debug.FullPanic` in the main file.
@@ -385,8 +464,12 @@ fn onFatal(sig: posix.SIG) callconv(.c) void {
     posix.sigaction(sig, &.{ .handler = .{ .handler = posix.SIG.DFL }, .mask = posix.sigemptyset(), .flags = 0 }, null);
 }
 
-fn note(why: []const u8) void {
-    const path = session.?.o.error_log orelse return;
+fn onEndless(_: posix.SIG) callconv(.c) void {
+    emergency("no end in sight");
+}
+
+fn note(o: Options, why: []const u8) void {
+    const path = o.error_log orelse return;
     const fd = std.c.open(path.ptr, .{ .ACCMODE = .WRONLY, .CREAT = true, .APPEND = true, .CLOEXEC = true, .NOFOLLOW = true }, @as(c_uint, 0o600));
     if (fd < 0) return;
     defer _ = std.c.close(fd);
@@ -405,8 +488,11 @@ fn writeAllFd(fd: posix.fd_t, data: []const u8) void {
     while (off < data.len) {
         const w = posix.system.write(fd, data.ptr + off, data.len - off);
         if (w < 0) {
-            if (posix.errno(w) == .INTR) continue;
-            return;
+            if (!later(w)) return;
+            // somebody else has made the terminal non-blocking, and it is full
+            var full = [_]posix.pollfd{.{ .fd = fd, .events = posix.POLL.OUT, .revents = 0 }};
+            _ = std.c.poll(&full, full.len, 1000);
+            continue;
         }
         if (w == 0) return;
         off += @intCast(w);

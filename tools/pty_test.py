@@ -42,7 +42,7 @@ def check(name, ok, info=""):
         print("FAILED", name, info)
 
 
-def session(kind, word, code, *, after=None, limit=20, tube=False):
+def session(kind, word, code, *, after=None, limit=20, tube=False, flags=0):
     """Runs the stand-in; returns output, exit status, its own log, the error log and whether the terminal was put back."""
     with tempfile.TemporaryDirectory() as d:
         script, mark, log = (os.path.join(d, n) for n in ("fake.py", "mark", "error.log"))
@@ -50,6 +50,7 @@ def session(kind, word, code, *, after=None, limit=20, tube=False):
         master, slave = pty.openpty()
         fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 100, 0, 0))
         before = termios.tcgetattr(slave)
+        fcntl.fcntl(slave, fcntl.F_SETFL, fcntl.fcntl(slave, fcntl.F_GETFL) | flags)
         p = subprocess.Popen([BIN, kind, word, log, sys.executable, script, mark], stdin=slave, stdout=slave, stderr=slave, start_new_session=True, env=os.environ | ({"TUBE": "1"} if tube else {}))
         out, end, answered = b"", time.time() + limit, False
         while time.time() < end:
@@ -62,7 +63,7 @@ def session(kind, word, code, *, after=None, limit=20, tube=False):
                 answered = True
                 os.write(master, "jä\r".encode())
             if after:
-                after(p, out, slave)
+                after(p, out, slave, master)
         hung = p.poll() is None
         if hung:
             p.kill()
@@ -99,6 +100,45 @@ def survives(kind, word, tube=False):
             check(n + ": table in the original", "extra/alpha  1.0-1" in t and t.count("extra/beta") == 1, t)
 
 
+def from_the_start(kind):
+    """yayx falls over before yay runs: yay has to run all the same."""
+    out, code, mark, log, same = session(kind, "the start", FAKE)
+    n = f"{kind} before yay"
+    check(n + ": yay undisturbed", (code, mark) == (7, "done\n"), (code, mark, out[-500:]))
+    check(n + ": terminal restored", same)
+    check(n + ": bare", TABLE in out and "got<jä>" in out and "the end" in out, out[-1500:])
+    check(n + ": noted", "drawing failed" in log and "yay runs unadorned" in out, (log, out[:300]))
+
+
+def paste():
+    """More typed than yay takes: its output still gets through, and so does a signal."""
+    code = "import signal, sys, time\nprint('ready', flush=True)\ntime.sleep(1)\nprint('y' * 300000, flush=True)\nprint('the end', flush=True)\ntime.sleep(10)"
+    typed, sent = [0], []
+
+    def type_on(p, out, _, master):
+        if b"ready" in out and typed[0] < 300:
+            os.set_blocking(master, False)
+            try:
+                while typed[0] < 300:
+                    os.write(master, b"z" * 1023 + b"\n")
+                    typed[0] += 1
+            except BlockingIOError:
+                pass
+        if b"the end" in out and not sent:
+            sent.append(1)
+            p.send_signal(signal.SIGTERM)
+    r = session("none", "", code, after=type_on, limit=8)
+    check("a long paste", r[1] == 143 and "the end" in r[0] and r[4], (r[1], typed, r[0][-200:]))
+
+
+def crowded():
+    """Somebody else has made the terminal non-blocking: nothing may get lost."""
+    code = "import sys\nfor i in range(20000): print('%05d' % i, 'x' * 60)"
+    r = session("none", "", code, after=lambda *_: time.sleep(0.002), flags=os.O_NONBLOCK)
+    n = len(re.findall(r"\d{5} x{60}\r\n", r[0]))
+    check("non-blocking terminal", r[1] == 0 and n == 20000, (r[1], n))
+
+
 def background():
     """A process left behind keeps the terminal open: yayx must end with yay all the same."""
     code = FAKE.replace("sys.exit(7)", "import subprocess; subprocess.Popen(['sleep', '15'], start_new_session=True); sys.exit(7)")
@@ -111,7 +151,7 @@ def signals():
     code = "import os, signal, time\nsignal.signal(signal.SIGTERM, lambda *a: (os.write(1, b'told'), os._exit(5)))\nos.write(1, b'ready\\n')\ntime.sleep(10)"
     sent = []
 
-    def term(p, out, _):
+    def term(p, out, *_):
         if b"ready" in out and not sent:
             sent.append(1)
             p.send_signal(signal.SIGTERM)
@@ -125,7 +165,7 @@ def window():
     code = "import os, signal, time\nsay = lambda w: os.write(1, b'%s %d\\n' % (w, os.get_terminal_size().columns))\nsignal.signal(signal.SIGWINCH, lambda *a: (say(b'now'), os._exit(0)))\nsay(b'ready')\ntime.sleep(10)"
     sent = []
 
-    def grow(p, out, slave):
+    def grow(p, out, slave, _):
         if b"ready" in out and not sent:
             sent.append(1)
             fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 50, 133, 0, 0))
@@ -136,6 +176,7 @@ def window():
 
 jobs = [(survives, k, w) for k in ("error", "panic", "segv", "stack") for w in ("beta   1", "Gesamtgr", "fortsetzen", "50%", "Warnung", "Reloading")]
 jobs += [(survives, k, w, True) for k in ("error", "panic", "segv", "stack") for w in ("50%", "the curtain")] + [(survives, "none", "", True)]
+jobs += [(survives, "loop", w) for w in ("50%", "Reloading")] + [(from_the_start, k) for k in ("panic", "segv", "stack", "loop")] + [(paste,), (crowded,)]
 jobs += [(survives, "none", ""), (survives, "raw", ""), (survives, "late", ""), (background,), (signals,), (window,)]
 with ThreadPoolExecutor(8) as pool:
     for f in [pool.submit(*j) for j in jobs]:

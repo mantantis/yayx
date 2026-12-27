@@ -198,15 +198,13 @@ pub fn main(init: std.process.Init) !void {
                 std.process.exit(127);
             };
             if (!yayx.pty.interactive()) std.process.exit(yayx.pty.execRaw(arena, yay, args));
+            const how: yayx.pty.Options = .{ .lang = active_lang, .error_log = errorLog(arena, io, env) };
+            yayx.pty.standBy(arena, yay, args, how) catch {};
             const card = if (run_cfg.tube and yayx.theme.kanji(run_cfg.theme)) yayx.episode.cardFor(arena, args) catch null else null;
             const stream = openStream(init, run_cfg, pixels, active_lang, args, parsed, card) catch null;
-            const code = yayx.pty.run(arena, yay, args, .{
-                .stream = stream,
-                .lang = active_lang,
-                .error_log = errorLog(arena, io, env),
-            });
+            const code = yayx.pty.run(arena, yay, args, .{ .stream = stream, .lang = how.lang, .error_log = how.error_log });
             if (stream) |s| if (card != null and !s.broken) {
-                if (s.forecast(code, yayx.pty.clock())) |end| writeStdout(io, end) catch {} else |_| {}
+                if (s.forecast(code, yayx.pty.clock())) |end| yayx.pty.toScreen(end) else |_| {}
             };
             if (yayx.cli.changesSystem(args)) yayx.case.remember(arena, .{ .io = io, .env = env });
             if (stream) |s| runner.closeStream(s);
@@ -277,7 +275,7 @@ fn openStream(init: std.process.Init, cfg: config_mod.Config, pixels: bool, l: L
         try cmd.appendSlice(init.arena.allocator(), a);
     }
     const shown = try yayx.text.plain(init.arena.allocator(), cmd.items);
-    try writeStdout(init.io, if (card) |c|
+    yayx.pty.toScreen(if (card) |c|
         try s.title(c, yayx.episode.count(init.gpa, init.io, init.environ_map, true), shown, false)
     else
         try s.opening(shown, full, runner.pulseRests(init.environ_map), yayx.pty.clock()));
