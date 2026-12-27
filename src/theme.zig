@@ -105,6 +105,9 @@ pub const Palette = struct {
 pub const matrix_green = rgb(72, 224, 150);
 /// And of `nachleuchten`.
 pub const night_red = rgb(235, 22, 44);
+/// Of `boss-hp`: its light, and what flows in its veins.
+pub const boss_gold = rgb(226, 184, 118);
+pub const boss_red = rgb(206, 32, 40);
 /// Where a line of light is being drawn right now.
 pub const night_glow = rgb(255, 150, 130);
 
@@ -151,6 +154,7 @@ pub const Tones = struct {
         const second = switch (t) {
             .matrix => matrix_green,
             .nachleuchten => rgb(214, 128, 118),
+            .boss_hp => rgb(206, 176, 128),
             else => p.secondary,
         };
         const hue = vivid(second);
@@ -160,6 +164,7 @@ pub const Tones = struct {
                 .synchro => rgb(255, 112, 0),
                 .thermoptik => rgb(90, 225, 255),
                 .nachleuchten => night_red,
+                .boss_hp => boss_gold,
                 .matrix => matrix_green,
                 else => p.accent,
             },
@@ -203,7 +208,7 @@ pub fn kanji(t: Theme) bool {
 
 /// Themes with their own phase lines instead of `[TAG]`.
 pub fn quietHeads(t: Theme) bool {
-    return kanji(t) or t == .matrix or t == .nachleuchten;
+    return kanji(t) or @import("film.zig").plays(t);
 }
 
 /// Everything about the theme of a run. Lives as long as the run does.
@@ -215,7 +220,7 @@ pub const Kit = struct {
     tones: Tones = .from(.{}),
     /// Null outside Kitty.
     sheet: ?*Sheet = null,
-    /// What `matrix` and `nachleuchten` do on top.
+    /// What the films do on top.
     fx: @import("film.zig").Fx = .{},
     ticks: usize = 0,
     /// `arcade` awards more for every further package.

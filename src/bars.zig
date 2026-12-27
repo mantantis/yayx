@@ -261,56 +261,13 @@ fn rail(p: *Pen, i: i64, light: f64) Error!void {
     if (@mod(i - p.t, 6) == 0) try p.put(lerp(c.track, c.secondary, light), "·") else try p.put(c.track, "┄");
 }
 
-// -- boss-hp: a health bar melting away ---------------------------------------
+// -- boss-hp: health, until there is none -------------------------------------
 
 fn bossHp(p: *Pen) Error![]const u8 {
-    const c = p.k.p;
-    const w = p.w;
-    const px = p.sheet != null;
-    const done = p.pct >= 100;
-    const edge = if (done) c.primary else c.danger;
-    try p.out.print(p.a, bold ++ "{f}┃" ++ reset, .{edge});
-    if (done) {
-        const label = if (w >= @as(i64, if (px) 11 else 9)) " SLAIN " else " OK ";
-        const room = w - @as(i64, @intCast(label.len)) - @as(i64, if (px) 2 else 0);
-        const left = @divFloor(@max(0, room), 2);
-        if (px) try p.grid(.crown);
-        try p.put(c.primary, try text.repeat(p.a, "═", @intCast(left)));
-        try p.fat(c.white, label);
-        try p.raw(reset);
-        try p.put(c.primary, try text.repeat(p.a, "═", @intCast(@max(0, room - left))));
-        try p.raw(reset ++ bold);
-        return bossEnd(p, edge, c.primary);
-    }
-    const pulse = wave(flt(p.t) * 0.8);
-    const lo, const hi = if (p.pct < 35)
-        .{ rgb(180, 20, 65), c.danger }
-    else if (p.pct < 75)
-        .{ c.danger, c.warn }
-    else
-        .{ lerp(rgb(220, 20, 40), c.white, pulse * 0.55), lerp(c.warn, c.white, pulse * 0.7) };
-    const area = if (px) w - 2 else w;
-    const left = @max(0, @min(area, text.int(@ceil(flt(100 - p.pct) / 100.0 * flt(area)))));
-    if (px) try p.grid(if (p.pct >= 65 and p.even()) .skull_b else .skull_a);
-    var i: i64 = 0;
-    while (i < area) : (i += 1) {
-        const last = i == left - 1 and p.pct > 0;
-        if (px and p.pct > 0 and i == left and left + 2 <= area) {
-            try p.grid(if (p.even()) .hit_a else .hit_b);
-            i += 1;
-        } else if (i < left) {
-            if (last and !px) try p.fat(c.white, "▓") else try p.put(lerp(lo, hi, flt(i) / flt(@max(1, left))), if (last) "▓" else "█");
-        } else if (!px and i == left and p.pct > 0) {
-            try p.put(c.gold, "▒");
-        } else try p.put(c.track, if (!px and i == left + 1 and p.pct > 0) "░" else "·");
-    }
-    try p.raw(reset ++ bold);
-    return bossEnd(p, edge, lerp(c.danger, c.gold, p.part()));
-}
-
-fn bossEnd(p: *Pen, edge: Rgb, hot: Rgb) Error![]const u8 {
-    try p.out.print(p.a, "{f}┃" ++ reset ++ " " ++ bold ++ "{f}{d:>3}%" ++ reset, .{ edge, hot, p.pct });
-    return p.out.items;
+    try p.raw(" ");
+    const left = 1 - p.part();
+    try @import("boss.zig").health(&p.out, p.a, @intCast(p.w), left, if (p.pct == 0) 1 else left + 0.08);
+    return p.close(theme.boss_gold, if (p.pct >= 100) "†" else " ", rgb(232, 224, 210), theme.boss_gold);
 }
 
 // -- matrix: code until everything has arrived ---------------------------------
@@ -449,7 +406,6 @@ pub fn badge(a: Allocator, k: *Kit) Error![]const u8 {
     if (k.sheet) |s| {
         const list: []const Sprite = switch (k.theme) {
             .railgun => &.{ .{ .grid = .muzzle }, .{ .grid = .bolt_a }, .{ .grid = .target } },
-            .boss_hp => &.{ .{ .grid = .skull_b }, .{ .grid = .hit_a }, .{ .grid = .crown } },
             .matrix => &.{ .{ .grid = .chip_a }, .{ .grid = .core } },
             .synchro => &.{ .{ .icon = .hex_a }, .{ .icon = .sync_ok } },
             .thermoptik => &.{.{ .icon = .eye_open }},
@@ -461,7 +417,7 @@ pub fn badge(a: Allocator, k: *Kit) Error![]const u8 {
                 .{ .bug = .{ .who = .leak, .b = false } },
                 .{ .bug = .{ .who = .deadlock, .b = false } },
             },
-            .mohawk_ii, .random => &.{},
+            .mohawk_ii, .boss_hp, .random => &.{},
         };
         var out: text.Buf = .empty;
         for (list, 0..) |sprite, i| {
@@ -472,7 +428,7 @@ pub fn badge(a: Allocator, k: *Kit) Error![]const u8 {
     }
     return switch (k.theme) {
         .railgun => text.fmt(a, bold ++ "{f}⚡Λ" ++ reset, .{c.accent}),
-        .boss_hp => text.fmt(a, bold ++ "{f}┃☠┃" ++ reset, .{c.danger}),
+        .boss_hp => text.fmt(a, bold ++ "{f}†" ++ reset, .{theme.boss_gold}),
         .matrix => text.fmt(a, bold ++ "{f}⟦ｱ⟧" ++ reset, .{c.primary}),
         .synchro => text.fmt(a, bold ++ "{f}◢◤{f}≈" ++ reset, .{ eva_orange, eva_green }),
         .thermoptik => text.fmt(a, bold ++ "{f}◉" ++ reset, .{thermo_cyan}),
@@ -489,12 +445,11 @@ pub fn trophy(a: Allocator, k: *Kit) Error![]const u8 {
     const s = k.sheet orelse return "✦";
     return s.cell(a, switch (k.theme) {
         .railgun => .{ .grid = .boom },
-        .boss_hp => .{ .grid = .crown },
         .matrix => .{ .grid = .core },
         .synchro => .{ .icon = .sync_ok },
         .thermoptik => .{ .icon = .eye_open },
         .nachleuchten => .{ .icon = .spark },
-        .arcade, .mohawk_ii, .random => .{ .grid = .star },
+        .arcade, .boss_hp, .mohawk_ii, .random => .{ .grid = .star },
     });
 }
 

@@ -1,6 +1,6 @@
 == themes · 100x40, 0 wraps
-ec5f 1b66 cdac bc96 465d cfef 1aee 5104 0b16 a0af 3e72 632b 48c4 e55e 0b57 ebd8 b509 288b 0bf7 5cba d58e e2e4 45f1 949c
-dfc1 5f40 cc0c 39a9 0d84 f82c
+6064 3226 0ecd bb8e cf20 b1c1 7f2e 0c93 96dc 24b7 86e4 0bc9 d7a3 3cc1 c658 7673 b658 323b 2c38 6922 efa8 15b1 d8f1 da2e
+dcc0 94f6 8b1b de65 606e 075e
 af4e740e   F2 Auto · English                      yayx Setup Utility
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -9,7 +9,7 @@ eea9e402 │                                                                  �
 79f9abde │▎ • mohawk-ii      ⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄    0%    │ light, the installation       │
 cf09c4ac │  · arcade         [━━━━y ▪  ▪ ●▪  ▪  ▪  ▪● ▪  ▪ ж▪  ▪  ▪]  11%   │ forges the Λ blade, colors    │
 870a8e8b │  · railgun        ▕━━━━═━━━»┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄▏  23%   │ from ICHOR                    │
-71f8dd0b │  · boss-hp        ┃████████████████████████▓▒░··········┃  35%   │                               │
+19c10627 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━━──────────   35%   │                               │
 907a7f8e │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆﾈｱﾛ────────────────────·  47%   │ ARKHE                         │
 98242e12 │  · nachleuchten    ────────────────━━━━━━───────────────   59%   │ Is saved.                     │
 884202fa │  · synchro        ▕⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠┃⠉⠑⠢⢄⣀⠔⠒⠊⠉⠒▏  70%   │                               │
@@ -43,7 +43,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade marked · 100x40, 0 wraps
-87b0 2431 9791 bcb8 3a15 7db6 a402 f0fb fcef c5f4 e146 9733
+3051 03e1 2c1c 2770 4a0a 638b 4575 97cc f27f e989 24c7 7ca1
 af4e740e   F2 Auto · English                      yayx Setup Utility
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -52,7 +52,7 @@ a65aa954    Themes   Effects   Features   Info   Save & Exit
 032aa56b │  • mohawk-ii      ⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄    2%    │ Race, Leak and Deadlock get   │
 d3a4dc38 │▎ · arcade         [━━━━━y▪  ▪ ●▪  ▪  ▪  ▪● ▪  ▪ ж▪  ▪  ▪]  13%   │ in its way until it finds     │
 2058eda4 │  · railgun        ▕━━═━━━━═━▎┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄▏  25%   │ the coffee. Combo +200 to     │
-0ba47acb │  · boss-hp        ┃███████████████████████▓▒░···········┃  37%   │ +3200                         │
+538a0507 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━───────────   37%   │ +3200                         │
 2672c2a2 │  · matrix          ﾁﾃﾝﾖﾘﾅｾﾀﾚﾓﾕﾂｻｽﾗﾐﾒｿ───────────────────·  49%   │                               │
 3d63e015 │  · nachleuchten    ─────────────────━━━━━━──────────────   61%   │ Classic series                │
 5d84419b │  · synchro        ▕⠒⠉⠉⠢⢄⣀⡠⠔⠊⠉⠑⠤⣀⣀⠤⠒⠉⠉⠢⢄⣀⡠⠔⠉⠉⠑⠤┃⡠⠒⠊⠑⠒⠤⣀⡠⠤▏  73%   │ Enter or click selects it.    │
@@ -86,7 +86,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 100x40, 0 wraps
-c217
+91d6
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -95,7 +95,7 @@ a65aa954    Themes   Effects   Features   Info   Save & Exit
 29f836c4 │  · mohawk-ii      ⠵⠵⠵⠵⠵⠵⠷⠶⠦⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄   25%    │ Race, Leak and Deadlock get   │
 20ee1fc1 │▎ • arcade         [═════════════y ▪  ▪  ▪● ▪  ▪  ▪  ▪  ж]  37%   │ in its way until it finds     │
 fb76a013 │  · railgun        ▕═━━━━═━━━━═━━━━═━━▏·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄▏  49%   │ the coffee. Combo +200 to     │
-77bbac5a │  · boss-hp        ┃██████████████▓▒░····················┃  61%   │ +3200                         │
+8abd3ee7 │  · boss-hp         ━━━━━━━━━━━━━━━━━────────────────────   61%   │ +3200                         │
 62eef50a │  · matrix          ﾌﾊｶｴｲﾋﾉﾇｳｱﾜﾈﾆﾄﾝﾛﾙﾅﾃﾁﾚﾘﾖﾂﾀｾﾗ──────────·  73%   │                               │
 103dbacf │  · nachleuchten    ─────────────────────────━━━━━━──────   84%   │ Classic series                │
 e305a683 │  · synchro        ▕⣀⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢┃▏  96%   │                               │
@@ -258,7 +258,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == matrix chosen · 100x40, 0 wraps
-7931 2897 ed68 2ffc
+f9db 6050 6424 7196
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -267,7 +267,7 @@ a65aa954    Themes   Effects   Features   Info   Save & Exit
 5783f09c │  · mohawk-ii      ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%    │ while they arrive, and a      │
 f6c5a4a1 │  · arcade         [══════════════ +200 ★ ═══════════════] 100%   │ white rabbit that every       │
 0837d9d2 │  · railgun        ▕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━✦▏ 100%   │ package makes clearer         │
-7f1242b7 │  · boss-hp        ┃█████████████████████████████████▓▒░·┃   9%   │                               │
+7771a083 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    9%   │                               │
 9da80b5d │▎ • matrix          ﾒﾝｹｺﾅﾎﾏﾚ─────────────────────────────·  21%   │ Classic series                │
 7834e26c │  · nachleuchten    ──────━━━━━━─────────────────────────   33%   │                               │
 168b572d │  · synchro        ▕⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉┃⠤⣀⠒⠢⠊⠑⠒⢄⣀⠔⠒⠊⠡⠒⢂⣀⡐⠤⠉▏  45%   │ F10 saves the selection.      │
@@ -688,7 +688,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade again · 100x40, 0 wraps
-b7ca
+75a9
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 0eb641f8 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -774,7 +774,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: standard · 100x40, 0 wraps
-a3c2 298a 9449 9449
+3496 7cd3 a611 a611
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -782,11 +782,11 @@ b7748c8c ╭──────────────────────�
 99df99f5 │                                                                  │ theme's own picture,          │
 46158672 │  · Quiet       headers and bars only                             │ without the tube.             │
 5c2e4bd9 │▎ · Standard    the theme's own picture, without the tube         │                               │
-871e5cd0 │  • Cinema      everything on, with the picture tube              │ mohawk-ii, matrix and         │
-7f81b7d4 │                                                                  │ nachleuchten draw downloads   │
-f78f9eac │ Features                                                         │ and installation as one       │
-8bd4bbad │ ──• Pre-upgrade manifest       on                                │ picture, the other themes     │
-c0aa2eef │ ──• Download graph             on                                │ show their bars.              │
+1570aa80 │  • Cinema      everything on, with the picture tube              │ mohawk-ii, boss-hp, matrix    │
+b75d36e5 │                                                                  │ and nachleuchten draw         │
+bed2cb22 │ Features                                                         │ downloads and installation    │
+b4e30a07 │ ──• Pre-upgrade manifest       on                                │ as one picture, the other     │
+ea97a583 │ ──• Download graph             on                                │ themes show their bars.       │
 27039a37 │ ──• Installation mosaic        on                                │                               │
 2ec95af9 │ ──• Hook stage                 on                                │ Enter applies the profile.    │
 e3abc27a │ ──• End-of-run report          on                                │                               │
@@ -946,7 +946,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 100x40, 0 wraps
-1ecd 8659 afdf fc43
+69ae 9dd9 504c 43cd
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -959,20 +959,20 @@ db4d9cca │  • Cinema      everything on, with the picture tube              
 721e8f0e │ Features                                                         │ draw a white rabbit out of    │
 c923fe16 │ ──• Pre-upgrade manifest       on                                │ the rain, in nachleuchten     │
 6592d7fa │ ──• Download graph             on                                │ they light the windows of a   │
-c82acd94 │▎──• Installation mosaic        on                                │ town. Messages such as        │
-3e1e83f9 │ ──• Hook stage                 on                                │ .pacnew appear above as       │
-be314139 │ ──• End-of-run report          on                                │ usual.                        │
-f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
-31477aaf │                                                                  │ Applies to updates,           │
-e81472a7 │ Preview ──────────────────────────────────────────────────────── │ installs and removals.        │
-9cc984f2 │    │ • hyprland         0.57.1-1      → 0.58.0-1         18.40 M │ Queries, pipes and scripts    │
-373ecdd6 │    │   kitty            0.51.1-1      → 0.51.2-1         15.90 M │ stay untouched.               │
-89a65d40 │    ◇ Libraries · 2                                               │                               │
-d420b808 │    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0.31 M │ Enter or click toggles it.    │
-31490540 │    │   python-filelock  4.2.2-1       → 4.2.3-1           0.03 M │                               │
-199a49cc │    ◇ Applications & tools · 3                                    │ One run without any of it:    │
-3fc62078 │    │ • apparmor         4.1.8-2       → 5.0.2-2           2.10 M │ yayx --still                  │
-7dad9d20 │    │   tmux             3.8-1         → 3.8_a-1           0.42 M │                               │
+2a926127 │▎──• Installation mosaic        on                                │ town, in boss-hp each one     │
+1b9a9e58 │ ──• Hook stage                 on                                │ is a strike. Messages such    │
+d97a8a2e │ ──• End-of-run report          on                                │ as .pacnew appear above as    │
+7f77fd4d │   ╰ Table                       • only on changes  · always full │ usual.                        │
+8035fd83 │                                                                  │                               │
+aeb27518 │ Preview ──────────────────────────────────────────────────────── │ Applies to updates,           │
+4b1d48e7 │    │ • hyprland         0.57.1-1      → 0.58.0-1         18.40 M │ installs and removals.        │
+5f1bdcbe │    │   kitty            0.51.1-1      → 0.51.2-1         15.90 M │ Queries, pipes and scripts    │
+36a4851c │    ◇ Libraries · 2                                               │ stay untouched.               │
+d2bf560f │    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0.31 M │                               │
+ae9ea449 │    │   python-filelock  4.2.2-1       → 4.2.3-1           0.03 M │ Enter or click toggles it.    │
+a82336bf │    ◇ Applications & tools · 3                                    │                               │
+73d9b1ab │    │ • apparmor         4.1.8-2       → 5.0.2-2           2.10 M │ One run without any of it:    │
+83ab03ec │    │   tmux             3.8-1         → 3.8_a-1           0.42 M │ yayx --still                  │
 d4840645 │    │   zig              0.17.0-1      → 0.17.1-2         68.50 M │                               │
 d2efa815 │    ────────────────────────────────────────────────              │                               │
 483d3ca2 │    ▍ ⏻ Reboot recommended afterwards: new kernel (linux)         ├───────────────────────────────┤
@@ -1247,7 +1247,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == save and exit · 100x40, 0 wraps
-7119
+932e
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 2315a921    Themes   Effects   Features   Info   Save & Exit
 30ad4f4d ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1272,10 +1272,10 @@ c1a72be8 │ Shock wave             on → off                                  
 a34b3af3 │ Light painting         on → off                                  │                               │
 9e19a324 │ Tunnel                 on → off                                  │                               │
 0ba08ae0 │ Late braking           on → off                                  │                               │
-8035fd83 │                                                                  │                               │
-8035fd83 │                                                                  │                               │
-8035fd83 │                                                                  │                               │
-8035fd83 │                                                                  │                               │
+f1175118 │ Fog gate               on → off                                  │                               │
+d8b8c8d2 │ Second form            on → off                                  │                               │
+6269471d │ Boss felled            on → off                                  │                               │
+31ecddd9 │ YOU DIED               on → off                                  │                               │
 609c2957 │                                                                  ├───────────────────────────────┤
 677c574e │                                                                  │ →←    Select tab              │
 a92e33bb │                                                                  │ ↑↓    Select entry            │
@@ -1290,7 +1290,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == question · 100x40, 0 wraps
-bdc8
+328d
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 2315a921    Themes   Effects   Features   Info   Save & Exit
 30ad4f4d ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1299,30 +1299,30 @@ db62a48a   F2 Auto · English                      yayx Setup Utility           
 cb75439d │▎Save changes and exit                                            │ closes the setup.             │
 d731a64b │ Discard changes and exit                                         │                               │
 6dc645ae │ Save changes                                                     │                               │
-764c7d73 │ Load defaults                                                    │                               │
-8035fd83 │                                                                  │                               │
-609476db │ Changes ───────── ╭─ Save & Exit ────────────────────────────────────────────╮                   │
-346a1452 │ Update theme      │                                                          │                   │
-90b7512f │ Pre-upgrade manif │  Save configuration and exit?                            │                   │
-7905b6f5 │ Download graph    │                                                          │                   │
-ae6be65e │ Installation mosa │  Update theme           mohawk-ii → arcade               │                   │
-abadec12 │ Hook stage        │  Pre-upgrade manifest   on → off                         │                   │
-5ed6c79f │ End-of-run report │  Download graph         on → off                         │                   │
-fd3ef6ff │ Report table      │  Installation mosaic    on → off                         │                   │
-22b62bec │ White rabbit      │  Hook stage             on → off                         │                   │
-7c0a4d04 │ Cloudburst        │  End-of-run report      on → off                         │                   │
-c0f47075 │ Shock wave        │  Report table           only on changes → always full    │                   │
-ac1cee5f │ Light painting    │  White rabbit           on → off                         │                   │
-849b5d06 │ Tunnel            │  Cloudburst             on → off                         │                   │
-3c8711f3 │ Late braking      │  Shock wave             on → off                         │                   │
-cf1b1c84 │                   │  Light painting         on → off                         │                   │
-cdb63471 │                   │  Tunnel                 on → off                         │                   │
-70a1173f │                   │  Late braking           on → off                         │                   │
+5f822870 │ Load defaults     ╭─ Save & Exit ────────────────────────────────────────────╮                   │
 a6e1bc6c │                   │                                                          │                   │
-89839551 │                   │                    [ Yes ]    [ No ]                     │ ──────────────────┤
-2af5c15f │                   ╰──────────────────────────────────────────────────────────╯  tab              │
-a92e33bb │                                                                  │ ↑↓    Select entry            │
-a89149dc │                                                                  │ Enter Choose                  │
+dcbd54eb │ Changes ───────── │  Save configuration and exit?                            │                   │
+346a1452 │ Update theme      │                                                          │                   │
+32e1e8e0 │ Pre-upgrade manif │  Update theme           mohawk-ii → arcade               │                   │
+41de6872 │ Download graph    │  Pre-upgrade manifest   on → off                         │                   │
+6c43ba97 │ Installation mosa │  Download graph         on → off                         │                   │
+d5e4faab │ Hook stage        │  Installation mosaic    on → off                         │                   │
+46238d76 │ End-of-run report │  Hook stage             on → off                         │                   │
+661dcbf0 │ Report table      │  End-of-run report      on → off                         │                   │
+8e720c1a │ White rabbit      │  Report table           only on changes → always full    │                   │
+8f902888 │ Cloudburst        │  White rabbit           on → off                         │                   │
+fda20142 │ Shock wave        │  Cloudburst             on → off                         │                   │
+fff289f1 │ Light painting    │  Shock wave             on → off                         │                   │
+487c412c │ Tunnel            │  Light painting         on → off                         │                   │
+9d1a4d28 │ Late braking      │  Tunnel                 on → off                         │                   │
+bed273ce │ Fog gate          │  Late braking           on → off                         │                   │
+eab67eb0 │ Second form       │  Fog gate               on → off                         │                   │
+b2d49217 │ Boss felled       │  Second form            on → off                         │                   │
+bd70ce78 │ YOU DIED          │  Boss felled            on → off                         │                   │
+9671409e │                   │  YOU DIED               on → off                         │ ──────────────────┤
+086641aa │                   │                                                          │  tab              │
+7f61923d │                   │                    [ Yes ]    [ No ]                     │  entry            │
+1b882b96 │                   ╰──────────────────────────────────────────────────────────╯                   │
 b55c2e07 │                                                                  │ Bksp  Undo entry              │
 1e651090 │                                                                  │ F2    Language                │
 385e1dfa │                                                                  │ F5    Full demo               │
@@ -1333,7 +1333,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == defaults? · 100x40, 0 wraps
-2988
+c894
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 2315a921    Themes   Effects   Features   Info   Save & Exit
 27d232a7 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1342,30 +1342,30 @@ db62a48a   F2 Auto · English                      yayx Setup Utility           
 cb75439d │▎Save changes and exit                                            │ closes the setup.             │
 d731a64b │ Discard changes and exit                                         │                               │
 6dc645ae │ Save changes                                                     │                               │
-764c7d73 │ Load defaults                                                    │                               │
-8035fd83 │                                                                  │                               │
-73523768 │ Changes ───────── ╭─ Defaults ───────────────────────────────────────────────╮                   │
-346a1452 │ Update theme      │                                                          │                   │
-979b1fb2 │ Pre-upgrade manif │  Load defaults?                                          │                   │
-7905b6f5 │ Download graph    │                                                          │                   │
-7cbff686 │ Installation mosa │  Update theme           arcade → mohawk-ii               │                   │
-2dd64748 │ Hook stage        │  Pre-upgrade manifest   off → on                         │                   │
-2ec0a458 │ End-of-run report │  Download graph         off → on                         │                   │
-9a3febb8 │ Report table      │  Installation mosaic    off → on                         │                   │
-2ae2c8e2 │ White rabbit      │  Hook stage             off → on                         │                   │
-f73452a2 │ Cloudburst        │  End-of-run report      off → on                         │                   │
-945d0529 │ Shock wave        │  Report table           always full → only on changes    │                   │
-fd5d69cc │ Light painting    │  White rabbit           off → on                         │                   │
-4f0b9e5a │ Tunnel            │  Cloudburst             off → on                         │                   │
-11e5c1f1 │ Late braking      │  Shock wave             off → on                         │                   │
-edddf235 │                   │  Light painting         off → on                         │                   │
-1fdaf3c8 │                   │  Tunnel                 off → on                         │                   │
-e794dc13 │                   │  Late braking           off → on                         │                   │
+ebdc74b3 │ Load defaults     ╭─ Defaults ───────────────────────────────────────────────╮                   │
 a6e1bc6c │                   │                                                          │                   │
-89839551 │                   │                    [ Yes ]    [ No ]                     │ ──────────────────┤
-2af5c15f │                   ╰──────────────────────────────────────────────────────────╯  tab              │
-a92e33bb │                                                                  │ ↑↓    Select entry            │
-a89149dc │                                                                  │ Enter Choose                  │
+5a6e205e │ Changes ───────── │  Load defaults?                                          │                   │
+346a1452 │ Update theme      │                                                          │                   │
+0924debe │ Pre-upgrade manif │  Update theme           arcade → mohawk-ii               │                   │
+f0c8ff5b │ Download graph    │  Pre-upgrade manifest   off → on                         │                   │
+196e2fd8 │ Installation mosa │  Download graph         off → on                         │                   │
+9fce21cb │ Hook stage        │  Installation mosaic    off → on                         │                   │
+05e4fd39 │ End-of-run report │  Hook stage             off → on                         │                   │
+b9dec192 │ Report table      │  End-of-run report      off → on                         │                   │
+917c9770 │ White rabbit      │  Report table           always full → only on changes    │                   │
+a5fe940a │ Cloudburst        │  White rabbit           off → on                         │                   │
+0d286063 │ Shock wave        │  Cloudburst             off → on                         │                   │
+cc29a0e5 │ Light painting    │  Shock wave             off → on                         │                   │
+bb1fd3d3 │ Tunnel            │  Light painting         off → on                         │                   │
+2453345e │ Late braking      │  Tunnel                 off → on                         │                   │
+d7ec46fa │ Fog gate          │  Late braking           off → on                         │                   │
+67541785 │ Second form       │  Fog gate               off → on                         │                   │
+a7d949f1 │ Boss felled       │  Second form            off → on                         │                   │
+a6b9ff0e │ YOU DIED          │  Boss felled            off → on                         │                   │
+8a58059a │                   │  YOU DIED               off → on                         │ ──────────────────┤
+086641aa │                   │                                                          │  tab              │
+7f61923d │                   │                    [ Yes ]    [ No ]                     │  entry            │
+1b882b96 │                   ╰──────────────────────────────────────────────────────────╯                   │
 b55c2e07 │                                                                  │ Bksp  Undo entry              │
 1e651090 │                                                                  │ F2    Language                │
 385e1dfa │                                                                  │ F5    Full demo               │

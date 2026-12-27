@@ -594,7 +594,7 @@ pub fn headline(s: *const stages.Forge, x: Ctx, run: *stages.Run) Error![2][]con
 }
 
 /// "1:7.3.8.arch1-1" → "7.3.8"
-fn bare(version: []const u8) []const u8 {
+pub fn bare(version: []const u8) []const u8 {
     const v = version[if (std.mem.indexOfScalar(u8, version, ':')) |c| c + 1 else 0..];
     var end: usize = 0;
     var groups: usize = 0;

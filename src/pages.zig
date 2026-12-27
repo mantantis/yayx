@@ -414,7 +414,7 @@ fn aboutTheme(th: Theme) Text {
         },
         .arcade => .{ .en = "Arcade: a pixel yak eats your packages. Segfault, Race, Leak and Deadlock get in its way until it finds the coffee. Combo +200 to +3200", .de = "Arcade: Ein Pixel-Yak frisst deine Pakete. Segfault, Race, Leak und Deadlock stehen im Weg, bis er den Kaffee findet. Combo +200 bis +3200" },
         .railgun => .{ .en = "Plasma cannon, animated projectile head, lock-on reticle & detonation", .de = "Plasma-Kanone, animierter Projektil-Kopf, Lock-On-Reticle & Detonation" },
-        .boss_hp => .{ .en = "Boss skull + melting HP bar with hit sparks & a crown on SLAIN", .de = "Boss-Schädel + schmelzende HP-Leiste mit Treffer-Funken & Krone bei SLAIN" },
+        .boss_hp => .{ .en = "The most important package waits under an eclipse. Downloads become spears, packages strikes, hooks wake its second form. What is left to do is its health: three bars, then ash", .de = "Das wichtigste Paket wartet unter einer Finsternis. Downloads werden zu Speeren, Pakete zu Hieben, die Hooks wecken seine zweite Form. Was noch zu tun ist, ist sein Leben: drei Balken, dann Asche" },
         .matrix => .{ .en = "Rain as fast as the line delivers, names that decode while they arrive, and a white rabbit that every package makes clearer", .de = "Regen, so schnell wie die Leitung liefert, Namen, die sich beim Laden entschlüsseln, und ein weißes Kaninchen, das mit jedem Paket klarer wird" },
         .synchro => .{ .en = "Two waves find each other: orange chaos → green sync, Mincho warning panels", .de = "Zwei Wellen finden zueinander: Orange-Chaos → grüner Gleichlauf, Mincho-Warnpanels" },
         .thermoptik => .{ .en = "Invisible bar, only refraction + sensor eye; the cloak breaks at 85 %", .de = "Unsichtbarer Balken, nur Lichtbrechung + Sensor-Auge; ab 85 % bricht die Tarnung" },
@@ -453,6 +453,7 @@ fn effectsPage(s: *Setup, r: Area) Error!void {
     var fx: film.Fx = .{
         .matrix = .{ .rabbit = s.pend.matrix_rabbit, .burst = false, .wave = false },
         .nachleuchten = .{ .paint = false, .tunnel = s.pend.nachleuchten_tunnel, .slide = false },
+        .boss_hp = .{ .gate = false, .phase = s.pend.boss_hp_phase, .felled = false, .death = false },
     };
     const which: demo.Scene = switch (f) {
         .matrix_rabbit => scene: {
@@ -499,12 +500,41 @@ fn effectsPage(s: *Setup, r: Area) Error!void {
             fx.nachleuchten.traffic = true;
             break :scene .download;
         },
+        .boss_hp_gate => scene: {
+            fx.boss_hp.gate = true;
+            break :scene .begin;
+        },
+        .boss_hp_phase => scene: {
+            fx.boss_hp.phase = true;
+            break :scene .finale;
+        },
+        .boss_hp_felled => scene: {
+            fx.boss_hp.felled = true;
+            break :scene .finale;
+        },
+        .boss_hp_death => scene: {
+            fx.boss_hp.death = true;
+            break :scene .fall;
+        },
+        .boss_hp_phantoms => scene: {
+            fx.boss_hp.phantoms = true;
+            break :scene .install;
+        },
+        .boss_hp_messages => scene: {
+            fx.boss_hp.messages = true;
+            break :scene .install;
+        },
         else => scene: {
             fx.matrix.pills = true;
             break :scene .manifest;
         },
     };
-    const need: usize = if (which == .manifest) 3 else if (which == .begin) 10 else 15;
+    const need: usize = switch (which) {
+        .manifest => 3,
+        .begin => 10,
+        .fall => 12,
+        else => 15,
+    };
     if (room < need or r.w < 56) {
         s.endStage();
         return put(s, r, at + 1, try paint(s, &.{.{ s.c.text_dim, t(s, "The preview needs a larger window. F5 shows a whole run.", "Die Vorschau braucht ein größeres Fenster. F5 zeigt einen ganzen Lauf.") }}));
@@ -604,6 +634,30 @@ fn aboutEffect(f: setup.Field) Text {
             .en = "Headlights come the other way and leave white lines on the film.",
             .de = "Scheinwerfer kommen entgegen und ziehen weiße Linien auf den Film.",
         },
+        .boss_hp_gate => .{
+            .en = "A wall of fog in a doorway before a run, with the name in it. Somebody small walks through. yay works meanwhile; what it says waits for two and a half seconds. A question ends it at once.",
+            .de = "Vor einem Lauf steht eine Nebelwand im Tor, darin der Name. Jemand Kleines geht hindurch. yay arbeitet derweil, seine Ausgabe wartet zweieinhalb Sekunden. Eine Rückfrage beendet es sofort.",
+        },
+        .boss_hp_phase => .{
+            .en = "When the hooks begin, the boss stands up again and its sword catches fire. Every hook is a mark on the ring of the eclipse: white while it works, ember once it is done, pink if it failed. Off, it stays calm; the marks are there either way.",
+            .de = "Beginnen die Hooks, steht der Boss noch einmal auf und sein Schwert fängt Feuer. Jeder Hook ist eine Marke am Ring der Finsternis: weiß, solange er arbeitet, glutrot, wenn er fertig ist, pink, wenn er scheitert. Ausgeschaltet bleibt er ruhig, die Marken gibt es trotzdem.",
+        },
+        .boss_hp_felled => .{
+            .en = "When everything is done and yay is gone, one last blow. The boss burns to ash, the eclipse breaks open, and large words say who fell. Four and a half seconds, a key ends it.",
+            .de = "Ist alles fertig und yay beendet, fällt ein letzter Hieb. Der Boss verbrennt zu Asche, die Finsternis reißt auf, und große Worte sagen, wer gefallen ist. Viereinhalb Sekunden, eine Taste beendet es.",
+        },
+        .boss_hp_death => .{
+            .en = "If a run fails, you know the words. Below them stands why, as far as yay said so. They take the place of the tube's broken test card. Nothing comes when you said no yourself.",
+            .de = "Scheitert ein Lauf, kennst du die Worte. Darunter steht der Grund, soweit yay ihn genannt hat. Sie ersetzen das gestörte Testbild der Bildröhre. Hast du selbst Nein gesagt, kommt nichts.",
+        },
+        .boss_hp_phantoms => .{
+            .en = "Up to three golden phantoms stand by you. During downloads there are as many as downloads running.",
+            .de = "Bis zu drei goldene Phantome stehen dir bei. Beim Herunterladen sind es so viele, wie gerade Downloads laufen.",
+        },
+        .boss_hp_messages => .{
+            .en = "Messages on the floor, left by those who upgraded before you. Some of them lie.",
+            .de = "Botschaften am Boden, hinterlassen von denen, die vor dir aktualisiert haben. Manche lügen.",
+        },
         else => .{
             .en = "The screen of 1984: it lights up before a run while yay already works underneath, and goes dark at the end. If the run failed, the picture tears. If there was nothing to do, a test card stands in.",
             .de = "Der Bildschirm von 1984: Er geht vor einem Lauf an, während yay darunter schon arbeitet, und erlischt am Ende. Ist der Lauf gescheitert, reißt das Bild. Gab es nichts zu tun, steht dort ein Testbild.",
@@ -627,8 +681,8 @@ const words = std.EnumArray(Item, Words).init(.{
         .de = "Statt einzelner Balken ein Gesamtbild: Durchsatz als feiner Verlauf, Gesamtfortschritt mit Restzeit, die laufenden Downloads als Haarlinien. Am Ende bleibt der Verlauf mit Bilanz stehen.",
     } },
     .install_mosaic = .{ .name = .{ .en = "Installation mosaic", .de = "Installations-Mosaik" }, .short = .{ .en = "Mosaic", .de = "Mosaik" }, .help = .{
-        .en = "Each package is a dot in the grid. It lights up while being processed and glows on. In mohawk-ii the packages forge the Λ blade instead, in matrix they draw a white rabbit out of the rain, in nachleuchten they light the windows of a town. Messages such as .pacnew appear above as usual.",
-        .de = "Jedes Paket ist ein Punkt im Raster. Er leuchtet beim Verarbeiten auf und glüht nach. In mohawk-ii schmieden die Pakete stattdessen die Λ-Klinge, in matrix holen sie ein weißes Kaninchen aus dem Regen, in nachleuchten machen sie die Fenster einer Stadt hell. Meldungen wie .pacnew erscheinen wie gewohnt darüber.",
+        .en = "Each package is a dot in the grid. It lights up while being processed and glows on. In mohawk-ii the packages forge the Λ blade instead, in matrix they draw a white rabbit out of the rain, in nachleuchten they light the windows of a town, in boss-hp each one is a strike. Messages such as .pacnew appear above as usual.",
+        .de = "Jedes Paket ist ein Punkt im Raster. Er leuchtet beim Verarbeiten auf und glüht nach. In mohawk-ii schmieden die Pakete stattdessen die Λ-Klinge, in matrix holen sie ein weißes Kaninchen aus dem Regen, in nachleuchten machen sie die Fenster einer Stadt hell, in boss-hp ist jedes ein Hieb. Meldungen wie .pacnew erscheinen wie gewohnt darüber.",
     } },
     .hook_stage = .{ .name = .{ .en = "Hook stage", .de = "Hook-Bühne" }, .short = .{ .en = "Hooks", .de = "Hooks" }, .help = .{
         .en = "Every hook with icon and status. Small scenes for the initramfs build (progress estimated from earlier runs in pacman.log), the Secure Boot seal, snapper snapshots and DKMS modules.",
@@ -663,6 +717,12 @@ fn fieldName(f: setup.Field) Text {
         .nachleuchten_slide => .{ .en = "Late braking", .de = "Spätbremser" },
         .nachleuchten_rain => .{ .en = "Rain", .de = "Regen" },
         .nachleuchten_traffic => .{ .en = "Oncoming traffic", .de = "Gegenverkehr" },
+        .boss_hp_gate => .{ .en = "Fog gate", .de = "Nebelwand" },
+        .boss_hp_phase => .{ .en = "Second form", .de = "Zweite Form" },
+        .boss_hp_felled => .{ .en = "Boss felled", .de = "Boss gefallen" },
+        .boss_hp_death => .{ .en = "YOU DIED", .de = "YOU DIED" },
+        .boss_hp_phantoms => .{ .en = "Phantoms", .de = "Phantome" },
+        .boss_hp_messages => .{ .en = "Messages", .de = "Botschaften" },
         .manifest => words.get(.manifest).name,
         .download_graph => words.get(.download_graph).name,
         .install_mosaic => words.get(.install_mosaic).name,
@@ -1127,7 +1187,7 @@ fn help(s: *Setup) Error![]const []const u8 {
                     try paint(s, &.{ .{ null, t(s, "Profile ", "Profil ") }, .{ null, say(s, w.name) }, .{ null, ": " }, .{ null, say(s, w.help) }, .{ null, "." } }),
                     "",
                     if (i == .standard)
-                        t(s, "mohawk-ii, matrix and nachleuchten draw downloads and installation as one picture, the other themes show their bars.", "mohawk-ii, matrix und nachleuchten zeichnen Downloads und Installation als ein Bild, die anderen Themes zeigen ihre Balken.")
+                        t(s, "mohawk-ii, boss-hp, matrix and nachleuchten draw downloads and installation as one picture, the other themes show their bars.", "mohawk-ii, boss-hp, matrix und nachleuchten zeichnen Downloads und Installation als ein Bild, die anderen Themes zeigen ihre Balken.")
                     else
                         t(s, "A profile sets all switches at once, including the effects. Afterwards each feature can be toggled on its own.", "Ein Profil setzt alle Schalter auf einmal, auch die Effekte. Danach lässt sich jede Funktion einzeln umschalten."),
                     "",

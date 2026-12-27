@@ -58,7 +58,7 @@ pub const Options = struct {
     /// Marks the start of the installation; title and forecast are up to the caller.
     /// The tube before and after a run; in the kanji themes an episode around it.
     tube: bool = false,
-    /// What `matrix` and `nachleuchten` do on top of their pictures.
+    /// What the films do on top of their pictures.
     fx: film.Fx = .{},
     lang: Lang = .en,
     features: Features = .{},
@@ -178,6 +178,8 @@ pub const Stream = struct {
     wiped: [48]u8 = undefined,
     /// Ctrl+C, or a no to yay's question: ending early is no failure then.
     called_off: bool = false,
+    /// The run is one that can go wrong, and is allowed to say so.
+    mortal: bool = false,
     pacnew: []const []const u8 = &.{},
     /// Drawing failed; whoever draws after the run should not.
     broken: bool = false,
@@ -278,6 +280,7 @@ pub const Stream = struct {
         const x = s.ctx();
         const head = if (s.m2()) try draw.opening(x, cmd, if (full) s.o.sys else null, still) else try classic.banner(x, cmd);
         s.lit = full and s.o.tube and !s.episodes();
+        s.mortal = full;
         if (film.plays(s.kit.theme)) { // it has its own way to begin
             if (full and film.opens(x) > 0) {
                 s.storm = .{ .t0 = now, .fed = now, .head = try s.keep.allocator().dupe(u8, head) };
@@ -975,16 +978,19 @@ pub const Stream = struct {
 
     fn closing(s: *Stream, code: u8) Error!void {
         const lit = s.lit;
-        if (s.phase == null and !lit) return;
+        const x = s.ctx();
+        const why = tube.alarm(s.run.trouble);
+        const grave = if (s.mortal and code != 0 and !s.called_off) try film.grave(x, try fmt(x.a, "{s} · {s}", .{ why.head, why.line })) else null;
+        s.mortal = false;
+        if (s.phase == null and !lit and grave == null) return;
         s.phase = null;
         s.lit = false;
-        const x = s.ctx();
         const c = s.kit.tones;
         const ridge = if (s.m2()) try x.ridge() else "";
         const n = s.run.changed.count();
         const gone = s.run.removed.count();
         const idle = s.run.nothing and n + gone == 0;
-        const lost = lit and code != 0 and !s.called_off;
+        const lost = lit and code != 0 and !s.called_off and grave == null;
         var b: text.Buf = .empty;
         try b.appendSlice(x.a, try text.mmss(x.a, s.now - s.t0));
         if (lost) {
@@ -995,9 +1001,10 @@ pub const Stream = struct {
             if (gone > 0) try b.print(x.a, " · {d} {s}", .{ gone, x.t("removed", "entfernt") });
             if (lit and n > 0 and s.run.download.len > 0) try b.print(x.a, " · {s}", .{s.run.download});
             if (lit) if (s.rebootFor()) |name| try b.print(x.a, " · {s}: {s}", .{ x.t("reboot", "Neustart"), name });
-            if (lit and code != 0) try b.print(x.a, " · exit {d}", .{code});
+            if ((lit or grave != null) and code != 0) try b.print(x.a, " · exit {d}", .{code});
         }
         if (s.m2()) try s.put(try fmt(x.a, "{s}\r\n", .{ridge}));
+        if (grave) |list| for (list.items) |l| try s.put(try fmt(x.a, "{s}\r\n", .{l}));
         const card = lit and (lost or idle and code == 0) and s.px != null;
         if (card) {
             const q = if (lost) tube.alarm(s.run.trouble) else try tube.quip(x.a, s.run.fresh > 0 and !s.run.moved, if (s.o.sys) |sys| sys.packages else 0, if (sysinfo.localTime()) |t| @intCast(t.hour) else null);
@@ -1294,7 +1301,12 @@ test "rescue shows what was held back, once" {
     try testing.expect(std.mem.endsWith(u8, Sink.got.items, head ++ last));
 }
 
-const bright: Options = .{ .theme = .matrix, .cols = 120, .rows = 40, .features = .{ .manifest = true, .download = true, .forge = true, .hooks = true }, .fx = .{ .matrix = .{ .rockets = true, .bolts = true, .freeze = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true } } };
+const bright: Options = .{ .theme = .matrix, .cols = 120, .rows = 40, .features = .{ .manifest = true, .download = true, .forge = true, .hooks = true }, .fx = .{ .matrix = .{ .rockets = true, .bolts = true, .freeze = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true }, .boss_hp = .{ .phantoms = true, .messages = true } } };
+const boss_fight: Options = blk: {
+    var o = bright;
+    o.theme = .boss_hp;
+    break :blk o;
+};
 const night_ride: Options = blk: {
     var o = bright;
     o.theme = .nachleuchten;
@@ -1327,6 +1339,30 @@ test "a cloudburst ends by itself, and at once for a question" {
     }
 }
 
+test "whoever fails is told so, whoever says no is not" {
+    for ([_]struct { said: []const u8, code: u8 = 1, dead: bool = true, on: bool = true, full: bool = true, reason: []const u8 = "0x15 NAK" }{
+        .{ .said = "error: target not found: foo\r\n", .reason = "404 Not Found" },
+        .{ .said = "" },
+        .{ .said = "", .code = 0, .dead = false },
+        .{ .said = "", .on = false, .dead = false },
+        .{ .said = "", .full = false, .dead = false },
+        .{ .said = ":: Proceed with installation? [Y/n] n\r\n", .dead = false },
+    }) |way| for ([_]bool{ false, true }) |lit| {
+        var o = boss_fight;
+        o.fx.boss_hp.death = way.on;
+        o.fx.boss_hp.gate = false;
+        o.tube = lit;
+        const s: *Stream = try .create(testing.allocator, null, o);
+        defer s.destroy();
+        _ = try s.opening("yay -S foo", way.full, false, 0);
+        _ = try s.feed(way.said, 0.1);
+        _ = try s.finish(0.2);
+        const out = try s.close(way.code, 0.3);
+        try testing.expectEqual(way.dead, std.mem.indexOf(u8, out, way.reason) != null and std.mem.indexOf(u8, out, "SIGNAL LOST") == null);
+        try testing.expectEqual(way.dead, std.mem.count(u8, out, "\r\n") > 8);
+    };
+}
+
 test "rescue has what came during the cloudburst" {
     const Sink = struct {
         var got: text.Buf = .empty;
@@ -1354,6 +1390,8 @@ test "the finale comes after a good run, and nobody has to wait for it" {
     no_fx.fx.matrix = .{ .rabbit = false, .burst = false, .wave = false };
     var no_slide = night_ride;
     no_slide.fx.nachleuchten.slide = false;
+    var not_felled = boss_fight;
+    not_felled.fx.boss_hp.felled = false;
     var no_rabbit = bright;
     no_rabbit.fx.matrix.rabbit = false;
     var small = bright;
@@ -1370,6 +1408,10 @@ test "the finale comes after a good run, and nobody has to wait for it" {
         .{ .o = night_ride, .code = 1 },
         .{ .o = night_ride, .hurry = true },
         .{ .o = no_slide, .bow = false },
+        .{ .o = boss_fight, .pictures = 80 },
+        .{ .o = boss_fight, .code = 1 },
+        .{ .o = boss_fight, .hurry = true },
+        .{ .o = not_felled, .bow = false },
         .{ .o = no_fx, .bow = false },
         .{ .o = small, .bow = false },
         .{ .o = other, .bow = false },
@@ -1447,6 +1489,7 @@ test "damaged input in any size of window" {
             .fx = if (round % 2 == 0) .{} else .{
                 .matrix = .{ .rabbit = round % 4 == 1, .bolts = true, .freeze = true, .rockets = true, .pills = true },
                 .nachleuchten = .{ .tunnel = round % 4 == 1, .rain = true, .traffic = true },
+                .boss_hp = .{ .phase = round % 4 == 1, .phantoms = true, .messages = true },
             },
             .features = .{ .manifest = on, .download = on, .forge = on, .hooks = on },
         });

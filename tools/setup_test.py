@@ -239,6 +239,8 @@ TABS = {"de": ("Themes", "Effekte", "Funktionen", "Info", "Speichern & Beenden")
 WORDS = {"de": ("Update-Theme", "Gilt für", "Manifest vor dem", "Diese Maschine", "Änderungen verwerfen"),
          "en": ("Update theme", "Applies to", "Pre-upgrade manifest", "This machine", "Discard changes")}
 
+FIRST_EFFECT = {("nachleuchten", "de"): "Lichtmalerei", ("nachleuchten", "en"): "Light painting", ("boss-hp", "de"): "Nebelwand", ("boss-hp", "en"): "Fog gate"}
+
 
 def sound(s):
     """Nothing wraps, and the frame stays closed."""
@@ -252,8 +254,8 @@ def every_page(cols, rows, lang, theme):
     def go(new):
         s = new(cols=cols, rows=rows, config=f"language = {lang}\ntheme = {theme}\ntube = true\n")
         for i, word in enumerate(WORDS[lang]):
-            if i == 1 and theme == "nachleuchten":  # its effects, not the tube's card
-                word = {"de": "Lichtmalerei", "en": "Light painting"}[lang]
+            if i == 1:  # its effects, not the tube's card
+                word = FIRST_EFFECT.get((theme, lang), word)
             s.wait(lambda: word in s.text(), f"page {i}")
             sound(s)
             if i == 2:
@@ -409,6 +411,15 @@ def effects(new):
     s.wait(lambda: "[Eigene Auswahl]" in s.text(), "custom")
     s.send("f10", "enter").send("x").ended()
     assert "matrix_rockets = true" in s.saved() and "matrix_rabbit = false" in s.saved(), s.saved()
+    s = new(config="theme = boss-hp\n")
+    s.click("Effekte")
+    for what in ("Nebelwand", "Zweite Form", "Boss gefallen", "YOU DIED", "Phantome", "Botschaften"):
+        assert what in s.text(), what + "\n" + s.text()
+    s.send("down", "down", "down")
+    s.wait(lambda: "404 Not Found" in s.text(), "the end of a run that failed")
+    sound(s)
+    s.send("enter", "f10", "enter").send("x").ended()
+    assert "boss_hp_death = false" in s.saved() and "boss_hp_gate" not in s.saved(), s.saved()
     s = new(config="theme = matrix\nprofile = cinema\n")
     s.click("Effekte")
     s.read(1)
@@ -438,7 +449,7 @@ def mouse(new):
     s.click("railgun")
     assert "[railgun]" in s.text()
     s.click((5, 10), button=65).click((5, 10), button=2)
-    assert "[railgun]" in s.text() and "Boss-Schädel" in s.text(), s.text()
+    assert "[railgun]" in s.text() and "zu Speeren" in s.text(), s.text()
     s.click("F10   ")
     s.click("boss-hp")  # behind the dialog
     assert "[railgun]" in s.text()

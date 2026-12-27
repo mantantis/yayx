@@ -180,6 +180,23 @@ pub const Canvas = struct {
         return in;
     }
 
+    /// What stands above `y0` shows once more in the wet ground below it.
+    pub fn wet(c: Canvas, y0: f32, strong: f32, t: f32) void {
+        const from: usize = @intFromFloat(std.math.clamp(y0 * c.sy, 0, f(c.h)));
+        for (from..c.h) |y| {
+            const down = (c.uy(y) - y0);
+            const above = y0 - down * 1.25;
+            if (above <= 0) break;
+            const src = c.row(@intFromFloat(above * c.sy));
+            const shift: i64 = text.int(@sin(down * 2.1 + t * 1.1) * down * 0.16 * c.sx);
+            const v = splat(strong * @exp(-down * 0.17));
+            for (c.row(y), 0..) |*p, x| {
+                const at: usize = @intCast(std.math.clamp(@as(i64, @intCast(x)) + shift, 0, @as(i64, @intCast(c.w - 1))));
+                p.* += src[at] * v;
+            }
+        }
+    }
+
     // -- the picture --------------------------------------------------------
 
     /// What the film shows of so much light. Very bright red turns hot, not just red.
