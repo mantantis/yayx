@@ -3,17 +3,17 @@
 
 //! Runs any program through the PTY runner and breaks the drawing on purpose.
 //!
-//! Usage: ptytest <none|raw|error|panic|segv|stack|late> <word> <error log> <program> [args...]
+//! Usage: ptytest <none|raw|error|panic|segv|stack|loop|late> <word> <error log> <program> [args...]
 //! The failure happens while the line containing <word> is being drawn, or with
 //! "late" after the run, where crashes are noted and the preview is drawn. "the curtain"
-//! as <word> means the closing line. With TUBE in the environment the picture tube is on.
+//! as <word> means the closing line, "the start" the time before the program runs. With TUBE in the environment the picture tube is on.
 
 const std = @import("std");
 const yayx = @import("yayx");
 
 pub const panic = std.debug.FullPanic(yayx.pty.onPanic);
 
-const Kind = enum { none, raw, @"error", panic, segv, stack, late };
+const Kind = enum { none, raw, @"error", panic, segv, stack, loop, late };
 var kind: Kind = .none;
 var word: []const u8 = "";
 
@@ -32,6 +32,10 @@ fn sabotage(line: []const u8) error{OutOfMemory}!void {
             std.mem.doNotOptimizeAway(&at);
             @as(*volatile u8, @ptrFromInt(at)).* = 1;
         },
+        .loop => {
+            var on = true;
+            while (on) std.mem.doNotOptimizeAway(&on);
+        },
         .stack => std.mem.doNotOptimizeAway(dive(1)),
     }
 }
@@ -46,6 +50,10 @@ pub fn main(init: std.process.Init) !void {
     const args = try init.minimal.args.toSlice(init.arena.allocator());
     kind = std.meta.stringToEnum(Kind, args[1]).?;
     word = args[2];
+    var rest: std.ArrayList([]const u8) = .empty;
+    for (args[5..]) |a| try rest.append(init.arena.allocator(), a);
+    try yayx.pty.standBy(init.arena.allocator(), args[4], rest.items, .{ .error_log = args[3] });
+    try sabotage("the start");
     const w: yayx.pty.Window = .get();
     const tube = init.environ_map.get("TUBE") != null;
     var px: yayx.kitty.Pixels = try .init(init.gpa, .{}, .{ .w = 6, .h = 13 }, 1);
@@ -57,8 +65,6 @@ pub fn main(init: std.process.Init) !void {
         .probe = &sabotage,
     });
     if (tube) yayx.pty.toScreen(try s.opening("yay -Syu", true, true, yayx.pty.clock()));
-    var rest: std.ArrayList([]const u8) = .empty;
-    for (args[5..]) |a| try rest.append(init.arena.allocator(), a);
     const code = yayx.pty.run(init.gpa, args[4], rest.items, .{
         .stream = if (kind == .raw) null else s,
         .error_log = args[3],

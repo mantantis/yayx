@@ -34,6 +34,8 @@ const fmt = text.fmt;
 pub const fps = 15;
 /// How long a piece without line end may wait inside a stage before it counts as a question.
 const prompt_grace = 0.35;
+/// A line that is still without an end after this many bytes gets through as it comes.
+const line_max = 64 * 1024;
 
 pub const Features = struct {
     manifest: bool = true,
@@ -159,6 +161,8 @@ pub const Stream = struct {
     /// The cursor stands behind a question, sudo's for example, and its line has no end yet.
     asking: bool = false,
     guest: Guest = .{},
+    /// In the middle of a line that is too long to wait for its end.
+    endless: bool = false,
     /// The transition of an episode has been shown.
     parted: bool = false,
     /// The tube lit up for this run, so it also goes dark.
@@ -307,6 +311,24 @@ pub const Stream = struct {
                 at += n;
                 continue;
             }
+            if (s.endless) {
+                const d = nextDelim(data, at) orelse {
+                    const whole_part = at + settled(data[at..]);
+                    try s.put(data[at..whole_part]);
+                    at = whole_part;
+                    break;
+                };
+                if (d.end == data.len and data[d.start] == '\r') { // may still become CRLF
+                    try s.put(data[at..d.start]);
+                    at = d.start;
+                    break;
+                }
+                s.endless = false;
+                const own = s.guest.comesWith(data[d.start..d.end]); // that is handled below
+                try s.put(data[at..if (own) d.start else d.end]);
+                at = if (own) d.start else d.end;
+                continue;
+            }
             const d = nextDelim(data, at) orelse break;
             const seq = data[d.start..d.end];
             if (s.guest.comesWith(seq)) {
@@ -329,6 +351,16 @@ pub const Stream = struct {
         if (rest.len > 0 and s.plan == null and !s.guest.here() and lines.bar(try text.plain(s.tmp.allocator(), rest)) != null) {
             try s.route(rest, "");
             rest = "";
+        }
+        if (rest.len > line_max and !s.guest.here()) {
+            try s.endPlan();
+            try s.endStage();
+            const n = settled(rest);
+            try s.put(rest[0..n]);
+            rest = rest[n..];
+            s.endless = true;
+            s.blank = false;
+            s.detail = false;
         }
         if (s.stage != null) try s.show();
         try s.roll();
@@ -447,6 +479,14 @@ pub const Stream = struct {
         return 0;
     }
 
+    /// How much of `s` can go without tearing a CRLF or a sequence at its end apart.
+    fn settled(s: []const u8) usize {
+        if (std.mem.endsWith(u8, s, "\r")) return s.len - 1;
+        const from = s.len -| 32;
+        const esc = from + (std.mem.lastIndexOfScalar(u8, s[from..], 0x1b) orelse return s.len);
+        return if (Guest.sequence(s[esc..]) == null) esc else s.len;
+    }
+
     const Span = struct { start: usize, end: usize };
 
     /// Line ends, CR, cursor movement, erasing and mode switches separate segments.
@@ -472,7 +512,8 @@ pub const Stream = struct {
     /// True when the held piece is done with. The caller drops it, so that a failure in here can still show it.
     fn flushPending(s: *Stream, force: bool) Error!bool {
         if (s.pending.items.len == 0) return false;
-        if (s.guest.here()) {
+        if (s.guest.here() or s.endless) {
+            if (std.mem.endsWith(u8, s.pending.items, "\r")) s.endless = false;
             try s.put(s.pending.items);
             return true;
         }
@@ -996,6 +1037,29 @@ test "unknown lines keep every byte" {
     const out = try play(&.{.{ .bytes = odd, .pause = 0 }}, null, .{});
     defer testing.allocator.free(out);
     try testing.expectEqualStrings(odd, out);
+}
+
+test "a line without end gets through as it comes" {
+    const long = @as([3 * line_max / 2]u8, @splat('x')) ++ "\x1b[1mbold\x1b[0m";
+    for ([_][]const u8{ "\r\n", "\r\nnext\r\n", "\r50%\r\n", "", "\r", "\x1b[", "\x1b[?1049h==> text\r\n\x1b[?1049l", "\x1b[Kmore\r\n" }) |tail| for ([_]usize{ 1000, 4095, line_max - 1, 2 * line_max }) |size| {
+        const all = try std.mem.concat(testing.allocator, u8, &.{ "short\r\n", long, tail });
+        defer testing.allocator.free(all);
+        const s: *Stream = try .create(testing.allocator, null, .{});
+        defer s.destroy();
+        var out: text.Buf = .empty;
+        defer out.deinit(testing.allocator);
+        var it = std.mem.window(u8, all, size, size);
+        while (it.next()) |w| {
+            try out.appendSlice(testing.allocator, try s.feed(w, 0));
+            try testing.expect(s.pending.items.len <= line_max);
+        }
+        try out.appendSlice(testing.allocator, try s.finish(0));
+        try testing.expectEqualStrings(all, out.items);
+    };
+    // what follows is drawn again
+    const out = try play(&.{.{ .bytes = long ++ "\r\n:: Synchronizing package databases...\r\n", .pause = 0 }}, null, .{});
+    defer testing.allocator.free(out);
+    try testing.expect(std.mem.indexOf(u8, out, ":: Sync") == null);
 }
 
 test "a pager or an editor has the terminal to itself" {

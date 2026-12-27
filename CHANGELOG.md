@@ -26,6 +26,10 @@ Everything that will be in 0.1.0.
 
 ### Safety
 - Failures while drawing (errors, panics, fatal signals) never reach yay: the run continues unadorned and the cause goes to `~/.local/state/yayx/error.log`.
+- The same goes for a drawing that does not come to an end, and for a failure before yay has started: then yay takes the place of yayx.
+- A long paste while yay is not reading no longer brings both to a halt.
+- A line without end gets through as it comes, instead of slowing everything down.
+- Nothing gets lost on a terminal that another program has left in non-blocking mode.
 - Options of yayx never reach yay. Wrong values are turned down, and a name that is one letter off gets a “did you mean”.
 - Pagers and editors have the terminal to themselves: while `less`, `delta` or `vim` shows a diff or a PKGBUILD, yayx draws nothing and changes nothing.
 - Without yay, yayx says so and leaves it at that. A link named `yay` that leads back to yayx does not count as one.
