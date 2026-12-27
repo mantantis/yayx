@@ -25,6 +25,11 @@ pub const matrix = @import("matrix.zig");
 pub const light = @import("light.zig");
 pub const film = @import("film.zig");
 pub const night = @import("night.zig");
+pub const reel = @import("reel.zig");
+pub const serif = @import("serif.zig");
+pub const arena = @import("arena.zig");
+pub const boss = @import("boss.zig");
+
 pub const rabbit = @import("rabbit.zig");
 pub const episode = @import("episode.zig");
 pub const tube = @import("tube.zig");
@@ -56,6 +61,11 @@ test {
     _ = light;
     _ = film;
     _ = night;
+    _ = reel;
+    _ = serif;
+    _ = arena;
+    _ = boss;
+
     _ = episode;
     _ = tube;
     _ = draw;

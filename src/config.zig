@@ -117,7 +117,7 @@ pub const Theme = enum {
             .mohawk_ii => Text.in(.{ .en = "One run, one drawing: mountains of light, the Λ blade", .de = "Ein Lauf, eine Zeichnung: Lichtgebirge, Λ-Klinge" }, l),
             .arcade => Text.in(.{ .en = "A pixel yak, four bugs, coffee & a combo", .de = "Ein Pixel-Yak, vier Bugs, Kaffee & Combo" }, l),
             .railgun => Text.in(.{ .en = "Plasma railgun & target lock", .de = "Plasma-Railgun mit Zielkreuz" }, l),
-            .boss_hp => Text.in(.{ .en = "Boss health bar melting down", .de = "Boss-Lebensbalken schmilzt herunter" }, l),
+            .boss_hp => Text.in(.{ .en = "Your packages, a fog gate and a boss with three bars", .de = "Deine Pakete, eine Nebelwand und ein Boss mit drei Balken" }, l),
             .matrix => Text.in(.{ .en = "Rain that knows something, and a white rabbit", .de = "Regen, der etwas weiß, und ein weißes Kaninchen" }, l),
             .synchro => Text.in(.{ .en = "Dual Braille oscilloscope waves", .de = "Doppel-Braille-Oszilloskop-Wellen" }, l),
             .thermoptik => Text.in(.{ .en = "Cloaked stealth bar revealing at 85%", .de = "Getarnter Balken, enttarnt ab 85 %" }, l),
@@ -151,6 +151,12 @@ pub const Config = struct {
     nachleuchten_slide: bool = true,
     nachleuchten_rain: bool = false,
     nachleuchten_traffic: bool = false,
+    boss_hp_gate: bool = true,
+    boss_hp_phase: bool = true,
+    boss_hp_felled: bool = true,
+    boss_hp_death: bool = true,
+    boss_hp_phantoms: bool = false,
+    boss_hp_messages: bool = false,
 
     /// Every effect: whose it is, its name there and its key here.
     const effects = blk: {
@@ -191,9 +197,9 @@ pub const Config = struct {
 
     pub fn applyProfile(self: *Config, p: Profile) void {
         self.setFx(switch (p) {
-            .quiet => .{ .matrix = .{ .rabbit = false, .burst = false, .wave = false }, .nachleuchten = .{ .paint = false, .tunnel = false, .slide = false } },
+            .quiet => .{ .matrix = .{ .rabbit = false, .burst = false, .wave = false }, .nachleuchten = .{ .paint = false, .tunnel = false, .slide = false }, .boss_hp = .{ .gate = false, .phase = false, .felled = false, .death = false } },
             .standard => .{},
-            .cinema => .{ .matrix = .{ .bolts = true, .freeze = true, .rockets = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true } },
+            .cinema => .{ .matrix = .{ .bolts = true, .freeze = true, .rockets = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true }, .boss_hp = .{ .phantoms = true, .messages = true } },
         });
         switch (p) {
             .quiet => {
@@ -320,6 +326,12 @@ pub const Config = struct {
         nachleuchten_slide,
         nachleuchten_rain,
         nachleuchten_traffic,
+        boss_hp_gate,
+        boss_hp_phase,
+        boss_hp_felled,
+        boss_hp_death,
+        boss_hp_phantoms,
+        boss_hp_messages,
 
         fn of(name: []const u8) ?Key {
             if (std.mem.eql(u8, name, "cycles")) return .tube; // its name before 0.1.0

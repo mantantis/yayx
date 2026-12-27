@@ -15,6 +15,7 @@ const classic = @import("classic.zig");
 const film = @import("film.zig");
 const matrix = @import("matrix.zig");
 const night = @import("night.zig");
+const boss = @import("boss.zig");
 const Ctx = draw.Ctx;
 const List = draw.List;
 const Rgb = text.Rgb;
@@ -61,6 +62,7 @@ pub const Run = struct {
     hooks: bool = false,
     den: ?*matrix.Den = null,
     town: ?night.Town = null,
+    foe: ?boss.Foe = null,
 
     pub fn note(r: *Run, line: []const u8) Error!void {
         try r.commit.append(r.keep, try r.keep.dupe(u8, line));
@@ -277,6 +279,7 @@ pub const Download = struct {
     got: bool = false,
     rain: matrix.Rain = .{},
     ride: night.Ride = .{},
+    fight: boss.Fight = .{},
 
     pub fn init(gpa: Allocator, now: f64) Download {
         return .{ .screen = .{ .gpa = gpa }, .t0 = now };
@@ -507,6 +510,7 @@ pub const Forge = struct {
     after: ?Hooks = null,
     show: matrix.Show = .{},
     ride: night.Ride = .{},
+    fight: boss.Fight = .{},
 
     fn feed(s: *Forge, x: Ctx, run: *Run, seg: Seg, now: f64) Error!Take {
         const t = text.trim(seg.plain);

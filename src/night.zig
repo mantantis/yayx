@@ -14,6 +14,7 @@ const theme = @import("theme.zig");
 const draw = @import("draw.zig");
 const stages = @import("stages.zig");
 const light = @import("light.zig");
+const reel = @import("reel.zig");
 const Canvas = light.Canvas;
 const V = light.V;
 const P = light.P;
@@ -64,6 +65,13 @@ const glowing = theme.night_glow;
 const ink = rgb(236, 224, 222);
 const dim = rgb(158, 132, 134);
 const faint = rgb(98, 76, 80);
+const look: reel.Look = .{ .hot = ruby, .glow = glowing, .done = theme.amber, .ink = ink, .dim = dim, .faint = faint, .bar = &trail };
+
+const span = reel.span;
+const both = reel.both;
+const canvas = reel.canvas;
+const develop = reel.develop;
+pub const pictureRows = reel.pictureRows;
 
 /// What the theme does on top of its picture. The first three are there from the start.
 pub const Fx = struct {
@@ -543,23 +551,6 @@ fn write(c: Canvas, word: []const u8, o: Hand) void {
     }
 }
 
-/// What stands above `y0` shows once more in the wet ground below it.
-fn wet(c: Canvas, y0: f32, strong: f32, t: f32) void {
-    const from: usize = @intFromFloat(std.math.clamp(y0 * c.sy, 0, f(c.h)));
-    for (from..c.h) |y| {
-        const down = (c.uy(y) - y0);
-        const above = y0 - down * 1.25;
-        if (above <= 0) break;
-        const src = c.row(@intFromFloat(above * c.sy));
-        const shift: i64 = whole(@sin(down * 2.1 + t * 1.1) * down * 0.16 * c.sx);
-        const v = splat(strong * @exp(-down * 0.17));
-        for (c.row(y), 0..) |*p, x| {
-            const at: usize = @intCast(std.math.clamp(@as(i64, @intCast(x)) + shift, 0, @as(i64, @intCast(c.w - 1))));
-            p.* += src[at] * v;
-        }
-    }
-}
-
 pub const paint_seconds = 2.5;
 const paint_rows = 9;
 
@@ -577,7 +568,7 @@ pub fn paint(c: Canvas, t: f32) void {
     c.glow(cx, y + 3 * size, 26, 0.5, pink * splat(1.6 * hit));
     c.glow(cx, y + 3 * size, 14, 9, pink * splat(0.28 * hit));
     c.beam(.{ 0, ground }, .{ c.uw, ground }, 0.14, haze * splat(0.8 * (1 - off)), haze * splat(0.8 * (1 - off)));
-    wet(c, ground, 0.42, t);
+    c.wet(ground, 0.42, t);
 }
 
 // -- the end of the ride ---------------------------------------------------------------
@@ -732,34 +723,11 @@ pub fn slide(c: Canvas, o: Slide) void {
         const size = @min(c.uh * 0.052, (c.uw * 0.62 - 4) / lettersWide(o.word));
         write(c, o.word, .{ .x = c.uw * 0.05, .y = c.uh * 0.06, .size = size, .done = (t - 0.9) * f(o.word.len) / 1.1 });
     }
-    wet(c, ground + 0.2, 0.30, o.clock);
+    c.wet(ground + 0.2, 0.30, o.clock);
     if (o.rain) rain(c, o.clock, 0.1, 1);
 }
 
 // -- the picture in the terminal ----------------------------------------------------------
-
-/// Cells a picture may be wide, without its margin.
-fn span(x: Ctx) usize {
-    return @min(100, x.cols -| 5);
-}
-
-/// Rows of the picture that fit the window, null when there is no room for one.
-pub fn pictureRows(x: Ctx) ?usize {
-    if (span(x) < 44) return null;
-    if (x.rows >= 32) return 15;
-    if (x.rows >= 26) return 13;
-    if (x.rows >= 20) return 11;
-    return if (x.rows >= 16) 8 else null;
-}
-
-fn canvas(x: Ctx, rows: usize, sharp: bool) Error!Canvas {
-    return .init(x.a, span(x), rows, if (x.px) |px| px.cell else null, sharp);
-}
-
-fn develop(c: Canvas, x: Ctx, out: *List, final: bool) Error!void {
-    const list = if (x.px) |px| try px.film(x.a, .{ .w = c.w, .h = c.h, .px = try c.rgba() }, c.cols, c.rows, final) else try c.blocks();
-    for (list) |l| try out.append(x.a, try std.mem.concat(x.a, u8, &.{ "   ", l }));
-}
 
 pub fn paintFits(x: Ctx) bool {
     return x.cols >= 56 and x.rows >= paint_rows + 4;
@@ -808,14 +776,6 @@ fn trail(x: Ctx, cells: usize, part: f64) Error![]const u8 {
     var b: text.Buf = .empty;
     try @import("bars.zig").trail(&b, x.a, cells, part);
     return b.items;
-}
-
-/// `left`, and `right` at the end of the line if there is room for both.
-fn both(x: Ctx, left: []const u8, right: []const u8) Error![]const u8 {
-    const used = text.width(left) + text.width(right);
-    const w = span(x);
-    if (right.len == 0 or used + 2 > w) return fmt(x.a, "   {s}" ++ reset, .{left});
-    return fmt(x.a, "   {s}{s}{s}" ++ reset, .{ left, try text.spaces(x.a, w - used), right });
 }
 
 pub fn transfers(s: *stages.Download, x: Ctx, run: *stages.Run, now: f64, final: bool) Error!List {
@@ -954,7 +914,7 @@ pub fn forge(s: *stages.Forge, x: Ctx, run: *stages.Run, now: f64, bow: ?f64) Er
     try develop(c, x, &out, bow != null and bow.? > 100);
     const word = text.plural(n, x.t("package", "Paket"), x.t("packages", "Pakete"));
     if (bow != null) {
-        try out.append(a, try verdict(s, x, .{ .done = done, .n = n, .torn = torn, .counts = &counts, .now = now, .what = what[1] }));
+        try out.append(a, try reel.verdict(s, x, .{ .look = look, .done = done, .n = n, .torn = torn, .counts = &counts, .now = now, .what = what[1] }));
         return out;
     }
 
@@ -965,71 +925,12 @@ pub fn forge(s: *stages.Forge, x: Ctx, run: *stages.Run, now: f64, bow: ?f64) Er
         var over: usize = 0;
         for (all) |h| over += @intFromBool(h.t1 != null);
         try out.append(a, try both(x, try fmt(a, "{f}✓ {f}{d} {s}  {f}{s}", .{ x.k.tones.ok, dim, done, word, ink, x.t("Hooks are running", "Hooks laufen") }), try fmt(a, "{f}{d}/{d} Hooks", .{ dim, over, @max(k.n, all.len) })));
-        for (0..room) |i| try out.append(a, if (i < all.len) try hookLine(x, &all[all.len - 1 - i], now, i) else "");
+        for (0..room) |i| try out.append(a, if (i < all.len) try reel.hookLine(x, look, &all[all.len - 1 - i], now, i) else "");
     } else {
         if (s.n == 0) return out;
         try out.append(a, try both(x, try fmt(a, "{f}{s}", .{ ink, x.t("Lights go on", "Die Lichter gehen an") }), try fmt(a, "{f}{d}/{d} {s}", .{ dim, @max(1, s.cur), n, word })));
         const all = s.items.values();
-        for (0..room) |i| try out.append(a, if (i < all.len) try packageLine(x, run, all[all.len - 1 - i], i) else "");
+        for (0..room) |i| try out.append(a, if (i < all.len) try reel.packageLine(x, look, run, all[all.len - 1 - i], i) else "");
     }
     return out;
-}
-
-/// The newest one on top, the others cool down.
-fn packageLine(x: Ctx, run: *stages.Run, it: stages.Forge.Item, age: usize) Error![]const u8 {
-    const major = it.kind != .remove and run.majors.contains(it.name);
-    const hot = if (major) x.k.p.pink else ruby;
-    const cool = 1 - 0.17 * flt(age);
-    const v = run.versions.get(it.name) orelse .{ "", "" };
-    const nw: usize = @min(28, span(x) / 3);
-    const left = try fmt(x.a, "{f}{s} {f}{s}", .{ lerp(.black, hot, cool), if (it.kind == .remove) "◦" else if (major) "◆" else "●", lerp(.black, if (major) hot else ink, cool), try text.fitPad(x.a, it.name, nw) });
-    if (it.t1 == null) return both(x, try fmt(x.a, "{s}  {s}", .{ left, try trail(x, @min(40, span(x) -| (nw + 14)), flt(it.pct) / 100) }), try fmt(x.a, "{f}{d} %", .{ dim, it.pct }));
-    const said = if (it.kind == .remove or v[1].len == 0) stages.Forge.label(x, it.kind) else if (v[0].len == 0) v[1] else try fmt(x.a, "{s} → {s}", .{ v[0], v[1] });
-    return fmt(x.a, "   {s}  {f}{s}" ++ reset, .{ left, lerp(.black, dim, cool), try text.fit(x.a, said, span(x) -| (nw + 4)) });
-}
-
-fn hookLine(x: Ctx, h: *const stages.Hooks.Hook, now: f64, age: usize) Error![]const u8 {
-    const busy = h.t1 == null;
-    const cool = 1 - 0.17 * flt(age);
-    const hot = if (h.failed) x.k.p.pink else if (busy) glowing else theme.amber;
-    const nw: usize = @min(44, span(x) / 2);
-    const left = try fmt(x.a, "{f}{s} {f}{s}", .{ lerp(.black, hot, cool), if (h.failed) "✗" else if (busy) "◌" else "●", lerp(.black, ink, cool), try text.fitPad(x.a, std.mem.trimEnd(u8, h.desc, ". …"), nw) });
-    const el = now - h.t0;
-    if (busy) {
-        // nobody knows how long: the light runs to and fro
-        const part = if (h.usual) |u| @min(0.97, el / @max(0.1, u)) else 0.5 - 0.5 * @cos(el * 2.4);
-        return both(x, try fmt(x.a, "{s}  {s}", .{ left, try trail(x, @min(30, span(x) -| (nw + 12)), part) }), if (el >= 1) try fmt(x.a, "{f}{s}", .{ dim, try text.mmss(x.a, el) }) else "");
-    }
-    const said = try text.plain(x.a, try stages.Hooks.detail(x, h));
-    return fmt(x.a, "   {s}  {f}{s}" ++ reset, .{ left, lerp(.black, dim, cool), try text.fit(x.a, said, span(x) -| (nw + 4)) });
-}
-
-const Verdict = struct { done: usize, n: usize, torn: bool, counts: *const std.EnumArray(lines.Kind, usize), now: f64, what: []const u8 };
-
-/// The line under the last picture. What finds no room in it is left out.
-fn verdict(s: *stages.Forge, x: Ctx, o: Verdict) Error![]const u8 {
-    const a = x.a;
-    var b: text.Buf = .empty;
-    try b.print(a, "{f}{s} {f}{d} {s} {d} {s}", .{
-        if (o.torn) x.k.p.pink else x.k.tones.ok,
-        if (o.torn) "✗" else "✓",
-        ink,
-        o.done,
-        x.t("of", "von"),
-        o.n,
-        text.plural(o.n, x.t("package", "Paket"), x.t("packages", "Paketen")),
-    });
-    if (o.now - s.t0 >= 1) try b.print(a, " in {s}", .{try text.mmss(a, o.now - s.t0)});
-    var more: List = .empty;
-    if (std.mem.indexOf(u8, o.what, " · ") != null) try more.append(a, try fmt(a, "{f}{s}", .{ glowing, o.what })); // what stands in the sky
-    for (std.enums.values(lines.Kind)) |k| if (o.counts.get(k) > 0) try more.append(a, try fmt(a, "{f}{d} {s}", .{ dim, o.counts.get(k), stages.Forge.label(x, k) }));
-    if (s.after) |k| try more.append(a, try fmt(a, "{f}{d} {s}", .{ dim, k.hooks.items.len, text.plural(k.hooks.items.len, x.t("hook", "Hook"), x.t("hooks", "Hooks")) }));
-    if (!o.torn) for (s.items.values()) |it| if (it.kind != .remove and lines.isKernel(it.name)) {
-        try more.append(a, try fmt(a, "{f}{s}", .{ x.k.p.pink, x.t("reboot recommended", "Neustart empfohlen") }));
-        break;
-    };
-    for (more.items) |m| {
-        if (text.width(b.items) + text.width(m) + 3 <= span(x)) try b.print(a, " {f}· {s}", .{ faint, m });
-    }
-    return fmt(a, "   {s}" ++ reset, .{b.items});
 }

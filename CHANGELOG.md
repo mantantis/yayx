@@ -10,10 +10,12 @@ All notable changes to yayx are documented here. The format follows
 - Tab "Effects" in the setup, in place of "Tube": what the chosen theme can do on top of its picture, each with a switch and a preview.
 - Effects for `matrix`: white rabbit, cloudburst and shock wave, on by default, and lightning, frozen time, rockets and two pills. Profile `cinema` has all of them, `quiet` none. In the config they are `matrix_rabbit`, `matrix_burst`, `matrix_wave`, `matrix_bolts`, `matrix_freeze`, `matrix_rockets` and `matrix_pills`.
 - Effects for `nachleuchten`: light painting, tunnel and late braking, on by default, and rain and oncoming traffic. In the config they are `nachleuchten_paint`, `nachleuchten_tunnel`, `nachleuchten_slide`, `nachleuchten_rain` and `nachleuchten_traffic`.
+- Effects for `boss-hp`: fog gate, second form, "boss felled" and "YOU DIED", on by default, and phantoms and messages. In the config they are `boss_hp_gate`, `boss_hp_phase`, `boss_hp_felled`, `boss_hp_death`, `boss_hp_phantoms` and `boss_hp_messages`.
 
 ### Changed
 - Theme `matrix` is drawn anew: code rain as dense as the download is fast, package names that decode as they arrive, and a white rabbit in the rain that every package makes clearer. The hooks run beside it, and at the end it leaves through its hole.
 - Theme `nachleuchten` is drawn anew, as one long exposure: every download is a tail light on the road, the skyline is the speed of the download, every installed package lights windows, the hooks are the lamps of a tunnel, and at the end a motorcycle brakes under the new kernel version.
+- Theme `boss-hp` is drawn anew, as a fight under an eclipse: the most important package gives the boss its name, downloads are spears, packages strikes, and the hooks wake its second form. What is left to do is its health. After a failed run it says "YOU DIED", with the reason below.
 
 ### Removed
 - Themes `mohawk`, `katana` and `konsens`. A config that still names one of them gets `mohawk-ii`.

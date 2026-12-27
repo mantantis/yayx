@@ -111,8 +111,9 @@ pub fn tape(a: Allocator, l: Lang, cols: usize, t: config.Theme) Error![]const P
     return (try scene(a, l, cols, .all, t)).pieces;
 }
 
-/// `finale` is the end of the hooks and what comes after, `begin` has nothing but the opening.
-pub const Scene = enum { all, manifest, download, install, hooks, finale, begin };
+/// `finale` is the end of the hooks and what comes after, `begin` has nothing but the opening,
+/// `fall` goes wrong.
+pub const Scene = enum { all, manifest, download, install, hooks, finale, begin, fall };
 /// The first `before` pieces only prepare the scene.
 pub const Cut = struct { pieces: []const Piece, before: usize = 0 };
 
@@ -146,6 +147,10 @@ pub fn scene(a: Allocator, l: Lang, cols: usize, which: Scene, theme_: config.Th
             return .{ .pieces = t.out.items, .before = before };
         },
         .hooks => try t.after(),
+        .fall => {
+            try t.say(0.4, ":: {s}\r\n", .{t.t("Searching AUR for updates...", "Durchsuche AUR nach Updates...")});
+            try t.say(0.3, "{s}: arch-btw\r\n", .{t.t("error: target not found", "Fehler: Ziel nicht gefunden")});
+        },
     }
     return .{ .pieces = t.out.items };
 }

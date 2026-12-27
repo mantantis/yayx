@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mausmann. Additional terms (GPLv3 section 7) apply, see NOTICE.md.
 
-//! `matrix` and `nachleuchten` make one film of a whole run: something before it,
-//! the downloads, installation and hooks in the same picture, and a finale. This is
-//! what the rest of the program needs to know about either of them.
+//! `boss-hp`, `matrix` and `nachleuchten` make one film of a whole run: something
+//! before it, the downloads, installation and hooks in the same picture, and a
+//! finale. This is what the rest of the program needs to know about any of them.
 
 const Theme = @import("config.zig").Theme;
 const draw = @import("draw.zig");
@@ -11,6 +11,7 @@ const text = @import("text.zig");
 const stages = @import("stages.zig");
 const matrix = @import("matrix.zig");
 const night = @import("night.zig");
+const boss = @import("boss.zig");
 const Ctx = draw.Ctx;
 const List = draw.List;
 const Error = text.Error;
@@ -21,55 +22,89 @@ pub const fps = 24;
 pub const Fx = struct {
     matrix: matrix.Fx = .{},
     nachleuchten: night.Fx = .{},
+    boss_hp: boss.Fx = .{},
 };
 
 pub fn plays(t: Theme) bool {
-    return t == .matrix or t == .nachleuchten;
+    return which(t) != null;
 }
 
-fn isNight(x: Ctx) bool {
-    return x.k.theme == .nachleuchten;
+const Reel = enum { matrix, night, boss };
+
+fn which(t: Theme) ?Reel {
+    return switch (t) {
+        .matrix => .matrix,
+        .nachleuchten => .night,
+        .boss_hp => .boss,
+        else => null,
+    };
 }
 
 // -- before a run -----------------------------------------------------------------
 
 /// How long the opening takes, 0 without one.
 pub fn opens(x: Ctx) f64 {
-    if (!plays(x.k.theme)) return 0;
-    if (isNight(x)) return if (x.k.fx.nachleuchten.paint and night.paintFits(x)) night.paint_seconds else 0;
-    return if (x.k.fx.matrix.burst and matrix.burstFits(x)) matrix.burst_seconds else 0;
+    const fx = x.k.fx;
+    return switch (which(x.k.theme) orelse return 0) {
+        .matrix => if (fx.matrix.burst and matrix.burstFits(x)) matrix.burst_seconds else 0,
+        .night => if (fx.nachleuchten.paint and night.paintFits(x)) night.paint_seconds else 0,
+        .boss => if (fx.boss_hp.gate and boss.gateFits(x)) @import("arena.zig").gate_seconds else 0,
+    };
 }
 
 pub fn opening(x: Ctx, t: f64) Error!List {
-    return if (isNight(x)) night.opening(x, t) else matrix.burst(x, t);
+    return switch (which(x.k.theme) orelse return .empty) {
+        .matrix => matrix.burst(x, t),
+        .night => night.opening(x, t),
+        .boss => boss.opening(x, t),
+    };
 }
 
 // -- the run ------------------------------------------------------------------------
 
 /// Rows of the picture that fit the window, null when there is no room for one.
 pub fn rows(x: Ctx) ?usize {
-    if (!plays(x.k.theme)) return null;
-    return if (isNight(x)) night.pictureRows(x) else matrix.pictureRows(x);
+    return switch (which(x.k.theme) orelse return null) {
+        .matrix => matrix.pictureRows(x),
+        .night, .boss => @import("reel.zig").pictureRows(x),
+    };
 }
 
 pub fn transfers(s: *stages.Download, x: Ctx, run: *stages.Run, now: f64, final: bool) Error!List {
-    return if (isNight(x)) night.transfers(s, x, run, now, final) else matrix.transfers(s, x, now, final);
+    return switch (which(x.k.theme) orelse return .empty) {
+        .matrix => matrix.transfers(s, x, now, final),
+        .night => night.transfers(s, x, run, now, final),
+        .boss => boss.transfers(s, x, run, now, final),
+    };
 }
 
 /// `bow`: seconds since everything was done. Null while something still works.
 pub fn forge(s: *stages.Forge, x: Ctx, run: *stages.Run, now: f64, bow: ?f64) Error!List {
-    return if (isNight(x)) night.forge(s, x, run, now, bow) else matrix.forge(s, x, run, now, bow);
+    return switch (which(x.k.theme) orelse return .empty) {
+        .matrix => matrix.forge(s, x, run, now, bow),
+        .night => night.forge(s, x, run, now, bow),
+        .boss => boss.forge(s, x, run, now, bow),
+    };
 }
 
 // -- after it -------------------------------------------------------------------------
 
 /// How long the finale takes, 0 without one.
 pub fn finale(x: Ctx) f64 {
-    if (!plays(x.k.theme)) return 0;
-    return if (!isNight(x)) matrix.finale(x.k.fx.matrix) else if (x.k.fx.nachleuchten.slide) night.slide_seconds else 0;
+    const fx = x.k.fx;
+    return switch (which(x.k.theme) orelse return 0) {
+        .matrix => matrix.finale(fx.matrix),
+        .night => if (fx.nachleuchten.slide) night.slide_seconds else 0,
+        .boss => if (fx.boss_hp.felled) boss.felled_seconds else 0,
+    };
 }
 
 /// Until then a finale does not let itself be cut short.
 pub fn landing(x: Ctx) f64 {
-    return if (isNight(x)) 0 else matrix.landing(x.k.fx.matrix);
+    return if (x.k.theme == .matrix) matrix.landing(x.k.fx.matrix) else 0;
+}
+
+/// The end of a run that failed, null for whoever takes it quietly.
+pub fn grave(x: Ctx, why: []const u8) Error!?List {
+    return if (x.k.theme == .boss_hp and x.k.fx.boss_hp.death) boss.died(x, why) else null;
 }

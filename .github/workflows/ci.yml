@@ -66,7 +66,7 @@ jobs:
           strip /tmp/yayx-stripped
           size=$(stat -c %s /tmp/yayx-stripped)
           echo "Stripped binary size: $size bytes ($((size / 1024)) KiB)"
-          if [ "$size" -gt 2097152 ]; then
-            echo "::error::Stripped binary exceeds 2 MiB budget ($size bytes)"
+          if [ "$size" -gt 2621440 ]; then
+            echo "::error::Stripped binary exceeds 2.5 MiB budget ($size bytes)"
             exit 1
           fi
