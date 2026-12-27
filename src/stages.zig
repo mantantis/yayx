@@ -16,6 +16,7 @@ const film = @import("film.zig");
 const matrix = @import("matrix.zig");
 const night = @import("night.zig");
 const boss = @import("boss.zig");
+const rails = @import("rails.zig");
 const Ctx = draw.Ctx;
 const List = draw.List;
 const Rgb = text.Rgb;
@@ -55,7 +56,9 @@ pub const Run = struct {
     moved: bool = false,
     /// What the plan wanted to download, as yay puts it.
     download: []const u8 = "",
+    peak: f64 = 0,
     versions: std.StringHashMapUnmanaged([2][]const u8) = .empty,
+    sizes: std.StringHashMapUnmanaged(f64) = .empty,
     majors: std.StringHashMapUnmanaged(void) = .empty,
     sys: ?*sysinfo.Sys = null,
     /// The hooks may stay in the picture of the installation.
@@ -63,6 +66,7 @@ pub const Run = struct {
     den: ?*matrix.Den = null,
     town: ?night.Town = null,
     foe: ?boss.Foe = null,
+    table: ?*@import("range.zig").Table = null,
 
     pub fn note(r: *Run, line: []const u8) Error!void {
         try r.commit.append(r.keep, try r.keep.dupe(u8, line));
@@ -280,6 +284,7 @@ pub const Download = struct {
     rain: matrix.Rain = .{},
     ride: night.Ride = .{},
     fight: boss.Fight = .{},
+    shot: rails.Clock = .{},
 
     pub fn init(gpa: Allocator, now: f64) Download {
         return .{ .screen = .{ .gpa = gpa }, .t0 = now };
@@ -511,6 +516,7 @@ pub const Forge = struct {
     show: matrix.Show = .{},
     ride: night.Ride = .{},
     fight: boss.Fight = .{},
+    shot: rails.Clock = .{},
 
     fn feed(s: *Forge, x: Ctx, run: *Run, seg: Seg, now: f64) Error!Take {
         const t = text.trim(seg.plain);

@@ -466,9 +466,10 @@ pub const Stream = struct {
     /// Instead of the last picture of a stage the first one of its finale. `encore` has the rest.
     fn beginBow(s: *Stream) Error!bool {
         const st = s.stage orelse return false;
+        if (st != .forge or !st.forge.complete()) return false;
         const x = s.ctx();
-        const end = film.finale(x);
-        if (end == 0 or st != .forge or !st.forge.complete()) return false;
+        const end = film.finale(x, &st.forge, &s.run);
+        if (end == 0) return false;
         if ((film.rows(x) orelse return false) + 4 > s.o.rows) return false;
         var f = st.forge;
         if (f.after) |*hooks| {
@@ -895,6 +896,8 @@ pub const Stream = struct {
         const k = s.keep.allocator();
         for (p.rows.items) |r| {
             try s.run.versions.put(k, r.name, .{ r.old, r.new });
+            const bytes = text.sizeField(r.dl);
+            if (bytes > 0) try s.run.sizes.put(k, r.name, bytes);
             if (r.new.len > 0 and lines.jump(r.old, r.new).size == .major) try s.run.majors.put(k, r.name, {});
         }
         if (!s.m2()) return s.block((try classic.manifest(s.ctx(), p.rows.items, p.download, p.net)).items);
@@ -1301,10 +1304,15 @@ test "rescue shows what was held back, once" {
     try testing.expect(std.mem.endsWith(u8, Sink.got.items, head ++ last));
 }
 
-const bright: Options = .{ .theme = .matrix, .cols = 120, .rows = 40, .features = .{ .manifest = true, .download = true, .forge = true, .hooks = true }, .fx = .{ .matrix = .{ .rockets = true, .bolts = true, .freeze = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true }, .boss_hp = .{ .phantoms = true, .messages = true } } };
+const bright: Options = .{ .theme = .matrix, .cols = 120, .rows = 40, .features = .{ .manifest = true, .download = true, .forge = true, .hooks = true }, .fx = .{ .matrix = .{ .rockets = true, .bolts = true, .freeze = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true }, .boss_hp = .{ .phantoms = true, .messages = true }, .railgun = .{ .mrsi = true, .mach = true } } };
 const boss_fight: Options = blk: {
     var o = bright;
     o.theme = .boss_hp;
+    break :blk o;
+};
+const rail_shot: Options = blk: {
+    var o = bright;
+    o.theme = .railgun;
     break :blk o;
 };
 const night_ride: Options = blk: {
@@ -1392,12 +1400,14 @@ test "the finale comes after a good run, and nobody has to wait for it" {
     no_slide.fx.nachleuchten.slide = false;
     var not_felled = boss_fight;
     not_felled.fx.boss_hp.felled = false;
+    var no_mrsi = rail_shot;
+    no_mrsi.fx.railgun.mrsi = false;
     var no_rabbit = bright;
     no_rabbit.fx.matrix.rabbit = false;
     var small = bright;
     small.rows = 12;
     var other = bright;
-    other.theme = .railgun;
+    other.theme = .arcade;
     for ([_]Way{
         .{ .pictures = 60 },
         .{ .o = no_rabbit, .pictures = 60 },
@@ -1412,6 +1422,10 @@ test "the finale comes after a good run, and nobody has to wait for it" {
         .{ .o = boss_fight, .code = 1 },
         .{ .o = boss_fight, .hurry = true },
         .{ .o = not_felled, .bow = false },
+        .{ .o = rail_shot, .pictures = 60 },
+        .{ .o = rail_shot, .code = 1 },
+        .{ .o = rail_shot, .hurry = true },
+        .{ .o = no_mrsi, .bow = false },
         .{ .o = no_fx, .bow = false },
         .{ .o = small, .bow = false },
         .{ .o = other, .bow = false },
@@ -1490,6 +1504,7 @@ test "damaged input in any size of window" {
                 .matrix = .{ .rabbit = round % 4 == 1, .bolts = true, .freeze = true, .rockets = true, .pills = true },
                 .nachleuchten = .{ .tunnel = round % 4 == 1, .rain = true, .traffic = true },
                 .boss_hp = .{ .phase = round % 4 == 1, .phantoms = true, .messages = true },
+                .railgun = .{ .rings = round % 4 == 1, .mrsi = true, .mach = true },
             },
             .features = .{ .manifest = on, .download = on, .forge = on, .hooks = on },
         });

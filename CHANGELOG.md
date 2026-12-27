@@ -11,11 +11,13 @@ All notable changes to yayx are documented here. The format follows
 - Effects for `matrix`: white rabbit, cloudburst and shock wave, on by default, and lightning, frozen time, rockets and two pills. Profile `cinema` has all of them, `quiet` none. In the config they are `matrix_rabbit`, `matrix_burst`, `matrix_wave`, `matrix_bolts`, `matrix_freeze`, `matrix_rockets` and `matrix_pills`.
 - Effects for `nachleuchten`: light painting, tunnel and late braking, on by default, and rain and oncoming traffic. In the config they are `nachleuchten_paint`, `nachleuchten_tunnel`, `nachleuchten_slide`, `nachleuchten_rain` and `nachleuchten_traffic`.
 - Effects for `boss-hp`: fog gate, second form, "boss felled" and "YOU DIED", on by default, and phantoms and messages. In the config they are `boss_hp_gate`, `boss_hp_phase`, `boss_hp_felled`, `boss_hp_death`, `boss_hp_phantoms` and `boss_hp_messages`.
+- Effects for `railgun`: range rings, on by default, and MRSI salvo and Mach cones. In the config they are `railgun_rings`, `railgun_mrsi` and `railgun_mach`.
 
 ### Changed
 - Theme `matrix` is drawn anew: code rain as dense as the download is fast, package names that decode as they arrive, and a white rabbit in the rain that every package makes clearer. The hooks run beside it, and at the end it leaves through its hole.
 - Theme `nachleuchten` is drawn anew, as one long exposure: every download is a tail light on the road, the skyline is the speed of the download, every installed package lights windows, the hooks are the lamps of a tunnel, and at the end a motorcycle brakes under the new kernel version.
 - Theme `boss-hp` is drawn anew, as a fight under an eclipse: the most important package gives the boss its name, downloads are spears, packages strikes, and the hooks wake its second form. What is left to do is its health. After a failed run it says "YOU DIED", with the reason below.
+- Theme `railgun` is drawn anew, as a 1984 fire control computer on amber phosphor: downloads charge a bank of capacitors over an oscilloscope, every package arcs onto its real size in KiB/MiB on a logarithmic firing table with live package telemetry beside it, and every hook draws a range ring. What remains at the end is the diagram of that run.
 
 ### Removed
 - Themes `mohawk`, `katana` and `konsens`. A config that still names one of them gets `mohawk-ii`.

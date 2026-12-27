@@ -198,67 +198,37 @@ fn package(p: *Pen, i: i64) Error!void {
     if (@mod(i, 3) == 0) try p.put(p.k.p.text, "▪") else try p.raw(" ");
 }
 
-// -- railgun: a plasma shot on its way to the target --------------------------
+// -- railgun: a flat trajectory in Braille ------------------------------------
+
+/// What has flown is bright amber, the computed rest faint dots.
+pub fn parabola(out: *text.Buf, a: Allocator, cells: usize, part: f64) Allocator.Error!void {
+    if (cells == 0) return;
+    const at = text.idx(text.halfEven(text.clamp01(part) * flt(cells), 1));
+    for (0..cells) |i| {
+        var bits: u8 = 0;
+        for (0..2) |half| {
+            const u = (flt(2 * i + half) + 0.5) / flt(2 * cells);
+            const h = 4 * u * (1 - u);
+            const row: usize = @min(3, text.idx((1 - h) * 3.4));
+            bits |= draw.dots[row][half];
+        }
+        if (i >= at) {
+            if (i == at) try out.print(a, "{f}", .{rgb(82, 56, 22)});
+            bits &= draw.dots[0][0] | draw.dots[1][0] | draw.dots[2][0] | draw.dots[3][0];
+            try text.braille(a, out, bits);
+            continue;
+        }
+        const near = @exp(-flt(at - (i + 1)) / @max(4, flt(cells) * 0.22));
+        try out.print(a, "{f}", .{if (i + 1 == at and at < cells) theme.rail_glow else lerp(rgb(112, 62, 14), theme.rail_amber, near)});
+        try text.braille(a, out, bits);
+    }
+    try out.appendSlice(a, reset);
+}
 
 fn railgun(p: *Pen) Error![]const u8 {
-    const c = p.k.p;
-    const w = p.w;
-    const t = p.t;
-    const px = p.sheet != null;
-    try p.open(c.track, "▕");
-    if (p.pct >= 100) {
-        if (px) try p.grid(.muzzle);
-        const n = if (px) w - 4 else w;
-        for (0..@intCast(n)) |u| {
-            const i: i64 = @intCast(u);
-            const col = lerp(c.secondary, c.accent, flt(i) / flt(@max(1, n - 1)));
-            if (px) {
-                try p.fat(col, if (@mod(i + t, 3) == 0) "═" else "━");
-            } else if (i == n - 1) try p.fat(c.white, "✦") else try p.fat(col, "━");
-        }
-        if (px) try p.grid(.boom);
-        return p.close(if (px) c.accent else c.track, "▏", c.accent, c.accent);
-    }
-    const hot = lerp(c.secondary, c.accent, p.part());
-    if (px) {
-        const at = @max(2, @min(w - 2, 2 + round(p.part() * flt(@max(0, w - 4)))));
-        try p.grid(.muzzle);
-        var i: i64 = 2;
-        while (i < w) : (i += 1) {
-            if (p.pct > 0 and i == at) {
-                try p.grid(if (p.even()) .bolt_a else .bolt_b);
-                i += 1;
-            } else if (i == w - 2 and w - 2 >= at + 2) {
-                try p.grid(.target);
-                i += 1;
-            } else if (p.pct > 0 and i < at) {
-                try beam(p, at - i, flt(i - 2) / flt(@max(1, w - 2)), if (@mod(i + t, 4) == 0) "═" else "━");
-            } else try rail(p, i, 0.45);
-        }
-        return p.close(c.track, "▏", hot, c.accent);
-    }
-    const exact = p.part() * flt(w);
-    const filled = text.int(exact);
-    const frac = exact - flt(filled);
-    var i: i64 = 0;
-    while (i < w) : (i += 1) {
-        if (i < filled) {
-            try beam(p, filled - i, flt(i) / flt(@max(1, w - 1)), if (@mod(i + t, 5) != 0) "━" else "═");
-        } else if (i == filled and p.pct > 0) {
-            if (frac > 0.35) try p.fat(c.white, glyph("❯»◈✦▸◆", t)) else try p.fat(c.accent, glyph(" ▏▎▍▌▋▊▉", @min(7, @max(1, text.int(frac * 8)))));
-        } else try rail(p, i, 0.35);
-    }
-    return p.close(c.track, "▏", hot, c.accent);
-}
-
-fn beam(p: *Pen, behind: i64, ratio: f64, s: []const u8) Error!void {
-    const c = p.k.p;
-    try p.fat(if (behind <= 2) lerp(c.white, c.accent, flt(behind) / 3) else lerp(c.secondary, c.primary, ratio), s);
-}
-
-fn rail(p: *Pen, i: i64, light: f64) Error!void {
-    const c = p.k.p;
-    if (@mod(i - p.t, 6) == 0) try p.put(lerp(c.track, c.secondary, light), "·") else try p.put(c.track, "┄");
+    try p.raw(" ");
+    try parabola(&p.out, p.a, @intCast(p.w), p.part());
+    return p.close(theme.rail_glow, " ", rgb(246, 226, 188), theme.rail_amber);
 }
 
 // -- boss-hp: health, until there is none -------------------------------------
@@ -405,7 +375,6 @@ pub fn badge(a: Allocator, k: *Kit) Error![]const u8 {
     const c = k.p;
     if (k.sheet) |s| {
         const list: []const Sprite = switch (k.theme) {
-            .railgun => &.{ .{ .grid = .muzzle }, .{ .grid = .bolt_a }, .{ .grid = .target } },
             .matrix => &.{ .{ .grid = .chip_a }, .{ .grid = .core } },
             .synchro => &.{ .{ .icon = .hex_a }, .{ .icon = .sync_ok } },
             .thermoptik => &.{.{ .icon = .eye_open }},
@@ -417,7 +386,7 @@ pub fn badge(a: Allocator, k: *Kit) Error![]const u8 {
                 .{ .bug = .{ .who = .leak, .b = false } },
                 .{ .bug = .{ .who = .deadlock, .b = false } },
             },
-            .mohawk_ii, .boss_hp, .random => &.{},
+            .mohawk_ii, .railgun, .boss_hp, .random => &.{},
         };
         var out: text.Buf = .empty;
         for (list, 0..) |sprite, i| {
@@ -427,7 +396,7 @@ pub fn badge(a: Allocator, k: *Kit) Error![]const u8 {
         if (list.len > 0) return out.items;
     }
     return switch (k.theme) {
-        .railgun => text.fmt(a, bold ++ "{f}⚡Λ" ++ reset, .{c.accent}),
+        .railgun => text.fmt(a, bold ++ "{f}─┼─" ++ reset, .{theme.rail_amber}),
         .boss_hp => text.fmt(a, bold ++ "{f}†" ++ reset, .{theme.boss_gold}),
         .matrix => text.fmt(a, bold ++ "{f}⟦ｱ⟧" ++ reset, .{c.primary}),
         .synchro => text.fmt(a, bold ++ "{f}◢◤{f}≈" ++ reset, .{ eva_orange, eva_green }),
@@ -444,12 +413,11 @@ pub fn badge(a: Allocator, k: *Kit) Error![]const u8 {
 pub fn trophy(a: Allocator, k: *Kit) Error![]const u8 {
     const s = k.sheet orelse return "✦";
     return s.cell(a, switch (k.theme) {
-        .railgun => .{ .grid = .boom },
         .matrix => .{ .grid = .core },
         .synchro => .{ .icon = .sync_ok },
         .thermoptik => .{ .icon = .eye_open },
         .nachleuchten => .{ .icon = .spark },
-        .arcade, .boss_hp, .mohawk_ii, .random => .{ .grid = .star },
+        .arcade, .railgun, .boss_hp, .mohawk_ii, .random => .{ .grid = .star },
     });
 }
 

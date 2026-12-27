@@ -116,8 +116,11 @@ package adds to the Λ blade, and pink appears only where you should look twice.
 Seven more come along, and `random` draws lots. Three of them are films of their own:
 `matrix` is code rain with a white rabbit in it, `nachleuchten` a night ride past a city
 whose windows are your packages, and in `boss-hp` the kernel waits under an eclipse with
-three health bars. If the run fails, you know the words. In kitty they are drawn with
-real pixels; other terminals, and kitty inside tmux, get blocks, Braille and text.
+three health bars. If the run fails, you know the words. `railgun` is a 1984 fire
+control computer on amber phosphor: downloads charge a bank of capacitors over an
+oscilloscope, and every package arcs onto its real size in KiB/MiB on a logarithmic
+firing table. In kitty they are drawn with real pixels; other terminals, and kitty
+inside tmux, get blocks, Braille and text.
 
 <details>
 <summary>There is also one with a yak.</summary>

@@ -3,7 +3,8 @@
 
 //! `boss-hp`, `matrix` and `nachleuchten` make one film of a whole run: something
 //! before it, the downloads, installation and hooks in the same picture, and a
-//! finale. This is what the rest of the program needs to know about any of them.
+//! finale. `railgun` draws in the same place, but tells no story. This is what the
+//! rest of the program needs to know about any of them.
 
 const Theme = @import("config.zig").Theme;
 const draw = @import("draw.zig");
@@ -12,6 +13,7 @@ const stages = @import("stages.zig");
 const matrix = @import("matrix.zig");
 const night = @import("night.zig");
 const boss = @import("boss.zig");
+const rails = @import("rails.zig");
 const Ctx = draw.Ctx;
 const List = draw.List;
 const Error = text.Error;
@@ -23,19 +25,21 @@ pub const Fx = struct {
     matrix: matrix.Fx = .{},
     nachleuchten: night.Fx = .{},
     boss_hp: boss.Fx = .{},
+    railgun: rails.Fx = .{},
 };
 
 pub fn plays(t: Theme) bool {
     return which(t) != null;
 }
 
-const Reel = enum { matrix, night, boss };
+const Reel = enum { matrix, night, boss, rails };
 
 fn which(t: Theme) ?Reel {
     return switch (t) {
         .matrix => .matrix,
         .nachleuchten => .night,
         .boss_hp => .boss,
+        .railgun => .rails,
         else => null,
     };
 }
@@ -49,6 +53,7 @@ pub fn opens(x: Ctx) f64 {
         .matrix => if (fx.matrix.burst and matrix.burstFits(x)) matrix.burst_seconds else 0,
         .night => if (fx.nachleuchten.paint and night.paintFits(x)) night.paint_seconds else 0,
         .boss => if (fx.boss_hp.gate and boss.gateFits(x)) @import("arena.zig").gate_seconds else 0,
+        .rails => 0,
     };
 }
 
@@ -57,6 +62,7 @@ pub fn opening(x: Ctx, t: f64) Error!List {
         .matrix => matrix.burst(x, t),
         .night => night.opening(x, t),
         .boss => boss.opening(x, t),
+        .rails => .empty,
     };
 }
 
@@ -66,7 +72,7 @@ pub fn opening(x: Ctx, t: f64) Error!List {
 pub fn rows(x: Ctx) ?usize {
     return switch (which(x.k.theme) orelse return null) {
         .matrix => matrix.pictureRows(x),
-        .night, .boss => @import("reel.zig").pictureRows(x),
+        .night, .boss, .rails => @import("reel.zig").pictureRows(x),
     };
 }
 
@@ -75,6 +81,7 @@ pub fn transfers(s: *stages.Download, x: Ctx, run: *stages.Run, now: f64, final:
         .matrix => matrix.transfers(s, x, now, final),
         .night => night.transfers(s, x, run, now, final),
         .boss => boss.transfers(s, x, run, now, final),
+        .rails => rails.transfers(s, x, run, now, final),
     };
 }
 
@@ -84,18 +91,20 @@ pub fn forge(s: *stages.Forge, x: Ctx, run: *stages.Run, now: f64, bow: ?f64) Er
         .matrix => matrix.forge(s, x, run, now, bow),
         .night => night.forge(s, x, run, now, bow),
         .boss => boss.forge(s, x, run, now, bow),
+        .rails => rails.forge(s, x, run, now, bow),
     };
 }
 
 // -- after it -------------------------------------------------------------------------
 
 /// How long the finale takes, 0 without one.
-pub fn finale(x: Ctx) f64 {
+pub fn finale(x: Ctx, s: *const stages.Forge, run: *const stages.Run) f64 {
     const fx = x.k.fx;
     return switch (which(x.k.theme) orelse return 0) {
         .matrix => matrix.finale(fx.matrix),
         .night => if (fx.nachleuchten.slide) night.slide_seconds else 0,
         .boss => if (fx.boss_hp.felled) boss.felled_seconds else 0,
+        .rails => rails.finale(x, s, run),
     };
 }
 
