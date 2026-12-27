@@ -1,6 +1,6 @@
 == themes · 116x30, 0 wraps
-defd 8cfe da14 1078 74ee 505e 9bba a95d 027e 8869 e681 38d1 a518 9524 c8c8 6bcd 4780 0bb1 fc79 ffd2 78d0 f5cb 55c5 dad3
-28e5 a49b 1e84 06e9 acf3 2468
+238d 0169 5077 ab17 7731 95ea 5bf0 1b89 cd2a 161c 9ac6 6f6e 7bd7 4464 624d 3a68 08b9 e31a 3fba e900 6dad 1128 0fc6 fad3
+baa9 d43c 6388 dcb6 e530 4009
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
 5994650a    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -30,10 +30,10 @@ a05a0e80 │ │                                                                
 2c69f6e6 │ │  ◈ Updating initramfs                                                    │ F10   Speichern & Beenden           │
 663c87cf │ │    initramfs · linux 7.3.8-arch1-1  ──•───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00: │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade marked · 116x30, 0 wraps
-b41a 4809 191c 2b62 8a23 d522 a07e 0d35 7668 0a8e e4ef 23de
+aef4 67b1 de8d 0944 ab2f 44c6 4c65 8a95 eeb0 4761 3f02 5fb2
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
 5994650a    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -63,10 +63,10 @@ d83e9ebb │    ⏻ Reloading system mana…                                    
 e6144604 │    ◈ Updating initramfs                                                    │ F10   Speichern & Beenden           │
 bf09d1d9 │      initramfs · wird gebaut  •───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00:00       │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 116x30, 0 wraps
-bdc6
+e39c
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 5994650a    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -96,10 +96,10 @@ cc3860a0 │    • • • • • · ·  4/7                                  
 665edd10 │    ◈ Updating initramfs     · 1 s                                          │ F10   Speichern & Beenden           │
 357384c0 │      initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈───•───   00: │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == tube · 116x30, 0 wraps
-2fee 279c
+0230 b168
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 ddde19ba    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 f5078aa9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -129,10 +129,10 @@ f59c8662 │                                                                    
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == tube on · 116x30, 0 wraps
-239b dc0d
+17a2 61b3
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 ddde19ba    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 1acb0871 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -162,10 +162,10 @@ d9f602cc │                                                                    
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == tube off · 116x30, 0 wraps
-7881
+6d41
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 ddde19ba    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 1acb0871 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -195,10 +195,10 @@ f59c8662 │                                                                    
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features · 116x30, 0 wraps
-782b
+a90b
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 1743265f ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -228,10 +228,10 @@ c2c53550 │  · Bildröhre                                                     
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: standard · 116x30, 0 wraps
-04b5 ac5a ac5a ac5a
+eb2b 1d28 1d28 1d28
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -261,10 +261,10 @@ c2c53550 │  · Bildröhre                                                     
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: cinema · 116x30, 0 wraps
-1361 bf26 bf26 bf26
+8aa9 9bab 9bab 9bab
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -294,10 +294,10 @@ d5f7dccc │  • Installations-Mosaik        kommt dazu                        
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: manifest · 116x30, 0 wraps
-c313 e9d6 e9d6 e9d6
+efb2 2740 2740 2740
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -327,10 +327,10 @@ dd98f038 │    ◇ Grafik · 1                                                 
 768c46ab │    ◇ Hyprland & Desktop · 2                                                │ F10   Speichern & Beenden           │
 5351ec89 │    │ • hyprland         0.57.1-1      → 0.58.0-1         18,40 MiB         │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: download_graph · 116x30, 0 wraps
-84b7 0655 609a b23d
+750c 023e 948a cb57
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -360,10 +360,10 @@ f06b47a6 │    ✓ 8 Pakete · 304,2 MiB in 00:02 · Ø 124,2 MiB/s · Spitze 2
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 116x30, 0 wraps
-1309 ebaa 278d be13
+59e6 fdcf 2417 533f
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -393,10 +393,10 @@ cf3d1b13 │    ▍ ↪ Danach neu anmelden: Hyprland-Stack (hyprland)          
 f22833f8 │    • • • • ◆ ◆ • • • • •                                                   │ F10   Speichern & Beenden           │
 9cda553c │    ✓ 11 von 11 Paketen in 00:03 · 11 aktualisiert                          │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: hook_stage · 116x30, 0 wraps
-7104 ed0f dfc1 b220
+9003 4e37 59df 255b
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -426,10 +426,10 @@ ca1f24d8 │    • • • • • · ·  4/7                                  
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: report · 116x30, 0 wraps
-d372 3843 3843 3843
+e9f6 fc28 fc28 fc28
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -459,10 +459,10 @@ eccba2c7 │ │ ✓ antigravity-cli       als veraltet markiert  erledigt 4 T �
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: table · 116x30, 0 wraps
-b0a7 c337 c337 c337
+a687 743d 743d 743d
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -492,10 +492,10 @@ d8c40af2 │ ╶─ REPORT ─ ruhig · 3 bekannte Hinweise · ↓ 2 aufräumen 
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == table always full · 116x30, 0 wraps
-f3f1
+a54b
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -525,10 +525,10 @@ eccba2c7 │ │ ✓ antigravity-cli       als veraltet markiert  erledigt 4 T �
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == quiet · 116x30, 0 wraps
-a625
+dc28
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 2e674d2c    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 1ca2b26a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -558,10 +558,10 @@ c2c53550 │  · Bildröhre                                                     
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == info · 116x30, 0 wraps
-733c
+f2ec
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 81002317    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 46f4233e ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -572,7 +572,7 @@ b0ba4222 │                                                                    
 e95cd626 │ Akte                 noch nichts notiert                                   │ Die Linie oben zeigt die Updates    │
 e8c98120 │ Notlauf              nie nötig gewesen                                     │ der letzten 30 Tage, heute steht    │
 928b4b26 │                                                                            │ rechts.                             │
-e2c14b41 │ yayx                 0.1.0-rc.1                                            │                                     │
+dce24e3d │ yayx                 0.1.0                                                 │                                     │
 695696ac │ yay                  unbekannt                                             │ Farben: mohawk-ii folgt ICHOR,      │
 560f4f86 │ Terminal             unbekannt                                             │ den Farbwerten des                  │
 4b9ed260 │ Kitty-Grafik         aktiv (Unicode-Platzhalter)                           │ ARKHE-Desktops, wo es sie gibt.     │
@@ -591,10 +591,10 @@ e39bc091 │ Sprache              Auto · Deutsch                               
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == save and exit · 116x30, 0 wraps
-f7ba
+4c9c
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 779a7513    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 a7cfaf29 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -624,10 +624,10 @@ f59c8662 │                                                                    
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == question · 116x30, 0 wraps
-285f
+241c
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 779a7513    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 78c4ea89 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -657,10 +657,10 @@ a872ec05 │                          ╰─────────────
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == defaults? · 116x30, 0 wraps
-0679
+4803
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 779a7513    Themes   Röhre   Funktionen   Info   Speichern & Beenden
 9f237e28 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -690,7 +690,7 @@ a872ec05 │                          ╰─────────────
 557ae45b │                                                                            │ F10   Speichern & Beenden           │
 8982458e │                                                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
-66322272                                      yayx 0.1.0-rc.1 · © 2026 Mausmann · ARKHE
+13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == saved, half a second later · 116x30, 0 wraps
 1660 4661

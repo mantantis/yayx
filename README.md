@@ -138,17 +138,17 @@ Keyboard and mouse, English and German.
 
 ## Installation
 
-You need `yay`, obviously, and **Zig 0.17**, which only does the building:
+You need `yay`, obviously, on x86-64. Download the archive and `SHA256SUMS` from the
+[latest release](https://github.com/mantantis/yayx/releases/latest) into an empty
+directory, and there:
 
 ```sh
-sudo pacman -S --needed git zig
-git clone https://github.com/mantantis/yayx.git
-cd yayx
-zig build --prefix ~/.local    # installs ~/.local/bin/yayx
+sha256sum --check SHA256SUMS
+tar -xzf yayx-*-x86_64-linux.tar.gz
+install -Dm755 yayx-*-x86_64-linux/yayx ~/.local/bin/yayx
 ```
 
-The first build takes about two minutes, on older machines longer. It needs no `sudo`
-and stays in your home directory. If your shell cannot find
+It needs no `sudo` and stays in your home directory. If your shell cannot find
 `yayx` afterwards, `~/.local/bin` is not in your `PATH`; Arch leaves that to you. In
 `~/.zshrc` or `~/.bashrc`:
 
@@ -173,11 +173,31 @@ alias yay=yayx
 
 - **Worth having:** `sudo pacman -S pacman-contrib`. The report uses its `pacdiff` to
   find forgotten `.pacnew` files, and suggests its `paccache` against a full cache.
+- **Updating:** the same three lines with the new archive. yayx does not look for new
+  versions; GitHub tells you with *Watch → Custom → Releases*.
+- **Checking where it comes from:** `gh attestation verify yayx-*.tar.gz --repo mantantis/yayx`
+  confirms that GitHub built the archive from the code you see here.
+- **Getting rid of it:** delete the alias, the binary, `~/.config/yayx` and
+  `~/.local/state/yayx`.
+
+### Building it yourself
+
+For what is newer than the latest release, or because you would rather. This takes
+**Zig 0.17**:
+
+```sh
+sudo pacman -S --needed git zig
+git clone https://github.com/mantantis/yayx.git
+cd yayx
+zig build --prefix ~/.local    # installs ~/.local/bin/yayx
+```
+
+The first build takes about two minutes, on older machines longer.
+
 - **Updating:** `git pull && zig build --prefix ~/.local` in the cloned directory.
 - **Arch has moved on to a newer Zig?** yayx says so when you build it. Until it has
   caught up, Zig 0.17.1 from [ziglang.org](https://ziglang.org/download/) does the job.
-- **Getting rid of it:** delete the alias, the binary, `~/.config/yayx`,
-  `~/.local/state/yayx` and the cloned directory. Zig leaves its cache in `~/.cache/zig`.
+- **Getting rid of it** then includes the cloned directory and Zig's cache in `~/.cache/zig`.
 
 ## Beyond the upgrade
 
@@ -207,7 +227,7 @@ alias yay=yayx
 ## Roadmap
 
 - `--chronicle`: the history of your upgrades, as something you want to read
-- A first release and an AUR package, ready-made, so that nobody needs Zig
+- An AUR package, so that updates come by themselves, as soon as the AUR takes new accounts again
 - After that, `paru`: same show, different engine
 
 ## Building and testing

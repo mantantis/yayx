@@ -6,9 +6,9 @@ All notable changes to yayx are documented here. The format follows
 
 ## [Unreleased]
 
-## [0.1.0-rc.1] - 2026-12-27
+## [0.1.0] - 2026-12-27
 
-The rehearsal for 0.1.0, above all of the release itself. What is listed here will be in 0.1.0.
+The first release.
 
 ### The run
 - Theme `mohawk-ii`, the default: manifest, download mountains, Λ blade, hook stage and update pulse in one drawing, as kitty pixels or Braille, with a palette of its own or from ICHOR.
@@ -24,6 +24,7 @@ The rehearsal for 0.1.0, above all of the release itself. What is listed here wi
 - Setup `--setup`: themes, tube, features and info, with mouse, help and live previews drawn by the same code as a real run. `--setup-window` opens it in a kitty window of its own.
 - `--demo` plays a sample upgrade and changes nothing, `--demo-all` races the bars of all themes.
 - English and German everywhere, switchable while the setup is open.
+- Ready-made for every x86-64 processor, with a checksum and a signed proof of where it was built. Nobody needs Zig anymore.
 - Distributions and the AUR may package yayx under its own name and logo, even with patches for packaging and fixes (NOTICE, 4 d).
 
 ### Safety

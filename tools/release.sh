@@ -34,7 +34,7 @@ mkdir "$out/$name"
 strip -o "$out/$name/yayx" "$out/build/bin/yayx"
 cp LICENSE NOTICE.md README.md CHANGELOG.md "$out/$name/"
 chmod 755 "$out/$name/yayx"
-# the same commit gives the same archive, whoever packs it and when
+# the same commit and the same Zig give the same archive, whoever packs it and when
 tar -C "$out" --sort=name --owner=0 --group=0 --numeric-owner --mode=u=rwX,go=rX \
     --mtime="@$(git log -1 --format=%ct)" -cf - "$name" | gzip -9n > "$out/$name.tar.gz"
 cd "$out"
