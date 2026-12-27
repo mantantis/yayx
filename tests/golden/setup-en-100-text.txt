@@ -301,7 +301,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == effects of matrix · 100x40, 0 wraps
-5b27 989f b484 66cf
+657e 0af6 735f 7782
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -310,13 +310,13 @@ db62a48a   F2 Auto · English                      yayx Setup Utility           
 9cb81f94 │ ──• Cloudburst                on                                 │ clearer. With shock wave or   │
 a260c7aa │ ──• Shock wave                on                                 │ rockets it jumps into its     │
 a42e2b73 │ •── Lightning                 off                                │ hole at the end, and they     │
-a780094a │ •── Time stands still         off                                │ come out of it. Off, rain,    │
-473df870 │ •── Rockets                   off                                │ list and finale have the      │
-f1938606 │ •── Two pills                 off                                │ picture for themselves.       │
-4b16b141 │ •── Picture tube              off                                │                               │
-abce99b2 │ Preview ──────────────────────────────────────────────────────── │ Enter or click toggles it.    │
+854a5611 │ •── Time stands still         off                                │ come out of it. A key cuts    │
+da6ac8c3 │ •── Rockets                   off                                │ the finale short, but never   │
+f3fe63ad │ •── Two pills                 off                                │ the jump. Off, rain, list     │
+0635b2f3 │ •── Picture tube              off                                │ and finale have the picture   │
+818763ee │ Preview ──────────────────────────────────────────────────────── │ for themselves.               │
 2e6f2f7c │    │   zig              0.17.0-1      → 0.17.1-2         68.50 M │                               │
-4bb88800 │    ────────────────────────────────────────────────              │                               │
+2564a15d │    ────────────────────────────────────────────────              │ Enter or click toggles it.    │
 c03a0535 │    ▍ ⏻ Reboot recommended afterwards: new kernel (linux)         │                               │
 0d25b489 │    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)        │                               │
 c9beef32 │    ▍ • 2 major updates                                           │                               │
@@ -387,7 +387,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-7384 8943 5a5a 63a1 eefa efbd 0389 8943
+4c1c 8943 5a5a 63a1 eefa b0b3 0389 8943
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -473,7 +473,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-43c0 dff6 8200 dff6 dff6 6c5b dff6 c3d3
+3224 dff6 56ee dff6 dff6 5b64 dff6 ac49
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -516,7 +516,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-a63a 4498 dd47 9dcf 3205 edae 4e41 3729
+befe 4498 dd47 9dcf 3205 edae 4e41 3729
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮

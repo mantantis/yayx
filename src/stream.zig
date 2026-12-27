@@ -483,13 +483,13 @@ pub const Stream = struct {
         return true;
     }
 
-    /// The next picture of the finale, null when it is over. After a failure, or if somebody
-    /// is in a hurry, the last one comes at once.
+    /// The next picture of the finale, null when it is over. After a failure the last one comes
+    /// at once, and if somebody is in a hurry, as soon as the rabbit is in its hole.
     pub fn encore(s: *Stream, code: u8, now: f64, hurry: bool) Error!?[]const u8 {
         const b = if (s.bow) |*b| b else return null;
         s.begin(now);
         const t = now - b.t0;
-        const over = hurry or code != 0 or t >= b.end;
+        const over = code != 0 or t >= b.end or hurry and t >= matrix.landing(s.kit.fx);
         const taken = b.forge.t0;
         b.forge.t0 = taken + t; // the run is over, its clock stands
         const list = try matrix.forge(&b.forge, s.ctx(), &s.run, now, if (over) 1e3 else t);
@@ -1357,7 +1357,8 @@ test "the finale comes after a good run, and nobody has to wait for it" {
         .{ .pictures = 60 },
         .{ .o = no_rabbit, .pictures = 60 },
         .{ .code = 1 },
-        .{ .hurry = true },
+        .{ .hurry = true, .pictures = 20 },
+        .{ .o = no_rabbit, .hurry = true },
         .{ .o = no_fx, .bow = false },
         .{ .o = small, .bow = false },
         .{ .o = other, .bow = false },
@@ -1382,7 +1383,7 @@ test "the finale comes after a good run, and nobody has to wait for it" {
             try testing.expect(pictures < 400);
         }
         if (way.bow) {
-            try testing.expect(if (way.pictures == 1) pictures == 1 else pictures >= way.pictures);
+            try testing.expect(if (way.pictures == 1) pictures == 1 else pictures >= way.pictures and (!way.hurry or pictures < 30));
             try testing.expect(std.mem.indexOf(u8, last, "\x1b[?25h") != null);
         } else try testing.expectEqual(0, pictures);
         try testing.expectEqual(null, try s.encore(0, now, false));

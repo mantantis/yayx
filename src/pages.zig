@@ -537,8 +537,8 @@ fn tubeCard(s: *Setup, r: Area, y: usize) Error!void {
 fn aboutEffect(f: setup.Field) Text {
     return switch (f) {
         .matrix_rabbit => .{
-            .en = "It sits in the rain, and every package makes it clearer. With shock wave or rockets it jumps into its hole at the end, and they come out of it. Off, rain, list and finale have the picture for themselves.",
-            .de = "Es sitzt im Regen und wird mit jedem Paket klarer. Mit Druckwelle oder Raketen springt es am Ende in seinen Bau, und sie kommen dort heraus. Ausgeschaltet gehört das Bild ganz dem Regen, der Liste und dem Finale.",
+            .en = "It sits in the rain, and every package makes it clearer. With shock wave or rockets it jumps into its hole at the end, and they come out of it. A key cuts the finale short, but never the jump. Off, rain, list and finale have the picture for themselves.",
+            .de = "Es sitzt im Regen und wird mit jedem Paket klarer. Mit Druckwelle oder Raketen springt es am Ende in seinen Bau, und sie kommen dort heraus. Eine Taste kürzt das Finale ab, den Sprung nie. Ausgeschaltet gehört das Bild ganz dem Regen, der Liste und dem Finale.",
         },
         .matrix_burst => .{
             .en = "Before a run the rain comes down hard, the name stays in it and its X strikes last. yay works meanwhile; what it says waits for two and a half seconds. A question ends it at once.",

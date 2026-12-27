@@ -231,7 +231,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == effects of matrix · 116x30, 0 wraps
-ccdf 41aa cc50 51c4
+eb96 7ee3 b22b 78d1
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 74f20403 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -239,13 +239,13 @@ ccdf 41aa cc50 51c4
 b8192969 │▎──• Weißes Kaninchen          an                                           │ jedem Paket klarer. Mit             │
 cba27c78 │ ──• Wolkenbruch               an                                           │ Druckwelle oder Raketen springt     │
 8c679bbc │ ──• Druckwelle                an                                           │ es am Ende in seinen Bau, und sie   │
-83d7e55b │ •── Blitze                    aus                                          │ kommen dort heraus. Ausgeschaltet   │
-e7a3d18a │ •── Zeitstillstand            aus                                          │ gehört das Bild ganz dem Regen,     │
-01bb6dac │ •── Raketen                   aus                                          │ der Liste und dem Finale.           │
-2826a6fb │ •── Zwei Pillen               aus                                          │                                     │
-c4d6ac3d │ •── Bildröhre                 aus                                          │ Enter oder Klick schaltet um.       │
+f2188e86 │ •── Blitze                    aus                                          │ kommen dort heraus. Eine Taste      │
+7c19b475 │ •── Zeitstillstand            aus                                          │ kürzt das Finale ab, den Sprung     │
+8104be9c │ •── Raketen                   aus                                          │ nie. Ausgeschaltet gehört das       │
+ae505a8b │ •── Zwei Pillen               aus                                          │ Bild ganz dem Regen, der Liste      │
+35a767a6 │ •── Bildröhre                 aus                                          │ und dem Finale.                     │
 121a254c │ Vorschau ───────────────────────────────────────────────────────────────── │                                     │
-b732a08f │                ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ                │                                     │
+129606d4 │                ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ                │ Enter oder Klick schaltet um.       │
 1ab190bf │                        ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ              │                                     │
 51d2e8c2 │                      ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ              │                                     │
 fdae79fc │                    ｲｳ              ﾓﾌｾｲｿﾚ            ｻﾗｷﾐﾖｱ                │                                     │
@@ -297,7 +297,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 116x30, 0 wraps
-6a08 8887 a327 4639 5ac1 233e d023 8887
+5e89 8887 a327 4639 5ac1 71c6 d023 8887
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 74f20403 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -363,7 +363,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 116x30, 0 wraps
-f1b0 8ddc ee62 8ddc 8ddc ac06 8ddc 0843
+deba 8ddc a82d 8ddc 8ddc 5c79 8ddc 0bc0
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 74f20403 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -396,7 +396,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 116x30, 0 wraps
-c2e8 77db 0371 2af3 b803 cdf4 aa50 0977
+47a6 77db 0371 2af3 b803 cdf4 aa50 0977
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 74f20403 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮

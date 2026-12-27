@@ -572,6 +572,8 @@ pub const Show = struct {
     t: f64 = 0,
     at: ?f64 = null,
     frozen: ?f64 = null,
+    /// How clear the rabbit is. Small updates are done at once, it takes its time.
+    clear: f64 = 0,
 };
 
 const still_seconds = 1.1;
@@ -589,6 +591,11 @@ pub fn pictureRows(x: Ctx) ?usize {
 pub fn finale(fx: Fx) f64 {
     const long: f64 = if (fx.rockets) 6.7 else if (fx.wave) 3.4 else return 0;
     return if (fx.rabbit) long else long - (jump_to - calm_to);
+}
+
+/// Until then a finale does not let itself be cut short: the rabbit always gets into its hole.
+pub fn landing(fx: Fx) f64 {
+    return if (fx.rabbit) jump_to else 0;
 }
 
 /// What the run was about: the new kernel, else the first major update, else how much it was.
@@ -660,6 +667,7 @@ pub fn forge(s: *stages.Forge, x: Ctx, run: *stages.Run, now: f64, bow: ?f64) Er
     const held = if (show.frozen) |since| now - since else null;
     const still = held != null and held.? < still_seconds;
     if (!still) show.t += dt;
+    show.clear = if (bow != null) @min(1, frac) else @min(frac, show.clear + dt * 1.1);
     const calm = 1 - smooth(0.2, 1.6, bow orelse 0);
     if (!still) show.rain.go(now, 0.62) else show.rain.at = now;
     if (bow == null or calm > 0) rain(g, .{ .h = rows, .t = show.t, .flow = show.rain.flow, .power = 0.62 * calm, .light = if (still) 0.85 else 0.5 * calm, .rare = x.k.p.pink });
@@ -687,7 +695,7 @@ pub fn forge(s: *stages.Forge, x: Ctx, run: *stages.Run, now: f64, bow: ?f64) Er
     if (!fx.rabbit) {} else if (leaves and bow.? >= jump_from) {
         if (!gone) try jump(g, x, den, run.keep, hole, (bow.? - jump_from) / (jump_to - jump_from), show.t, solid);
     } else {
-        var pose: Pose = .{ .t = show.t, .clear = @min(1, 0.1 + frac * 0.95), .since = since, .torn = torn, .y = if (leaves and bow.? > 0.12) 1 else 0 };
+        var pose: Pose = .{ .t = show.t, .clear = @min(1, 0.1 + show.clear * 0.95), .since = since, .torn = torn, .y = if (leaves and bow.? > 0.12) 1 else 0 };
         if (fx.bolts and bow == null) pose.flash = @as(f64, if (big) 0.8 else 0.12) * @exp(-since * 9);
         portrait(g, x, h.cols, dots, pose, solid);
     }
