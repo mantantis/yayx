@@ -197,7 +197,7 @@ b96328fa ╭─ CASE · tool · Spuren seit 20.11. ─────────�
 a65ac853 CASE „no such thing“ ist weder Paket noch Thema. Themen: sound, grafik, desktop, wlan, bluetooth, boot, strom, eingabe
 
 == --case in 50 cells · 50x10, 0 wraps
-034fe01e ╭─ CASE · 6 Fälle · Spuren seit 20.11. ─────────╮
+4a8daf24 ╭─ CASE 事件 · 6 Fälle · Spuren seit 20.11. ────╮
 e77405de │   PACKAGE    CRASHES    LEAD       VERDICT    │
 86267f89 │   ────────── ────────── ────────── ────────── │
 840d2298 │ ! quickshell 3×, zulet… quickshel… starkes I… │

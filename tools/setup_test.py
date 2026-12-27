@@ -252,6 +252,8 @@ def every_page(cols, rows, lang, theme):
     def go(new):
         s = new(cols=cols, rows=rows, config=f"language = {lang}\ntheme = {theme}\ntube = true\n")
         for i, word in enumerate(WORDS[lang]):
+            if i == 1 and theme == "nachleuchten":  # its effects, not the tube's card
+                word = {"de": "Lichtmalerei", "en": "Light painting"}[lang]
             s.wait(lambda: word in s.text(), f"page {i}")
             sound(s)
             if i == 2:
@@ -283,14 +285,14 @@ def too_small(new):
 
 
 def saving(new):
-    s = new(config="theme = konsens\n")
+    s = new(config="theme = boss-hp\n")
     s.send("home", "down", "down", "enter")
-    assert "ungespeichert" in s.text() and "[arcade]" in s.text(), s.text()
+    assert "ungespeichert" in s.text() and "[railgun]" in s.text(), s.text()
     s.send("f10")
     s.wait(lambda: "Konfiguration speichern" in s.text(), "asks")
     s.send("enter")
     s.wait(lambda: "Konfiguration gespeichert" in s.text(), "farewell")
-    assert "theme = arcade" in s.saved(), s.saved()
+    assert "theme = railgun" in s.saved(), s.saved()
     s.ended()  # closes by itself
 
 
@@ -303,7 +305,7 @@ def saving_stays(new):
 
 
 def discarding(new):
-    s = new(config="theme = konsens\n")
+    s = new(config="theme = boss-hp\n")
     s.send("up", "enter", "esc")
     s.wait(lambda: "verwerfen und beenden?" in s.text(), "asks")
     s.send("esc")
@@ -311,7 +313,7 @@ def discarding(new):
     s.send("q", "right", "enter")
     assert "verwerfen" not in s.text(), "no stays"
     s.send("q", "enter").ended()
-    assert s.saved() == "theme = konsens\n"
+    assert s.saved() == "theme = boss-hp\n"
 
 
 def not_writable(new):
@@ -325,16 +327,16 @@ def not_writable(new):
 
 
 def taking_back(new):
-    s = new(config="theme = konsens\nreport_always_full = true\n")
+    s = new(config="theme = boss-hp\nreport_always_full = true\n")
     s.send("home", "enter", "2", "enter", "3", "end", "enter")
     s.send("f10")
-    for line in ("konsens → mohawk-ii", "aus → an", "immer voll → nur bei Änderungen"):
+    for line in ("boss-hp → mohawk-ii", "aus → an", "immer voll → nur bei Änderungen"):
         assert line in s.text(), line + "\n" + s.text()
     sound(s)
     s.send("n", "back", "2", "back", "1")
     assert "ungespeichert" in s.text()
     s.send("back")
-    assert "ungespeichert" not in s.text() and "[konsens]" in s.text(), s.text()
+    assert "ungespeichert" not in s.text() and "[boss-hp]" in s.text(), s.text()
     s.send("q").ended()
 
 
@@ -422,7 +424,7 @@ def episode(new):
 
 
 def defaults(new):
-    s = new(config="theme = katana\nlanguage = en\nicons = off\ngreek_names = true\nreport_always_full = true\n")
+    s = new(config="theme = boss-hp\nlanguage = en\nicons = off\ngreek_names = true\nreport_always_full = true\n")
     s.send("f9", "enter")
     s.wait(lambda: "[mohawk-ii]" in s.text() and "Standardwerte geladen" in s.text(), "defaults")
     s.send("f10", "enter", "x").ended()
@@ -436,9 +438,9 @@ def mouse(new):
     s.click("railgun")
     assert "[railgun]" in s.text()
     s.click((5, 10), button=65).click((5, 10), button=2)
-    assert "[railgun]" in s.text() and "Neon-Katana" in s.text(), s.text()
+    assert "[railgun]" in s.text() and "Boss-Schädel" in s.text(), s.text()
     s.click("F10   ")
-    s.click("katana")  # behind the dialog
+    s.click("boss-hp")  # behind the dialog
     assert "[railgun]" in s.text()
     s.click("[ Nein ]").click("Esc").click("[ Ja ]").ended()
 
@@ -489,7 +491,7 @@ def killed(new):
 
 
 SIZES = ((116, 30), (100, 40), (89, 30), (60, 18), (200, 60))
-jobs = [every_page(c, r, l, t) for i, (c, r) in enumerate(SIZES) for l, t in (("de", ("mohawk-ii", "synchro", "mohawk")[i % 3]), ("en", ("arcade", "konsens", "random")[i % 3]))]
+jobs = [every_page(c, r, l, t) for i, (c, r) in enumerate(SIZES) for l, t in (("de", ("mohawk-ii", "synchro", "nachleuchten")[i % 3]), ("en", ("arcade", "boss-hp", "random")[i % 3]))]
 jobs += [too_small, saving, saving_stays, discarding, not_writable, language, language_of_the_call, features, tube, effects, episode, defaults, mouse, taking_back, papers, full_demo, pictures, odd_input, killed]
 
 

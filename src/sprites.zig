@@ -40,10 +40,6 @@ pub const Grid = enum(u8) {
     bolt_b,
     target,
     boom,
-    blade_a,
-    blade_b,
-    crystal,
-    sliced,
     skull_a,
     skull_b,
     hit_a,
@@ -54,8 +50,6 @@ pub const Grid = enum(u8) {
     core,
 };
 pub const Icon = enum(u8) { hex_a, hex_b, sync_ok, eye_a, eye_b, eye_open, tail_a, tail_b, spark };
-pub const Fate = enum(u8) { idle, wait_a, wait_b, ok, ng };
-pub const Needle = enum(u8) { tail_a, tail_b, spark };
 
 /// What gets in the way of the yak in `arcade`.
 pub const Bug = enum(u2) { segfault, race, leak, deadlock };
@@ -67,8 +61,6 @@ pub const Sprite = union(enum) {
     /// The same bug on its back.
     beaten: struct { who: Bug, b: bool, hot: bool },
     icon: Icon,
-    fate: struct { who: u8, state: Fate },
-    needle: Needle,
     /// Kanji, dark on a colored panel or bright.
     ink: u8,
     lit: u8,
@@ -84,8 +76,6 @@ pub const Sprite = union(enum) {
             .bug => |g| 32 + @as(usize, @backingInt(g.who)) * 2 + @intFromBool(g.b),
             .beaten => |g| 352 + @as(usize, @backingInt(g.who)) * 4 + @as(usize, @intFromBool(g.hot)) * 2 + @intFromBool(g.b),
             .icon => |i| 48 + @as(usize, @backingInt(i)),
-            .fate => |f| 64 + @as(usize, f.who) * 5 + @backingInt(f.state),
-            .needle => |n| 80 + @as(usize, @backingInt(n)),
             .ink => |i| 96 + @as(usize, i),
             .lit => |i| 160 + @as(usize, i),
             .title_kanji => |i| 224 + @as(usize, i),
@@ -98,7 +88,7 @@ pub const Sprite = union(enum) {
     fn size(s: Sprite) Size {
         return switch (s) {
             .grid, .bug, .beaten => .{ .w = 16, .h = 16, .cols = 2, .rows = 1 },
-            .icon, .fate, .needle, .ink, .lit => .{ .w = 32, .h = 32, .cols = 2, .rows = 1 },
+            .icon, .ink, .lit => .{ .w = 32, .h = 32, .cols = 2, .rows = 1 },
             .title_kanji => .{ .w = 64, .h = 64, .cols = 4, .rows = 2 },
             .title_digit => .{ .w = 32, .h = 64, .cols = 2, .rows = 2 },
         };
@@ -188,7 +178,7 @@ pub const Sheet = struct {
     fn send(s: *Sheet, a: Allocator, out: *Buf, sprite: Sprite, id: u32) Error!void {
         const z = sprite.size();
         const px = try a.alloc([4]u8, z.w * z.h);
-        try s.paint(a, sprite, px);
+        try s.paint(sprite, px);
         var body: std.Io.Writer.Allocating = try .initCapacity(a, 4096);
         s.deflate(&body.writer, std.mem.sliceAsBytes(px)) catch return error.OutOfMemory;
         const enc = std.base64.standard.Encoder;
@@ -223,7 +213,7 @@ pub const Sheet = struct {
 
     // -- coloring ------------------------------------------------------------
 
-    fn paint(s: *Sheet, a: Allocator, sprite: Sprite, px: [][4]u8) Error!void {
+    fn paint(s: *Sheet, sprite: Sprite, px: [][4]u8) Error!void {
         const n = px.len;
         switch (sprite) {
             .grid => |g| try s.pixelArt(g, null, px),
@@ -233,8 +223,6 @@ pub const Sheet = struct {
                 for (0..8) |y| for (0..16) |x| std.mem.swap([4]u8, &px[y * 16 + x], &px[(15 - y) * 16 + x]);
             },
             .icon => |i| copy(try s.unpack(.icons), @backingInt(i), px),
-            .fate => |f| copy(try s.unpack(.fates), @as(usize, f.who) * 5 + @backingInt(f.state), px),
-            .needle => |k| try s.lightNeedle(a, k, px),
             .ink => |i| letters(try s.unpack(.kanji), n * i, rgb(14, 8, 4), px),
             .lit => |i| letters(try s.unpack(.kanji), n * i, theme.paper, px),
             .title_kanji => |i| letters(try s.unpack(.kanji_big), n * i, theme.paper, px),
@@ -323,15 +311,6 @@ pub const Sheet = struct {
                 'W' => .{ p.white, 255 },
                 else => .{ .black, 0 },
             },
-            .blade_a, .blade_b, .crystal, .sliced => switch (ch) {
-                'W' => .{ p.white, 255 },
-                'C' => .{ p.secondary, 255 },
-                'M' => .{ p.magenta, 255 },
-                'S' => .{ p.gold, 255 },
-                'G' => .{ rgb(255, 210, 88), 255 },
-                'D' => .{ rgb(78, 28, 56), 255 },
-                else => .{ .black, 0 },
-            },
             .skull_a, .skull_b, .hit_a, .hit_b, .crown => switch (ch) {
                 'B' => .{ rgb(230, 226, 220), 255 },
                 'H' => .{ .white, 255 },
@@ -354,32 +333,6 @@ pub const Sheet = struct {
         };
         return .{ c.r, c.g, c.b, alpha };
     }
-
-    /// Colored masks on top of each other.
-    fn lightNeedle(s: *Sheet, a: Allocator, k: Needle, px: [][4]u8) Error!void {
-        const data = try s.unpack(.needle);
-        const white = rgb(255, 244, 250);
-        const Layer = struct { usize, Rgb, f64 };
-        const pink = s.p.pink;
-        const layers: [4]Layer = switch (k) {
-            .tail_a => .{ .{ 0, pink, 0.6 }, .{ 3, pink, 1 }, .{ 1, pink, 1 }, .{ 2, white, 1 } },
-            .tail_b => .{ .{ 0, pink, 0.42 }, .{ 3, pink, 1 }, .{ 1, pink, 1 }, .{ 2, text.lerp(pink, white, 0.7), 1 } },
-            .spark => .{ .{ 6, s.p.cyan, 0.6 }, .{ 4, s.p.cyan, 1 }, .{ 5, pink, 1 }, .{ 7, white, 1 } },
-        };
-        const acc = try a.alloc([4]f64, px.len);
-        @memset(acc, @splat(0));
-        for (layers) |l| for (acc, data[l[0] * 1024 ..][0..1024]) |*o, v| {
-            const al = @min(1.0, text.flt(v) * l[2] / 255.0);
-            const over = [4]f64{ text.flt(l[1].r), text.flt(l[1].g), text.flt(l[1].b), 1 };
-            for (o, over) |*x, y| x.* = y * al + x.* * (1 - al);
-        };
-        for (px, acc) |*o, v| {
-            o.* = @splat(0);
-            if (v[3] <= 0) continue;
-            for (o[0..3], v[0..3]) |*x, y| x.* = @intFromFloat(@min(255.0, y / v[3]));
-            o[3] = @intFromFloat(@min(255.0, v[3] * 255));
-        }
-    }
 };
 
 /// Body and highlight of the four bugs, in the order of `Bug`.
@@ -401,12 +354,10 @@ test "every sprite unpacks, once, under its own number" {
     var all: std.ArrayList(Sprite) = .empty;
     for (std.enums.values(Grid)) |g| try all.append(a, .{ .grid = g });
     for (std.enums.values(Icon)) |i| try all.append(a, .{ .icon = i });
-    for (std.enums.values(Needle)) |i| try all.append(a, .{ .needle = i });
     for (std.enums.values(Bug)) |who| for ([_]bool{ false, true }) |b| {
         try all.append(a, .{ .bug = .{ .who = who, .b = b } });
         for ([_]bool{ false, true }) |hot| try all.append(a, .{ .beaten = .{ .who = who, .b = b, .hot = hot } });
     };
-    for (0..3) |w| for (std.enums.values(Fate)) |f| try all.append(a, .{ .fate = .{ .who = @intCast(w), .state = f } });
     for (0..35) |i| {
         try all.append(a, .{ .ink = @intCast(i) });
         try all.append(a, .{ .lit = @intCast(i) });

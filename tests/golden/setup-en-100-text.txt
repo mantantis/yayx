@@ -1,25 +1,25 @@
 == themes · 100x40, 0 wraps
-0dea bee0 7e0e a923 71bf d522 293f 3034 bd5b b717 529e 29be e6d3 cfdf 2a79 0027 456c 2706 782c 6463 6da1 f417 b97d e565
-7fa4 5a81 fcc5 5d2f 4cff d9b5
+ec5f 1b66 cdac bc96 465d cfef 1aee 5104 0b16 a0af 3e72 632b 48c4 e55e 0b57 ebd8 b509 288b 0bf7 5cba d58e e2e4 45f1 949c
+dfc1 5f40 cc0c 39a9 0d84 f82c
 af4e740e   F2 Auto · English                      yayx Setup Utility
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 7cfbfb1b │ Update theme                                         [mohawk-ii] │ One run, one drawing:         │
 eea9e402 │                                                                  │ downloads as mountains of     │
 79f9abde │▎ • mohawk-ii      ⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄    0%    │ light, the installation       │
-bbeb616d │  · mohawk         ▕────▸· · · · · · · · · · · · · · · · ▏  11%   │ forges the Λ blade, colors    │
-1f19e1c1 │  · arcade         [━━━━━━━━y▪ ●▪  ▪  ▪  ▪● ▪  ▪ ж▪  ▪  ▪]  23%   │ from ICHOR                    │
-37c4f189 │  · railgun        ▕━━━━═━━━━═━━»·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄▏  35%   │                               │
-6b2a85e6 │  · katana         ⟨━━━━━━━━━━━━━▰▰▰❯░▫──▫──▫──▫──▫──▫──▫⟩  47%   │ ARKHE                         │
-0376bcc3 │  · boss-hp        ┃███████████████▓▒░···················┃  59%   │ Is saved.                     │
-d431a868 │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆﾈｱﾛﾝﾆﾃﾅﾛﾘﾚﾃﾀ───────────·  70%   │                               │
-08c4c244 │  · synchro        ▕⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒┃⣀⡠⠔⠊⠉⠒▏  82%   │                               │
-8a07ee86 │  · thermoptik     ▕░░░░▒▒░░░░░░░░▒▒░░░░░░░░▒▓▒░━░░░▓░◉ ·▏  94%   │                               │
-fcd28050 │  · konsens        ▕━━━━━━━━━━┃━━━━━━━━━┃━━━━━━━━━ Κ Λ Α ▏ 100%   │                               │
-2f94d07c │  · nachleuchten   ▕━━━╍━━━╍━━━╍━━━╍━━━╍━━━╍━━━╍━━━╍━━━╍✦▏ 100%   │                               │
-081d38a6 │  · random         ▕▶─  ──·  ·   ──       ──  ·    ── ·  ▏   1%   │                               │
+cf09c4ac │  · arcade         [━━━━y ▪  ▪ ●▪  ▪  ▪  ▪● ▪  ▪ ж▪  ▪  ▪]  11%   │ forges the Λ blade, colors    │
+870a8e8b │  · railgun        ▕━━━━═━━━»┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄▏  23%   │ from ICHOR                    │
+71f8dd0b │  · boss-hp        ┃████████████████████████▓▒░··········┃  35%   │                               │
+907a7f8e │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆﾈｱﾛ────────────────────·  47%   │ ARKHE                         │
+98242e12 │  · nachleuchten    ────────────────━━━━━━───────────────   59%   │ Is saved.                     │
+884202fa │  · synchro        ▕⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠┃⠉⠑⠢⢄⣀⠔⠒⠊⠉⠒▏  70%   │                               │
+6c78f817 │  · thermoptik     ▕░░░░▒▒░░░░░░░░▒▒░░░░░░░░▒▒▒░░░◉  ·  ·▏  82%   │                               │
+6f1355dd │  · random         ▕━━━━═━━━━═━━━━═━━━━═━━━━═━━━━═━━━━»┄┄▏  94%   │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+a1e55b0f │ │  ✓ 2 pre hooks in 1 s                                          │                               │
+2fe12862 │ │                                                                │                               │
+4a3a7dfa │ ◇  INSTALL  Processing package changes...                T+00:06 │                               │
 56b670c4 │ ▲  WARN     warning: /etc/pacman.conf installed as /etc/pacman.c │                               │
 e8970ad5 │ │           Optional dependencies for kitty                      │                               │
 c2ee912f │ │             imagemagick: viewing images with icat [installed]  │                               │
@@ -43,26 +43,26 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade marked · 100x40, 0 wraps
-2d9b 6887 e3ee 9884 0bd2 24bd 2d4c 25d2 1356 fbbf 41c0 6cc9
+87b0 2431 9791 bcb8 3a15 7db6 a402 f0fb fcef c5f4 e146 9733
 af4e740e   F2 Auto · English                      yayx Setup Utility
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 89a85d68 │ Update theme                                         [mohawk-ii] │ Arcade: a pixel yak eats      │
 1f16b66d │                                                                  │ your packages. Segfault,      │
-8be9208f │  • mohawk-ii      ⠦⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄    3%    │ Race, Leak and Deadlock get   │
-4f3f3c32 │  · mohawk         ▕─────▸· · · · · · · · · · · · · · · ·▏  15%   │ in its way until it finds     │
-d9deb359 │▎ · arcade         [━━━━━━━━━Y ●▪  ▪  ▪  ▪● ▪  ▪ ж▪  ▪  ▪]  26%   │ the coffee. Combo +200 to     │
-13e11a3f │  · railgun        ▕━═━━━━═━━━━═━━▏┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄▏  38%   │ +3200                         │
-9f25be2b │  · katana         ⟨━━━━━━━━━━━━━━▰▰▰╱░──▫──▫──▫──▫──▫──▫⟩  50%   │                               │
-75236cb5 │  · boss-hp        ┃██████████████▓▒░····················┃  62%   │ Classic series                │
-c8ffa57d │  · matrix          ﾂﾃｱﾗﾘﾆｿﾀﾛﾔﾕﾃｼｽﾘﾑﾒﾀｹｺﾕﾎﾏｽｶｷﾒ──────────·  74%   │ Enter or click selects it.    │
-ec3525ee │  · synchro        ▕⠔⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉┃⠒⢄⣀⣀▏  86%   │                               │
-3049f54e │  · thermoptik     ▕━░▒▒━░░░░░▓░░▒▒━━░░░░░━━▒░░━━━░━░░▒◉·▏  97%   │                               │
-fcd28050 │  · konsens        ▕━━━━━━━━━━┃━━━━━━━━━┃━━━━━━━━━ Κ Λ Α ▏ 100%   │                               │
-9c198534 │  · nachleuchten   ▕╍━━━╍━━━╍━━━╍━━━╍━━━╍━━━╍━━━╍━━━╍━━━✦▏ 100%   │                               │
-97d84e6a │  · random         ▕━▸┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄▏   4%   │                               │
+032aa56b │  • mohawk-ii      ⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄    2%    │ Race, Leak and Deadlock get   │
+d3a4dc38 │▎ · arcade         [━━━━━y▪  ▪ ●▪  ▪  ▪  ▪● ▪  ▪ ж▪  ▪  ▪]  13%   │ in its way until it finds     │
+2058eda4 │  · railgun        ▕━━═━━━━═━▎┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄▏  25%   │ the coffee. Combo +200 to     │
+0ba47acb │  · boss-hp        ┃███████████████████████▓▒░···········┃  37%   │ +3200                         │
+2672c2a2 │  · matrix          ﾁﾃﾝﾖﾘﾅｾﾀﾚﾓﾕﾂｻｽﾗﾐﾒｿ───────────────────·  49%   │                               │
+3d63e015 │  · nachleuchten    ─────────────────━━━━━━──────────────   61%   │ Classic series                │
+5d84419b │  · synchro        ▕⠒⠉⠉⠢⢄⣀⡠⠔⠊⠉⠑⠤⣀⣀⠤⠒⠉⠉⠢⢄⣀⡠⠔⠉⠉⠑⠤┃⡠⠒⠊⠑⠒⠤⣀⡠⠤▏  73%   │ Enter or click selects it.    │
+085092d6 │  · thermoptik     ▕░░▒▒░░░░░░░░▒▒░░░░░░░░░▒▒░░░░░◉  ·  ·▏  84%   │                               │
+bafd3930 │  · random         ▕⠒⠉⠉⠢⢄⣀⡠⠔⠊⠉⠑⠤⣀⣀⠤⠒⠉⠉⠢⢄⣀⡠⠔⠉⠉⠑⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀┃▏  96%   │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+ed2bc233 │ ( 1/11) upgrading linux               [═════ +3200 ★ ═════] 100% │                               │
+dc2684ae │ ( 2/11) upgrading intel-ucode         [═════ +3200 ★ ═════] 100% │                               │
+c9bfb12c │ ( 3/11) upgrading systemd             [═════ +3200 ★ ═════] 100% │                               │
 e10ee799 │ ▲ WARN warning: /etc/pacman.conf installed as /etc/pacman.conf.p │                               │
 7cc5cc70 │ ( 4/11) upgrading mesa                [═════ +3200 ★ ═════] 100% │                               │
 ce0099b6 │ ( 5/11) upgrading hyprland            [═════ +3200 ★ ═════] 100% │                               │
@@ -79,33 +79,33 @@ dda5ab0c │    ⏻ Arming Conditio…                                          
 7710f651 │    ⏻ Reloading syste…                                            │ Bksp  Undo entry              │
 d60d086b │    ⊞ Updating module…                                            │ F2    Language                │
 765445e8 │    ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │ F5    Full demo               │
-d1d4d924 │    • • • • • · ·  4/7                                            │ F9    Defaults                │
-fd6ae2d3 │    ◈ Updating initra…                                            │ F10   Save & Exit             │
+e9b6b1e7 │    • • • • • · ·  4/7                                            │ F9    Defaults                │
+d1bffacd │    ◈ Updating initra…                                            │ F10   Save & Exit             │
 8f2ae723 │      initramfs · building  •───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00:00          │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 100x40, 0 wraps
-9e34
+c217
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 802144a6 │ Update theme                                            [arcade] │ Arcade: a pixel yak eats      │
 1f16b66d │                                                                  │ your packages. Segfault,      │
-e39e4d73 │  · mohawk-ii      ⠮⠮⠮⠮⠮⠮⠾⠶⠶⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄   26%    │ Race, Leak and Deadlock get   │
-feefe70f │  · mohawk         ▕──────────────▸· · · · · · · · · · · ▏  38%   │ in its way until it finds     │
-bcc45f2b │▎ • arcade         [━━━━━━━━━━━━━━━━━━Y  ▪● ▪  ▪ ж▪  ▪  ▪]  50%   │ the coffee. Combo +200 to     │
-5cabb8d1 │  · railgun        ▕━━━━═━━━━═━━━━═━━━━═━━◈┄┄┄·┄┄┄┄┄·┄┄┄┄▏  62%   │ +3200                         │
-f4a57080 │  · katana         ⟨━━━━━━━━━━━━━━━━━━━━━━━▰▰▰⟩░──▫──▫──▫⟩  74%   │                               │
-88379c78 │  · boss-hp        ┃█████▓▒░·····························┃  86%   │ Classic series                │
-42540a2b │  · matrix          ﾍﾊｶｵｲﾋﾊﾇｳｲﾜﾈﾇﾄﾝﾜﾙﾅﾄﾁﾚﾙﾖﾂﾁｾﾗﾖﾓｿｾｻﾔﾓﾐｼ─·  97%   │                               │
-84572fb2 │  · synchro        ▕⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠢⢄⣀⡠⠔⠊⠉⠑⠤⣀⣀⠤⠒⠉⠉⠢⢄▏ 100%   │ F10 saves the selection.      │
-0161e195 │  · thermoptik     ▕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◉▏ 100%   │                               │
-df324a86 │  · konsens        ▕━╌╌╌╌╌╌╌╌╌┆╌╌╌╌╌╌╌╌╌┆╌╌╌╌╌╌╌╌╌ Κ Λ Α ▏   4%   │                               │
-c0423935 │  · nachleuchten   ▕━━═━━━▶─      ──       ──       ──   ▏  16%   │                               │
-b83e32d5 │  · random         ▕━━━━═━━━━◈┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄▏  27%   │                               │
+29f836c4 │  · mohawk-ii      ⠵⠵⠵⠵⠵⠵⠷⠶⠦⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄   25%    │ Race, Leak and Deadlock get   │
+20ee1fc1 │▎ • arcade         [═════════════y ▪  ▪  ▪● ▪  ▪  ▪  ▪  ж]  37%   │ in its way until it finds     │
+fb76a013 │  · railgun        ▕═━━━━═━━━━═━━━━═━━▏·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄▏  49%   │ the coffee. Combo +200 to     │
+77bbac5a │  · boss-hp        ┃██████████████▓▒░····················┃  61%   │ +3200                         │
+62eef50a │  · matrix          ﾌﾊｶｴｲﾋﾉﾇｳｱﾜﾈﾆﾄﾝﾛﾙﾅﾃﾁﾚﾘﾖﾂﾀｾﾗ──────────·  73%   │                               │
+103dbacf │  · nachleuchten    ─────────────────────────━━━━━━──────   84%   │ Classic series                │
+e305a683 │  · synchro        ▕⣀⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢┃▏  96%   │                               │
+57ce0486 │  · thermoptik     ▕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◉▏ 100%   │ F10 saves the selection.      │
+59000a0a │  · random         ▕⣀⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀▏ 100%   │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+ed2bc233 │ ( 1/11) upgrading linux               [═════ +3200 ★ ═════] 100% │                               │
+dc2684ae │ ( 2/11) upgrading intel-ucode         [═════ +3200 ★ ═════] 100% │                               │
+c9bfb12c │ ( 3/11) upgrading systemd             [═════ +3200 ★ ═════] 100% │                               │
 e10ee799 │ ▲ WARN warning: /etc/pacman.conf installed as /etc/pacman.conf.p │                               │
 7cc5cc70 │ ( 4/11) upgrading mesa                [═════ +3200 ★ ═════] 100% │                               │
 ce0099b6 │ ( 5/11) upgrading hyprland            [═════ +3200 ★ ═════] 100% │                               │
@@ -122,8 +122,8 @@ dda5ab0c │    ⏻ Arming Conditio…                                          
 f31e1c8b │    ⏻ Reloading syste…                                            │ Bksp  Undo entry              │
 d60d086b │    ⊞ Updating module…                                            │ F2    Language                │
 765445e8 │    ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │ F5    Full demo               │
-ad227a1b │    • • • • • · ·  4/7                                            │ F9    Defaults                │
-4b124c60 │    ◈ Updating initra… · 1 s                                      │ F10   Save & Exit             │
+ef1f9806 │    • • • • • · ·  4/7                                            │ F9    Defaults                │
+544667da │    ◈ Updating initra… · 1 s                                      │ F10   Save & Exit             │
 9bc9eee9 │      initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈┈┈┈┈┈───•──   00: │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
@@ -258,42 +258,42 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == matrix chosen · 100x40, 0 wraps
-2c96 d1e5 2985 cafa
+7931 2897 ed68 2ffc
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 2ec6f92a │ Update theme                                            [matrix] │ Rain as fast as the line      │
 49b8ec27 │                                                                  │ delivers, names that decode   │
 5783f09c │  · mohawk-ii      ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%    │ while they arrive, and a      │
-1c7d1676 │  · mohawk         ▕────────────────────────────────────✧▏ 100%   │ white rabbit that every       │
-6af6262a │  · arcade         [y  ▪  ▪  ▪ ●▪  ▪  ▪  ▪● ▪  ▪ ж▪  ▪  ▪]   0%   │ package makes clearer         │
-1ee152c7 │  · railgun        ▕━═━━▏┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄▏  11%   │                               │
-40886e46 │  · katana         ⟨━━━━━▰▰▰✧░──▫──▫──▫──▫──▫──▫──▫──▫──▫⟩  23%   │ Classic series                │
-71f8dd0b │  · boss-hp        ┃████████████████████████▓▒░··········┃  35%   │                               │
-7e764357 │▎ • matrix          ﾓｱｹｻﾆﾎﾐﾛｶｸﾃﾋﾍﾘｳｵﾀ────────────────────·  47%   │ F10 saves the selection.      │
-b2f31ef9 │  · synchro        ▕⠒⠉⠉⠒⠤⣀⣀⠔⠊⠉⠑⠢⢄⣀⡠⠒⠉⠉⠒⢄⣀⣀┃⠊⠉⢂⠤⣀⠔⠤⠊⠑⠒⠤⢄⡠⠤▏  59%   │                               │
-05df59c4 │  · thermoptik     ▕▒░░░░░░░░░░░░░░░░░░░░░░░░◉ ·  ·  ·  ·▏  70%   │                               │
-b0a6fb58 │  · konsens        ▕━━━━━━━━━━┃━━━━━━━━━┃━━━━╌╌╌╌╌ Κ Λ Α ▏  82%   │                               │
-468a9f2a │  · nachleuchten   ▕╌╌╌╌╌╌╌╌╌──────────═────━━═━━━━━━═▶─ ▏  94%   │                               │
-2bcfcb60 │  · random          ─────────────────────────────────────◉ 100%   │                               │
+f6c5a4a1 │  · arcade         [══════════════ +200 ★ ═══════════════] 100%   │ white rabbit that every       │
+0837d9d2 │  · railgun        ▕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━✦▏ 100%   │ package makes clearer         │
+7f1242b7 │  · boss-hp        ┃█████████████████████████████████▓▒░·┃   9%   │                               │
+9da80b5d │▎ • matrix          ﾒﾝｹｺﾅﾎﾏﾚ─────────────────────────────·  21%   │ Classic series                │
+7834e26c │  · nachleuchten    ──────━━━━━━─────────────────────────   33%   │                               │
+168b572d │  · synchro        ▕⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉┃⠤⣀⠒⠢⠊⠑⠒⢄⣀⠔⠒⠊⠡⠒⢂⣀⡐⠤⠉▏  45%   │ F10 saves the selection.      │
+6bd35716 │  · thermoptik     ▕░░░░░░░░░▒▒░░░░░░░░▒◉·  ·  ·  ·  ·  ·▏  56%   │                               │
+204800a4 │  · random         [════════════════════════y  ▪  ▪  ▪  җ]  68%   │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+0d25b489 │    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)        │                               │
+c9beef32 │    ▍ • 2 major updates                                           │                               │
+8035fd83 │                                                                  │                               │
 a5c33662 │ :: Proceed with installation? [Y/n] y                            │                               │
 254becb8 │ ▍FETCH   Retrieving packages...                                  │                               │
-63b85501 │    ｲｲ   ｸ  ｱ      ｹ  ｶ      ﾈﾏ     ﾃ       ﾃ   ﾜﾂ   ｶﾙﾆﾜ  ﾏ  ｷ   │                               │
-784baeb1 │    ﾘ    ﾒ  ｻ         ﾏ      ｽ      ｳ       ｽ   ﾛ    ﾆｷﾏｻ  ｹ  ﾉ   │                               │
-fbd60cf0 │    ｶ    ﾖ  ｺ ｺ              ﾛ              ｷ   ﾊ    ｺ ﾌﾛ  ｿ  ﾍ   │                               │
-0d1517dc │    ﾈ    ｹ  ﾘ ﾕ   ﾆ          ﾙ              ｽ   ｿ    ﾏ  ﾘ  ｻ  ﾒ   │                               │
-50f4e700 │        ﾐｽ  ｻ ﾗ   ﾇ          ﾜ              ｼ   ﾛ          ﾉ  ﾖ   │                               │
+2cc9becd │    ｲｲ   ｸ  ｱ      ｹ  ｶ      ﾈﾏ     ﾃ       ﾃ   ﾜﾂ   ｶﾙﾘﾜ  ﾏ  ｷ   │                               │
+58c469cb │    ﾘ    ﾒ  ﾏ         ﾏ      ﾔ      ｳ       ﾅ   ｽ    ﾄｶﾏｻ  ｹ  ﾉ   │                               │
+6bd4ef45 │    ｶ    ﾖ  ｳ ｺ              ﾚ              ｷ   ﾊ    ｺ ﾌﾋ  ｿ  ﾍ   │                               │
+66849982 │    ﾜ    ﾓ  ﾘ ﾕ   ﾆ          ﾙ              ｽ   ｿ    ｽ  ﾘ  ｻ  ﾓ   │                               │
+d3eb98a4 │        ﾐｽ  ｻ ﾄ   ﾇ          ﾜ              ｸ   ﾛ          ﾊ  ﾖ   │                               │
 098de9e3 │        ｵﾅ    ｹ   ﾅ     ｼ    ﾜ                             ﾀ  ﾇ   │                               │
-16111beb │        ﾎﾔ    ﾖ   ｱ    ｳﾀﾛ   ﾌ            ｴ                ﾍ  ﾙ   │                               │
-94be8627 │        ﾓｸ ｹ  ﾑ   ｻ    ﾀﾘｳ   ﾍ            ﾜ    ﾒ              ｵ   ├───────────────────────────────┤
-4c538156 │           ﾕ  ﾀ  ｱ     ﾄﾘｽ   ﾂ            ｼ    ｵ                  │ →←    Select tab              │
+9ca41bef │        ﾎﾔ    ﾖ   ﾆ    ｳﾀﾛ   ﾛ            ｴ                ﾍ  ﾙ   │                               │
+bbb9bb58 │        ﾓｸ ﾙ  ﾑ   ﾆ    ﾀﾘﾎ   ﾍ            ﾜ    ﾒ              ｵ   ├───────────────────────────────┤
+e9c8ec65 │           ﾕ  ﾀ  ｱ     ﾄﾌｽ   ﾂ            ｼ    ﾖ                  │ →←    Select tab              │
 5c558393 │    ──────────────────────────────────────━─────────────────────  │ ↑↓    Select entry            │
 f8a9c755 │    195.1 MiB of 304.8 MiB  196.4 MiB/s                           │ Enter Choose                  │
-764b4e76 │    linux-ﾀｴﾄｳﾜｴﾕﾘ                         65.9 MiB   47 %        │ Bksp  Undo entry              │
-690b019e │    zig-0.17.ﾛｻﾔｻﾗ                         45.9 MiB   67 %        │ F2    Language                │
-0852c556 │    mesa-1:26ﾀﾒﾆｾﾗ                         29.9 MiB   71 %        │ F5    Full demo               │
+3839890a │    linux-ｸｾﾂｳﾛﾋﾏﾘ                         65.9 MiB   47 %        │ Bksp  Undo entry              │
+900bacb4 │    zig-0.17.ﾑｷﾔﾐﾁ                         45.9 MiB   67 %        │ F2    Language                │
+02f1bda2 │    mesa-1:26ﾎｷﾍｹﾗ                         29.9 MiB   71 %        │ F5    Full demo               │
 548f7ea0 │    hyprland-0.58…                         18.4 MiB  ✓            │ F9    Defaults                │
 0f27e098 │    kitty-0.51.2-…                         15.9 MiB  ✓            │ F10   Save & Exit             │
 415b7070 │    systemd-259.5…                          9.8 MiB  ✓            │ Esc   Quit                    │
@@ -688,7 +688,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade again · 100x40, 0 wraps
-155d
+b7ca
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 0eb641f8 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -774,7 +774,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: standard · 100x40, 0 wraps
-14d4 34cc 2c9f 2c9f
+a3c2 298a 9449 9449
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -782,13 +782,13 @@ b7748c8c ╭──────────────────────�
 99df99f5 │                                                                  │ theme's own picture,          │
 46158672 │  · Quiet       headers and bars only                             │ without the tube.             │
 5c2e4bd9 │▎ · Standard    the theme's own picture, without the tube         │                               │
-eebfdea8 │  • Cinema      everything on, with the picture tube              │ mohawk-ii and matrix draw     │
-f10d501e │                                                                  │ downloads and installation    │
-99fd0b54 │ Features                                                         │ as one picture, the other     │
-1d7fed1f │ ──• Pre-upgrade manifest       on                                │ themes show their bars.       │
-1f288d05 │ ──• Download graph             on                                │                               │
-094161b2 │ ──• Installation mosaic        on                                │ Enter applies the profile.    │
-35c0065a │ ──• Hook stage                 on                                │                               │
+871e5cd0 │  • Cinema      everything on, with the picture tube              │ mohawk-ii, matrix and         │
+7f81b7d4 │                                                                  │ nachleuchten draw downloads   │
+f78f9eac │ Features                                                         │ and installation as one       │
+8bd4bbad │ ──• Pre-upgrade manifest       on                                │ picture, the other themes     │
+c0aa2eef │ ──• Download graph             on                                │ show their bars.              │
+27039a37 │ ──• Installation mosaic        on                                │                               │
+2ec95af9 │ ──• Hook stage                 on                                │ Enter applies the profile.    │
 e3abc27a │ ──• End-of-run report          on                                │                               │
 f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
 8035fd83 │                                                                  │                               │
@@ -946,7 +946,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 100x40, 0 wraps
-6d45 167f cead d1a3
+1ecd 8659 afdf fc43
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -957,21 +957,21 @@ db549b26 │ Profile                                                 [Cinema] �
 db4d9cca │  • Cinema      everything on, with the picture tube              │ packages forge the Λ blade    │
 9e7acfcb │                                                                  │ instead, in matrix they       │
 721e8f0e │ Features                                                         │ draw a white rabbit out of    │
-8597b680 │ ──• Pre-upgrade manifest       on                                │ the rain. Messages such as    │
-99fcbd51 │ ──• Download graph             on                                │ .pacnew appear above as       │
-534e45e4 │▎──• Installation mosaic        on                                │ usual.                        │
-35c0065a │ ──• Hook stage                 on                                │                               │
-1b428376 │ ──• End-of-run report          on                                │ Applies to updates,           │
-2ed385d6 │   ╰ Table                       • only on changes  · always full │ installs and removals.        │
-5af28415 │                                                                  │ Queries, pipes and scripts    │
-b6ef7e54 │ Preview ──────────────────────────────────────────────────────── │ stay untouched.               │
-40982d87 │    │ • hyprland         0.57.1-1      → 0.58.0-1         18.40 M │                               │
-ec34c6f8 │    │   kitty            0.51.1-1      → 0.51.2-1         15.90 M │ Enter or click toggles it.    │
+c923fe16 │ ──• Pre-upgrade manifest       on                                │ the rain, in nachleuchten     │
+6592d7fa │ ──• Download graph             on                                │ they light the windows of a   │
+c82acd94 │▎──• Installation mosaic        on                                │ town. Messages such as        │
+3e1e83f9 │ ──• Hook stage                 on                                │ .pacnew appear above as       │
+be314139 │ ──• End-of-run report          on                                │ usual.                        │
+f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
+31477aaf │                                                                  │ Applies to updates,           │
+e81472a7 │ Preview ──────────────────────────────────────────────────────── │ installs and removals.        │
+9cc984f2 │    │ • hyprland         0.57.1-1      → 0.58.0-1         18.40 M │ Queries, pipes and scripts    │
+373ecdd6 │    │   kitty            0.51.1-1      → 0.51.2-1         15.90 M │ stay untouched.               │
 89a65d40 │    ◇ Libraries · 2                                               │                               │
-5d6672a3 │    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0.31 M │ One run without any of it:    │
-380a6ae1 │    │   python-filelock  4.2.2-1       → 4.2.3-1           0.03 M │ yayx --still                  │
-a82336bf │    ◇ Applications & tools · 3                                    │                               │
-c582ccfb │    │ • apparmor         4.1.8-2       → 5.0.2-2           2.10 M │                               │
+d420b808 │    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0.31 M │ Enter or click toggles it.    │
+31490540 │    │   python-filelock  4.2.2-1       → 4.2.3-1           0.03 M │                               │
+199a49cc │    ◇ Applications & tools · 3                                    │ One run without any of it:    │
+3fc62078 │    │ • apparmor         4.1.8-2       → 5.0.2-2           2.10 M │ yayx --still                  │
 7dad9d20 │    │   tmux             3.8-1         → 3.8_a-1           0.42 M │                               │
 d4840645 │    │   zig              0.17.0-1      → 0.17.1-2         68.50 M │                               │
 d2efa815 │    ────────────────────────────────────────────────              │                               │
@@ -989,7 +989,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: hook_stage · 100x40, 0 wraps
-b702 4221 92ee 8d19
+a521 41a6 9d89 d144
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1013,8 +1013,8 @@ abce99b2 │ Preview ───────────────────�
 f98e585a │    ⏻ Reloading syste…                                            │ yayx --still                  │
 c410e8e3 │    ⊞ Updating module…                                            │                               │
 6add642f │    ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │                               │
-8ecdbbce │    • • • • • · ·  4/7                                            │                               │
-f8572d52 │    ◈ Updating initra… · 2 s                                      │                               │
+61641c89 │    • • • • • · ·  4/7                                            │                               │
+f3bf7626 │    ◈ Updating initra… · 2 s                                      │                               │
 ca8f25ce │      initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈───•───┈┈┈┈   00: │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -1247,7 +1247,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == save and exit · 100x40, 0 wraps
-40a5
+7119
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 2315a921    Themes   Effects   Features   Info   Save & Exit
 30ad4f4d ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1269,9 +1269,9 @@ a5bf16cb │ Pre-upgrade manifest   on → off                                  
 01b0174d │ White rabbit           on → off                                  │                               │
 1d3a0168 │ Cloudburst             on → off                                  │                               │
 c1a72be8 │ Shock wave             on → off                                  │                               │
-8035fd83 │                                                                  │                               │
-8035fd83 │                                                                  │                               │
-8035fd83 │                                                                  │                               │
+a34b3af3 │ Light painting         on → off                                  │                               │
+9e19a324 │ Tunnel                 on → off                                  │                               │
+0ba08ae0 │ Late braking           on → off                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -1290,7 +1290,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == question · 100x40, 0 wraps
-9388
+bdc8
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 2315a921    Themes   Effects   Features   Info   Save & Exit
 30ad4f4d ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1301,26 +1301,26 @@ d731a64b │ Discard changes and exit                                         �
 6dc645ae │ Save changes                                                     │                               │
 764c7d73 │ Load defaults                                                    │                               │
 8035fd83 │                                                                  │                               │
-f62d2c1d │ Changes ──────────────────────────────────────────────────────── │                               │
-11a2b6e6 │ Update theme      ╭─ Save & Exit ────────────────────────────────────────────╮                   │
-09fd441c │ Pre-upgrade manif │                                                          │                   │
-379152bc │ Download graph    │  Save configuration and exit?                            │                   │
-0a30c88b │ Installation mosa │                                                          │                   │
-63f07784 │ Hook stage        │  Update theme           mohawk-ii → arcade               │                   │
-c2b03f2b │ End-of-run report │  Pre-upgrade manifest   on → off                         │                   │
-718733ac │ Report table      │  Download graph         on → off                         │                   │
-319c4529 │ White rabbit      │  Installation mosaic    on → off                         │                   │
-f1f652aa │ Cloudburst        │  Hook stage             on → off                         │                   │
-a80600c8 │ Shock wave        │  End-of-run report      on → off                         │                   │
-023e8b0e │                   │  Report table           only on changes → always full    │                   │
-56974831 │                   │  White rabbit           on → off                         │                   │
-9dc4011a │                   │  Cloudburst             on → off                         │                   │
-505c1c19 │                   │  Shock wave             on → off                         │                   │
+609476db │ Changes ───────── ╭─ Save & Exit ────────────────────────────────────────────╮                   │
+346a1452 │ Update theme      │                                                          │                   │
+90b7512f │ Pre-upgrade manif │  Save configuration and exit?                            │                   │
+7905b6f5 │ Download graph    │                                                          │                   │
+ae6be65e │ Installation mosa │  Update theme           mohawk-ii → arcade               │                   │
+abadec12 │ Hook stage        │  Pre-upgrade manifest   on → off                         │                   │
+5ed6c79f │ End-of-run report │  Download graph         on → off                         │                   │
+fd3ef6ff │ Report table      │  Installation mosaic    on → off                         │                   │
+22b62bec │ White rabbit      │  Hook stage             on → off                         │                   │
+7c0a4d04 │ Cloudburst        │  End-of-run report      on → off                         │                   │
+c0f47075 │ Shock wave        │  Report table           only on changes → always full    │                   │
+ac1cee5f │ Light painting    │  White rabbit           on → off                         │                   │
+849b5d06 │ Tunnel            │  Cloudburst             on → off                         │                   │
+3c8711f3 │ Late braking      │  Shock wave             on → off                         │                   │
+cf1b1c84 │                   │  Light painting         on → off                         │                   │
+cdb63471 │                   │  Tunnel                 on → off                         │                   │
+70a1173f │                   │  Late braking           on → off                         │                   │
 a6e1bc6c │                   │                                                          │                   │
-2b18e3c3 │                   │                    [ Yes ]    [ No ]                     │                   │
-1b882b96 │                   ╰──────────────────────────────────────────────────────────╯                   │
-609c2957 │                                                                  ├───────────────────────────────┤
-677c574e │                                                                  │ →←    Select tab              │
+89839551 │                   │                    [ Yes ]    [ No ]                     │ ──────────────────┤
+2af5c15f │                   ╰──────────────────────────────────────────────────────────╯  tab              │
 a92e33bb │                                                                  │ ↑↓    Select entry            │
 a89149dc │                                                                  │ Enter Choose                  │
 b55c2e07 │                                                                  │ Bksp  Undo entry              │
@@ -1333,7 +1333,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == defaults? · 100x40, 0 wraps
-592c
+2988
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 2315a921    Themes   Effects   Features   Info   Save & Exit
 27d232a7 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1344,26 +1344,26 @@ d731a64b │ Discard changes and exit                                         �
 6dc645ae │ Save changes                                                     │                               │
 764c7d73 │ Load defaults                                                    │                               │
 8035fd83 │                                                                  │                               │
-f62d2c1d │ Changes ──────────────────────────────────────────────────────── │                               │
-420593b6 │ Update theme      ╭─ Defaults ───────────────────────────────────────────────╮                   │
-09fd441c │ Pre-upgrade manif │                                                          │                   │
-321d7178 │ Download graph    │  Load defaults?                                          │                   │
-0a30c88b │ Installation mosa │                                                          │                   │
-c970e26f │ Hook stage        │  Update theme           arcade → mohawk-ii               │                   │
-59b5f3e8 │ End-of-run report │  Pre-upgrade manifest   off → on                         │                   │
-501d9e97 │ Report table      │  Download graph         off → on                         │                   │
-9cb60d72 │ White rabbit      │  Installation mosaic    off → on                         │                   │
-f0f595a5 │ Cloudburst        │  Hook stage             off → on                         │                   │
-201506fa │ Shock wave        │  End-of-run report      off → on                         │                   │
-7aaaed45 │                   │  Report table           always full → only on changes    │                   │
-2fc48722 │                   │  White rabbit           off → on                         │                   │
-2a99c85e │                   │  Cloudburst             off → on                         │                   │
-7cb907ab │                   │  Shock wave             off → on                         │                   │
+73523768 │ Changes ───────── ╭─ Defaults ───────────────────────────────────────────────╮                   │
+346a1452 │ Update theme      │                                                          │                   │
+979b1fb2 │ Pre-upgrade manif │  Load defaults?                                          │                   │
+7905b6f5 │ Download graph    │                                                          │                   │
+7cbff686 │ Installation mosa │  Update theme           arcade → mohawk-ii               │                   │
+2dd64748 │ Hook stage        │  Pre-upgrade manifest   off → on                         │                   │
+2ec0a458 │ End-of-run report │  Download graph         off → on                         │                   │
+9a3febb8 │ Report table      │  Installation mosaic    off → on                         │                   │
+2ae2c8e2 │ White rabbit      │  Hook stage             off → on                         │                   │
+f73452a2 │ Cloudburst        │  End-of-run report      off → on                         │                   │
+945d0529 │ Shock wave        │  Report table           always full → only on changes    │                   │
+fd5d69cc │ Light painting    │  White rabbit           off → on                         │                   │
+4f0b9e5a │ Tunnel            │  Cloudburst             off → on                         │                   │
+11e5c1f1 │ Late braking      │  Shock wave             off → on                         │                   │
+edddf235 │                   │  Light painting         off → on                         │                   │
+1fdaf3c8 │                   │  Tunnel                 off → on                         │                   │
+e794dc13 │                   │  Late braking           off → on                         │                   │
 a6e1bc6c │                   │                                                          │                   │
-2b18e3c3 │                   │                    [ Yes ]    [ No ]                     │                   │
-1b882b96 │                   ╰──────────────────────────────────────────────────────────╯                   │
-609c2957 │                                                                  ├───────────────────────────────┤
-677c574e │                                                                  │ →←    Select tab              │
+89839551 │                   │                    [ Yes ]    [ No ]                     │ ──────────────────┤
+2af5c15f │                   ╰──────────────────────────────────────────────────────────╯  tab              │
 a92e33bb │                                                                  │ ↑↓    Select entry            │
 a89149dc │                                                                  │ Enter Choose                  │
 b55c2e07 │                                                                  │ Bksp  Undo entry              │
@@ -1376,7 +1376,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == saved, half a second later · 100x40, 0 wraps
-4eee 7e4e
+7ecc 6b9e
 e2bde459
 e2bde459
 e2bde459
@@ -1394,7 +1394,7 @@ e2bde459
 e2bde459
 e2bde459
 e2bde459
-70ae6eab                   [━━━━━━━━━━━━━━━━━━━━━━━━━Y ▪  ▪  ▪● ▪  ▪  ▪ ӂ▪  ▪  ▪  ▪ ]  45%
+c62a1edb                   [━━━━━━━━━━━━━━━━━━━━━━━━━y ▪  ▪  ▪● ▪  ▪  ▪ ӂ▪  ▪  ▪  ▪ ]  45%
 e2bde459
 bb3739be                                         Configuration saved
 1fa39bd0                                            arcade · none
@@ -1402,7 +1402,7 @@ e2bde459
 9ec36604                             No reboot needed. The next yay runs with it.
 
 == saved · 100x40, 0 wraps
-7f63 3870 39bb 86d2 86d2 86d2
+98cc 3b55 6609 9aba 9aba 9aba
 e2bde459
 e2bde459
 e2bde459
@@ -1420,7 +1420,7 @@ e2bde459
 e2bde459
 e2bde459
 e2bde459
-c1f3754b                   [════════════════════════ +800 ★ ════════════════════════] 100%
+081dad04                   [════════════════════════ +400 ★ ════════════════════════] 100%
 e2bde459
 bb3739be                                         Configuration saved
 1fa39bd0                                            arcade · none

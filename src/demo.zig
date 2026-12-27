@@ -123,7 +123,7 @@ pub fn scene(a: Allocator, l: Lang, cols: usize, which: Scene, theme_: config.Th
         .all => {
             try t.play();
             // its finale belongs to the end of a run, and building goes on after this line
-            if (theme_ != .matrix) try t.build();
+            if (!@import("film.zig").plays(theme_)) try t.build();
         },
         .begin => {},
         .finale => {

@@ -20,7 +20,7 @@ const Roles = @import("ichor.zig").Roles;
 const theme = @import("theme.zig");
 const tube = @import("tube.zig");
 const classic = @import("classic.zig");
-const matrix = @import("matrix.zig");
+const film = @import("film.zig");
 const bars = @import("bars.zig");
 const episode = @import("episode.zig");
 const Sheet = @import("sprites.zig").Sheet;
@@ -58,8 +58,8 @@ pub const Options = struct {
     /// Marks the start of the installation; title and forecast are up to the caller.
     /// The tube before and after a run; in the kanji themes an episode around it.
     tube: bool = false,
-    /// What the theme `matrix` does on top of its picture.
-    fx: matrix.Fx = .{},
+    /// What `matrix` and `nachleuchten` do on top of their pictures.
+    fx: film.Fx = .{},
     lang: Lang = .en,
     features: Features = .{},
     cols: usize = 100,
@@ -182,7 +182,7 @@ pub const Stream = struct {
     /// Drawing failed; whoever draws after the run should not.
     broken: bool = false,
 
-    /// The cloudburst of `matrix`. What yay says meanwhile waits here.
+    /// The opening of a film. What yay says meanwhile waits here.
     const Storm = struct { t0: f64, held: text.Buf = .empty, fed: f64, head: []const u8, drawn: usize = 0 };
     /// The finale, played over the last picture once yay is gone.
     const Bow = struct { forge: stages.Forge, t0: f64, end: f64, drawn: usize };
@@ -227,7 +227,7 @@ pub const Stream = struct {
     /// Milliseconds the caller may wait for new data before the next `tick`.
     pub fn patience(s: *const Stream) c_int {
         if (s.pending.items.len > 0 or s.film != null) return 15;
-        if (s.storm != null) return 1000 / matrix.fps;
+        if (s.storm != null) return 1000 / film.fps;
         return if (s.stage != null) @divTrunc(1000, s.pace()) else 100;
     }
 
@@ -251,7 +251,7 @@ pub const Stream = struct {
 
     /// Frames per second of a living block.
     fn pace(s: *const Stream) c_int {
-        return if (s.kit.theme == .matrix) matrix.fps else fps;
+        return if (film.plays(s.kit.theme)) film.fps else fps;
     }
 
     fn m2(s: *const Stream) bool {
@@ -278,8 +278,8 @@ pub const Stream = struct {
         const x = s.ctx();
         const head = if (s.m2()) try draw.opening(x, cmd, if (full) s.o.sys else null, still) else try classic.banner(x, cmd);
         s.lit = full and s.o.tube and !s.episodes();
-        if (s.kit.theme == .matrix) { // it has its own way to begin
-            if (full and s.kit.fx.burst and matrix.burstFits(x)) {
+        if (film.plays(s.kit.theme)) { // it has its own way to begin
+            if (full and film.opens(x) > 0) {
                 s.storm = .{ .t0 = now, .fed = now, .head = try s.keep.allocator().dupe(u8, head) };
                 try s.pour();
             } else try s.put(head);
@@ -330,8 +330,8 @@ pub const Stream = struct {
         const storm = &s.storm.?;
         const t = s.now - storm.t0;
         const open = storm.held.items.len > 0 and std.mem.indexOfScalar(u8, "\r\n", storm.held.items[storm.held.items.len - 1]) == null;
-        if (t >= matrix.burst_seconds or open and s.now - storm.fed >= prompt_grace) return s.clearUp();
-        const list = try matrix.burst(s.ctx(), t);
+        if (t >= film.opens(s.ctx()) or open and s.now - storm.fed >= prompt_grace) return s.clearUp();
+        const list = try film.opening(s.ctx(), t);
         try s.put("\x1b[?2026h\x1b[?25l");
         try s.wipe(storm.drawn);
         try s.block(list.items);
@@ -463,17 +463,17 @@ pub const Stream = struct {
     /// Instead of the last picture of a stage the first one of its finale. `encore` has the rest.
     fn beginBow(s: *Stream) Error!bool {
         const st = s.stage orelse return false;
-        const end = matrix.finale(s.kit.fx);
         const x = s.ctx();
-        if (s.kit.theme != .matrix or end == 0 or st != .forge or !st.forge.complete()) return false;
-        if ((matrix.pictureRows(x) orelse return false) + 4 > s.o.rows) return false;
+        const end = film.finale(x);
+        if (end == 0 or st != .forge or !st.forge.complete()) return false;
+        if ((film.rows(x) orelse return false) + 4 > s.o.rows) return false;
         var f = st.forge;
         if (f.after) |*hooks| {
             const said = try hooks.finish(x, &s.run, s.now);
             if (hooks.failed > 0) for (said.items) |l| try s.run.note(l);
         }
         s.stage = null;
-        const list = try matrix.forge(&f, x, &s.run, s.now, 0);
+        const list = try film.forge(&f, x, &s.run, s.now, 0);
         try s.put("\x1b[?2026h");
         try s.above();
         try s.block(list.items);
@@ -489,10 +489,10 @@ pub const Stream = struct {
         const b = if (s.bow) |*b| b else return null;
         s.begin(now);
         const t = now - b.t0;
-        const over = code != 0 or t >= b.end or hurry and t >= matrix.landing(s.kit.fx);
+        const over = code != 0 or t >= b.end or hurry and t >= film.landing(s.ctx());
         const taken = b.forge.t0;
         b.forge.t0 = taken + t; // the run is over, its clock stands
-        const list = try matrix.forge(&b.forge, s.ctx(), &s.run, now, if (over) 1e3 else t);
+        const list = try film.forge(&b.forge, s.ctx(), &s.run, now, if (over) 1e3 else t);
         b.forge.t0 = taken;
         try s.put("\x1b[?2026h\x1b[?25l");
         try s.wipe(b.drawn);
@@ -651,7 +651,7 @@ pub const Stream = struct {
         }
         // a finished yes/no question becomes phase ASK, anything else stays raw
         const t = std.mem.trimStart(u8, plain, " ");
-        if (std.mem.startsWith(u8, t, ":: ")) if (lines.yesNo(t)) |end| if (text.trim(t[end..]).len == 0 and (s.m2() or s.kit.theme == .mohawk or s.kit.theme == .konsens)) {
+        if (std.mem.startsWith(u8, t, ":: ")) if (lines.yesNo(t)) |end| if (text.trim(t[end..]).len == 0 and s.m2()) {
             try s.header(.ASK, text.trim(t[2..end]));
             try s.put(t[end..]);
             s.asking = true;
@@ -659,7 +659,7 @@ pub const Stream = struct {
         };
         if (s.pills and lines.yesNo(t) != null) {
             s.pills = false;
-            try s.put(try matrix.pills(s.ctx()));
+            try s.put(try @import("matrix.zig").pills(s.ctx()));
             try s.put("\r\n");
         }
         try s.put(seg);
@@ -888,7 +888,7 @@ pub const Stream = struct {
         s.plan = null;
         if (p.rows.items.len == 0) return s.put(p.raw.items);
         s.run.download = p.download;
-        s.pills = s.kit.theme == .matrix and s.kit.fx.pills;
+        s.pills = s.kit.theme == .matrix and s.kit.fx.matrix.pills;
         const k = s.keep.allocator();
         for (p.rows.items) |r| {
             try s.run.versions.put(k, r.name, .{ r.old, r.new });
@@ -928,7 +928,7 @@ pub const Stream = struct {
     fn show(s: *Stream) Error!void {
         const st = &(s.stage orelse return);
         // at the faster pace a poll that comes back a hair early must not cost a picture
-        const least = if (s.kit.theme == .matrix) 0.95 / @as(f64, matrix.fps) else 1.0 / @as(f64, fps);
+        const least = if (film.plays(s.kit.theme)) 0.95 / @as(f64, film.fps) else 1.0 / @as(f64, fps);
         if (s.run.commit.items.len == 0 and s.now - s.last_draw < least) return;
         const list = try st.frame(s.ctx(), &s.run, s.now);
         const room = @max(3, s.o.rows -| 3);
@@ -1008,7 +1008,7 @@ pub const Stream = struct {
                 ridge, try text.spaces(x.a, from), pic, if (row == 1) c.ink else c.dim, said,
             }));
         } else if (idle) try b.print(x.a, " · {s}", .{x.t("nothing to do", "nichts zu tun")});
-        if (lit and !card and (lost or s.kit.theme != .matrix)) try s.play(if (lost) .lost else .off, .{ .cols = s.o.cols, .line = 0.5, .from = 3.5, .to = 3.5 });
+        if (lit and !card and (lost or !film.plays(s.kit.theme))) try s.play(if (lost) .lost else .off, .{ .cols = s.o.cols, .line = 0.5, .from = 3.5, .to = 3.5 });
         try s.put(try fmt(x.a, "{f}╰──" ++ reset ++ "{f}●" ++ reset ++ " {s}" ++ reset, .{ c.frame, c.accent, if (lost) b.items else try x.hl(b.items, c.dim, c.val) }));
         const rest = x.width() -| 6 -| text.width(b.items);
         if (lit and rest > 3) if (!lost) {
@@ -1032,7 +1032,7 @@ fn play(pieces: []const demo.Piece, px: ?*kitty.Pixels, o: Options) ![]const u8 
     var out: text.Buf = .empty;
     errdefer out.deinit(testing.allocator);
     var now = o.now;
-    if (o.fx.burst and o.theme == .matrix) try out.appendSlice(testing.allocator, try s.opening("yay -Syu", true, false, now));
+    if (film.plays(o.theme)) try out.appendSlice(testing.allocator, try s.opening("yay -Syu", true, false, now));
     for (pieces) |p| {
         try out.appendSlice(testing.allocator, try s.feed(p.bytes, now));
         const end = now + p.pause;
@@ -1142,7 +1142,7 @@ test "the tube goes dark the way the run went" {
 
 test "what a hook prints is no AUR build" {
     const off: Features = .{ .manifest = false, .download = false, .forge = false, .hooks = false };
-    for ([_]theme.Theme{ .mohawk_ii, .mohawk, .arcade }) |t| {
+    for ([_]theme.Theme{ .mohawk_ii, .nachleuchten, .arcade }) |t| {
         const out = try play(&.{.{ .bytes = ":: Running post-transaction hooks...\r\n(1/2) Install DKMS modules\r\n==> dkms install --no-depmod foo/1.0 -k 7.3.8\r\n" ++
             "(2/2) Performing snapper post snapshots for the following configurations...\r\n==> root: 2432\r\n==> Making package: bar 1-1 (2026)\r\n==> Retrieving sources...\r\n", .pause = 0 }}, null, .{ .theme = t, .features = off });
         defer testing.allocator.free(out);
@@ -1195,7 +1195,7 @@ test "a pager or an editor has the terminal to itself" {
         "\x1b[?1049h\x1b[22;0;0t\x1b[30;1H\x1b[?1h\x1b=" ++ page ++ "\x1b[?1l\x1b>\x1b[?1049l",
         "\x1b[?1049h\x1b[>4;2m\x1b[?1h\x1b=\x1b[?2004h\x1b[1;30r" ++ page ++ "\x1b[?2004l\x1b[?1l\x1b>" ++ page ++ "\x1b[?1049l",
     };
-    for ([_]theme.Theme{ .mohawk_ii, .mohawk, .arcade }) |t| for (guests) |guest| {
+    for ([_]theme.Theme{ .mohawk_ii, .nachleuchten, .arcade }) |t| for (guests) |guest| {
         const tape = ":: Synchronizing package databases...\r\n" ++ " core is up to date\r\n";
         const all = try std.mem.concat(testing.allocator, u8, &.{ tape, guest, ":: Starting full system upgrade...\r\n" });
         defer testing.allocator.free(all);
@@ -1253,7 +1253,7 @@ test "characters may arrive in halves" {
 }
 
 test "nothing slips in behind a password prompt" {
-    for ([_]theme.Theme{ .mohawk_ii, .mohawk, .konsens }) |t| for ([_][2][]const u8{ .{ "[sudo] password for maus: ", "maus:" }, .{ ":: Proceed with installation? [Y/n] ", "[Y/n]" } }) |question| {
+    for ([_]theme.Theme{ .mohawk_ii, .nachleuchten, .synchro }) |t| for ([_][2][]const u8{ .{ "[sudo] password for maus: ", "maus:" }, .{ ":: Proceed with installation? [Y/n] ", "[Y/n]" } }) |question| {
         const out = try play(&.{
             .{ .bytes = ":: Synchronizing package databases...\r\n extra is up to date\r\n", .pause = 0.5 },
             .{ .bytes = question[0], .pause = 1 },
@@ -1294,16 +1294,21 @@ test "rescue shows what was held back, once" {
     try testing.expect(std.mem.endsWith(u8, Sink.got.items, head ++ last));
 }
 
-const bright: Options = .{ .theme = .matrix, .cols = 120, .rows = 40, .features = .{ .manifest = true, .download = true, .forge = true, .hooks = true }, .fx = .{ .burst = true, .wave = true, .rockets = true, .bolts = true, .freeze = true, .pills = true } };
+const bright: Options = .{ .theme = .matrix, .cols = 120, .rows = 40, .features = .{ .manifest = true, .download = true, .forge = true, .hooks = true }, .fx = .{ .matrix = .{ .rockets = true, .bolts = true, .freeze = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true } } };
+const night_ride: Options = blk: {
+    var o = bright;
+    o.theme = .nachleuchten;
+    break :blk o;
+};
 
 test "a cloudburst ends by itself, and at once for a question" {
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
     const a = arena.allocator();
     for ([_]struct { said: []const u8, by: f64 }{
-        .{ .said = ":: Synchronizing package databases...\r\n", .by = matrix.burst_seconds + 0.2 },
+        .{ .said = ":: Synchronizing package databases...\r\n", .by = @import("matrix.zig").burst_seconds + 0.2 },
         .{ .said = "[sudo] password for maus: ", .by = 1 },
-        .{ .said = "", .by = matrix.burst_seconds + 0.2 },
+        .{ .said = "", .by = @import("matrix.zig").burst_seconds + 0.2 },
     }) |way| {
         const s: *Stream = try .create(testing.allocator, null, bright);
         defer s.destroy();
@@ -1346,19 +1351,25 @@ test "the finale comes after a good run, and nobody has to wait for it" {
     const tape = try demo.tape(a, .en, 120, .matrix);
     const Way = struct { o: Options = bright, code: u8 = 0, hurry: bool = false, bow: bool = true, pictures: usize = 1 };
     var no_fx = bright;
-    no_fx.fx = .{ .rabbit = false, .burst = false, .wave = false, .rockets = false };
+    no_fx.fx.matrix = .{ .rabbit = false, .burst = false, .wave = false };
+    var no_slide = night_ride;
+    no_slide.fx.nachleuchten.slide = false;
     var no_rabbit = bright;
-    no_rabbit.fx.rabbit = false;
+    no_rabbit.fx.matrix.rabbit = false;
     var small = bright;
     small.rows = 12;
     var other = bright;
-    other.theme = .katana;
+    other.theme = .railgun;
     for ([_]Way{
         .{ .pictures = 60 },
         .{ .o = no_rabbit, .pictures = 60 },
         .{ .code = 1 },
         .{ .hurry = true, .pictures = 20 },
         .{ .o = no_rabbit, .hurry = true },
+        .{ .o = night_ride, .pictures = 60 },
+        .{ .o = night_ride, .code = 1 },
+        .{ .o = night_ride, .hurry = true },
+        .{ .o = no_slide, .bow = false },
         .{ .o = no_fx, .bow = false },
         .{ .o = small, .bow = false },
         .{ .o = other, .bow = false },
@@ -1397,7 +1408,7 @@ test "damaged input in any size of window" {
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
     const themes = theme.Theme.all[0 .. theme.Theme.all.len - 1]; // the last one is `random`
-    for (0..11 * 11) |round| {
+    for (0..themes.len * 11) |round| {
         _ = arena.reset(.retain_capacity);
         const a = arena.allocator();
         const cols = rnd.intRangeAtMost(usize, 20, 230);
@@ -1433,7 +1444,10 @@ test "damaged input in any size of window" {
             .lang = l,
             .cols = cols,
             .rows = rnd.intRangeAtMost(usize, 4, 60),
-            .fx = if (round % 2 == 0) .{} else .{ .rabbit = round % 4 == 1, .bolts = true, .freeze = true, .rockets = true, .pills = true },
+            .fx = if (round % 2 == 0) .{} else .{
+                .matrix = .{ .rabbit = round % 4 == 1, .bolts = true, .freeze = true, .rockets = true, .pills = true },
+                .nachleuchten = .{ .tunnel = round % 4 == 1, .rain = true, .traffic = true },
+            },
             .features = .{ .manifest = on, .download = on, .forge = on, .hooks = on },
         });
         testing.allocator.free(out);

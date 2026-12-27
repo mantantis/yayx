@@ -103,6 +103,10 @@ pub const Palette = struct {
 
 /// The one color of `matrix` that no wallpaper changes.
 pub const matrix_green = rgb(72, 224, 150);
+/// And of `nachleuchten`.
+pub const night_red = rgb(235, 22, 44);
+/// Where a line of light is being drawn right now.
+pub const night_glow = rgb(255, 150, 130);
 
 /// Colors by meaning. `signal` = your turn, `system` = commands, `time` = wait,
 /// `ok` = done, `info` = good to know.
@@ -144,16 +148,18 @@ pub const Tones = struct {
 
     pub fn of(t: Theme, p: Palette, c: Roles) Tones {
         if (t == .mohawk_ii) return .from(c);
-        const second = if (t == .mohawk) p.cyan else if (t == .matrix) matrix_green else p.secondary;
+        const second = switch (t) {
+            .matrix => matrix_green,
+            .nachleuchten => rgb(214, 128, 118),
+            else => p.secondary,
+        };
         const hue = vivid(second);
         const steel = lerp(body_ink, hue, 0.38);
         return .{
             .accent = switch (t) {
                 .synchro => rgb(255, 112, 0),
                 .thermoptik => rgb(90, 225, 255),
-                .konsens => rgb(255, 170, 0),
-                .nachleuchten => rgb(235, 22, 44),
-                .mohawk => p.pink,
+                .nachleuchten => night_red,
                 .matrix => matrix_green,
                 else => p.accent,
             },
@@ -190,14 +196,14 @@ fn vivid(c: Rgb) Rgb {
     return rgb(out[0], out[1], out[2]);
 }
 
-/// Phase names of the three themes that bow to Japan are kanji.
+/// Phase names of the two themes that bow to Japan are kanji.
 pub fn kanji(t: Theme) bool {
-    return t == .synchro or t == .thermoptik or t == .nachleuchten;
+    return t == .synchro or t == .thermoptik;
 }
 
 /// Themes with their own phase lines instead of `[TAG]`.
 pub fn quietHeads(t: Theme) bool {
-    return kanji(t) or t == .konsens or t == .mohawk or t == .matrix;
+    return kanji(t) or t == .matrix or t == .nachleuchten;
 }
 
 /// Everything about the theme of a run. Lives as long as the run does.
@@ -209,8 +215,8 @@ pub const Kit = struct {
     tones: Tones = .from(.{}),
     /// Null outside Kitty.
     sheet: ?*Sheet = null,
-    /// What `matrix` does on top.
-    fx: @import("matrix.zig").Fx = .{},
+    /// What `matrix` and `nachleuchten` do on top.
+    fx: @import("film.zig").Fx = .{},
     ticks: usize = 0,
     /// `arcade` awards more for every further package.
     scores: std.AutoHashMapUnmanaged(u64, u8) = .empty,

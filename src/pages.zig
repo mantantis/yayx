@@ -14,7 +14,7 @@ const episode = @import("episode.zig");
 const facts = @import("facts.zig");
 const lang = @import("lang.zig");
 const lines = @import("lines.zig");
-const matrix = @import("matrix.zig");
+const film = @import("film.zig");
 const report = @import("report.zig");
 const runner = @import("runner.zig");
 const setup = @import("setup.zig");
@@ -412,16 +412,13 @@ fn aboutTheme(th: Theme) Text {
             .en = "One run, one drawing: downloads as mountains of light, the installation forges the Λ blade, colors from ICHOR",
             .de = "Ein Lauf, eine Zeichnung: Downloads als Lichtgebirge, die Installation schmiedet die Λ-Klinge, Farben aus ICHOR",
         },
-        .mohawk => .{ .en = "Filigree light needle in pink and cyan, a hairline with afterglow", .de = "Filigrane Lichtnadel in Pink und Cyan, eine Haarlinie mit Nachglühen" },
         .arcade => .{ .en = "Arcade: a pixel yak eats your packages. Segfault, Race, Leak and Deadlock get in its way until it finds the coffee. Combo +200 to +3200", .de = "Arcade: Ein Pixel-Yak frisst deine Pakete. Segfault, Race, Leak und Deadlock stehen im Weg, bis er den Kaffee findet. Combo +200 bis +3200" },
         .railgun => .{ .en = "Plasma cannon, animated projectile head, lock-on reticle & detonation", .de = "Plasma-Kanone, animierter Projektil-Kopf, Lock-On-Reticle & Detonation" },
-        .katana => .{ .en = "Neon katana blade slices a data crystal with an icy gleam", .de = "Neon-Katana-Klinge zerteilt Daten-Kristall mit Eis-Glanz" },
         .boss_hp => .{ .en = "Boss skull + melting HP bar with hit sparks & a crown on SLAIN", .de = "Boss-Schädel + schmelzende HP-Leiste mit Treffer-Funken & Krone bei SLAIN" },
         .matrix => .{ .en = "Rain as fast as the line delivers, names that decode while they arrive, and a white rabbit that every package makes clearer", .de = "Regen, so schnell wie die Leitung liefert, Namen, die sich beim Laden entschlüsseln, und ein weißes Kaninchen, das mit jedem Paket klarer wird" },
         .synchro => .{ .en = "Two waves find each other: orange chaos → green sync, Mincho warning panels", .de = "Zwei Wellen finden zueinander: Orange-Chaos → grüner Gleichlauf, Mincho-Warnpanels" },
         .thermoptik => .{ .en = "Invisible bar, only refraction + sensor eye; the cloak breaks at 85 %", .de = "Unsichtbarer Balken, nur Lichtbrechung + Sensor-Auge; ab 85 % bricht die Tarnung" },
-        .konsens => .{ .en = "Three Fates at the thread of life: Clotho spins, Lachesis measures, Atropos cuts; they reject errors", .de = "Drei Moiren am Lebensfaden: Klotho spinnt, Lachesis misst, Atropos schneidet; Fehler lehnen sie ab" },
-        .nachleuchten => .{ .en = "Red tail-light trail with afterglow, speed lines, film grain & sparking brakes", .de = "Rote Rücklicht-Spur mit Nachglühen, Speedlines, Filmkorn & Funken-Bremsung" },
+        .nachleuchten => .{ .en = "A night ride on long exposure: every download is a tail light, the skyline is the speed of the line, every package lights its windows, the hooks are the lamps of a tunnel", .de = "Eine Nachtfahrt mit offener Blende: Jeder Download ist ein Rücklicht, die Skyline ist das Tempo der Leitung, jedes Paket macht seine Fenster hell, die Hooks sind die Lampen im Tunnel" },
         .random => .{ .en = "Every update rolls one of the themes: the lucky bag for the undecided", .de = "Jedes Update würfelt eines der Themes neu: die Wundertüte für Unentschlossene" },
     };
 }
@@ -430,7 +427,7 @@ fn series(th: Theme) Text {
     return switch (th) {
         .mohawk_ii => .{ .en = "ARKHE", .de = "ARKHE" },
         .random => .{ .en = "Random", .de = "Zufall" },
-        .mohawk, .synchro, .thermoptik, .konsens, .nachleuchten => .{ .en = "Anime series", .de = "Anime-Reihe" },
+        .synchro, .thermoptik => .{ .en = "Anime series", .de = "Anime-Reihe" },
         else => .{ .en = "Classic series", .de = "Klassische Reihe" },
     };
 }
@@ -453,34 +450,57 @@ fn effectsPage(s: *Setup, r: Area) Error!void {
     try preview(s, r, at, if (effectOn(s, f)) t(s, "Preview", "Vorschau") else t(s, "Off. This is how it would look when on", "Aus. So sähe es eingeschaltet aus"));
     const room = r.bottom - at - 1;
     // each on its own, so that everybody sees what it adds
-    var fx: matrix.Fx = .{ .rabbit = s.pend.matrix_rabbit, .burst = false, .wave = false };
+    var fx: film.Fx = .{
+        .matrix = .{ .rabbit = s.pend.matrix_rabbit, .burst = false, .wave = false },
+        .nachleuchten = .{ .paint = false, .tunnel = s.pend.nachleuchten_tunnel, .slide = false },
+    };
     const which: demo.Scene = switch (f) {
         .matrix_rabbit => scene: {
-            fx.rabbit = true;
+            fx.matrix.rabbit = true;
             break :scene .install;
         },
         .matrix_burst => scene: {
-            fx.burst = true;
+            fx.matrix.burst = true;
             break :scene .begin;
         },
         .matrix_wave => scene: {
-            fx.wave = true;
+            fx.matrix.wave = true;
             break :scene .finale;
         },
         .matrix_bolts => scene: {
-            fx.bolts = true;
+            fx.matrix.bolts = true;
             break :scene .install;
         },
         .matrix_freeze => scene: {
-            fx.freeze = true;
+            fx.matrix.freeze = true;
             break :scene .finale;
         },
         .matrix_rockets => scene: {
-            fx.rockets = true;
+            fx.matrix.rockets = true;
             break :scene .finale;
         },
+        .nachleuchten_paint => scene: {
+            fx.nachleuchten.paint = true;
+            break :scene .begin;
+        },
+        .nachleuchten_tunnel => scene: {
+            fx.nachleuchten.tunnel = true;
+            break :scene .finale;
+        },
+        .nachleuchten_slide => scene: {
+            fx.nachleuchten.slide = true;
+            break :scene .finale;
+        },
+        .nachleuchten_rain => scene: {
+            fx.nachleuchten.rain = true;
+            break :scene .install;
+        },
+        .nachleuchten_traffic => scene: {
+            fx.nachleuchten.traffic = true;
+            break :scene .download;
+        },
         else => scene: {
-            fx.pills = true;
+            fx.matrix.pills = true;
             break :scene .manifest;
         },
     };
@@ -517,7 +537,7 @@ fn tubeCard(s: *Setup, r: Area, y: usize) Error!void {
     const told = theme.kanji(th);
     const x = ctx(s, th, r.w + 1);
     for ([_][2][]const u8{
-        if (told) .{ t(s, "Next episode", "Nächste Folge"), try episode.name(x, s.next_episode) } else .{ t(s, "Costs", "Kostet"), if (th == .matrix) t(s, "nothing: it only shows up when something is wrong or idle", "nichts: kommt nur bei Störung oder Leerlauf") else t(s, "nothing at the start, two seconds at the end", "am Anfang nichts, am Ende zwei Sekunden") },
+        if (told) .{ t(s, "Next episode", "Nächste Folge"), try episode.name(x, s.next_episode) } else .{ t(s, "Costs", "Kostet"), if (film.plays(th)) t(s, "nothing: it only shows up when something is wrong or idle", "nichts: kommt nur bei Störung oder Leerlauf") else t(s, "nothing at the start, two seconds at the end", "am Anfang nichts, am Ende zwei Sekunden") },
         .{ t(s, "Applies to", "Gilt für"), t(s, "Update · Install · Remove", "Update · Installation · Entfernen") },
     }, y..) |p, row| try put(s, r, row, try paint(s, &.{ .{ null, "    " }, .{ calm(s), try padded(s, p[0], 19) }, .{ s.c.text_dim, p[1] } }));
     try preview(s, r, y + 3, t(s, "Preview", "Vorschau"));
@@ -564,6 +584,26 @@ fn aboutEffect(f: setup.Field) Text {
             .en = "Two pills above the question whether to install. What yay asks and what it takes for an answer stay as they are.",
             .de = "Zwei Pillen über der Frage, ob installiert wird. Was yay fragt und was es als Antwort nimmt, bleibt gleich.",
         },
+        .nachleuchten_paint => .{
+            .en = "Before a run somebody writes the name into the dark with a tail light, and strikes the X last. yay works meanwhile; what it says waits for two and a half seconds. A question ends it at once.",
+            .de = "Vor einem Lauf schreibt jemand mit einem Rücklicht den Namen ins Dunkel, das X zuletzt. yay arbeitet derweil, seine Ausgabe wartet zweieinhalb Sekunden. Eine Rückfrage beendet es sofort.",
+        },
+        .nachleuchten_tunnel => .{
+            .en = "The hooks have a tunnel of their own. Every one of them is a pair of lamps: white while it works, amber once it is done, pink if it failed. The way out comes closer with each. Off, the town stays in the picture.",
+            .de = "Die Hooks bekommen einen Tunnel. Jeder ist ein Lampenpaar: weiß, solange er arbeitet, bernsteinfarben, wenn er fertig ist, pink, wenn er scheitert. Mit jedem kommt die Ausfahrt näher. Ausgeschaltet bleibt die Stadt im Bild.",
+        },
+        .nachleuchten_slide => .{
+            .en = "When everything is done and yay is gone, somebody comes out of the tunnel and brakes late. The new kernel is written into the sky, or the first major update. Three and a half seconds, a key ends it.",
+            .de = "Ist alles fertig und yay beendet, kommt jemand aus dem Tunnel und bremst spät. Am Himmel steht der neue Kernel oder der erste große Sprung. Dreieinhalb Sekunden, eine Taste beendet es.",
+        },
+        .nachleuchten_rain => .{
+            .en = "It rains on the town, the faster the line, the flatter.",
+            .de = "Es regnet auf die Stadt, je schneller die Leitung, desto schräger.",
+        },
+        .nachleuchten_traffic => .{
+            .en = "Headlights come the other way and leave white lines on the film.",
+            .de = "Scheinwerfer kommen entgegen und ziehen weiße Linien auf den Film.",
+        },
         else => .{
             .en = "The screen of 1984: it lights up before a run while yay already works underneath, and goes dark at the end. If the run failed, the picture tears. If there was nothing to do, a test card stands in.",
             .de = "Der Bildschirm von 1984: Er geht vor einem Lauf an, während yay darunter schon arbeitet, und erlischt am Ende. Ist der Lauf gescheitert, reißt das Bild. Gab es nichts zu tun, steht dort ein Testbild.",
@@ -587,8 +627,8 @@ const words = std.EnumArray(Item, Words).init(.{
         .de = "Statt einzelner Balken ein Gesamtbild: Durchsatz als feiner Verlauf, Gesamtfortschritt mit Restzeit, die laufenden Downloads als Haarlinien. Am Ende bleibt der Verlauf mit Bilanz stehen.",
     } },
     .install_mosaic = .{ .name = .{ .en = "Installation mosaic", .de = "Installations-Mosaik" }, .short = .{ .en = "Mosaic", .de = "Mosaik" }, .help = .{
-        .en = "Each package is a dot in the grid. It lights up while being processed and glows on. In mohawk-ii the packages forge the Λ blade instead, in matrix they draw a white rabbit out of the rain. Messages such as .pacnew appear above as usual.",
-        .de = "Jedes Paket ist ein Punkt im Raster. Er leuchtet beim Verarbeiten auf und glüht nach. In mohawk-ii schmieden die Pakete stattdessen die Λ-Klinge, in matrix holen sie ein weißes Kaninchen aus dem Regen. Meldungen wie .pacnew erscheinen wie gewohnt darüber.",
+        .en = "Each package is a dot in the grid. It lights up while being processed and glows on. In mohawk-ii the packages forge the Λ blade instead, in matrix they draw a white rabbit out of the rain, in nachleuchten they light the windows of a town. Messages such as .pacnew appear above as usual.",
+        .de = "Jedes Paket ist ein Punkt im Raster. Er leuchtet beim Verarbeiten auf und glüht nach. In mohawk-ii schmieden die Pakete stattdessen die Λ-Klinge, in matrix holen sie ein weißes Kaninchen aus dem Regen, in nachleuchten machen sie die Fenster einer Stadt hell. Meldungen wie .pacnew erscheinen wie gewohnt darüber.",
     } },
     .hook_stage = .{ .name = .{ .en = "Hook stage", .de = "Hook-Bühne" }, .short = .{ .en = "Hooks", .de = "Hooks" }, .help = .{
         .en = "Every hook with icon and status. Small scenes for the initramfs build (progress estimated from earlier runs in pacman.log), the Secure Boot seal, snapper snapshots and DKMS modules.",
@@ -618,6 +658,11 @@ fn fieldName(f: setup.Field) Text {
         .matrix_freeze => .{ .en = "Time stands still", .de = "Zeitstillstand" },
         .matrix_rockets => .{ .en = "Rockets", .de = "Raketen" },
         .matrix_pills => .{ .en = "Two pills", .de = "Zwei Pillen" },
+        .nachleuchten_paint => .{ .en = "Light painting", .de = "Lichtmalerei" },
+        .nachleuchten_tunnel => .{ .en = "Tunnel", .de = "Tunnel" },
+        .nachleuchten_slide => .{ .en = "Late braking", .de = "Spätbremser" },
+        .nachleuchten_rain => .{ .en = "Rain", .de = "Regen" },
+        .nachleuchten_traffic => .{ .en = "Oncoming traffic", .de = "Gegenverkehr" },
         .manifest => words.get(.manifest).name,
         .download_graph => words.get(.download_graph).name,
         .install_mosaic => words.get(.install_mosaic).name,
@@ -737,7 +782,7 @@ fn stage(s: *Setup, r: Area, y: usize, room: usize, which: demo.Scene, th: Theme
     return stageWith(s, r, y, room, which, th, s.pend.fx());
 }
 
-fn stageWith(s: *Setup, r: Area, y: usize, room: usize, which: demo.Scene, th: Theme, fx: matrix.Fx) Error!void {
+fn stageWith(s: *Setup, r: Area, y: usize, room: usize, which: demo.Scene, th: Theme, fx: film.Fx) Error!void {
     const want: setup.Stage.For = .{ .which = which, .cols = r.w, .rows = room, .lang = s.language(), .theme = th, .fx = fx };
     if (s.stage == null or !std.meta.eql(s.stage.?.as, want)) {
         s.endStage();
@@ -761,7 +806,7 @@ fn stageWith(s: *Setup, r: Area, y: usize, room: usize, which: demo.Scene, th: T
     }
     try sc.play(s.now, ar(s), &up);
     try s.screen.put(0, 1, up.items);
-    const list = if (which == .manifest and !(th == .matrix and fx.pills)) sc.screen.lines.items[0..@min(room, sc.screen.lines.items.len)] else sc.screen.tail(room);
+    const list = if (which == .manifest and !(th == .matrix and fx.matrix.pills)) sc.screen.lines.items[0..@min(room, sc.screen.lines.items.len)] else sc.screen.tail(room);
     for (list, y..) |l, row| try put(s, r, row, l.items);
 }
 
@@ -1082,7 +1127,7 @@ fn help(s: *Setup) Error![]const []const u8 {
                     try paint(s, &.{ .{ null, t(s, "Profile ", "Profil ") }, .{ null, say(s, w.name) }, .{ null, ": " }, .{ null, say(s, w.help) }, .{ null, "." } }),
                     "",
                     if (i == .standard)
-                        t(s, "mohawk-ii and matrix draw downloads and installation as one picture, the other themes show their bars.", "mohawk-ii und matrix zeichnen Downloads und Installation als ein Bild, die anderen Themes zeigen ihre Balken.")
+                        t(s, "mohawk-ii, matrix and nachleuchten draw downloads and installation as one picture, the other themes show their bars.", "mohawk-ii, matrix und nachleuchten zeichnen Downloads und Installation als ein Bild, die anderen Themes zeigen ihre Balken.")
                     else
                         t(s, "A profile sets all switches at once, including the effects. Afterwards each feature can be toggled on its own.", "Ein Profil setzt alle Schalter auf einmal, auch die Effekte. Danach lässt sich jede Funktion einzeln umschalten."),
                     "",

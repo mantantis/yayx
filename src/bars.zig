@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mausmann. Additional terms (GPLv3 section 7) apply, see NOTICE.md.
 
-//! The progress bars of the ten classic themes, and their emblems.
+//! The progress bars of the classic themes, and their emblems.
 //!
 //! Every bar is exactly as wide as pacman's: `width` cells between its edges,
 //! plus 7. Parallel downloads move the cursor and must never wrap.
@@ -107,14 +107,11 @@ pub fn bar(a: Allocator, k: *Kit, cells: usize, pct: usize, key: []const u8) Err
     };
     return switch (k.theme) {
         .railgun => railgun(&p),
-        .katana => katana(&p),
         .boss_hp => bossHp(&p),
         .matrix => matrix(&p),
         .synchro => synchro(&p),
         .thermoptik => thermoptik(&p),
-        .konsens => konsens(&p),
         .nachleuchten => nachleuchten(&p),
-        .mohawk => mohawk(&p),
         .arcade, .random, .mohawk_ii => arcade(&p, key),
     };
 }
@@ -262,48 +259,6 @@ fn beam(p: *Pen, behind: i64, ratio: f64, s: []const u8) Error!void {
 fn rail(p: *Pen, i: i64, light: f64) Error!void {
     const c = p.k.p;
     if (@mod(i - p.t, 6) == 0) try p.put(lerp(c.track, c.secondary, light), "·") else try p.put(c.track, "┄");
-}
-
-// -- katana: a neon blade cuts a crystal of data ------------------------------
-
-fn katana(p: *Pen) Error![]const u8 {
-    const c = p.k.p;
-    const w = p.w;
-    const t = p.t;
-    const px = p.sheet != null;
-    const ember = rgb(150, 28, 72);
-    try p.open(c.magenta, "⟨");
-    if (p.pct >= 100) {
-        const n = if (px) w - 2 else w;
-        for (0..@intCast(n)) |u| {
-            const i: i64 = @intCast(u);
-            try p.fat(lerp(c.magenta, c.white, wave(flt(i + t) * 0.45) * 0.7), if (px or i < n - 1) "▰" else "✦");
-        }
-        if (px) try p.grid(.sliced);
-        return p.close(if (px) c.secondary else c.magenta, "⟩", c.secondary, c.secondary);
-    }
-    const hot = lerp(c.magenta, c.secondary, p.part());
-    const at = if (px) @max(0, @min(w - 2, round(p.part() * flt(w - 2)))) else round(p.part() * flt(w));
-    var i: i64 = 0;
-    while (i < w) : (i += 1) {
-        const behind = at - i;
-        if (px and i == at) {
-            try p.grid(if (p.even()) .blade_a else .blade_b);
-            i += 1;
-        } else if (px and i == w - 2 and w - 2 >= at + 2) {
-            try p.grid(.crystal);
-            i += 1;
-        } else if (!px and behind == 1) {
-            try p.fat(c.white, glyph("╱❯⟩✧", t));
-        } else if (behind > 0 and behind <= @as(i64, if (px) 3 else 4)) {
-            try p.fat(lerp(c.secondary, c.white, 1 - flt(behind - 1) / @as(f64, if (px) 3 else 4)), "▰");
-        } else if (behind > 0) {
-            try p.put(lerp(ember, c.magenta, flt(i) / flt(@max(1, at))), "━");
-        } else if (behind == 0 and p.pct > 0) {
-            try p.put(c.warn, "░");
-        } else try p.put(c.track, if (@mod(i, 3) == 0) "▫" else "─");
-    }
-    return p.close(c.magenta, "⟩", hot, c.secondary);
 }
 
 // -- boss-hp: a health bar melting away ---------------------------------------
@@ -465,142 +420,25 @@ fn thermoptik(p: *Pen) Error![]const u8 {
     return p.close(edge, "▏", lerp(rgb(60, 80, 88), thermo_cyan, p.part() * p.part()), thermo_cyan);
 }
 
-// -- konsens: Clotho spins the thread, Lachesis measures, Atropos cuts --------
+// -- nachleuchten: a line of light, as the shutter sees it ---------------------
 
-const vote_amber = rgb(255, 170, 0);
-const vote_dim = rgb(110, 72, 0);
-const vote_green = rgb(70, 255, 130);
-pub const fates = [3][]const u8{ "Κ", "Λ", "Α" };
-
-fn konsens(p: *Pen) Error![]const u8 {
-    const big = p.w >= 14;
-    const px = p.sheet != null and big;
-    const done = p.pct >= 100;
-    const edge = if (done) vote_green else vote_amber;
-    const n = p.w - 1 - 3 * @as(i64, if (big) 2 else 1);
-    const fill = if (done) n else round(p.part() * flt(n));
-    try p.open(edge, "▕");
-    for (0..@intCast(n)) |u| {
-        const i: i64 = @intCast(u);
-        const mark = n >= 6 and (i == @divFloor(n, 3) or i == @divFloor(2 * n, 3));
-        if (i < fill) {
-            const c = if (done) vote_green else lerp(vote_amber, rgb(255, 222, 140), 0.3 * wave(flt(i) * 0.6 - flt(p.t) * 0.5));
-            try p.put(c, if (mark) "┃" else "━");
-        } else try p.put(vote_dim, if (mark) "┆" else "╌");
+/// Long since cooled on the left, white where it is now.
+pub fn trail(out: *text.Buf, a: Allocator, cells: usize, part: f64) Allocator.Error!void {
+    const at = text.idx(text.halfEven(text.clamp01(part) * flt(cells), 1));
+    for (0..cells) |i| {
+        const near = @exp(-flt(at -| (i + 1)) / @max(4, flt(cells) * 0.22));
+        if (i >= at) {
+            if (i == at) try out.print(a, "{f}", .{rgb(46, 22, 28)});
+            try out.appendSlice(a, "─");
+        } else try out.print(a, "{f}{s}", .{ if (i + 1 == at) theme.night_glow else lerp(rgb(92, 8, 22), theme.night_red, near), if (near > 0.5) "━" else "─" });
     }
-    try p.raw(reset ++ " ");
-    const agreed = @as(usize, @intFromBool(p.pct >= 34)) + @intFromBool(p.pct >= 67) + @intFromBool(done);
-    const beat = @mod(@divFloor(p.t, 3), 2) == 0;
-    for (fates, 0..) |name, i| {
-        const state: sprites.Fate = if (i < agreed) .ok else if (i > agreed) .idle else if (beat) .wait_a else .wait_b;
-        if (px) {
-            try p.show(.{ .fate = .{ .who = @intCast(i), .state = state } });
-            continue;
-        }
-        try p.fat(switch (state) {
-            .ok => vote_green,
-            .wait_a => vote_amber,
-            .wait_b => vote_dim,
-            else => rgb(70, 50, 0),
-        }, name);
-        if (big) try p.raw(" ");
-        try p.raw(reset);
-    }
-    return p.close(edge, "▏", vote_amber, vote_green);
+    try out.appendSlice(a, reset);
 }
-
-// -- nachleuchten: a tail light with afterglow --------------------------------
-
-const night_deep = rgb(90, 0, 16);
-const night_red = rgb(235, 22, 44);
-const night_hot = rgb(255, 110, 90);
-const night_white = rgb(255, 236, 226);
-const night_gold = rgb(255, 200, 80);
 
 fn nachleuchten(p: *Pen) Error![]const u8 {
-    const px = p.sheet != null and p.w >= 10;
-    const head: i64 = if (px) 2 else 1;
-    const n = p.w - head;
-    const done = p.pct >= 100;
-    try p.open(if (done) night_red else night_deep, "▕");
-    if (done) { // full stop: a glowing brake mark, sparks at its end
-        for (0..@intCast(n)) |u| {
-            const i: i64 = @intCast(u);
-            var c = lerp(night_deep, night_hot, std.math.pow(f64, flt(i) / flt(@max(1, n - 1)), 1.5));
-            if (@mod(i + p.t, 6) == 0) c = lerp(c, night_gold, 0.5);
-            try p.fat(c, if (@mod(i + p.t, 4) != 0) "━" else "╍");
-        }
-        if (px) try p.show(.{ .icon = .spark }) else try p.fat(night_gold, "✦");
-        return p.close(night_red, "▏", night_hot, night_gold);
-    }
-    const at = round(p.part() * flt(n));
-    const decay = @max(3.0, flt(n) * 0.45);
-    var i: i64 = 0;
-    while (i < p.w) : (i += 1) {
-        if (i == at) {
-            if (px) try p.show(.{ .icon = if (p.even()) .tail_a else .tail_b }) else try p.fat(night_white, "▶");
-            i += head - 1;
-        } else if (i < at) {
-            const d = at - i;
-            const light = @exp(-flt(d - 1) / decay);
-            var c = if (d == 1) lerp(night_hot, night_white, 0.45) else lerp(night_deep, night_red, light);
-            if (d == 3) c = lerp(c, rgb(255, 40, 150), 0.35); // chromatic aberration behind the light
-            try p.put(c, if (light > 0.3 and @mod(i + p.t, 7) == 0) "═" else if (light > 0.55) "━" else if (light > 0.22) "─" else "╌");
-        } else if (i == at + head) {
-            try p.put(lerp(rgb(60, 200, 255), .black, 0.5), "─");
-        } else if (@mod(i + p.t * 2, 9) < 2) {
-            try p.put(rgb(28, 34, 74), "─");
-        } else if (noise(i, p.t, 11) < 0.05) {
-            try p.put(rgb(80, 70, 100), "·"); // film grain
-        } else try p.raw(" ");
-    }
-    return p.close(night_deep, "▏", lerp(night_red, night_hot, p.part()), night_gold);
-}
-
-// -- mohawk: a needle of light on a hairline ----------------------------------
-
-fn mohawk(p: *Pen) Error![]const u8 {
-    const pink = p.k.p.pink;
-    const cyan = p.k.p.cyan;
-    const needle = rgb(255, 236, 246);
-    const edge = text.shade(cyan, 0.45);
-    const px = p.sheet != null and p.w >= 10;
-    const head: i64 = if (px) 2 else 1;
-    const n = p.w - head;
-    try p.put(edge, "▕");
-    if (p.pct >= 100) { // a single point of light runs along the line
-        const spot = @mod(p.t * 2, @max(1, n));
-        for (0..@intCast(n)) |u| {
-            const i: i64 = @intCast(u);
-            const c = text.shade(lerp(pink, cyan, flt(i) / flt(@max(1, n - 1))), 0.8);
-            try p.put(switch (@abs(i - spot)) {
-                0 => needle,
-                1 => lerp(c, needle, 0.4),
-                else => c,
-            }, "─");
-        }
-        if (px) try p.show(.{ .needle = .spark }) else try p.put(cyan, "✧");
-        return p.close(edge, "▏", cyan, cyan);
-    }
-    const at = round(p.part() * flt(n));
-    const decay = @max(3.0, flt(n) * 0.4);
-    var i: i64 = 0;
-    while (i < p.w) : (i += 1) {
-        if (i == at) {
-            if (px) try p.show(.{ .needle = if (p.even()) .tail_a else .tail_b }) else try p.put(needle, "▸");
-            i += head - 1;
-        } else if (i < at) {
-            const d = at - i;
-            const light = @exp(-flt(d - 1) / decay);
-            try p.put(if (d == 1) lerp(pink, needle, 0.3) else lerp(text.shade(pink, 0.2), pink, light), if (light > 0.22) "─" else "╌");
-        } else {
-            const gap = i - at - head;
-            if (@mod(gap, 2) == 1) {
-                try p.raw(" ");
-            } else try p.put(text.shade(cyan, if (@mod(i - p.t, 14) == 0) 0.6 else if (gap == 0) 0.42 else 0.24), "·");
-        }
-    }
-    return p.close(edge, "▏", lerp(pink, cyan, p.part()), cyan);
+    try p.raw(" ");
+    try trail(&p.out, p.a, @intCast(p.w), p.part());
+    return p.close(theme.night_glow, " ", rgb(236, 224, 222), rgb(158, 132, 134));
 }
 
 // -- emblems -------------------------------------------------------------------
@@ -611,14 +449,11 @@ pub fn badge(a: Allocator, k: *Kit) Error![]const u8 {
     if (k.sheet) |s| {
         const list: []const Sprite = switch (k.theme) {
             .railgun => &.{ .{ .grid = .muzzle }, .{ .grid = .bolt_a }, .{ .grid = .target } },
-            .katana => &.{ .{ .grid = .blade_a }, .{ .grid = .sliced } },
             .boss_hp => &.{ .{ .grid = .skull_b }, .{ .grid = .hit_a }, .{ .grid = .crown } },
             .matrix => &.{ .{ .grid = .chip_a }, .{ .grid = .core } },
             .synchro => &.{ .{ .icon = .hex_a }, .{ .icon = .sync_ok } },
             .thermoptik => &.{.{ .icon = .eye_open }},
-            .konsens => &.{ .{ .fate = .{ .who = 0, .state = .ok } }, .{ .fate = .{ .who = 1, .state = .ok } }, .{ .fate = .{ .who = 2, .state = .wait_a } } },
             .nachleuchten => &.{ .{ .icon = .tail_a }, .{ .icon = .spark } },
-            .mohawk => &.{ .{ .needle = .tail_a }, .{ .needle = .spark } },
             .arcade => &.{
                 .{ .grid = .yak_wide },
                 .{ .bug = .{ .who = .segfault, .b = false } },
@@ -637,14 +472,11 @@ pub fn badge(a: Allocator, k: *Kit) Error![]const u8 {
     }
     return switch (k.theme) {
         .railgun => text.fmt(a, bold ++ "{f}⚡Λ" ++ reset, .{c.accent}),
-        .katana => text.fmt(a, bold ++ "{f}⟨╱⟩" ++ reset, .{c.magenta}),
         .boss_hp => text.fmt(a, bold ++ "{f}┃☠┃" ++ reset, .{c.danger}),
         .matrix => text.fmt(a, bold ++ "{f}⟦ｱ⟧" ++ reset, .{c.primary}),
         .synchro => text.fmt(a, bold ++ "{f}◢◤{f}≈" ++ reset, .{ eva_orange, eva_green }),
         .thermoptik => text.fmt(a, bold ++ "{f}◉" ++ reset, .{thermo_cyan}),
-        .konsens => text.fmt(a, bold ++ "{f}Κ Λ {f}Α" ++ reset, .{ vote_green, vote_amber }),
-        .nachleuchten => text.fmt(a, bold ++ "{f}━▶" ++ reset, .{night_red}),
-        .mohawk => text.fmt(a, "{f}─{f}▸" ++ reset, .{ c.pink, c.cyan }),
+        .nachleuchten => text.fmt(a, bold ++ "{f}━▶" ++ reset, .{theme.night_red}),
         .arcade => text.fmt(a, bold ++ "{f}Y" ++ reset ++ " {f}ж{f}ӝ{f}җ{f}ӂ" ++ reset, .{
             c.gold, sprites.bugs[0][0], sprites.bugs[1][0], sprites.bugs[2][0], sprites.bugs[3][0],
         }),
@@ -657,14 +489,11 @@ pub fn trophy(a: Allocator, k: *Kit) Error![]const u8 {
     const s = k.sheet orelse return "✦";
     return s.cell(a, switch (k.theme) {
         .railgun => .{ .grid = .boom },
-        .katana => .{ .grid = .sliced },
         .boss_hp => .{ .grid = .crown },
         .matrix => .{ .grid = .core },
         .synchro => .{ .icon = .sync_ok },
         .thermoptik => .{ .icon = .eye_open },
-        .konsens => .{ .fate = .{ .who = 2, .state = .ok } },
         .nachleuchten => .{ .icon = .spark },
-        .mohawk => .{ .needle = .spark },
         .arcade, .mohawk_ii, .random => .{ .grid = .star },
     });
 }

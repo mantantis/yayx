@@ -25,9 +25,10 @@ pub const Error = Allocator.Error;
 const coverage = [8]f64{ 0.06, 0.13, 0.22, 0.34, 0.48, 0.65, 0.82, 1.0 };
 pub const bayer = [4][4]f64{ .{ 0, 8, 2, 10 }, .{ 12, 4, 14, 6 }, .{ 3, 11, 1, 9 }, .{ 15, 7, 13, 5 } };
 const placeholder = "\u{10eeee}";
-/// Row marks 0..10 of the placeholder encoding.
-const marks = [11][]const u8{
+/// Row marks 0..15 of the placeholder encoding.
+const marks = [16][]const u8{
     "\u{305}", "\u{30d}", "\u{30e}", "\u{310}", "\u{312}", "\u{33d}", "\u{33e}", "\u{33f}", "\u{346}", "\u{34a}", "\u{34b}",
+    "\u{34c}", "\u{350}", "\u{351}", "\u{352}", "\u{357}",
 };
 
 /// Palette index: light 1..30, coverage 1..8. 0 = empty, 1..8 = bridge color.
@@ -130,6 +131,7 @@ pub const Pixels = struct {
     used: std.AutoHashMapUnmanaged(u32, u64) = .empty,
     mountain_slot: Slot = .{},
     blade_slot: Slot = .{},
+    film_slot: Slot = .{},
     blades: ?[]const u8 = null,
     digits: ?[]const u8 = null,
     compress: *flate.Compress,
@@ -210,7 +212,10 @@ pub const Pixels = struct {
 
     /// Transmits a picture in parts of at most 4096 bytes. `head` goes into the first one.
     pub fn send(p: *Pixels, a: Allocator, out: *Buf, m: Image, head: []const u8, rest: []const u8) Error!void {
-        const s = try p.png(a, m);
+        return parts(a, out, try p.png(a, m), head, rest);
+    }
+
+    fn parts(a: Allocator, out: *Buf, s: []const u8, head: []const u8, rest: []const u8) Error!void {
         var i: usize = 0;
         while (i < s.len) : (i += 4096) {
             const more: u1 = if (i + 4096 < s.len) 1 else 0;
@@ -273,6 +278,30 @@ pub const Pixels = struct {
         if (slot.live and slot.key == key) return .{ .id = at + slot.side, .draw = false };
         slot.* = .{ .key = key, .side = if (slot.live) slot.side +% 1 else 0, .live = true };
         return .{ .id = at + slot.side, .draw = true };
+    }
+
+    // -- a film: four bytes per pixel, one picture after the other -----------
+
+    pub const Still = struct { w: usize, h: usize, px: []const u8 };
+
+    pub fn film(p: *Pixels, a: Allocator, m: Still, cols: usize, rows: usize, final: bool) Error![]const []const u8 {
+        const t = try p.turn(a, &p.film_slot, 4, std.hash.Wyhash.hash(cols * 100 + rows, m.px), final);
+        const lines = try place(a, t.id, cols, rows);
+        if (!t.draw) return lines;
+        var body: std.Io.Writer.Allocating = try .initCapacity(a, 64 * 1024);
+        p.pack(&body.writer, m.px) catch return error.OutOfMemory;
+        var head: Buf = .empty;
+        try head.appendSlice(a, t.wipe);
+        const enc = std.base64.standard.Encoder;
+        const s = enc.encode(try a.alloc(u8, enc.calcSize(body.written().len)), body.written());
+        try parts(a, &head, s, try text.fmt(a, "a=T,f=32,o=z,s={d},v={d},i={d},U=1,c={d},r={d},", .{ m.w, m.h, t.id, cols, rows }), "");
+        return prefix(a, lines, head.items);
+    }
+
+    fn pack(p: *Pixels, w: *std.Io.Writer, bytes: []const u8) std.Io.Writer.Error!void {
+        p.compress.* = try .init(w, p.window, .zlib, .level_2);
+        try p.compress.writer.writeAll(bytes);
+        try p.compress.finish();
     }
 
     // -- progress bar: a blade lying on its side ----------------------------

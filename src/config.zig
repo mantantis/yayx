@@ -10,7 +10,7 @@ const Io = std.Io;
 const lang_mod = @import("lang.zig");
 const Lang = lang_mod.Lang;
 const Text = lang_mod.Text;
-const Fx = @import("matrix.zig").Fx;
+const Fx = @import("film.zig").Fx;
 
 pub const Profile = enum {
     quiet,
@@ -55,30 +55,24 @@ pub const Profile = enum {
 
 pub const Theme = enum {
     mohawk_ii,
-    mohawk,
     arcade,
     railgun,
-    katana,
     boss_hp,
     matrix,
+    nachleuchten,
     synchro,
     thermoptik,
-    konsens,
-    nachleuchten,
     random,
 
     pub const all = [_]Theme{
         .mohawk_ii,
-        .mohawk,
         .arcade,
         .railgun,
-        .katana,
         .boss_hp,
         .matrix,
+        .nachleuchten,
         .synchro,
         .thermoptik,
-        .konsens,
-        .nachleuchten,
         .random,
     };
 
@@ -92,7 +86,7 @@ pub const Theme = enum {
 
     /// Downloads and installation are part of its drawing. The other themes are made of bars.
     pub fn paints(self: Theme) bool {
-        return self == .mohawk_ii or self == .matrix;
+        return self == .mohawk_ii or @import("film.zig").plays(self);
     }
 
     pub fn parse(raw: []const u8) ?Theme {
@@ -121,16 +115,13 @@ pub const Theme = enum {
     pub fn summary(self: Theme, l: Lang) []const u8 {
         return switch (self) {
             .mohawk_ii => Text.in(.{ .en = "One run, one drawing: mountains of light, the Λ blade", .de = "Ein Lauf, eine Zeichnung: Lichtgebirge, Λ-Klinge" }, l),
-            .mohawk => Text.in(.{ .en = "Hairline cyan/pink light needle (OLED)", .de = "Filigrane Cyan/Pink-Lichtnadel (OLED)" }, l),
             .arcade => Text.in(.{ .en = "A pixel yak, four bugs, coffee & a combo", .de = "Ein Pixel-Yak, vier Bugs, Kaffee & Combo" }, l),
             .railgun => Text.in(.{ .en = "Plasma railgun & target lock", .de = "Plasma-Railgun mit Zielkreuz" }, l),
-            .katana => Text.in(.{ .en = "Neon blade slicing a data crystal", .de = "Neon-Klinge zerteilt Datenkristall" }, l),
             .boss_hp => Text.in(.{ .en = "Boss health bar melting down", .de = "Boss-Lebensbalken schmilzt herunter" }, l),
             .matrix => Text.in(.{ .en = "Rain that knows something, and a white rabbit", .de = "Regen, der etwas weiß, und ein weißes Kaninchen" }, l),
             .synchro => Text.in(.{ .en = "Dual Braille oscilloscope waves", .de = "Doppel-Braille-Oszilloskop-Wellen" }, l),
             .thermoptik => Text.in(.{ .en = "Cloaked stealth bar revealing at 85%", .de = "Getarnter Balken, enttarnt ab 85 %" }, l),
-            .konsens => Text.in(.{ .en = "Three Fates (K / L / A) voting bar", .de = "Drei Moiren (K / L / A) am Faden" }, l),
-            .nachleuchten => Text.in(.{ .en = "Red tail-light trails & speedlines", .de = "Rote Lichtspur mit Nachglühen" }, l),
+            .nachleuchten => Text.in(.{ .en = "A night ride: tail lights, a town and a tunnel", .de = "Nachtfahrt: Rücklichter, eine Stadt und ein Tunnel" }, l),
             .random => Text.in(.{ .en = "Pick a different theme every run", .de = "Bei jedem Lauf ein anderes Theme" }, l),
         };
     }
@@ -147,7 +138,7 @@ pub const Config = struct {
     report_always_full: bool = false,
     /// The tube before and after a run, or the episode of a kanji theme.
     tube: bool = false,
-    // Effects of `matrix`, named after the fields of `Fx`.
+    // Effects of the films, named after the fields of `Fx`.
     matrix_rabbit: bool = true,
     matrix_burst: bool = true,
     matrix_wave: bool = true,
@@ -155,15 +146,36 @@ pub const Config = struct {
     matrix_freeze: bool = false,
     matrix_rockets: bool = false,
     matrix_pills: bool = false,
+    nachleuchten_paint: bool = true,
+    nachleuchten_tunnel: bool = true,
+    nachleuchten_slide: bool = true,
+    nachleuchten_rain: bool = false,
+    nachleuchten_traffic: bool = false,
+
+    /// Every effect: whose it is, its name there and its key here.
+    const effects = blk: {
+        var out: []const [3][]const u8 = &.{};
+        for (std.meta.fieldNames(Fx)) |whose| for (std.meta.fieldNames(@FieldType(Fx, whose))) |name| {
+            out = out ++ &[_][3][]const u8{.{ whose, name, whose ++ "_" ++ name }};
+        };
+        break :blk out;
+    };
 
     pub fn fx(self: Config) Fx {
         var out: Fx = .{};
-        inline for (comptime std.meta.fieldNames(Fx)) |name| @field(out, name) = @field(self, "matrix_" ++ name);
+        inline for (effects) |e| @field(@field(out, e[0]), e[1]) = @field(self, e[2]);
         return out;
     }
 
     fn setFx(self: *Config, v: Fx) void {
-        inline for (comptime std.meta.fieldNames(Fx)) |name| @field(self, "matrix_" ++ name) = @field(v, name);
+        inline for (effects) |e| @field(self, e[2]) = @field(@field(v, e[0]), e[1]);
+    }
+
+    /// Takes over what cannot be seen because another theme is on.
+    fn hideFx(self: *Config, from: Config) void {
+        inline for (effects) |e| if (!std.mem.eql(u8, @tagName(self.theme), e[0])) {
+            @field(self, e[2]) = @field(from, e[2]);
+        };
     }
 
     /// The profile these switches add up to, null for a choice of one's own.
@@ -171,7 +183,7 @@ pub const Config = struct {
         for (std.enums.values(Profile)) |p| {
             var other = self;
             other.applyProfile(p);
-            if (self.theme != .matrix) other.setFx(self.fx()); // they do not show
+            other.hideFx(self);
             if (self.eql(other)) return p;
         }
         return null;
@@ -179,9 +191,9 @@ pub const Config = struct {
 
     pub fn applyProfile(self: *Config, p: Profile) void {
         self.setFx(switch (p) {
-            .quiet => .{ .rabbit = false, .burst = false, .wave = false },
+            .quiet => .{ .matrix = .{ .rabbit = false, .burst = false, .wave = false }, .nachleuchten = .{ .paint = false, .tunnel = false, .slide = false } },
             .standard => .{},
-            .cinema => .{ .bolts = true, .freeze = true, .rockets = true, .pills = true },
+            .cinema => .{ .matrix = .{ .bolts = true, .freeze = true, .rockets = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true } },
         });
         switch (p) {
             .quiet => {
@@ -214,10 +226,10 @@ pub const Config = struct {
     /// Puts on another theme. The standard profile goes along, a choice of one's own stays.
     pub fn wear(self: *Config, t: Theme) void {
         const before = self.profile();
-        const effects = self.fx();
+        const chosen = self.fx();
         self.theme = t;
         if (before) |p| self.applyProfile(p);
-        self.setFx(effects);
+        self.setFx(chosen);
     }
 
     /// Environment variables hold for one call; never save the result.
@@ -276,9 +288,9 @@ pub const Config = struct {
                 if (parseBool(val)) |v| cfg.report_always_full = v;
             } else if (std.mem.eql(u8, key, "tube") or std.mem.eql(u8, key, "cycles")) { // its name before 0.1.0
                 if (parseBool(val)) |v| cfg.tube = v;
-            } else inline for (comptime std.meta.fieldNames(Fx)) |name| {
-                if (std.mem.eql(u8, key, "matrix_" ++ name)) if (parseBool(val)) |v| {
-                    @field(cfg, "matrix_" ++ name) = v;
+            } else inline for (effects) |x| {
+                if (std.mem.eql(u8, key, x[2])) if (parseBool(val)) |v| {
+                    @field(cfg, x[2]) = v;
                 };
             }
         }
@@ -303,6 +315,11 @@ pub const Config = struct {
         matrix_freeze,
         matrix_rockets,
         matrix_pills,
+        nachleuchten_paint,
+        nachleuchten_tunnel,
+        nachleuchten_slide,
+        nachleuchten_rain,
+        nachleuchten_traffic,
 
         fn of(name: []const u8) ?Key {
             if (std.mem.eql(u8, name, "cycles")) return .tube; // its name before 0.1.0
@@ -328,14 +345,15 @@ pub const Config = struct {
 
     /// Effects of a theme only get a line where they differ from the profile.
     fn goesWithoutSaying(self: Config, key: Key) bool {
-        var plain: Config = .{};
-        const untouched = std.meta.eql(self.fx(), plain.fx());
-        if (self.profile()) |p| plain.applyProfile(p);
-        // whoever wears another theme and never chose any reads nothing about them
-        if (self.theme != .matrix and untouched) plain.setFx(self.fx());
-        return switch (key) {
-            inline else => |k| if (comptime std.mem.startsWith(u8, @tagName(k), "matrix_")) @field(self, @tagName(k)) == @field(plain, @tagName(k)) else false,
+        inline for (effects) |e| if (std.mem.eql(u8, @tagName(key), e[2])) {
+            var plain: Config = .{};
+            // whoever wears another theme and never chose any reads nothing about them
+            const worn = std.mem.eql(u8, @tagName(self.theme), e[0]);
+            if (!worn and std.meta.eql(@field(self.fx(), e[0]), @field(plain.fx(), e[0]))) return true;
+            if (self.profile()) |p| plain.applyProfile(p);
+            return @field(self, e[2]) == @field(plain, e[2]);
         };
+        return false;
     }
 
     /// `raw` with these settings in it. Comments and whatever else yayx does not know stay as they are.
@@ -465,14 +483,14 @@ test "config roundtrip preserves all fields" {
 test "the environment wins over the file" {
     var env: std.process.Environ.Map = .init(testing.allocator);
     defer env.deinit();
-    var cfg: Config = .{ .theme = .konsens };
+    var cfg: Config = .{ .theme = .synchro };
     cfg.applyEnv(&env);
-    try testing.expect(cfg.eql(.{ .theme = .konsens }) and envTheme(&env) == null);
-    try env.put("YAYX_THEME", "Katana");
+    try testing.expect(cfg.eql(.{ .theme = .synchro }) and envTheme(&env) == null);
+    try env.put("YAYX_THEME", "Railgun");
     try env.put("YAYX_TUBE", "1");
     cfg.applyEnv(&env);
-    try testing.expectEqual(Theme.katana, envTheme(&env).?);
-    try testing.expect(cfg.eql(.{ .theme = .konsens, .tube = true }));
+    try testing.expectEqual(Theme.railgun, envTheme(&env).?);
+    try testing.expect(cfg.eql(.{ .theme = .synchro, .tube = true }));
 }
 
 test "config ignores unknown keys and comments" {
@@ -489,6 +507,16 @@ test "config ignores unknown keys and comments" {
     try testing.expectEqual(Theme.arcade, cfg.theme);
     try testing.expect(!cfg.manifest and !cfg.hook_stage and !cfg.report);
     try testing.expectEqual(Profile.quiet, cfg.profile().?);
+}
+
+test "a theme that is gone gives way to the default, and the rest stays" {
+    for ([_][]const u8{ "mohawk", "katana", "konsens" }) |gone| {
+        var b: [64]u8 = undefined;
+        const cfg = Config.parse(try std.fmt.bufPrint(&b, "theme = {s}\nlanguage = de\nmanifest = off\n", .{gone}));
+        try testing.expectEqual((Config{}).theme, cfg.theme);
+        try testing.expectEqual(lang_mod.Setting.de, cfg.language);
+        try testing.expect(!cfg.manifest);
+    }
 }
 
 test "switches win over the profile, and the profile tells the truth" {
@@ -513,7 +541,7 @@ test "standard is the picture a theme is made for" {
     }
     // whoever has chosen for himself keeps it, and the other profiles are the same everywhere
     var own = Config.parse("theme = arcade\ndownload_graph = true\n");
-    own.wear(.katana);
+    own.wear(.railgun);
     try testing.expect(own.download_graph and !own.install_mosaic and own.profile() == null);
     for ([_]Profile{ .quiet, .cinema }) |p| {
         var cfg: Config = .{};
@@ -589,12 +617,12 @@ test "saving goes where a link leads, and the link stays" {
     try d.symLink(testing.io, "../dotfiles/yayx", "yayx/config", .{});
     // the second time round the end of the chain is missing
     for (0..2) |_| {
-        try save(testing.allocator, testing.io, &h.env, .{ .theme = .katana });
+        try save(testing.allocator, testing.io, &h.env, .{ .theme = .railgun });
         var buf: [64]u8 = undefined;
         try testing.expectEqualStrings("../dotfiles/yayx", buf[0..try d.readLink(testing.io, "yayx/config", &buf)]);
         try testing.expectEqualStrings("real", buf[0..try d.readLink(testing.io, "dotfiles/yayx", &buf)]);
         try testing.expectError(error.NotLink, d.readLink(testing.io, "dotfiles/real", &buf));
-        try testing.expect(load(testing.allocator, testing.io, &h.env).eql(.{ .theme = .katana }));
+        try testing.expect(load(testing.allocator, testing.io, &h.env).eql(.{ .theme = .railgun }));
         try d.deleteFile(testing.io, "dotfiles/real");
     }
     // a circle has no end to write to
@@ -617,10 +645,10 @@ test "saving keeps what somebody else has written" {
         \\tube = false
         \\report = off
     );
-    try save(testing.allocator, testing.io, &h.env, .{ .theme = .katana, .tube = true, .language = .de });
+    try save(testing.allocator, testing.io, &h.env, .{ .theme = .railgun, .tube = true, .language = .de });
     try h.expect("yayx/config",
         \\# my own words
-        \\theme = katana
+        \\theme = railgun
         \\  future_key=42
         \\
         \\not a setting
