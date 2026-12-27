@@ -14,7 +14,7 @@ STAND_IN = """#!/bin/sh
 printf '%s' "$(basename "$0")" >> "$CALLS"; printf ' <%s>' "$@" >> "$CALLS"; echo >> "$CALLS"
 """
 FAKES = {
-    "yay": 'echo ":: Synchronizing package databases..."; ${YAY_SAYS:+echo "$YAY_SAYS"}; echo "the end"; exit ${YAY_CODE:-0}',
+    "yay": 'echo ":: Synchronizing package databases..."; ${YAY_SAYS:+echo "$YAY_SAYS"}; [ -z "$YAY_GRUMBLES" ] || echo "$YAY_GRUMBLES" >&2; echo "the end"; exit ${YAY_CODE:-0}',
     "kitty": "",
     "fc-list": 'echo "$1"',
     "pacman": 'ls -l /proc/$$/fd | grep -q ptmx && echo "pacman holds the terminal" >> "$CALLS"; [ "$1" = -Qqo ] && echo owner-of-it; exit 0',
@@ -36,7 +36,7 @@ def check(name, ok, info=""):
         print("FAILED", name, info)
 
 
-def run(args, *, tty=True, config=None, installed=True, bare=True, first=(), root=False, **more):
+def run(args, *, tty=True, config=None, installed=True, bare=True, first=(), root=False, stderr=None, **more):
     """→ exit status, output, calls of the stand-ins, saved configuration, remembered crashes.
 
     `first` goes to the front of PATH: "loop" has a yay that is yayx, "folder" one that is a directory, "other" a real one."""
@@ -68,7 +68,7 @@ def run(args, *, tty=True, config=None, installed=True, bare=True, first=(), roo
         if tty:
             master, slave = pty.openpty()
             fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 100, 0, 0))
-            p = subprocess.Popen(cmd, stdin=slave, stdout=slave, stderr=slave, env=env, start_new_session=True)
+            p = subprocess.Popen(cmd, stdin=slave, stdout=slave, stderr=slave if stderr is None else stderr, env=env, start_new_session=True)
             os.close(slave)
             end = time.time() + 30
             while time.time() < end:
@@ -84,7 +84,7 @@ def run(args, *, tty=True, config=None, installed=True, bare=True, first=(), roo
                     os.write(master, b"q")
             os.close(master)
         else:
-            p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+            p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT if stderr is None else stderr, env=env)
             out = p.communicate(timeout=30)[0]
         code = p.wait(10)
         read = lambda n: (d / n).read_text() if (d / n).exists() else ""
@@ -165,6 +165,48 @@ def saving():
         check("saved: " + line, line in cfg, cfg)
 
 
+def saving_on_the_way(tty):
+    """A setting in front of a command is kept, and the command runs. What yayx says about it stays out of yay's output."""
+    with tempfile.TemporaryFile() as aside:
+        code, out, calls, cfg, _ = run(["--tube", "on", "--set-theme=konsens", "-Syu"], tty=tty, stderr=aside, YAY_CODE="3")
+        aside.seek(0)
+        said = aside.read().decode()
+    n = f"saving before a run tty={tty}"
+    check(n + ": yay runs", code == 3 and yays(calls) == ["yay <-Syu>"], (code, calls, out))
+    check(n + ": kept", "tube = true" in cfg and "theme = konsens" in cfg, cfg)
+    check(n + ": says so aside", "theme saved: konsens" in said and "saved" not in out, (said, out))
+    for args in (["--tube=on", "--no-banner"], ["--set-lang=de", "--"]):
+        code, out, calls, *_ = run(args, tty=tty)
+        check(f"{args} tty={tty}: no yay", code == 0 and not yays(calls), (code, calls))
+
+
+def in_german():
+    """A new language holds from this very call on."""
+    out = run(["--set-lang=de", "--theme=synchro", "-Syu"], YAY_CODE="1", YAYX_TUBE="1")[1]
+    check("a new language holds at once", "Sprache gespeichert" in out and "Die Folge endet" in out, out)
+
+
+def not_saved(tty):
+    """yay does not wait for a setting that cannot be kept."""
+    code, out, calls, *_ = run(["--tube=on", "-Syu"], tty=tty, YAY_CODE="3", XDG_CONFIG_HOME="/dev/null")
+    check(f"cannot save tty={tty}: yay runs", code == 3 and yays(calls) == ["yay <-Syu>"], (code, calls, out))
+    check(f"cannot save tty={tty}: says so", out.count("could not save") == 1, out)
+    code, out, calls, *_ = run(["--tube=on"], tty=tty, XDG_CONFIG_HOME="/dev/null")
+    check(f"cannot save tty={tty}: nothing else to do", code == 1 and not calls and "could not save" in out and "trace" not in out, (code, calls, out))
+
+
+def aside():
+    """What goes elsewhere with 2> gets there, and only there."""
+    for args in (["-Syu"], ["--profile=cinema", "-Syu"], ["-Qu"]):
+        with tempfile.TemporaryFile() as f:
+            code, out, *_ = run(args, stderr=f, YAY_GRUMBLES="error: no luck", YAY_CODE="3")
+            f.seek(0)
+            got = f.read()
+        check(f"{args} with 2>file", code == 3 and got == b"error: no luck\n" and "no luck" not in out and "the end" in out, (code, got, out))
+    out = run(["-Syu"], YAY_GRUMBLES="error: no luck")[1]
+    check("without 2> it stays on the screen", "no luck" in out, out)
+
+
 def lasting():
     """What holds for one call is not kept."""
     env = dict(YAYX_THEME="katana", YAYX_TUBE="1", YAYX_STILL="1")
@@ -207,11 +249,13 @@ jobs += [(stays_off, [a + "=on"], True) for a in flags + actions]
 jobs += [(stays_off, [v, x], True) for v, x in (("--set-theme", "random"), ("--set-lang", "de"), ("--tube", "off"), ("--tube", "an"))]
 jobs += [(passes, [f, "-Qu"], ["-Qu"], t) for f in flags + ["--theme=konsens", "--lang=de", "--profile=kino"] for t in (True, False)]
 jobs += [(passes, a, a, t) for a in ([], ["-Qu", "--quiet"], ["-S", "x", "--answerclean=None", "--noconfirm"]) for t in (True, False)]
-jobs += [(crashes, a, True) for a in ([], ["-Syu"], ["-S", "x"], ["-Rns", "x"], ["--still", "-Syu"], ["-Yc"])]
+jobs += [(passes, a, a, t) for a in (["-S", "--", "--setup"], ["--", "--raport"], ["-Rns", "--", "--tube"]) for t in (True, False)]
+jobs += [(f, t) for f in (saving_on_the_way, not_saved) for t in (True, False)]
+jobs += [(crashes, a, True) for a in ([], ["-Syu"], ["-S", "x"], ["-Rns", "x"], ["--still", "-Syu"], ["-Yc"], ["--", "x"])]
 jobs += [(crashes, a, False) for a in (["-Qu"], ["-Ss", "x"], ["-Sc"])]
 jobs += [(f, t) for f in (missing, as_root) for t in (True, False)]
 jobs += [(slip, *w) for w in (("--setpu", "--setup"), ("-setup", "--setup"), ("--raport", "--report"), ("--them=katana", "--theme"))]
-jobs += [(saving,), (lasting,), (shape,), (window,), (itself,), (helpers,)]
+jobs += [(saving,), (lasting,), (shape,), (window,), (itself,), (helpers,), (aside,), (in_german,)]
 with ThreadPoolExecutor(8) as pool:
     for f in [pool.submit(*j) for j in jobs]:
         f.result()

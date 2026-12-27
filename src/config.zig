@@ -206,15 +206,18 @@ pub const Config = struct {
         lines: std.mem.SplitIterator(u8, .scalar),
 
         fn next(it: *Entries) ?[2][]const u8 {
-            while (it.lines.next()) |raw_line| {
-                const line = std.mem.trim(u8, raw_line, " \t\r");
-                if (line.len == 0 or line[0] == '#') continue;
-                const eq = std.mem.indexOfScalar(u8, line, '=') orelse continue;
-                return .{ std.mem.trim(u8, line[0..eq], " \t"), std.mem.trim(u8, line[eq + 1 ..], " \t") };
-            }
+            while (it.lines.next()) |line| if (entry(line)) |e| return e;
             return null;
         }
     };
+
+    /// Key and value, null for comments and the like.
+    fn entry(raw_line: []const u8) ?[2][]const u8 {
+        const line = std.mem.trim(u8, raw_line, " \t\r");
+        if (line.len == 0 or line[0] == '#') return null;
+        const eq = std.mem.indexOfScalar(u8, line, '=') orelse return null;
+        return .{ std.mem.trim(u8, line[0..eq], " \t"), std.mem.trim(u8, line[eq + 1 ..], " \t") };
+    }
 
     pub fn parse(raw: []const u8) Config {
         var cfg: Config = .{};
@@ -251,32 +254,62 @@ pub const Config = struct {
         return cfg;
     }
 
+    const Key = enum {
+        language,
+        theme,
+        profile,
+        manifest,
+        download_graph,
+        install_mosaic,
+        hook_stage,
+        report,
+        report_always_full,
+        tube,
+
+        fn of(name: []const u8) ?Key {
+            if (std.mem.eql(u8, name, "cycles")) return .tube; // its name before 0.1.0
+            return std.meta.stringToEnum(Key, name);
+        }
+    };
+
+    /// Once settings of yayx, now without effect. They leave with the next save.
+    const retired: std.StaticStringMap(void) = .initComptime(.{ .{"icons"}, .{"greek_names"} });
+
+    fn value(self: Config, key: Key) []const u8 {
+        return switch (key) {
+            .language => self.language.keyName(),
+            .theme => self.theme.keyName(),
+            .profile => if (self.profile()) |p| p.keyName() else "custom",
+            inline else => |k| boolStr(@field(self, @tagName(k))),
+        };
+    }
+
     pub fn format(self: Config, gpa: Allocator) Allocator.Error![]u8 {
-        return std.fmt.allocPrint(gpa,
-            \\# yayx configuration — edited by `yayx --setup` or by hand
-            \\language = {s}
-            \\theme = {s}
-            \\profile = {s}
-            \\manifest = {s}
-            \\download_graph = {s}
-            \\install_mosaic = {s}
-            \\hook_stage = {s}
-            \\report = {s}
-            \\report_always_full = {s}
-            \\tube = {s}
-            \\
-        , .{
-            self.language.keyName(),
-            self.theme.keyName(),
-            if (self.profile()) |p| p.keyName() else "custom",
-            boolStr(self.manifest),
-            boolStr(self.download_graph),
-            boolStr(self.install_mosaic),
-            boolStr(self.hook_stage),
-            boolStr(self.report),
-            boolStr(self.report_always_full),
-            boolStr(self.tube),
-        });
+        return self.into(gpa, "# yayx configuration — edited by `yayx --setup` or by hand\n");
+    }
+
+    /// `raw` with these settings in it. Comments and whatever else yayx does not know stay as they are.
+    pub fn into(self: Config, gpa: Allocator, raw: []const u8) Allocator.Error![]u8 {
+        var out: std.ArrayList(u8) = .empty;
+        errdefer out.deinit(gpa);
+        var written: std.EnumSet(Key) = .empty;
+        var lines = std.mem.splitScalar(u8, raw, '\n');
+        while (lines.next()) |line| {
+            if (line.len == 0 and lines.peek() == null) break; // only the end of the last line
+            const name = if (entry(line)) |e| e[0] else "";
+            if (retired.has(name)) continue;
+            const key = Key.of(name) orelse {
+                try out.print(gpa, "{s}\n", .{line});
+                continue;
+            };
+            if (written.contains(key)) continue;
+            written.insert(key);
+            try out.print(gpa, "{t} = {s}\n", .{ key, self.value(key) });
+        }
+        for (std.enums.values(Key)) |key| {
+            if (!written.contains(key)) try out.print(gpa, "{t} = {s}\n", .{ key, self.value(key) });
+        }
+        return out.toOwnedSlice(gpa);
     }
 };
 
@@ -312,24 +345,34 @@ pub fn configPath(env: *const std.process.Environ.Map, buf: []u8) ?[]const u8 {
     return null;
 }
 
+/// More than anybody writes into a configuration.
+const max_size = 64 * 1024;
+
 pub fn load(gpa: Allocator, io: Io, env: *const std.process.Environ.Map) Config {
     var buf: [Io.Dir.max_path_bytes]u8 = undefined;
     const path = configPath(env, &buf) orelse return .{};
-    const raw = Io.Dir.cwd().readFileAlloc(io, path, gpa, .limited(64 * 1024)) catch return .{};
+    const raw = Io.Dir.cwd().readFileAlloc(io, path, gpa, .limited(max_size)) catch return .{};
     defer gpa.free(raw);
     return Config.parse(raw);
 }
 
+/// Changes the settings in the file and leaves the rest of it alone. If it is a link, so it stays.
 pub fn save(gpa: Allocator, io: Io, env: *const std.process.Environ.Map, cfg: Config) !void {
+    var arena: std.heap.ArenaAllocator = .init(gpa);
+    defer arena.deinit();
+    const a = arena.allocator();
     var buf: [Io.Dir.max_path_bytes]u8 = undefined;
-    const path = configPath(env, &buf) orelse return error.NoConfigDir;
+    const known_as = configPath(env, &buf) orelse return error.NoConfigDir;
     const cwd = Io.Dir.cwd();
-    if (std.fs.path.dirname(path)) |dir| try cwd.createDirPath(io, dir);
-    const bytes = try cfg.format(gpa);
-    defer gpa.free(bytes);
+    if (std.fs.path.dirname(known_as)) |dir| try cwd.createDirPath(io, dir);
+    const path = try endOfLinks(a, io, known_as);
+    const bytes = if (cwd.readFileAlloc(io, path, a, .limited(max_size))) |raw| try cfg.into(a, raw) else |err| switch (err) {
+        error.FileNotFound => try cfg.format(a),
+        else => return err,
+    };
 
-    var tmp_buf: [Io.Dir.max_path_bytes]u8 = undefined;
-    const tmp_path = try std.fmt.bufPrint(&tmp_buf, "{s}.tmp", .{path});
+    const tmp_path = try std.fmt.allocPrint(a, "{s}.tmp", .{path});
+    errdefer cwd.deleteFile(io, tmp_path) catch {};
     {
         var f = try cwd.createFile(io, tmp_path, .{ .truncate = true });
         defer f.close(io);
@@ -337,6 +380,21 @@ pub fn save(gpa: Allocator, io: Io, env: *const std.process.Environ.Map, cfg: Co
         try f.sync(io);
     }
     try cwd.rename(tmp_path, cwd, path, io);
+}
+
+/// Where `path` leads in the end, even if nothing is there yet.
+fn endOfLinks(a: Allocator, io: Io, path: []const u8) ![]const u8 {
+    var at = path;
+    for (0..40) |_| { // the kernel does not follow more, either
+        var buf: [Io.Dir.max_path_bytes]u8 = undefined;
+        const n = Io.Dir.cwd().readLink(io, at, &buf) catch |err| switch (err) {
+            error.NotLink, error.FileNotFound => return at,
+            else => return err,
+        };
+        const to = buf[0..n];
+        at = if (std.fs.path.isAbsolute(to)) try a.dupe(u8, to) else try std.fmt.allocPrint(a, "{s}/{s}", .{ std.fs.path.dirname(at) orelse ".", to });
+    }
+    return error.SymLinkLoop;
 }
 
 const testing = std.testing;
@@ -413,4 +471,104 @@ test "standard is the picture a theme is made for" {
         cfg.wear(.arcade);
         try testing.expect(cfg.profile() == p and cfg.download_graph == (p == .cinema));
     }
+}
+
+/// A place for `save` to work in. The configuration is `yayx/config`.
+const Home = struct {
+    tmp: testing.TmpDir,
+    env: std.process.Environ.Map,
+
+    fn init() !Home {
+        var h: Home = .{ .tmp = testing.tmpDir(.{}), .env = .init(testing.allocator) };
+        const root = try h.tmp.dir.realPathFileAlloc(testing.io, ".", testing.allocator);
+        defer testing.allocator.free(root);
+        try h.env.put("XDG_CONFIG_HOME", root);
+        try h.tmp.dir.createDirPath(testing.io, "yayx");
+        return h;
+    }
+
+    fn deinit(h: *Home) void {
+        h.env.deinit();
+        h.tmp.cleanup();
+    }
+
+    fn put(h: *Home, name: []const u8, bytes: []const u8) !void {
+        try h.tmp.dir.writeFile(testing.io, .{ .sub_path = name, .data = bytes });
+    }
+
+    fn expect(h: *Home, name: []const u8, bytes: []const u8) !void {
+        const got = try h.tmp.dir.readFileAlloc(testing.io, name, testing.allocator, .limited(4096));
+        defer testing.allocator.free(got);
+        try testing.expectEqualStrings(bytes, got);
+    }
+};
+
+test "saving goes where a link leads, and the link stays" {
+    var h: Home = try .init();
+    defer h.deinit();
+    const d = h.tmp.dir;
+    try d.createDirPath(testing.io, "dotfiles");
+    try h.put("dotfiles/real", "theme = arcade\n");
+    try d.symLink(testing.io, "real", "dotfiles/yayx", .{});
+    try d.symLink(testing.io, "../dotfiles/yayx", "yayx/config", .{});
+    // the second time round the end of the chain is missing
+    for (0..2) |_| {
+        try save(testing.allocator, testing.io, &h.env, .{ .theme = .katana });
+        var buf: [64]u8 = undefined;
+        try testing.expectEqualStrings("../dotfiles/yayx", buf[0..try d.readLink(testing.io, "yayx/config", &buf)]);
+        try testing.expectEqualStrings("real", buf[0..try d.readLink(testing.io, "dotfiles/yayx", &buf)]);
+        try testing.expectError(error.NotLink, d.readLink(testing.io, "dotfiles/real", &buf));
+        try testing.expect(load(testing.allocator, testing.io, &h.env).eql(.{ .theme = .katana }));
+        try d.deleteFile(testing.io, "dotfiles/real");
+    }
+    // a circle has no end to write to
+    try d.symLink(testing.io, "yayx", "dotfiles/real", .{});
+    try testing.expectError(error.SymLinkLoop, save(testing.allocator, testing.io, &h.env, .{}));
+}
+
+test "saving keeps what somebody else has written" {
+    var h: Home = try .init();
+    defer h.deinit();
+    try h.put("yayx/config",
+        \\# my own words
+        \\theme = arcade
+        \\  future_key=42
+        \\
+        \\not a setting
+        \\icons = off
+        \\# tube = never
+        \\cycles = false
+        \\tube = false
+        \\report = off
+    );
+    try save(testing.allocator, testing.io, &h.env, .{ .theme = .katana, .tube = true, .language = .de });
+    try h.expect("yayx/config",
+        \\# my own words
+        \\theme = katana
+        \\  future_key=42
+        \\
+        \\not a setting
+        \\# tube = never
+        \\tube = true
+        \\report = true
+        \\language = de
+        \\profile = cinema
+        \\manifest = true
+        \\download_graph = true
+        \\install_mosaic = true
+        \\hook_stage = true
+        \\report_always_full = false
+        \\
+    );
+}
+
+test "saving does not replace what it cannot read" {
+    var h: Home = try .init();
+    defer h.deinit();
+    const big = try testing.allocator.alloc(u8, max_size + 1);
+    defer testing.allocator.free(big);
+    @memset(big, '#');
+    try h.put("yayx/config", big);
+    try testing.expectError(error.StreamTooLong, save(testing.allocator, testing.io, &h.env, .{}));
+    try testing.expectEqual(big.len, (try h.tmp.dir.statFile(testing.io, "yayx/config", .{})).size);
 }

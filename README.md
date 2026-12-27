@@ -193,7 +193,8 @@ alias yay=yayx
 
 ## Good to know
 
-- **Settings** live in `~/.config/yayx/config`, plain `key = value`. What the report
+- **Settings** live in `~/.config/yayx/config`, plain `key = value`. Your comments
+  survive the setup, and the file may be a link into your dotfiles. What the report
   and the case study remember is in `~/.local/state/yayx`.
 - **For a single call** there are `YAYX_THEME`, `YAYX_TUBE` and
   `YAYX_STILL`. `YAYX_PULSE=still` keeps the 30-day line in the head from moving.

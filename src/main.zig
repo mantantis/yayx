@@ -120,7 +120,8 @@ pub fn main(init: std.process.Init) !void {
     var parsed = try yayx.cli.parse(gpa, args_slice);
     defer parsed.deinit(gpa);
 
-    const active_lang: Lang = (parsed.lang_override orelse cfg.language).resolve(sys_lang);
+    const spoken: lang_mod.Setting = parsed.lang_override orelse parsed.save.language orelse cfg.language;
+    const active_lang: Lang = spoken.resolve(sys_lang);
 
     if (parsed.bad_arg) |bad| {
         const msg = if (parsed.meant) |meant| try std.fmt.allocPrint(arena, "yayx: {s} {s}. {s} {s}?\n", .{
@@ -142,7 +143,18 @@ pub fn main(init: std.process.Init) !void {
         }, active_lang));
         std.process.exit(1);
     }
-    if (parsed.save.any()) try writeStdout(io, try saveChanges(init, &cfg, parsed, sys_lang));
+    if (parsed.save.any()) {
+        if (saveChanges(init, &cfg, parsed, sys_lang)) |said| {
+            // when yay runs, stdout is for what yay has to say
+            if (parsed.action == .run_yay) writeStderr(io, said) else try writeStdout(io, said);
+        } else |err| {
+            writeStderr(io, try std.fmt.allocPrint(arena, "{s}: {s}\n", .{
+                Text.in(.{ .en = "yayx: could not save the settings", .de = "yayx: Einstellungen ließen sich nicht speichern" }, active_lang),
+                @errorName(err),
+            }));
+            if (parsed.action == .save) std.process.exit(1);
+        }
+    }
     if (config_mod.envBool(env, "YAYX_STILL") orelse false) parsed.still = true;
     const run_cfg = forThisRun(init, cfg, parsed);
     const pixels = parsed.pixels_override orelse runner.inKitty(env);
