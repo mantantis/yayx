@@ -84,7 +84,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == tube on · 60x18, 0 wraps
-6bb2 4df5
+0588 4f37
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 14e5250e ╭──────────────────────────────────────────────────────────╮
@@ -96,7 +96,7 @@ efd661eb │     Gilt für           Update · Installation · Entfernen │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 516ae768 │                                                          │
-8d00988e │ Die Röhre braucht kitty. Sonst weiß nur die Schlusszeile │
+3d2f98d2 │ Braucht kitty oder Ghostty 1.4+ — sonst nur die Schlussz │
 516ae768 │                                                          │
 516ae768 │                                                          │
 516ae768 │                                                          │
@@ -336,7 +336,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade again · 60x18, 0 wraps
-31c8
+20d2
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 4c3a2013 ╭──────────────────────────────────────────────────────────╮
@@ -348,7 +348,7 @@ efd661eb │     Gilt für           Update · Installation · Entfernen │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 516ae768 │                                                          │
-8d00988e │ Die Röhre braucht kitty. Sonst weiß nur die Schlusszeile │
+3d2f98d2 │ Braucht kitty oder Ghostty 1.4+ — sonst nur die Schlussz │
 516ae768 │                                                          │
 516ae768 │                                                          │
 516ae768 │                                                          │

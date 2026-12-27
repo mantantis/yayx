@@ -157,7 +157,10 @@ pub fn main(init: std.process.Init) !void {
     }
     if (config_mod.envBool(env, "YAYX_STILL") orelse false) parsed.still = true;
     const run_cfg = forThisRun(init, cfg, parsed);
-    const pixels = parsed.pixels_override orelse runner.inKitty(env);
+    const base_gfx: runner.Graphics = if (parsed.pixels_override) |on|
+        .{ .pictures = on, .animations = on }
+    else
+        runner.graphics(env);
 
     switch (parsed.action) {
         .save => {},
@@ -178,10 +181,10 @@ pub fn main(init: std.process.Init) !void {
             }
             try writeStdout(io, out.items);
         },
-        .setup => try yayx.setup.run(app, cfg, sys_lang, if (parsed.lang_override) |v| v.resolve(sys_lang) else null, pixels),
+        .setup => try yayx.setup.run(app, cfg, sys_lang, if (parsed.lang_override) |v| v.resolve(sys_lang) else null, withBackground(base_gfx)),
         .setup_window => {
             yayx.setup.openWindow(.{ .a = arena, .h = .{ .io = io, .env = env }, .l = active_lang }) catch {};
-            writeStderr(io, Text.in(.{ .en = "yayx: --setup-window needs kitty.\n", .de = "yayx: --setup-window braucht kitty.\n" }, active_lang));
+            writeStderr(io, Text.in(.{ .en = "yayx: --setup-window needs kitty or ghostty.\n", .de = "yayx: --setup-window braucht kitty oder ghostty.\n" }, active_lang));
             std.process.exit(2);
         },
         .report => {
@@ -213,7 +216,7 @@ pub fn main(init: std.process.Init) !void {
             const how: yayx.pty.Options = .{ .lang = active_lang, .error_log = errorLog(arena, io, env) };
             yayx.pty.standBy(arena, yay, args, how) catch {};
             const card = if (run_cfg.tube and yayx.theme.kanji(run_cfg.theme)) yayx.episode.cardFor(arena, args) catch null else null;
-            const stream = openStream(init, run_cfg, pixels, active_lang, args, parsed, card) catch null;
+            const stream = openStream(init, run_cfg, withBackground(base_gfx), active_lang, args, parsed, card) catch null;
             const code = yayx.pty.run(arena, yay, args, .{ .stream = stream, .lang = how.lang, .error_log = how.error_log });
             if (stream) |s| if (card != null and !s.broken) {
                 if (s.forecast(code, yayx.pty.clock())) |end| yayx.pty.toScreen(end) else |_| {}
@@ -222,9 +225,15 @@ pub fn main(init: std.process.Init) !void {
             if (stream) |s| runner.closeStream(s);
             if (code != 0) std.process.exit(code);
         },
-        .demo => _ = try runner.playDemo(app, run_cfg, pixels, active_lang, parsed.banner, false),
-        .demo_all => try race(init, run_cfg, pixels, active_lang),
+        .demo => _ = try runner.playDemo(app, run_cfg, withBackground(base_gfx), active_lang, parsed.banner, false),
+        .demo_all => try race(init, run_cfg, base_gfx, active_lang),
     }
+}
+
+fn withBackground(gfx: runner.Graphics) runner.Graphics {
+    var out = gfx;
+    if (out.pictures) out.bg = yayx.pty.background() orelse .black;
+    return out;
 }
 
 fn appOf(init: std.process.Init) runner.App {
@@ -270,9 +279,9 @@ fn printLines(io: Io, a: std.mem.Allocator, list: []const []const u8) !void {
     for (list) |l| try writeStdout(io, try std.fmt.allocPrint(a, "{s}\n", .{if (tty) l else try yayx.text.plain(a, l)}));
 }
 
-fn openStream(init: std.process.Init, cfg: config_mod.Config, pixels: bool, l: Lang, args: []const []const u8, parsed: yayx.cli.Parsed, card: ?yayx.episode.Card) !*yayx.stream.Stream {
+fn openStream(init: std.process.Init, cfg: config_mod.Config, gfx: runner.Graphics, l: Lang, args: []const []const u8, parsed: yayx.cli.Parsed, card: ?yayx.episode.Card) !*yayx.stream.Stream {
     const full = yayx.cli.changesSystem(args) and !parsed.still and parsed.banner;
-    const s = try runner.newStream(appOf(init), cfg, pixels, l, full);
+    const s = try runner.newStream(appOf(init), cfg, gfx, l, full);
     errdefer runner.closeStream(s);
     if (s.o.report) |*r| r.kind = switch (yayx.cli.runOf(args)) {
         .update => .update,
@@ -294,10 +303,10 @@ fn openStream(init: std.process.Init, cfg: config_mod.Config, pixels: bool, l: L
     return s;
 }
 
-fn race(init: std.process.Init, run_cfg: config_mod.Config, pixels: bool, l: Lang) !void {
+fn race(init: std.process.Init, run_cfg: config_mod.Config, gfx: runner.Graphics, l: Lang) !void {
     var cfg = run_cfg;
     cfg.theme = .arcade; // any theme with sprites will do
-    const s = try runner.newStream(appOf(init), cfg, pixels, l, false);
+    const s = try runner.newStream(appOf(init), cfg, gfx, l, false);
     defer runner.closeStream(s);
     var racers: yayx.demo.Race = .init(s.kit);
     defer racers.deinit();

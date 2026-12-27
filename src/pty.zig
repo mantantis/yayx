@@ -18,6 +18,7 @@ const posix = std.posix;
 const linux = std.os.linux;
 const Stream = @import("stream.zig").Stream;
 const Cell = @import("kitty.zig").Cell;
+const text = @import("text.zig");
 const Lang = @import("lang.zig").Lang;
 const Text = @import("lang.zig").Text;
 
@@ -155,6 +156,71 @@ pub const Window = struct {
 pub fn keyWithin(ms: c_int) bool {
     var fd = [_]posix.pollfd{.{ .fd = posix.STDIN_FILENO, .events = posix.POLL.IN, .revents = 0 }};
     return std.c.poll(&fd, fd.len, ms) > 0;
+}
+
+/// Asks the terminal for its background color via OSC 11. Null when it does not answer
+/// in time or is not interactive. Kitty and Ghostty answer in well under a millisecond.
+pub fn background() ?text.Rgb {
+    if (!interactive()) return null;
+    const before = getTermios(posix.STDIN_FILENO) catch return null;
+    var raw = rawFrom(before);
+    raw.cc[@backingInt(posix.V.MIN)] = 0;
+    raw.cc[@backingInt(posix.V.TIME)] = 0;
+    setTermios(posix.STDIN_FILENO, raw) catch return null;
+    defer setTermios(posix.STDIN_FILENO, before) catch {};
+
+    const query = "\x1b]11;?\x1b\\";
+    _ = std.c.write(posix.STDOUT_FILENO, query.ptr, query.len);
+
+    var buf: [128]u8 = undefined;
+    var n: usize = 0;
+    const deadline = clock() + 0.045;
+    while (n < buf.len) {
+        const left = deadline - clock();
+        if (left <= 0) break;
+        const ms: c_int = @max(1, @as(c_int, @intFromFloat(left * 1000)));
+        if (!keyWithin(ms)) break;
+        const got = std.c.read(posix.STDIN_FILENO, buf[n..].ptr, buf.len - n);
+        if (got <= 0) break;
+        n += @intCast(got);
+        const s = buf[0..n];
+        if (std.mem.indexOf(u8, s, "\x1b\\") != null or std.mem.indexOfScalar(u8, s, 0x07) != null) break;
+    }
+    return parseOsc11(buf[0..n]);
+}
+
+/// Parses `\x1b]11;rgb:RRRR/GGGG/BBBB\x1b\\` (1 to 4 hex digits per channel, ST or BEL).
+pub fn parseOsc11(s: []const u8) ?text.Rgb {
+    const start = std.mem.indexOf(u8, s, "]11;rgb:") orelse return null;
+    const rest = s[start + 8 ..];
+    const end = std.mem.indexOfAny(u8, rest, "\x1b\x07") orelse rest.len;
+    var it = std.mem.splitScalar(u8, rest[0..end], '/');
+    const r = hexChannel(it.next() orelse return null) orelse return null;
+    const g = hexChannel(it.next() orelse return null) orelse return null;
+    const b = hexChannel(it.next() orelse return null) orelse return null;
+    if (it.next() != null) return null;
+    return .{ .r = r, .g = g, .b = b };
+}
+
+fn hexChannel(s: []const u8) ?u8 {
+    if (s.len == 0 or s.len > 4) return null;
+    const v = std.fmt.parseInt(u16, s, 16) catch return null;
+    return switch (s.len) {
+        1 => @intCast(v * 17),
+        2 => @intCast(v),
+        3 => @intCast(v >> 4),
+        4 => @intCast(v >> 8),
+        else => null,
+    };
+}
+
+test "parseOsc11 reads 16-bit and 8-bit terminal background replies" {
+    try std.testing.expectEqual(text.Rgb{ .r = 0x28, .g = 0x2c, .b = 0x34 }, parseOsc11("\x1b]11;rgb:2828/2c2c/3434\x1b\\").?);
+    try std.testing.expectEqual(text.Rgb.black, parseOsc11("\x1b]11;rgb:0000/0000/0000\x07").?);
+    try std.testing.expectEqual(text.Rgb{ .r = 0xff, .g = 0x80, .b = 0x00 }, parseOsc11("\x1b]11;rgb:ff/80/00\x1b\\").?);
+    try std.testing.expectEqual(text.Rgb{ .r = 0xff, .g = 0x00, .b = 0x55 }, parseOsc11("\x1b]11;rgb:f/0/5\x07").?);
+    try std.testing.expect(parseOsc11("") == null);
+    try std.testing.expect(parseOsc11("\x1b]11;rgb:zzzz/0000/0000\x1b\\") == null);
 }
 
 /// Seconds on the monotonic clock.

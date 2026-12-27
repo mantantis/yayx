@@ -89,9 +89,21 @@ fn lit(c: Rgb, v: f64) Rgb {
     return .{ .r = f(c.r, v), .g = f(c.g, v), .b = f(c.b, v) };
 }
 
-/// 0 clear, 1 black, then both hues from dark over full to white, the color
-/// fringes, and the transparent light for wherever text shows through.
-fn palette(a: Allocator, c: Roles) Error![]const u8 {
+fn over(bg: Rgb, c: Rgb, v: f64) Rgb {
+    const f = struct {
+        fn f(b: u8, x: u8, by: f64) u8 {
+            const lb = linear(b);
+            const lx = linear(x);
+            const mixed = if (lb > 0.5) lb + (lx - lb) * by else clamp01(lb + lx * by);
+            return @intFromFloat(@round(255 * std.math.pow(f64, mixed, 1.0 / 2.2)));
+        }
+    }.f;
+    return .{ .r = f(bg.r, c.r, v), .g = f(bg.g, c.g, v), .b = f(bg.b, c.b, v) };
+}
+
+/// 0 clear, 1 terminal background, then both hues from background over full to white,
+/// the color fringes, and the transparent light for wherever text shows through.
+fn palette(a: Allocator, c: Roles, bg: Rgb) Error![]const u8 {
     var rgb: [colors * 3]u8 = @splat(0);
     var alpha: [colors]u8 = @splat(255);
     alpha[0] = 0;
@@ -100,9 +112,10 @@ fn palette(a: Allocator, c: Roles) Error![]const u8 {
             to[i * 3 ..][0..3].* = .{ v.r, v.g, v.b };
         }
     }.f;
+    set(&rgb, 1, bg);
     const hues = [2]Rgb{ c.accent, c.signal };
     for (hues, 0..) |hue, h| {
-        for (0..steps) |i| set(&rgb, 2 + h * ramp_len + i, lit(hue, std.math.pow(f64, flt(i + 1) / steps, 2)));
+        for (0..steps) |i| set(&rgb, 2 + h * ramp_len + i, over(bg, hue, std.math.pow(f64, flt(i + 1) / steps, 2)));
         for (0..white) |i| set(&rgb, 2 + h * ramp_len + steps + i, text.lerp(hue, .white, flt(i + 1) / white));
         for (0..veil) |i| {
             set(&rgb, veil_at + h * veil + i, hue);
@@ -110,8 +123,8 @@ fn palette(a: Allocator, c: Roles) Error![]const u8 {
         }
         for (0..4) |i| { // blue runs ahead on the left, the rest stays behind on the right
             const v = std.math.pow(f64, flt(i + 1) / 4, 2);
-            set(&rgb, fringe_at + h * 8 + i, lit(.{ .r = 0, .g = 0, .b = hue.b }, v));
-            set(&rgb, fringe_at + h * 8 + 4 + i, lit(if (h == 0) .{ .r = 0, .g = hue.g, .b = 0 } else .{ .r = hue.r, .g = 0, .b = 0 }, v));
+            set(&rgb, fringe_at + h * 8 + i, over(bg, .{ .r = 0, .g = 0, .b = hue.b }, v));
+            set(&rgb, fringe_at + h * 8 + 4 + i, over(bg, if (h == 0) .{ .r = 0, .g = hue.g, .b = 0 } else .{ .r = hue.r, .g = 0, .b = 0 }, v));
         }
     }
     for (0..frost) |i| {
@@ -559,6 +572,7 @@ pub const Film = struct {
     }
 
     pub fn init(keep: Allocator, px: *Pixels, c: Roles, kind: Kind, place: Place, rows: usize, now: f64) Error!?Film {
+        if (!px.animations) return null;
         const r = room(kind, px.cell, place.cols, rows) orelse return null;
         const cw = flt(px.cell.w);
         const ch = flt(px.cell.h);
@@ -566,7 +580,7 @@ pub const Film = struct {
         return .{
             .hides = flt(place.hides) * cw,
             .kind = kind,
-            .id = px.base + 4 + @as(u32, @intFromBool(kind != .on)),
+            .id = px.base + 6 + @as(u32, @intFromBool(kind != .on)),
             .cols = r.cols,
             .rows = tall_enough,
             .cw = cw,
@@ -580,7 +594,7 @@ pub const Film = struct {
                 .unit = ch / 30,
                 .left = 3 * cw,
                 .size = r.size,
-                .pal = try palette(keep, c),
+                .pal = try palette(keep, c, px.bg),
             },
         };
     }
@@ -634,6 +648,7 @@ pub const Film = struct {
     }
 
     pub fn wipe(f: *const Film, buf: *[48]u8) []const u8 {
+        if (f.sent == 0) return "";
         return std.fmt.bufPrint(buf, "\x1b_Ga=d,d=I,i={d},q=2\x1b\\", .{f.id}) catch unreachable;
     }
 
@@ -799,7 +814,7 @@ pub const Film = struct {
 
 /// The line that broke. It stays in the scrollback.
 pub fn crack(a: Allocator, px: *Pixels, c: Roles, cells: usize) Error![]const u8 {
-    const s: Screen = .{ .a = a, .w = cells * px.cell.w / half, .h = px.cell.h, .unit = flt(px.cell.h) / 30, .left = 0, .size = 1, .pal = try palette(a, c) };
+    const s: Screen = .{ .a = a, .w = cells * px.cell.w / half, .h = px.cell.h, .unit = flt(px.cell.h) / 30, .left = 0, .size = 1, .pal = try palette(a, c, px.bg) };
     const m = try s.paint(.{ .glow = 0, .crack = .{ .x0 = 0, .x1 = flt(cells * px.cell.w), .y = flt(px.cell.h) / 2, .amp = 3, .light = 0.9, .seed = 9 } });
     const id = try px.ownId();
     var out: Buf = .empty;
@@ -832,16 +847,17 @@ pub fn picture(a: Allocator, px: *Pixels, c: Roles, cols: usize, rows: usize, nr
     f.s.h = f.rows * px.cell.h;
     f.s.size = @min(f.s.size, (flt(f.rows) - 1.8) * f.ch);
     f.s.a = a;
-    const key = px.keyOf("tube", .{ f.cols, f.rows, nr, lights });
+    const animate = lights and px.animations;
+    const key = px.keyOf("tube", .{ f.cols, f.rows, nr, animate });
     const id = px.fixedId(key);
     const lines = try Pixels.place(a, id, f.cols, f.rows);
     if (px.used.contains(id)) return lines;
     try px.used.put(px.gpa, id, key);
     var out: Buf = .empty;
     const step = 1.0 / @as(f64, fps);
-    var t: f64 = if (lights) 0 else 1.1;
+    var t: f64 = if (animate) 0 else 1.1;
     try px.show(a, &out, id, try broad(a, try f.s.paint(f.rise(t))), f.cols, f.rows);
-    if (!lights) return Pixels.prefix(a, lines, out.items);
+    if (!animate) return Pixels.prefix(a, lines, out.items);
     try out.print(a, "\x1b_Ga=a,i={d},r=1,z=33,q=2\x1b\\", .{id});
     while (t < 1.09) {
         t += step;
@@ -874,11 +890,17 @@ pub fn card(a: Allocator, px: *Pixels, c: Roles, mood: Mood) Error![]const []con
     const lost = opens ++ [_]Beat{ .{ .ms = 300 }, .{ .jolt = 1 }, .{ .jolt = 1.4 }, .{ .jolt = 0.6, .ms = 260 }, .{ .jolt = 1.4 }, .{ .jolt = 0.9 }, .{ .jolt = 0.49 } };
     // until the film above it is over there is nothing to see
     const after = [_]Beat{.{ .open = 0, .ms = idx(1000 * Film.torn_for) + 80 }} ++ lost;
-    for (@as([]const Beat, switch (mood) {
+    const seq: []const Beat = switch (mood) {
         .idle => &idle,
         .lost => &lost,
         .after => &after,
-    }), 0..) |b, i| {
+    };
+    if (!px.animations) {
+        const last = seq[seq.len - 1];
+        try px.show(a, &out, id, try drawCard(a, px, pal, label, last.open, last.jolt, seq.len - 1), card_cols, card_rows);
+        return Pixels.prefix(a, try Pixels.place(a, id, card_cols, card_rows), out.items);
+    }
+    for (seq, 0..) |b, i| {
         const m = if (b.open > 0) try drawCard(a, px, pal, label, b.open, b.jolt, i) else blank: {
             var none: Image = try .init(a, card_cols * px.cell.w, card_rows * px.cell.h);
             none.palette = pal;

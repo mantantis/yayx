@@ -394,7 +394,7 @@ def tube(new):
     s.click("Effekte")
     assert "Aus: Ein Lauf beginnt" in s.text()
     s.send("+")
-    s.wait(lambda: "Aus:" not in s.text() and "Die Röhre braucht kitty" in s.text(), "tube")
+    s.wait(lambda: "Aus:" not in s.text() and "Braucht kitty oder Ghostty 1.4+" in s.text(), "tube")
     s.send("esc", "j").ended()
 
 

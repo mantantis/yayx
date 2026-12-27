@@ -593,7 +593,8 @@ fn tubeCard(s: *Setup, r: Area, y: usize) Error!void {
         while (it.next()) |line| : (at += 1) try put(s, r, at, line);
         return;
     }
-    const px = s.px orelse return put(s, r, y + 5, try paint(s, &.{.{ s.c.text_dim, t(s, "The tube needs kitty. Elsewhere only the closing line knows more.", "Die Röhre braucht kitty. Sonst weiß nur die Schlusszeile mehr.") }}));
+    const px = s.px orelse return put(s, r, y + 5, try paint(s, &.{.{ s.c.text_dim, t(s, "Needs kitty or Ghostty 1.4+ — elsewhere only the closing line.", "Braucht kitty oder Ghostty 1.4+ — sonst nur die Schlusszeile.") }}));
+    if (!px.animations) return put(s, r, y + 5, try paint(s, &.{.{ s.c.text_dim, t(s, "Needs kitty or Ghostty 1.4+ — elsewhere only the closing line.", "Braucht kitty oder Ghostty 1.4+ — sonst nur die Schlusszeile.") }}));
     for (try tube.picture(ar(s), px, s.c, r.w + 1, r.bottom -| (y + 4), s.lit, s.lit > 0), y + 4..) |line, row| try put(s, r, row, line);
 }
 

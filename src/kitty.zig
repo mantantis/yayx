@@ -119,11 +119,15 @@ pub const Image = struct {
     }
 };
 
-const Slot = struct { key: u64 = 0, side: u1 = 0, live: bool = false };
+const Slot = struct { key: u64 = 0, side: u1 = 0, live: bool = false, sent: [2]bool = .{ false, false } };
 
 pub const Pixels = struct {
     gpa: Allocator,
     cell: Cell,
+    /// Whether the terminal supports Kitty graphics animations (`a=f`/`a=a`).
+    animations: bool = true,
+    /// Terminal background color (via OSC 11), so opaque masks blend seamlessly.
+    bg: Rgb = .black,
     /// PLTE and tRNS, identical in every picture of a run.
     palette: [12 + 31 * 8 * 3 + 3 + 12 + 31 * 8 + 1]u8,
     salt: u32,
@@ -272,12 +276,20 @@ pub const Pixels = struct {
     fn turn(p: *Pixels, a: Allocator, slot: *Slot, nr: u32, key: u64, final: bool) Error!Turn {
         const at = p.base + nr;
         if (final) {
+            const sent = slot.sent;
             slot.* = .{};
-            return .{ .id = try p.ownId(), .draw = true, .wipe = try text.fmt(a, "\x1b_Ga=d,d=I,i={d},q=2\x1b\\\x1b_Ga=d,d=I,i={d},q=2\x1b\\", .{ at, at + 1 }) };
+            var wipe: Buf = .empty;
+            if (sent[0]) try wipe.print(a, "\x1b_Ga=d,d=I,i={d},q=2\x1b\\", .{at});
+            if (sent[1]) try wipe.print(a, "\x1b_Ga=d,d=I,i={d},q=2\x1b\\", .{at + 1});
+            return .{ .id = try p.ownId(), .draw = true, .wipe = wipe.items };
         }
         if (slot.live and slot.key == key) return .{ .id = at + slot.side, .draw = false };
-        slot.* = .{ .key = key, .side = if (slot.live) slot.side +% 1 else 0, .live = true };
-        return .{ .id = at + slot.side, .draw = true };
+        const next_side: u1 = if (slot.live) slot.side +% 1 else 0;
+        slot.key = key;
+        slot.side = next_side;
+        slot.live = true;
+        slot.sent[next_side] = true;
+        return .{ .id = at + next_side, .draw = true };
     }
 
     // -- a film: four bytes per pixel, one picture after the other -----------
@@ -361,8 +373,9 @@ pub const Pixels = struct {
     pub fn pulse(p: *Pixels, a: Allocator, days: []const f64, still: bool) Error![]const u8 {
         const line = try p.drawPulse(a, days);
         const id = try p.ownId();
+        const static = still or !p.animations;
         var out: Buf = .empty;
-        if (still) {
+        if (static) {
             try p.show(a, &out, id, try p.beat(a, line, 1), days.len, 1);
         } else for (0..beats) |i| {
             const rest = 1 - flt(i) / (beats - 1);
@@ -374,7 +387,7 @@ pub const Pixels = struct {
                 try p.send(a, &out, m, try text.fmt(a, "a=f,f=100,i={d},z={d},", .{ id, beat_ms }), "a=f,");
             }
         }
-        if (!still) try out.print(a, "\x1b_Ga=a,i={d},s=3,v=2,q=2\x1b\\", .{id});
+        if (!static) try out.print(a, "\x1b_Ga=a,i={d},s=3,v=2,q=2\x1b\\", .{id});
         return (try prefix(a, try place(a, id, days.len, 1), out.items))[0];
     }
 

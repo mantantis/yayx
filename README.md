@@ -16,7 +16,7 @@ the installation as a forge, and a report of what is left to do.*
 ![Status](https://img.shields.io/badge/status-early-orange)
 ![Zig](https://img.shields.io/badge/Zig-0.17-f7a41d?logo=zig&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Arch%20Linux-1793D1?logo=archlinux&logoColor=white)
-![Best in kitty](https://img.shields.io/badge/best%20in-kitty-informational)
+![Best in kitty & Ghostty](https://img.shields.io/badge/best%20in-kitty%20%7C%20Ghostty-informational)
 ![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)
 
 </div>
@@ -119,8 +119,9 @@ whose windows are your packages, and in `boss-hp` the kernel waits under an ecli
 three health bars. If the run fails, you know the words. `railgun` is a 1984 fire
 control computer on amber phosphor: downloads charge a bank of capacitors over an
 oscilloscope, and every package arcs onto its real size in KiB/MiB on a logarithmic
-firing table. In kitty they are drawn with real pixels; other terminals, and kitty
-inside tmux, get blocks, Braille and text.
+firing table. In kitty and Ghostty they are drawn with real pixels (animations and the
+picture tube need Ghostty 1.4+); other terminals, and anything inside tmux, get blocks,
+Braille and text.
 
 <details>
 <summary>There is also one with a yak.</summary>
@@ -228,6 +229,9 @@ The first build takes about two minutes, on older machines longer.
   `YAYX_STILL`. `YAYX_PULSE=still` keeps the 30-day line in the head from moving.
 - **Languages:** yayx understands yay and pacman in English and German. In other
   languages everything still runs, with less to look at.
+- **Terminals:** Full pixel graphics work in kitty and Ghostty (1.4+ for animations
+  and the picture tube; older Ghostty versions still draw static pictures). Everywhere
+  else, and inside `tmux`, yayx falls back to blocks, Braille and text.
 - **Colors:** `mohawk-ii` has a palette of its own and follows ICHOR, the color
   tokens of the ARKHE desktop, if there are any. The other themes bring their own, too;
   next to the illogical-impulse dotfiles they follow the terminal colors generated there.
