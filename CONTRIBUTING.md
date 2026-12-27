@@ -66,7 +66,9 @@ where it comes from and leaves a draft with the notes from the changelog. Publis
 releases cannot be changed, so look at the draft first. `x.y.z-rc.1` works the same
 way and becomes a pre-release, good for trying out the way there.
 
-`tools/release.sh <new directory>` builds the same archive at home, and
+`tools/release.sh <new directory>` builds the archive at home. With Zig 0.17.1 from
+[ziglang.org](https://ziglang.org/download/) it is the same to the last byte; the one
+from Arch brings another LLVM and differs a little. And
 `gh attestation verify <archive> --repo mantantis/yayx` tells whether one was built here.
 
 ## License

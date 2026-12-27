@@ -357,7 +357,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == info · 60x18, 0 wraps
-bcff
+1de7
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 3846ee64    Themes  Röhre  Funktionen  Info  Speichern & Beenden
 db13c0a4 ╭──────────────────────────────────────────────────────────╮
@@ -367,7 +367,7 @@ db13c0a4 ╭──────────────────────�
 13b22fd4 │ Akte                 noch nichts notiert                 │
 65a649c6 │ Notlauf              nie nötig gewesen                   │
 516ae768 │                                                          │
-abeba665 │ yayx                 0.1.0-rc.1                          │
+6c035b9e │ yayx                 0.1.0                               │
 974a5da4 │ yay                  unbekannt                           │
 42c520d2 │ Terminal             unbekannt                           │
 cc2be3e7 │ Kitty-Grafik         aus (Unicode-Modus)                 │
