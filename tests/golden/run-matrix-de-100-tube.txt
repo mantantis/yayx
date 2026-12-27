@@ -1,92 +1,106 @@
 == yay -Syu · 100x40, 0 wraps
-64d1 ebb9 ae63 c6d6 94e3 c925 f0f9 304c 03b9 284c e053 d4b9 241a b8cd 6892 8409 2c68 8d51 ab55 8c77 34ec 2f8a 5061 e008
-6ad7 442d ce5f d598 a9f2 5293 6109 8ff3 5ea6 153e 2d40 9f9c 336a 4b5c 22c8 6acc 945e c2eb 0764 c444 3003 efd7 f3b7 7835
-64be 150c a66e 304f b48a 3e06 3c1d 062d d53a b3e1 d499 80bc 3f64 e79c c3f4 efe2 0988 0988 cb6c b0fa f2b2 c06e f4ce 3140
-977a ad99 af6e b570 6287 dc2f 4d59 8d0f 7df7 6aa2 7720 f604 65e9 5303 2b77 4633 762c a4dd f92f 8dd2 acc7 20d1 6b3f a86c
-d379 9c1c e1a0 3920 e0c5 bbe7 42f9 99e9 05f6 e7b2 ed61 4162 a05f 9ff8 adff 4a64 7e85 b101 3d2b faea 8a77 65a2 45ac fbe5
-3c66 0565 1101 1b7e 36ab b5f4 ff96 b868 cf85 15af a330 b6c9 fefb 4298 2dd0 6764 f6d5 1f77 fca6 6806 808a e910 c189 67ed
-7440 c94b 3295 16d6 8111 1f59 ed2f 7540 7026 39bf 941b 2eb8 67ac 7c60 80d9 35e5 39a6 8ca3 82d5 63a2 28a5 5c5e 0d31 f750
-2034 07bb 72b2 b7be a8c0 9053 882e 96de 4858 4393 22bf b19a 9f63 6bb9 04eb 081e de96 4434 3891 a018 8601 a850 d109 f7d7
-a2f1 c6f5 809a d779 62d5 1b27 5220 7764 7a54 1b1b 4f23 ec2a 9304 2dbb 8e9b ab7e f64c 2c03 f0bf 66f6 8f9d 3735 3ba3 9d8f
-82e5 67bc ac62 a4b6 bb8d ebfb 7ed9 db83 82d2 7c00 f426 c73b a269 918d eff1 46e3 c5b6 b252 773c afe1 d321 7d65 349d fcd1
-991b 9ae9 82d7 36d3 5801 0047 6ca4 9445 a88c 5676 01cf 4f13 fa0e 92c0 d9e7 4fa4 2c21 c100 dd1b ad0b b3cd 9e38 6041 852c
-23ff 29bd 7ec0 64d5 7d22 9d69 3562 a100 ce21 6c36 bf34 83bd 8221 7668 36ed 2a69 cfca 1949 596e 5520 99c9 7c86 8236 2962
-213b 7ea8 12b4 4cb2 e12c 1161 59ee a5e9 8a6a 8827 1ea4 699e e481 03d4 1d33 827c 014f b40f fbc0 0914 9dc5 8dcb 9b56 0b15
-62f0 f722 e204 7498 1e9e a47b 2319 f867 4924 55d2 55d2 71a4 71a4 9488 9488 93ba 93ba 2cf0 1903 8565 1d36 0b00 e46b 13c1
-2c64 ec99 5054 6b16 aece 9d61 54a8 09a3 23df 1738 47d1 4bb2 4208 a07c 4e64 1181 b8f3 9900 a1b8
-15d8929e ╭─ ▒▒▒▒ Λ YAYX │ matrix │ 16px-KITTY │ yay -Syu
-151673c9 ◈ [SYNC] Paketdatenbanken werden synchronisiert …
-34084632  core                 842,1 KiB  38,4 MiB/s 00:00 ⟦▒▒████████████████████████████████████▒▒⟧ 100%
-c67c8ee7  extra                842,1 KiB  38,4 MiB/s 00:00 ⟦▒▒████████████████████████████████████▒▒⟧ 100%
-79887cbe  multilib             842,1 KiB  38,4 MiB/s 00:00 ⟦▒▒████████████████████████████████████▒▒⟧ 100%
-dd4485fc ⚡ [UPGRADE] Durchsuche AUR nach Updates...
-36b8f86f ⚡ [UPGRADE] Vollständige Systemaktualisierung wird gestartet …
+6d07 ce8b 67f5 2d23 a1b7 ea66 827a 6cbc 0380 039f b6ca 1d22 4ae9 26ed 038f efec 6c71 29a0 8111 20ec d636 59cc 5d71 915d
+a3ac 9279 b2a9 6d3a 3034 5704 5200 fa97 8770 f8e9 57fd 32b4 0d4f 2ece 36f7 7dc8 4b7a d0d7 6dfc ec92 8025 39e6 27bb 7ec8
+2d30 7e25 564e a8b9 7eaa c9b6 07a5 a1b4 5759 bb91 49ad 0b66 612b 9a38 4e7d 8042 f5b6 f5b6 9da1 bee0 3f15 e39c a160 716e
+488c 023a b27e 06f6 3ee8 cd10 7ee0 5375 bb00 fd44 113a 6df3 4997 2a1f e708 7c3e fb94 34b5 4c07 8618 abeb a881 634b 1ad8
+f327 9194 5747 46fa 34e4 1e7f b174 35ce 04cb 2cf4 aa91 a57e 625a 9e85 1e3d 57ce 29e8 72f7 352c bbb9 81a1 866c 7e24 1bbf
+6195 632c 194a 720c 572c df8e 13ba bed1 9a7b 8a17 b3b0 bb71 e458 b62a 27f6 f0e4 d4a0 b3a8 4dac 430e f88b 0d9d 4be9 3ec0
+2fbf c09d ba83 bd55 860e 59b8 e04a b72d fa84 9bcd d3be ec3c 12e8 627e fc8a d219 148e eed1 1da2 5a0d 2c74 d70d 434d 8288
+35c5 ead4 fb1f 65a0 fc32 dbcb bed7 a96f 73b5 3ce9 1421 4fa4 21f1 4e0b f6cf 8b8f 74ce 0a26 ac86 34ed 3583 ae82 e3e9 c15a
+0fa7 9464 4792 d661 b78e e5c4 8f33 62ef af2e 20dd 86e2 ee47 b781 7225 d2a6 fb65 4f2b f12a e984 1658 7076 bf61 15ae c5c9
+2a53 8d87 1c09 74c4 3e21 e532 7c56 c9bf f9eb d91b 8d08 8ae7 3d8a 0ade c1f9 a9ce 93ed b9a7 250e 3d93 a236 783e b50c 3ef7
+55c3 8ad4 1149 578b 0eb6 31f6 fdd0 18b0 b129 3b46 9fa7 0ad8 9d67 252f 7826 e6c4 20fa 888b a35e 020f 3d73 5c08 7366 728e
+3c5c 300c ef78 5d73 c088 ed9f cdae 10ae 4bf3 03dd 8823 a68b f70a 7f31 2b4f 4663 98a3 83da dbe5 3bc8 557a dc5b a1a0 7138
+5d41 faba c02f e0e8 9559 6424 fbcf ba4c 96aa 0373 6058 b2b6 3e2d b3e9 60b2 a325 8e5c 3452 0402 62b3 8ee9 175c 028c 6e9d
+bb6d 5d87 aa78 e133 dab7 3984 13aa 1bbe 2e7c 3f2f ffb7 b94a d39d 7488 b566 b530 55f7 9310 e807 fd6d 8486 910d 2f34 b03f
+d5f3 1d64 5c46 09ab 677c 02cb 16c8 3e5b ab81 832c b3ed d58b cc6c c4b7 817d c6ba 60db e459 8e37
+22c80566 YAYX  matrix · yay -Syu
+605521e5 ▍SYNC    Paketdatenbanken werden synchronisiert …
+7b4b75ae  core                 842,1 KiB  38,4 MiB/s 00:00  ────────────────────────────────────────◉ 100%
+f55b9ea1  extra                842,1 KiB  38,4 MiB/s 00:00  ────────────────────────────────────────◉ 100%
+e7660244  multilib             842,1 KiB  38,4 MiB/s 00:00  ────────────────────────────────────────◉ 100%
+b923ba3e ▍UPGRADE Durchsuche AUR nach Updates...
+ef6c9b61 ▍UPGRADE Vollständige Systemaktualisierung wird gestartet …
 81c699a4 Abhängigkeiten werden aufgelöst …
 48c77e64 Nach in Konflikt stehenden Paketen wird gesucht …
 e2bde459
-1199cde6 ◈ [PLAN] MANIFEST · 11 Pakete · 305,01 MiB Download · netto 3,95 MiB
-8ab27261    ◇ Kernel & Boot · 2
-34cfc6cf    │   intel-ucode      20260812-1    → 20261111-1        7,20 MiB
-d57faa8e    │   linux            7.3.7.arch1-1 → 7.3.8.arch1-1   140,21 MiB
-604a22a7    ◇ Systembasis · 1
-127f3564    │   systemd          259.4-1       → 259.5-1           9,84 MiB
-649a54d5    ◇ Grafik · 1
-65fc71db    │   mesa             1:26.1.0-1    → 1:26.2.0-1       42,10 MiB
-ffa76af7    ◇ Hyprland & Desktop · 2
-ae1d71bd    │ • hyprland         0.57.1-1      → 0.58.0-1         18,40 MiB
-edaa7c44    │   kitty            0.51.1-1      → 0.51.2-1         15,90 MiB
-9cfbfbcb    ◇ Bibliotheken · 2
-8bf4d66f    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0,31 MiB
-be5bc286    │   python-filelock  4.2.2-1       → 4.2.3-1           0,03 MiB
-71313ed6    ◇ Anwendungen & Werkzeuge · 3
-82932970    │ • apparmor         4.1.8-2       → 5.0.2-2           2,10 MiB
-98e8b551    │   tmux             3.8-1         → 3.8_a-1           0,42 MiB
-93a369ff    │   zig              0.17.0-1      → 0.17.1-2         68,50 MiB
-dc913bb5    ────────────────────────────────────────────────
-8d5199d5    ▍ ⏻ Danach Neustart empfohlen: neuer Kernel (linux)
-c7bc4120    ▍ ↪ Danach neu anmelden: Hyprland-Stack (hyprland)
+25e90796 ▍PLAN    MANIFEST · 11 Pakete · 305,01 MiB Download · netto 3,95 MiB
+89f008cd    ◇ Kernel & Boot · 2
+84d6305e    │   intel-ucode      20260812-1    → 20261111-1        7,20 MiB
+b4a38ce6    │   linux            7.3.7.arch1-1 → 7.3.8.arch1-1   140,21 MiB
+d196c83f    ◇ Systembasis · 1
+fd983e59    │   systemd          259.4-1       → 259.5-1           9,84 MiB
+071488f7    ◇ Grafik · 1
+9600297c    │   mesa             1:26.1.0-1    → 1:26.2.0-1       42,10 MiB
+5b422913    ◇ Hyprland & Desktop · 2
+a5bfb159    │ • hyprland         0.57.1-1      → 0.58.0-1         18,40 MiB
+151b55be    │   kitty            0.51.1-1      → 0.51.2-1         15,90 MiB
+96bb09a0    ◇ Bibliotheken · 2
+770daeb1    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0,31 MiB
+35bf9eba    │   python-filelock  4.2.2-1       → 4.2.3-1           0,03 MiB
+8ba9bf2f    ◇ Anwendungen & Werkzeuge · 3
+8150de12    │ • apparmor         4.1.8-2       → 5.0.2-2           2,10 MiB
+776a9eb8    │   tmux             3.8-1         → 3.8_a-1           0,42 MiB
+d3ff3656    │   zig              0.17.0-1      → 0.17.1-2         68,50 MiB
+0af597fc    ────────────────────────────────────────────────
+5e45de2a    ▍ ⏻ Danach Neustart empfohlen: neuer Kernel (linux)
+d05dc15c    ▍ ↪ Danach neu anmelden: Hyprland-Stack (hyprland)
 d27a07aa    ▍ • 2 große Versionssprünge
 e2bde459
 7dee7afd :: Installation fortsetzen? [J/n] j
-a6d718bd ⬇ [FETCH] Pakete werden empfangen …
-ac185c10    ╭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-464a6c3a    ╰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⣤⣤⣤⣤⣤⣤⣤⣤⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡀⣀⣀⣀⣀⣀
-826ae782    ✓ 8 Pakete · 304,2 MiB in 00:05 · Ø 60,8 MiB/s · Spitze 295,9 MiB/s
-ba1c504a ( 1/11) Schlüssel im Schlüsselbund werden geprüft      ⟦▒▒█████████████████████████████████▒▒⟧ 100%
-46995c8d ( 2/11) Paket-Integrität wird überprüft                ⟦▒▒█████████████████████████████████▒▒⟧ 100%
-151504a9 ( 3/11) Paket-Dateien werden geladen                   ⟦▒▒█████████████████████████████████▒▒⟧ 100%
-9d7164aa ( 4/11) Auf Dateikonflikte wird geprüft                ⟦▒▒█████████████████████████████████▒▒⟧ 100%
-34e359c1 ( 5/11) Verfügbarer Festplattenspeicher wird ermittelt ⟦▒▒█████████████████████████████████▒▒⟧ 100%
-17e96afe 🔒 [HOOKS] Pre-transaction-Hooks werden gestartet …
-1d57d6bd    ◎ Performing snapper pre snapshots fo…  Schnappschuss #2431 root
+bab59fae ▍FETCH   Pakete werden empfangen …
+31fe5e38    ✓ 8 Pakete · 304,2 MiB in 00:05 · Ø 60,8 MiB/s · Spitze 295,9 MiB/s
+b706ad66 ▍VERIFY  Pakete werden geprüft …
+b0756b0a    Schlüssel ◉   Integrität ◉   Dateien ◉   Konflikte ◉   Speicherplatz ◉
+792a925d ▍HOOKS   Pre-transaction-Hooks werden gestartet …
+af0b201e    ◎ Performing snapper pre snapshots fo…  Schnappschuss #2431 root
 c9eb716a    ◎ Waiting for limine-snapper-sync to …
-93ea88d4    ✓ 2 Pre-Hooks in 1 s
-3eb3480f ⚙ [INSTALL] Paketänderungen werden verarbeitet …
-20a3d87c ▲ WARN Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
+a4cfb8c2    ✓ 2 Pre-Hooks in 1 s
+0c295320 ▍INSTALL Paketänderungen werden verarbeitet …
+7fa30f8c ▍WARN    Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
 bc57c4ef Optionale Abhängigkeiten für kitty
 fb3f3b71     imagemagick: Bilder mit icat anzeigen [installiert]
-8ef38193    • • • • ◆ ◆ • • • • •
-22ad8e81    ✓ 11 von 11 Paketen in 00:08 · 11 aktualisiert
-3887e886 🔒 [HOOKS] Post-transaction-Hooks werden gestartet …
-dba8740e    ⏻ Arming ConditionNeedsUpdate
-ae6d0b39    ⏻ Reloading system manager configurat…
+1f4db95f ▍HOOKS   Post-transaction-Hooks werden gestartet …
+30396896    ⏻ Arming ConditionNeedsUpdate
+d5074ebe    ⏻ Reloading system manager configurat…
 f1df047d    ⊞ Updating module dependencies
-e711a6a5    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.3.8-arch1-1
-0af9d7cb    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
-729619ec    ⊙ Signing EFI binaries                  ◉ versiegelt
-77a12a07    ◎ Performing snapper post snapshots f…  Schnappschuss #2432 root
-4bc215d0    ✓ 7 Hooks in 6 s
-c3bf04cc ⚡ [AUR] Erstelle Paket: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)
-fc3667f0 ╰──● 00:30 · 11 Pakete · 305,01 MiB · Neustart: linux ─────────────────────────────────────────────
+22537854    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.3.8-arch1-1
+f2136403    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
+a99347d6    ⊙ Signing EFI binaries                  ◉ versiegelt
+817df45b    ◎ Performing snapper post snapshots f…  Schnappschuss #2432 root
 e2bde459
-282b0632 ╭─ REPORT · 1,7 GiB frei machbar ───────────────────────────────────────────╮
-80986a5d │   PACKAGE               STATUS                          ACTION        AGE │
-e34ada8e │   ───────────────────── ─────────────────────────────── ───────────── ─── │
-2208a82a │ ! /etc/pacman.conf      .pacnew wartet                  sudo pacdiff      │
-4291d5f7 │ ↓ rust, spdlog, chrpath überflüssig, 439,0 MiB          yay -Yc       neu │
-f3981620 │ ↓ ~/.cache/yay          1,3 GiB Bauten                  yay -Sca      5 T │
-b07a8988 │ ○ makemkv               als veraltet markiert           abwarten          │
-1539999b │ · quickshell            lokal 0.3.2-1.1 > extra 0.3.2-1 erledigt sich     │
-587126cb │ · libretro-mrboom-git   als veraltet markiert           bei -git egal     │
-dfe14a58 │ ✓ antigravity-cli       als veraltet markiert           erledigt      4 T │
-7e290c06 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info  ✓ erledigt ───────────────────╯
+e2bde459
+60595927                            ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ
+3430772f                                    ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ
+55e5ef66                                  ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ
+78b417c0                                ｲｳ              ﾓﾌｾｲｿﾚ            ｻﾗｷﾐﾖｱ
+d474f4d5                                ﾌｱ                    ﾚｵ        ﾋﾛ      ﾇﾃ
+a51d86a8                              ﾅﾐ        ｶｷﾈｺ          ｳﾐ  ｹﾔﾅﾛ  ｸｸ      ﾒﾙ
+b6d0f170                              ｵﾌ        ｷｴﾄﾐ  ｿｺﾐﾂｺｽﾍｶ    ﾜﾌﾎﾍ    ﾘｹﾚﾕｾﾉ
+e2bde459
+51f62964                                         linux · neuer Kernel
+e2bde459
+016adf2a                                                 ｱｹ   ｷﾊ
+d868c92d                                                 ﾒｶｹ ﾎｹｼ
+ec66e784                                                  ｺｽﾎｵｱｾ
+5bb0cc40                                     ﾏﾅｲｴﾁｳﾁﾉｼﾋﾁﾍﾀﾁﾔｲﾇﾇｳｶﾛｻﾀﾀﾈﾐﾕﾚｹ
+017dcc1f                                ﾊｶｷﾙﾋｽﾌﾕｼｹﾀﾑﾓﾛﾛﾎﾆﾉｾｲｿﾌｶｼﾌﾂｱｱﾎｺﾜﾘｱｲﾈｶﾈﾀﾄ
+4fe7ba1f                               ｿﾔｺｷｷｳﾁﾍﾂｷｴｶﾈｽｲﾑﾇｸｺﾇｱｻｷｺｹﾔﾜｻﾎﾕｳﾌﾅﾑﾛﾏｾﾋﾉﾔﾅ
+310bc51b                                ｽｴﾇﾒﾙﾜｹｳﾌﾜｼｲｱﾛｺﾈﾕｻﾄﾋﾕﾓﾖﾏﾌﾄﾓｱｲﾈﾘﾁｳﾌｼﾁﾑﾒﾖ
+ea39addd                                     ﾕﾐｺﾓｶｼﾃﾔﾛﾎﾈﾆｲﾉﾕﾇﾏﾑﾉﾆﾒﾇﾅｱｼﾌﾛﾈﾆ
+e2bde459
+58438c4c    ──────────────────────────────────────────────────────────────────────────────────────────────━
+902c9391    ✓ 11 von 11 Paketen in 00:14 · 11 aktualisiert · 7 Hooks · Neustart empfohlen
+1d661075 ╰──● 00:36 · 11 Pakete · 305,01 MiB · Neustart: linux ─────────────────────────────────────────────
+e2bde459
+a9016df5 ╭─ REPORT · 1,7 GiB frei machbar ───────────────────────────────────────────╮
+ef3293a8 │   PACKAGE               STATUS                          ACTION        AGE │
+fc9e3047 │   ───────────────────── ─────────────────────────────── ───────────── ─── │
+4f8a09ba │ ! /etc/pacman.conf      .pacnew wartet                  sudo pacdiff      │
+77b432a9 │ ↓ rust, spdlog, chrpath überflüssig, 439,0 MiB          yay -Yc       neu │
+1637f268 │ ↓ ~/.cache/yay          1,3 GiB Bauten                  yay -Sca      5 T │
+7b531404 │ ○ makemkv               als veraltet markiert           abwarten          │
+f01ec285 │ · quickshell            lokal 0.3.2-1.1 > extra 0.3.2-1 erledigt sich     │
+b2f98e5b │ · libretro-mrboom-git   als veraltet markiert           bei -git egal     │
+e91fd496 │ ✓ antigravity-cli       als veraltet markiert           erledigt      4 T │
+af8ee7e1 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info  ✓ erledigt ───────────────────╯

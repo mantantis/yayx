@@ -235,7 +235,7 @@ class Session:
         shutil.rmtree(self.dir)
 
 
-TABS = {"de": ("Themes", "Röhre", "Funktionen", "Info", "Speichern & Beenden"), "en": ("Themes", "Tube", "Features", "Info", "Save & Exit")}
+TABS = {"de": ("Themes", "Effekte", "Funktionen", "Info", "Speichern & Beenden"), "en": ("Themes", "Effects", "Features", "Info", "Save & Exit")}
 WORDS = {"de": ("Update-Theme", "Gilt für", "Manifest vor dem", "Diese Maschine", "Änderungen verwerfen"),
          "en": ("Update theme", "Applies to", "Pre-upgrade manifest", "This machine", "Discard changes")}
 
@@ -387,16 +387,36 @@ def features(new):
 
 def tube(new):
     s = new(config="")
-    s.click("Röhre")
+    s.click("Effekte")
     assert "Aus: Ein Lauf beginnt" in s.text()
     s.send("+")
     s.wait(lambda: "Aus:" not in s.text() and "Die Röhre braucht kitty" in s.text(), "tube")
     s.send("esc", "j").ended()
 
 
+def effects(new):
+    s = new(config="theme = matrix\n")
+    s.click("Effekte")
+    for what in ("Weißes Kaninchen", "Wolkenbruch", "Druckwelle", "Blitze", "Zeitstillstand", "Raketen", "Zwei Pillen"):
+        assert what in s.text(), what + "\n" + s.text()
+    s.click("Weißes Kaninchen")
+    s.send("down")  # its help names the rockets, too
+    s.click("Raketen")
+    sound(s)
+    s.send("3")
+    s.wait(lambda: "[Eigene Auswahl]" in s.text(), "custom")
+    s.send("f10", "enter").send("x").ended()
+    assert "matrix_rockets = true" in s.saved() and "matrix_rabbit = false" in s.saved(), s.saved()
+    s = new(config="theme = matrix\nprofile = cinema\n")
+    s.click("Effekte")
+    s.read(1)
+    sound(s)
+    s.send("esc").ended()
+
+
 def episode(new):
     s = new(config="theme = synchro\ntube = true\n")
-    s.click("Röhre")
+    s.click("Effekte")
     s.wait(lambda: "EPISODE 01" in s.text() and "yay -Syu" in s.text() and "DEMO" in s.text() and "第1話" in s.text(), "card")
     s.send("esc", "j").ended()
 
@@ -470,7 +490,7 @@ def killed(new):
 
 SIZES = ((116, 30), (100, 40), (89, 30), (60, 18), (200, 60))
 jobs = [every_page(c, r, l, t) for i, (c, r) in enumerate(SIZES) for l, t in (("de", ("mohawk-ii", "synchro", "mohawk")[i % 3]), ("en", ("arcade", "konsens", "random")[i % 3]))]
-jobs += [too_small, saving, saving_stays, discarding, not_writable, language, language_of_the_call, features, tube, episode, defaults, mouse, taking_back, papers, full_demo, pictures, odd_input, killed]
+jobs += [too_small, saving, saving_stays, discarding, not_writable, language, language_of_the_call, features, tube, effects, episode, defaults, mouse, taking_back, papers, full_demo, pictures, odd_input, killed]
 
 
 def attempt(job):

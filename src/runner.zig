@@ -96,6 +96,7 @@ pub fn newStream(app: App, cfg: config.Config, pixels: bool, l: Lang, with_facts
         .palette = palette,
         .sheet = sheet,
         .tube = cfg.tube,
+        .fx = cfg.fx(),
         .lang = l,
         .features = .{ .manifest = cfg.manifest, .download = cfg.download_graph, .forge = cfg.install_mosaic, .hooks = cfg.hook_stage },
         .cols = @max(20, window.ws.col),
@@ -131,7 +132,13 @@ pub fn playDemo(app: App, cfg: config.Config, pixels: bool, l: Lang, banner: boo
         try s.title((try episode.cardFor(app.arena, &.{"-Syu"})).?, episode.count(app.gpa, io, app.env, false), "yay -Syu", true)
     else
         try s.opening(demo.command(l), true, pulseRests(app.env), pty.clock()));
-    for (try demo.tape(app.arena, l, s.o.cols)) |piece| {
+    while (s.storm != null) { // nothing to show underneath, unlike in a real run
+        if (skippable) {
+            if (pty.keyWithin(s.patience())) return false;
+        } else try io.sleep(.fromMilliseconds(s.patience()), .awake);
+        try writeStdout(io, try s.tick(pty.clock()));
+    }
+    for (try demo.tape(app.arena, l, s.o.cols, cfg.theme)) |piece| {
         if (piece.bytes.len > 0) try writeStdout(io, try s.feed(piece.bytes, pty.clock()));
         const end = pty.clock() + piece.pause;
         while (true) {

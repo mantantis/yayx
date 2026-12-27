@@ -101,6 +101,9 @@ pub const Palette = struct {
     }
 };
 
+/// The one color of `matrix` that no wallpaper changes.
+pub const matrix_green = rgb(72, 224, 150);
+
 /// Colors by meaning. `signal` = your turn, `system` = commands, `time` = wait,
 /// `ok` = done, `info` = good to know.
 pub const Tones = struct {
@@ -141,7 +144,7 @@ pub const Tones = struct {
 
     pub fn of(t: Theme, p: Palette, c: Roles) Tones {
         if (t == .mohawk_ii) return .from(c);
-        const second = if (t == .mohawk) p.cyan else p.secondary;
+        const second = if (t == .mohawk) p.cyan else if (t == .matrix) matrix_green else p.secondary;
         const hue = vivid(second);
         const steel = lerp(body_ink, hue, 0.38);
         return .{
@@ -151,6 +154,7 @@ pub const Tones = struct {
                 .konsens => rgb(255, 170, 0),
                 .nachleuchten => rgb(235, 22, 44),
                 .mohawk => p.pink,
+                .matrix => matrix_green,
                 else => p.accent,
             },
             .second = second,
@@ -193,7 +197,7 @@ pub fn kanji(t: Theme) bool {
 
 /// Themes with their own phase lines instead of `[TAG]`.
 pub fn quietHeads(t: Theme) bool {
-    return kanji(t) or t == .konsens or t == .mohawk;
+    return kanji(t) or t == .konsens or t == .mohawk or t == .matrix;
 }
 
 /// Everything about the theme of a run. Lives as long as the run does.
@@ -205,6 +209,8 @@ pub const Kit = struct {
     tones: Tones = .from(.{}),
     /// Null outside Kitty.
     sheet: ?*Sheet = null,
+    /// What `matrix` does on top.
+    fx: @import("matrix.zig").Fx = .{},
     ticks: usize = 0,
     /// `arcade` awards more for every further package.
     scores: std.AutoHashMapUnmanaged(u64, u8) = .empty,

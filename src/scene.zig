@@ -133,15 +133,16 @@ pub const Scene = struct {
         sc.s = null;
         sc.screen.clear();
         _ = sc.arena.reset(.retain_capacity);
-        const cut = try demo.scene(sc.arena.allocator(), sc.o.lang, sc.o.cols, sc.which);
+        const cut = try demo.scene(sc.arena.allocator(), sc.o.lang, sc.o.cols, sc.which, sc.o.theme);
         sc.o.now = now;
         const s = try stream.Stream.create(sc.gpa, sc.px, sc.o);
         sc.s = s;
         for (cut.pieces[0..cut.before]) |p| try sc.screen.write(try s.feed(p.bytes, now), a, uploads);
         sc.screen.clear();
+        if (sc.which == .begin) try sc.screen.write(try s.opening(demo.command(sc.o.lang), true, true, now), a, uploads);
         sc.pieces = cut.pieces[cut.before..];
         sc.at = 0;
-        sc.due = now;
+        sc.due = now + @as(f64, if (sc.which == .begin) 3 else 0);
         sc.rounds += 1;
     }
 
@@ -165,9 +166,9 @@ pub const Scene = struct {
                 try sc.screen.write(try s.finish(now), a, uploads);
                 try sc.screen.write(try s.close(0, now), a, uploads);
             }
-            sc.due = now + pause;
+            sc.due = now + pause + if (s.bow) |b| b.end else 0;
         }
-        try sc.screen.write(try s.tick(now), a, uploads);
+        try sc.screen.write(if (s.bow != null) (try s.encore(0, now, false)).? else try s.tick(now), a, uploads);
     }
 };
 
@@ -192,8 +193,9 @@ test "the small screen follows a stream" {
 test "every scene plays in every size and starts over" {
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
-    for (std.enums.values(demo.Scene)) |which| for ([_][2]usize{ .{ 56, 5 }, .{ 76, 12 } }) |z| {
-        var sc: Scene = .init(testing.allocator, null, which, .{ .cols = z[0] + 1, .rows = z[1] + 3, .lang = .de });
+    for ([_]@FieldType(stream.Options, "theme"){ .mohawk_ii, .matrix }) |theme| for (std.enums.values(demo.Scene)) |which| for ([_][2]usize{ .{ 56, 5 }, .{ 76, 12 }, .{ 76, 15 } }) |z| {
+        const all: @FieldType(stream.Options, "fx") = .{ .rabbit = z[1] != 12, .bolts = true, .freeze = true, .rockets = true, .pills = true };
+        var sc: Scene = .init(testing.allocator, null, which, .{ .theme = theme, .fx = all, .cols = z[0] + 1, .rows = z[1] + 3, .lang = .de });
         defer sc.deinit();
         var now: f64 = 0;
         var most: usize = 0;
@@ -203,6 +205,6 @@ test "every scene plays in every size and starts over" {
             most = @max(most, sc.screen.tail(99).len);
             try testing.expect(now < 60);
         }
-        try testing.expect(most >= 3);
+        try testing.expect(most >= @as(usize, if (which == .begin) 1 else 3));
     };
 }

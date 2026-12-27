@@ -1,8 +1,8 @@
 == themes · 60x18, 0 wraps
-19c1 8131 3cbe e3df 9380 eb08 5586 ef71 35a2 9df0 36ef 7a80 2c6f c40e a402 36b6 d96c 3787 b8ba 7496 14a0 176f dcdc bd39
-1b33 b5bc febc a4c0 999c 73d4
+712d 228a c121 487f e395 b83c 5532 59ab eaf5 b538 f7af caa4 0709 a1e5 3b21 97a2 35b7 5000 aff5 ca97 ef06 6063 fd17 7a5a
+3112 0b5e 7d8c 1982 8f43 8825
 7a21719b   F2 Auto · Deutsch  yayx Setup Utility
-b0ee3a2d    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
 5c9d1f58 │ Update-Theme                                 [mohawk-ii] │
 516ae768 │                                                          │
@@ -12,7 +12,7 @@ e911a733 │  · mohawk         ▕───▸· · · · · · · · · · · 
 2ded190a │  · railgun        ▕━━━━═━━━━═▏┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄▏  35%   │
 4279a02f │  · katana         ⟨━━━━━━━━━━▰▰▰❯░▫──▫──▫──▫──▫─⟩  47%   │
 f169de72 │  · boss-hp        ┃███████████▓▒░···············┃  59%   │
-b6b44093 │  · matrix         ⟦ｸｻｾﾁﾄﾇ0ｲｵｸｻｾﾁﾄﾇ0ｲｵｸｻ⠈⠐⠠⠁⠂⠄⠈⠐⠠⟧  70% ↓ │
+53737424 │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆﾈｱﾛﾝﾆﾃ─────────·  70% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 8a02194c │ ◇  SYNC     Paketdatenbanken werden synchronisiert …     │
@@ -21,9 +21,9 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade marked · 60x18, 0 wraps
-5e2a c665 104b 9c95 b2a8 869b 87b8 7438 a095 527a 4b17 a873
+4f9a ae90 dd02 6f8d 372a d6c3 a34d 01ba 23e8 22a8 27d3 e097
 7a21719b   F2 Auto · Deutsch  yayx Setup Utility
-b0ee3a2d    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
 5c9d1f58 │ Update-Theme                                 [mohawk-ii] │
 516ae768 │                                                          │
@@ -33,7 +33,7 @@ c1edb770 │▎ · arcade         [━━━━━━━Y●▪  ▪  ▪ ●▪
 58eb11cb │  · railgun        ▕━═━━━━═━━━━▏┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·▏  38%   │
 fc8a1e55 │  · katana         ⟨━━━━━━━━━━▰▰▰╱░▫──▫──▫──▫──▫─⟩  50%   │
 b408dc4a │  · boss-hp        ┃███████████▓▒░···············┃  62%   │
-aeef2c11 │  · matrix         ⟦ｸｻｾﾁﾄﾇ0ｲｵｸｻｾﾁﾄﾇ0ｲｵｸｻｾ⠂⠄⠈⠐⠠⠁⠂⠄⟧  74% ↓ │
+0d99843c │  · matrix          ﾂﾃｱﾗﾘﾆｿﾀﾛﾔﾕﾃｼｽﾘﾑﾒﾀｹｺﾕ────────·  74% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 ae1c0b54 │ ◈ [SYNC] Paketdatenbanken werden synchronisiert …        │
@@ -42,9 +42,9 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade chosen · 60x18, 0 wraps
-ac12
+3089
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-b0ee3a2d    Themes  Röhre  Funktionen  Info  Speichern & Beenden
+6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
 fb5a83d9 │ Update-Theme                                    [arcade] │
 516ae768 │                                                          │
@@ -54,7 +54,7 @@ fb5a83d9 │ Update-Theme                                    [arcade] │
 bd9ab4a7 │  · railgun        ▕━━━━═━━━━═━━━━═━━◈┄┄·┄┄┄┄┄·┄┄▏  62%   │
 ac360036 │  · katana         ⟨━━━━━━━━━━━━━━━━━▰▰▰⟩░──▫──▫─⟩  74%   │
 0cb2ba8f │  · boss-hp        ┃████▓▒░······················┃  86%   │
-0475e092 │  · matrix         ⟦ｳｶｹｼｿﾂﾅﾈ1ｳｶｹｼｿﾂﾅﾈ1ｳｶｹｼｿﾂﾅﾈ1ｳ⠁⟧  97% ↓ │
+2edbb905 │  · matrix          ﾍﾊｶｵｲﾋﾊﾇｳｲﾜﾈﾇﾄﾝﾜﾙﾅﾄﾁﾚﾙﾖﾂﾁｾﾗﾖ─·  97% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 ae1c0b54 │ ◈ [SYNC] Paketdatenbanken werden synchronisiert …        │
@@ -62,11 +62,11 @@ b8c3529c │ ⚡ [UPGRADE] Aktualisierung …                            │
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
-== tube · 60x18, 0 wraps
-504c 2dd7
+== effects · 60x18, 0 wraps
+3f28 5db5
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-3ac7b6a5    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-d9f8c47c ╭──────────────────────────────────────────────────────────╮
+f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+4c3a2013 ╭──────────────────────────────────────────────────────────╮
 a6f8b70d │ Bildröhre                                                │
 516ae768 │                                                          │
 deba986e │▎•── Bildröhre          aus                               │
@@ -84,10 +84,10 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == tube on · 60x18, 0 wraps
-fc7f 470a
+6bb2 4df5
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-3ac7b6a5    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-826bc985 ╭──────────────────────────────────────────────────────────╮
+f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+14e5250e ╭──────────────────────────────────────────────────────────╮
 a6f8b70d │ Bildröhre                                                │
 516ae768 │                                                          │
 e9fa29cd │▎──• Bildröhre          an                                │
@@ -105,10 +105,10 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == tube off · 60x18, 0 wraps
-b142
+699b
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-3ac7b6a5    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-826bc985 ╭──────────────────────────────────────────────────────────╮
+f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+14e5250e ╭──────────────────────────────────────────────────────────╮
 a6f8b70d │ Bildröhre                                                │
 516ae768 │                                                          │
 deba986e │▎•── Bildröhre          aus                               │
@@ -125,20 +125,251 @@ a6829179 │ Vorschau ───────────────────�
 f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
-== features · 60x18, 0 wraps
-0c4e
+== matrix chosen · 60x18, 0 wraps
+dd6c 27af 6a7b aa57
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-bed7d6eb ╭──────────────────────────────────────────────────────────╮
-294da996 │ Profil                                        [Standard] │
+6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+0df70519 ╭──────────────────────────────────────────────────────────╮
+adbe129b │ Update-Theme                                    [matrix] │
+516ae768 │                                                          │
+722a9bbc │  · mohawk-ii      ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%    │
+ece84978 │  · mohawk         ▕────────────────────────────✧▏ 100%   │
+c617cae3 │  · arcade         [y  ▪  ▪ ●▪  ▪  ▪ ●▪  ▪ ж▪  ▪ ]   0%   │
+4443e241 │  · railgun        ▕━═━▏┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄▏  11%   │
+57af0d01 │  · katana         ⟨━━━▰▰▰✧░─▫──▫──▫──▫──▫──▫──▫─⟩  23%   │
+24d51639 │  · boss-hp        ┃██████████████████▓▒░········┃  35%   │
+7199bc26 │▎ • matrix          ﾓｱｹｻﾆﾎﾐﾛｶｸﾃﾋﾍﾘ───────────────·  47% ↓ │
+516ae768 │                                                          │
+a6829179 │ Vorschau ─────────────────────────────────────────────── │
+52255552 │ ▍SYNC    Paketdatenbanken werden synchronisiert …        │
+0a30c408 │ ▍UPGRADE Aktualisierung …                                │
+f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
+628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
+
+== effects of matrix · 60x18, 0 wraps
+c52b 1665 c762 0bdd
+d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
+f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+14e5250e ╭──────────────────────────────────────────────────────────╮
+c159f01e │ Effekte                                         [matrix] │
+7390c13a │▎──• Weißes Kaninchen          an                         │
+c3db5a64 │ ──• Wolkenbruch               an                         │
+c0d43067 │ ──• Druckwelle                an                         │
+03f42b1c │ •── Blitze                    aus                        │
+ccd406e1 │ •── Zeitstillstand            aus                        │
+ae41a018 │ •── Raketen                   aus                        │
+77a49bed │ •── Zwei Pillen               aus                        │
+1f86bfc1 │ •── Bildröhre                 aus                        │
+a6829179 │ Vorschau ─────────────────────────────────────────────── │
+d7e06d66 │ Die Vorschau braucht ein größeres Fenster. F5 zeigt eine │
+516ae768 │                                                          │
+516ae768 │                                                          │
+f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
+628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
+
+== next effect · 60x18, 0 wraps
+f6f1 5fc2 5fc2 5fc2 5fc2 5fc2 5fc2 5fc2
+d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
+f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+14e5250e ╭──────────────────────────────────────────────────────────╮
+c159f01e │ Effekte                                         [matrix] │
+2826c226 │ ──• Weißes Kaninchen          an                         │
+2cd2e5f1 │▎──• Wolkenbruch               an                         │
+c0d43067 │ ──• Druckwelle                an                         │
+03f42b1c │ •── Blitze                    aus                        │
+ccd406e1 │ •── Zeitstillstand            aus                        │
+ae41a018 │ •── Raketen                   aus                        │
+77a49bed │ •── Zwei Pillen               aus                        │
+1f86bfc1 │ •── Bildröhre                 aus                        │
+a6829179 │ Vorschau ─────────────────────────────────────────────── │
+d7e06d66 │ Die Vorschau braucht ein größeres Fenster. F5 zeigt eine │
+516ae768 │                                                          │
+516ae768 │                                                          │
+f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
+628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
+
+== next effect · 60x18, 0 wraps
+24a7 83ea 83ea 83ea 83ea 83ea 83ea 83ea
+d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
+f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+14e5250e ╭──────────────────────────────────────────────────────────╮
+c159f01e │ Effekte                                         [matrix] │
+2826c226 │ ──• Weißes Kaninchen          an                         │
+c3db5a64 │ ──• Wolkenbruch               an                         │
+853d7e40 │▎──• Druckwelle                an                         │
+03f42b1c │ •── Blitze                    aus                        │
+ccd406e1 │ •── Zeitstillstand            aus                        │
+ae41a018 │ •── Raketen                   aus                        │
+77a49bed │ •── Zwei Pillen               aus                        │
+1f86bfc1 │ •── Bildröhre                 aus                        │
+a6829179 │ Vorschau ─────────────────────────────────────────────── │
+d7e06d66 │ Die Vorschau braucht ein größeres Fenster. F5 zeigt eine │
+516ae768 │                                                          │
+516ae768 │                                                          │
+f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
+628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
+
+== next effect · 60x18, 0 wraps
+7101 9ff9 9ff9 9ff9 9ff9 9ff9 9ff9 9ff9
+d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
+f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+14e5250e ╭──────────────────────────────────────────────────────────╮
+c159f01e │ Effekte                                         [matrix] │
+2826c226 │ ──• Weißes Kaninchen          an                         │
+c3db5a64 │ ──• Wolkenbruch               an                         │
+c0d43067 │ ──• Druckwelle                an                         │
+b05711a1 │▎•── Blitze                    aus                        │
+ccd406e1 │ •── Zeitstillstand            aus                        │
+ae41a018 │ •── Raketen                   aus                        │
+77a49bed │ •── Zwei Pillen               aus                        │
+1f86bfc1 │ •── Bildröhre                 aus                        │
+56ddc637 │ Aus. So sähe es eingeschaltet aus ────────────────────── │
+d7e06d66 │ Die Vorschau braucht ein größeres Fenster. F5 zeigt eine │
+516ae768 │                                                          │
+516ae768 │                                                          │
+f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
+628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
+
+== next effect · 60x18, 0 wraps
+8e51 e165 e165 e165 e165 e165 e165 e165
+d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
+f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+14e5250e ╭──────────────────────────────────────────────────────────╮
+c159f01e │ Effekte                                         [matrix] │
+2826c226 │ ──• Weißes Kaninchen          an                         │
+c3db5a64 │ ──• Wolkenbruch               an                         │
+c0d43067 │ ──• Druckwelle                an                         │
+03f42b1c │ •── Blitze                    aus                        │
+260670c2 │▎•── Zeitstillstand            aus                        │
+ae41a018 │ •── Raketen                   aus                        │
+77a49bed │ •── Zwei Pillen               aus                        │
+1f86bfc1 │ •── Bildröhre                 aus                        │
+56ddc637 │ Aus. So sähe es eingeschaltet aus ────────────────────── │
+d7e06d66 │ Die Vorschau braucht ein größeres Fenster. F5 zeigt eine │
+516ae768 │                                                          │
+516ae768 │                                                          │
+f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
+628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
+
+== next effect · 60x18, 0 wraps
+5fb1 2c4d 2c4d 2c4d 2c4d 2c4d 2c4d 2c4d
+d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
+f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+14e5250e ╭──────────────────────────────────────────────────────────╮
+c159f01e │ Effekte                                         [matrix] │
+2826c226 │ ──• Weißes Kaninchen          an                         │
+c3db5a64 │ ──• Wolkenbruch               an                         │
+c0d43067 │ ──• Druckwelle                an                         │
+03f42b1c │ •── Blitze                    aus                        │
+ccd406e1 │ •── Zeitstillstand            aus                        │
+6767f416 │▎•── Raketen                   aus                        │
+77a49bed │ •── Zwei Pillen               aus                        │
+1f86bfc1 │ •── Bildröhre                 aus                        │
+56ddc637 │ Aus. So sähe es eingeschaltet aus ────────────────────── │
+d7e06d66 │ Die Vorschau braucht ein größeres Fenster. F5 zeigt eine │
+516ae768 │                                                          │
+516ae768 │                                                          │
+f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
+628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
+
+== next effect · 60x18, 0 wraps
+7199 b6df b6df b6df b6df b6df b6df b6df
+d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
+f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+14e5250e ╭──────────────────────────────────────────────────────────╮
+c159f01e │ Effekte                                         [matrix] │
+2826c226 │ ──• Weißes Kaninchen          an                         │
+c3db5a64 │ ──• Wolkenbruch               an                         │
+c0d43067 │ ──• Druckwelle                an                         │
+03f42b1c │ •── Blitze                    aus                        │
+ccd406e1 │ •── Zeitstillstand            aus                        │
+ae41a018 │ •── Raketen                   aus                        │
+65db26f3 │▎•── Zwei Pillen               aus                        │
+1f86bfc1 │ •── Bildröhre                 aus                        │
+56ddc637 │ Aus. So sähe es eingeschaltet aus ────────────────────── │
+516ae768 │                                                          │
+b54c8426 │    (██) j  hinein     (██) n  alles bleibt, wie es war   │
+68d54734 │ :: Installation fortsetzen? [J/n]                        │
+f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
+628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
+
+== next effect · 60x18, 0 wraps
+ec38 5e8c 5e8c 5e8c 5e8c 5e8c 5e8c 5e8c
+d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
+f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+14e5250e ╭──────────────────────────────────────────────────────────╮
+c159f01e │ Effekte                                         [matrix] │
+2826c226 │ ──• Weißes Kaninchen          an                         │
+c3db5a64 │ ──• Wolkenbruch               an                         │
+c0d43067 │ ──• Druckwelle                an                         │
+03f42b1c │ •── Blitze                    aus                        │
+ccd406e1 │ •── Zeitstillstand            aus                        │
+ae41a018 │ •── Raketen                   aus                        │
+77a49bed │ •── Zwei Pillen               aus                        │
+a45a8e40 │▎•── Bildröhre                 aus                        │
+38a2cb94 │     Kostet             nichts: kommt nur bei Störung ode │
+efd661eb │     Gilt für           Update · Installation · Entfernen │
+516ae768 │                                                          │
+a6829179 │ Vorschau ─────────────────────────────────────────────── │
+f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
+628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
+
+== last effect switched · 60x18, 0 wraps
+3f29
+d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
+f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+14e5250e ╭──────────────────────────────────────────────────────────╮
+c159f01e │ Effekte                                         [matrix] │
+2826c226 │ ──• Weißes Kaninchen          an                         │
+c3db5a64 │ ──• Wolkenbruch               an                         │
+c0d43067 │ ──• Druckwelle                an                         │
+03f42b1c │ •── Blitze                    aus                        │
+ccd406e1 │ •── Zeitstillstand            aus                        │
+ae41a018 │ •── Raketen                   aus                        │
+77a49bed │ •── Zwei Pillen               aus                        │
+191cfcc2 │▎──• Bildröhre                 an                         │
+38a2cb94 │     Kostet             nichts: kommt nur bei Störung ode │
+efd661eb │     Gilt für           Update · Installation · Entfernen │
+516ae768 │                                                          │
+a6829179 │ Vorschau ─────────────────────────────────────────────── │
+f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
+628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
+
+== arcade again · 60x18, 0 wraps
+8a9b
+d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
+f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+4c3a2013 ╭──────────────────────────────────────────────────────────╮
+a6f8b70d │ Bildröhre                                                │
+516ae768 │                                                          │
+e9fa29cd │▎──• Bildröhre          an                                │
+266203f5 │     Kostet             am Anfang nichts, am Ende zwei Se │
+efd661eb │     Gilt für           Update · Installation · Entfernen │
+516ae768 │                                                          │
+a6829179 │ Vorschau ─────────────────────────────────────────────── │
+516ae768 │                                                          │
+8d00988e │ Die Röhre braucht kitty. Sonst weiß nur die Schlusszeile │
+516ae768 │                                                          │
+516ae768 │                                                          │
+516ae768 │                                                          │
+516ae768 │                                                          │
+f8ae4cd0 ╰──────────────────────────────────────────────────────────╯
+628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
+
+== features · 60x18, 0 wraps
+0a07
+d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
+6df85c49    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+3cf7d045 ╭──────────────────────────────────────────────────────────╮
+3420fa5d │ Profil                                            [Kino] │
 516ae768 │                                                          │
 079bdf33 │▎ · Still       nur Kopfzeilen und Balken                 │
-2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
-f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
+f21aae72 │  · Standard    das Bild des Themes, ohne Bildröhre       │
+3afed60d │  • Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
-282046d5 │·•── Download-Gesamtbild        aus                       │
-7363fcfd │·•── Installations-Mosaik       aus                       │
+d0ba6505 │ ──• Download-Gesamtbild        an                        │
+064682df │ ──• Installations-Mosaik       an                        │
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
@@ -147,19 +378,19 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: standard · 60x18, 0 wraps
-b3e4 1e3f 1e3f 1e3f
+8884 61c5 61c5 61c5
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-591e5f7a ╭──────────────────────────────────────────────────────────╮
-294da996 │ Profil                                        [Standard] │
+6df85c49    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+bd552e37 ╭──────────────────────────────────────────────────────────╮
+3420fa5d │ Profil                                            [Kino] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-91503327 │▎ • Standard    das Bild des Themes, ohne Bildröhre       │
-f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
+537f6f46 │▎ · Standard    das Bild des Themes, ohne Bildröhre       │
+3afed60d │  • Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
-282046d5 │·•── Download-Gesamtbild        aus                       │
-7363fcfd │·•── Installations-Mosaik       aus                       │
+d0ba6505 │ ──• Download-Gesamtbild        an                        │
+064682df │ ──• Installations-Mosaik       an                        │
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
@@ -168,19 +399,19 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: cinema · 60x18, 0 wraps
-9128 a6b3 a6b3 a6b3
+96e0 99d0 99d0 99d0
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-591e5f7a ╭──────────────────────────────────────────────────────────╮
-294da996 │ Profil                                        [Standard] │
+6df85c49    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+bd552e37 ╭──────────────────────────────────────────────────────────╮
+3420fa5d │ Profil                                            [Kino] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
-7e7aa3bb │▎ · Kino        alles an, mit Bildröhre                   │
+f21aae72 │  · Standard    das Bild des Themes, ohne Bildröhre       │
+a01f329a │▎ • Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
-282046d5 │·•── Download-Gesamtbild        aus                       │
-7363fcfd │·•── Installations-Mosaik       aus                       │
+d0ba6505 │ ──• Download-Gesamtbild        an                        │
+064682df │ ──• Installations-Mosaik       an                        │
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
@@ -189,19 +420,19 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: manifest · 60x18, 0 wraps
-09c4 1b8c 1b8c 1b8c
+3ce3 e370 e370 e370
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-591e5f7a ╭──────────────────────────────────────────────────────────╮
-294da996 │ Profil                                        [Standard] │
+6df85c49    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+bd552e37 ╭──────────────────────────────────────────────────────────╮
+3420fa5d │ Profil                                            [Kino] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
-f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
+f21aae72 │  · Standard    das Bild des Themes, ohne Bildröhre       │
+3afed60d │  • Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 c73b3fb4 │▎──• Manifest vor dem „Ja“      an                        │
-282046d5 │·•── Download-Gesamtbild        aus                       │
-7363fcfd │·•── Installations-Mosaik       aus                       │
+d0ba6505 │ ──• Download-Gesamtbild        an                        │
+064682df │ ──• Installations-Mosaik       an                        │
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
@@ -210,19 +441,19 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: download_graph · 60x18, 0 wraps
-b6c5 76bc 76bc 76bc
+14ff 6cfc 6cfc 6cfc
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-591e5f7a ╭──────────────────────────────────────────────────────────╮
-294da996 │ Profil                                        [Standard] │
+6df85c49    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+bd552e37 ╭──────────────────────────────────────────────────────────╮
+3420fa5d │ Profil                                            [Kino] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
-f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
+f21aae72 │  · Standard    das Bild des Themes, ohne Bildröhre       │
+3afed60d │  • Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
-d7a8f7b4 │▎•── Download-Gesamtbild        aus                       │
-7363fcfd │·•── Installations-Mosaik       aus                       │
+6b1230b3 │▎──• Download-Gesamtbild        an                        │
+064682df │ ──• Installations-Mosaik       an                        │
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
@@ -231,19 +462,19 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: install_mosaic · 60x18, 0 wraps
-d36c d415 d415 d415
+73cd d2f2 d2f2 d2f2
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-591e5f7a ╭──────────────────────────────────────────────────────────╮
-294da996 │ Profil                                        [Standard] │
+6df85c49    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+bd552e37 ╭──────────────────────────────────────────────────────────╮
+3420fa5d │ Profil                                            [Kino] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
-f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
+f21aae72 │  · Standard    das Bild des Themes, ohne Bildröhre       │
+3afed60d │  • Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
-282046d5 │·•── Download-Gesamtbild        aus                       │
-fb84f5bf │▎•── Installations-Mosaik       aus                       │
+d0ba6505 │ ──• Download-Gesamtbild        an                        │
+1b3af234 │▎──• Installations-Mosaik       an                        │
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
@@ -252,19 +483,19 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: hook_stage · 60x18, 0 wraps
-d796 ee63 ee63 ee63
+cf20 60a4 60a4 60a4
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-591e5f7a ╭──────────────────────────────────────────────────────────╮
-294da996 │ Profil                                        [Standard] │
+6df85c49    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+bd552e37 ╭──────────────────────────────────────────────────────────╮
+3420fa5d │ Profil                                            [Kino] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
-f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
+f21aae72 │  · Standard    das Bild des Themes, ohne Bildröhre       │
+3afed60d │  • Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
-282046d5 │·•── Download-Gesamtbild        aus                       │
-7363fcfd │·•── Installations-Mosaik       aus                       │
+d0ba6505 │ ──• Download-Gesamtbild        an                        │
+064682df │ ──• Installations-Mosaik       an                        │
 2d0c4c98 │▎──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
@@ -273,19 +504,19 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: report · 60x18, 0 wraps
-ee29 64f3 64f3 64f3
+c840 990b 990b 990b
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-591e5f7a ╭──────────────────────────────────────────────────────────╮
-294da996 │ Profil                                        [Standard] │
+6df85c49    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+bd552e37 ╭──────────────────────────────────────────────────────────╮
+3420fa5d │ Profil                                            [Kino] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
-f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
+f21aae72 │  · Standard    das Bild des Themes, ohne Bildröhre       │
+3afed60d │  • Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
-282046d5 │·•── Download-Gesamtbild        aus                       │
-7363fcfd │·•── Installations-Mosaik       aus                       │
+d0ba6505 │ ──• Download-Gesamtbild        an                        │
+064682df │ ──• Installations-Mosaik       an                        │
 01bb047b │ ──• Hook-Bühne                 an                        │
 b29b885f │▎──• Lagebericht am Ende        an                        │
 56181ef5 │   ╰ Tafel                       • nur bei Änderungen  ·  │
@@ -294,19 +525,19 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == features: table · 60x18, 0 wraps
-9599 505d 505d 505d
+f367 a96d a96d a96d
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-591e5f7a ╭──────────────────────────────────────────────────────────╮
-294da996 │ Profil                                        [Standard] │
+6df85c49    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+bd552e37 ╭──────────────────────────────────────────────────────────╮
+3420fa5d │ Profil                                            [Kino] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
-f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
+f21aae72 │  · Standard    das Bild des Themes, ohne Bildröhre       │
+3afed60d │  • Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
-282046d5 │·•── Download-Gesamtbild        aus                       │
-7363fcfd │·•── Installations-Mosaik       aus                       │
+d0ba6505 │ ──• Download-Gesamtbild        an                        │
+064682df │ ──• Installations-Mosaik       an                        │
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 07a38c61 │▎  ╰ Tafel                       • nur bei Änderungen  ·  │
@@ -315,19 +546,19 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == table always full · 60x18, 0 wraps
-a800
+2d9a
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-591e5f7a ╭──────────────────────────────────────────────────────────╮
-294da996 │ Profil                                        [Standard] │
+6df85c49    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+bd552e37 ╭──────────────────────────────────────────────────────────╮
+3420fa5d │ Profil                                            [Kino] │
 516ae768 │                                                          │
 2a8774f3 │  · Still       nur Kopfzeilen und Balken                 │
-2a7eda59 │  • Standard    das Bild des Themes, ohne Bildröhre       │
-f9bb43bc │  · Kino        alles an, mit Bildröhre                   │
+f21aae72 │  · Standard    das Bild des Themes, ohne Bildröhre       │
+3afed60d │  • Kino        alles an, mit Bildröhre                   │
 adfac15b │ Funktionen                                               │
 b02747c4 │ ──• Manifest vor dem „Ja“      an                        │
-282046d5 │·•── Download-Gesamtbild        aus                       │
-7363fcfd │·•── Installations-Mosaik       aus                       │
+d0ba6505 │ ──• Download-Gesamtbild        an                        │
+064682df │ ──• Installations-Mosaik       an                        │
 01bb047b │ ──• Hook-Bühne                 an                        │
 beddffe3 │ ──• Lagebericht am Ende        an                        │
 7255c646 │▎  ╰ Tafel                       · nur bei Änderungen  •  │
@@ -336,10 +567,10 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == quiet · 60x18, 0 wraps
-e5ea
+13c3
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-14923a80    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-591e5f7a ╭──────────────────────────────────────────────────────────╮
+6df85c49    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+bd552e37 ╭──────────────────────────────────────────────────────────╮
 4e780efe │ Profil                                           [Still] │
 516ae768 │                                                          │
 e101dff1 │▎ • Still       nur Kopfzeilen und Balken                 │
@@ -357,10 +588,10 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == info · 60x18, 0 wraps
-1de7
+44f4
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-3846ee64    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-db13c0a4 ╭──────────────────────────────────────────────────────────╮
+9d30b811    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+17f91500 ╭──────────────────────────────────────────────────────────╮
 84d2d570 │ Diese Maschine                                           │
 516ae768 │                                                          │
 0cddc254 │▎Lagebericht          noch keiner  Enter öffnet           │
@@ -378,10 +609,10 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == save and exit · 60x18, 0 wraps
-aecb
+eec5
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-34b9ed31    Themes  Röhre  Funktionen  Info  Speichern & Beenden
-207e1454 ╭──────────────────────────────────────────────────────────╮
+18376664    Themes  Effekte  Funktionen  Info  Speichern & Beenden
+3ea64a06 ╭──────────────────────────────────────────────────────────╮
 c2c888a2 │ Speichern & Beenden                                      │
 516ae768 │                                                          │
 3258532e │▎Änderungen speichern und beenden                         │
@@ -399,9 +630,8 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == question · 60x18, 0 wraps
-2755
+eca3
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-34b9ed31    Themes  Röhre  Funktionen  Info  Speichern & Beenden
 05d055b3 ╭─ Speichern & Beenden ────────────────────────────────────╮
 977352d3 │                                                          │
 fd58284c │  Konfiguration speichern und beenden?                    │
@@ -413,6 +643,7 @@ d1179e3e │  Installations-Mosaik   an → aus                         │
 4edc22cb │  Hook-Bühne             an → aus                         │
 63965766 │  Lagebericht am Ende    an → aus                         │
 81d7de7e │  Tafel im Lagebericht   nur bei Änderungen → immer voll  │
+ef3c8883 │  Weißes Kaninchen       an → aus                         │
 977352d3 │                                                          │
 f6836b51 │                    [ Ja ]    [ Nein ]                    │
 4a31462a ╰──────────────────────────────────────────────────────────╯
@@ -420,9 +651,8 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == defaults? · 60x18, 0 wraps
-7c0b
+ce7d
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
-34b9ed31    Themes  Röhre  Funktionen  Info  Speichern & Beenden
 4beafb96 ╭─ Standardwerte ──────────────────────────────────────────╮
 977352d3 │                                                          │
 092edc0c │  Standardwerte laden?                                    │
@@ -434,6 +664,7 @@ cdf9d502 │  Download-Gesamtbild    aus → an                         │
 3eb9d54c │  Hook-Bühne             aus → an                         │
 c03c64fa │  Lagebericht am Ende    aus → an                         │
 5be129a6 │  Tafel im Lagebericht   immer voll → nur bei Änderungen  │
+4821f173 │  Weißes Kaninchen       aus → an                         │
 977352d3 │                                                          │
 f6836b51 │                    [ Ja ]    [ Nein ]                    │
 4a31462a ╰──────────────────────────────────────────────────────────╯
@@ -441,14 +672,14 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == saved, half a second later · 60x18, 0 wraps
-c4ab 86f9
+a78a 275b
 e2bde459
 e2bde459
 e2bde459
 e2bde459
 e2bde459
 e2bde459
-d5327178         [━━━━━━━━━━━━━━━━Y ▪  ▪● ▪  ▪ӂ ▪  ▪  ]  45%
+d45477b3         [━━━━━━━━━━━━━━━━Y ▪  ▪● ▪  ▪ӂ ▪  ▪  ]  45%
 e2bde459
 995dcfbb                  Konfiguration gespeichert
 277c0036                        arcade · keine
@@ -456,7 +687,7 @@ e2bde459
 6471cf7d      Kein Neustart nötig. Das nächste yay läuft damit.
 
 == saved · 60x18, 0 wraps
-64df 036d 8138 28f5 28f5 28f5
+afc6 d9f4 c0ce 28f5 28f5 28f5
 e2bde459
 e2bde459
 e2bde459

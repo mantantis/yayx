@@ -368,15 +368,19 @@ const Run = struct {
     pixels: bool = true,
     tube: bool = false,
     still: bool = false,
+    /// every effect of the theme
+    all: bool = false,
+    rabbit: bool = true,
 };
 
 const Job = union(enum) { run: Run, signal: Theme, race: bool, case: Lang, report: Lang, setup: struct { lang: Lang, cols: usize, rows: usize, pixels: bool = false } };
 
 fn nameOf(a: Allocator, j: Job) ![]const u8 {
     return switch (j) {
-        .run => |r| text.fmt(a, "run-{s}-{t}-{d}{s}{s}{s}", .{
+        .run => |r| text.fmt(a, "run-{s}-{t}-{d}{s}{s}{s}{s}{s}", .{
             r.theme.keyName(),             r.lang,                                                                      r.cols,
             if (r.pixels) "" else "-text", if (!r.tube) "" else if (yayx.theme.kanji(r.theme)) "-episode" else "-tube", if (r.still) "-still" else "",
+            if (r.all) "-effects" else "", if (r.rabbit) "" else "-no-rabbit",
         }),
         .signal => |t| text.fmt(a, "signal-{s}", .{t.keyName()}),
         .race => |pixels| if (pixels) "race" else "race-text",
@@ -399,6 +403,7 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
         .theme = r.theme,
         .sheet = if (r.pixels) &sheet else null,
         .tube = r.tube,
+        .fx = if (r.all) .{ .rabbit = r.rabbit, .bolts = true, .freeze = true, .rockets = true, .pills = true } else .{ .rabbit = r.rabbit },
         .features = .{ .manifest = on, .download = on, .forge = on, .hooks = on },
         .cols = r.cols,
         .rows = r.rows,
@@ -409,14 +414,17 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
     });
     var t: Term = try .init(a, r.cols, r.rows);
     try s.see(&t, if (framed) try st.title((try yayx.episode.cardFor(a, &.{"-Syu"})).?, 26, "yay -Syu", false) else try st.opening("yay -Syu", on, r.still, now));
+    while (st.storm != null) : (now += 1.0 / 15.0) try s.see(&t, try st.tick(now));
     try s.next();
-    for (try yayx.demo.tape(a, r.lang, r.cols)) |p| {
+    for (try yayx.demo.tape(a, r.lang, r.cols, r.theme)) |p| {
         if (p.bytes.len > 0) try s.see(&t, try st.feed(p.bytes, now));
         const end = now + p.pause;
         while (now < end) : (now += 1.0 / 15.0) try s.see(&t, try st.tick(now));
         try s.next();
     }
     try t.feed(try st.finish(now));
+    if (st.bow != null) try s.next();
+    while (try st.encore(0, now, false)) |bytes| : (now += 1.0 / 15.0) try s.see(&t, bytes);
     try s.see(&t, try st.close(0, now));
     try s.see(&t, try st.report(now));
     while (st.film != null) : (now += 1.0 / 15.0) try s.see(&t, try st.tick(now));
@@ -485,7 +493,7 @@ fn reports(s: *Shots, w: *const World, l: Lang) !void {
     try k.replace(try text.fmt(a, "{s}/yayx/report.json", .{w.env.get("XDG_STATE_HOME").?}), try Io.Dir.cwd().readFileAlloc(w.io, try text.fmt(a, "{s}/report.json", .{w.root}), a, .unlimited));
     for ([_]yayx.report.Kind{ .update, .query, .update }, [_][]const u8{ "an upgrade with news", "a query", "an upgrade without news" }) |kind, what| {
         const st: *yayx.stream.Stream = try .create(a, null, .{ .lang = l, .cols = 100, .rows = 60, .now = 1000, .report = .{ .host = w.host(), .kind = kind } });
-        for (try yayx.demo.tape(a, l, 100)) |p| _ = try st.feed(p.bytes, 1000);
+        for (try yayx.demo.tape(a, l, 100, .mohawk_ii)) |p| _ = try st.feed(p.bytes, 1000);
         _ = try st.finish(1000);
         _ = try st.close(0, 1000);
         var t: Term = try .init(a, 100, 40);
@@ -514,9 +522,14 @@ fn menu(s: *Shots, l: Lang, cols: usize, rows: usize, pixels: bool) !void {
     try steps.append(a, .{ .what = "themes", .seconds = 30 });
     try steps.append(a, .{ .what = "arcade marked", .keys = &.{ .down, .down }, .seconds = 12 });
     try steps.append(a, .{ .what = "arcade chosen", .keys = &.{.enter} });
-    try steps.append(a, .{ .what = "tube", .keys = &.{.right}, .seconds = 2 });
+    try steps.append(a, .{ .what = "effects", .keys = &.{.right}, .seconds = 2 });
     try steps.append(a, .{ .what = "tube on", .keys = &.{.enter}, .seconds = 2 });
     try steps.append(a, .{ .what = "tube off", .keys = &.{.enter} });
+    try steps.append(a, .{ .what = "matrix chosen", .keys = &.{ .left, .down, .down, .down, .down, .enter }, .seconds = 4 });
+    try steps.append(a, .{ .what = "effects of matrix", .keys = &.{ .right, .home }, .seconds = 4 });
+    for (1..yayx.setup.effectsOf(.matrix).len) |_| try steps.append(a, .{ .what = "next effect", .keys = &.{.down}, .seconds = 8 });
+    try steps.append(a, .{ .what = "last effect switched", .keys = &.{.enter} });
+    try steps.append(a, .{ .what = "arcade again", .keys = &.{ .left, .up, .up, .up, .up, .enter, .right } });
     try steps.append(a, .{ .what = "features", .keys = &.{ .right, .home } });
     for (std.enums.values(yayx.setup.Item)[1..]) |i| try steps.append(a, .{ .what = try text.fmt(a, "features: {t}", .{i}), .keys = &.{.down}, .seconds = 4 });
     try steps.append(a, .{ .what = "table always full", .keys = &.{.enter} });
@@ -669,6 +682,9 @@ pub fn main(init: std.process.Init) !void {
         .{ .run = .{ .theme = .mohawk_ii, .cols = 60, .rows = 20, .pixels = false, .still = true } },
         .{ .run = .{ .theme = .arcade, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .run = .{ .theme = .mohawk, .cols = 120, .rows = 50 } },
+        .{ .run = .{ .theme = .matrix, .cols = 120, .all = true } },
+        .{ .run = .{ .theme = .matrix, .cols = 120, .rabbit = false } },
+        .{ .run = .{ .theme = .matrix, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .signal = .mohawk_ii },
         .{ .signal = .arcade },
         .{ .race = true },

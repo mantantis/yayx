@@ -1,8 +1,8 @@
 == themes · 100x40, 0 wraps
-73c7 8402 3ce7 b75f cdaa 6f20 54ed 6c97 92aa 606d 5033 cae0 1204 a400 2dbd cb62 8f75 07f7 2b26 efc8 6e92 8700 0aff 081f
-c29e b95e 0c65 3d3e 93f0 a69a
+0dea bee0 7e0e a923 71bf d522 293f 3034 bd5b b717 529e 29be e6d3 cfdf 2a79 0027 456c 2706 782c 6463 6da1 f417 b97d e565
+7fa4 5a81 fcc5 5d2f 4cff d9b5
 af4e740e   F2 Auto · English                      yayx Setup Utility
-dfbe3358    Themes   Tube   Features   Info   Save & Exit
+a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 7cfbfb1b │ Update theme                                         [mohawk-ii] │ One run, one drawing:         │
 eea9e402 │                                                                  │ downloads as mountains of     │
@@ -12,7 +12,7 @@ bbeb616d │  · mohawk         ▕────▸· · · · · · · · · · 
 37c4f189 │  · railgun        ▕━━━━═━━━━═━━»·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄▏  35%   │                               │
 6b2a85e6 │  · katana         ⟨━━━━━━━━━━━━━▰▰▰❯░▫──▫──▫──▫──▫──▫──▫⟩  47%   │ ARKHE                         │
 0376bcc3 │  · boss-hp        ┃███████████████▓▒░···················┃  59%   │ Is saved.                     │
-3b6b9470 │  · matrix         ⟦ｸｻｾﾁﾄﾇ0ｲｵｸｻｾﾁﾄﾇ0ｲｵｸｻｾﾁﾄﾇ0ｲ⠈⠐⠠⠁⠂⠄⠈⠐⠠⠁⠂⟧  70%   │                               │
+d431a868 │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆﾈｱﾛﾝﾆﾃﾅﾛﾘﾚﾃﾀ───────────·  70%   │                               │
 08c4c244 │  · synchro        ▕⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒┃⣀⡠⠔⠊⠉⠒▏  82%   │                               │
 8a07ee86 │  · thermoptik     ▕░░░░▒▒░░░░░░░░▒▒░░░░░░░░▒▓▒░━░░░▓░◉ ·▏  94%   │                               │
 fcd28050 │  · konsens        ▕━━━━━━━━━━┃━━━━━━━━━┃━━━━━━━━━ Κ Λ Α ▏ 100%   │                               │
@@ -43,9 +43,9 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade marked · 100x40, 0 wraps
-1b57 18e2 d550 af43 348d 5421 1762 46cc d545 f214 9a32 2356
+2d9b 6887 e3ee 9884 0bd2 24bd 2d4c 25d2 1356 fbbf 41c0 6cc9
 af4e740e   F2 Auto · English                      yayx Setup Utility
-dfbe3358    Themes   Tube   Features   Info   Save & Exit
+a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 89a85d68 │ Update theme                                         [mohawk-ii] │ Arcade: a pixel yak eats      │
 1f16b66d │                                                                  │ your packages. Segfault,      │
@@ -55,7 +55,7 @@ d9deb359 │▎ · arcade         [━━━━━━━━━Y ●▪  ▪  ▪
 13e11a3f │  · railgun        ▕━═━━━━═━━━━═━━▏┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄▏  38%   │ +3200                         │
 9f25be2b │  · katana         ⟨━━━━━━━━━━━━━━▰▰▰╱░──▫──▫──▫──▫──▫──▫⟩  50%   │                               │
 75236cb5 │  · boss-hp        ┃██████████████▓▒░····················┃  62%   │ Classic series                │
-8b5a0f05 │  · matrix         ⟦ｸｻｾﾁﾄﾇ0ｲｵｸｻｾﾁﾄﾇ0ｲｵｸｻｾﾁﾄﾇ0ｲｵ⠂⠄⠈⠐⠠⠁⠂⠄⠈⠐⟧  74%   │ Enter or click selects it.    │
+c8ffa57d │  · matrix          ﾂﾃｱﾗﾘﾆｿﾀﾛﾔﾕﾃｼｽﾘﾑﾒﾀｹｺﾕﾎﾏｽｶｷﾒ──────────·  74%   │ Enter or click selects it.    │
 ec3525ee │  · synchro        ▕⠔⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉┃⠒⢄⣀⣀▏  86%   │                               │
 3049f54e │  · thermoptik     ▕━░▒▒━░░░░░▓░░▒▒━━░░░░░━━▒░░━━━░━░░▒◉·▏  97%   │                               │
 fcd28050 │  · konsens        ▕━━━━━━━━━━┃━━━━━━━━━┃━━━━━━━━━ Κ Λ Α ▏ 100%   │                               │
@@ -86,9 +86,9 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 100x40, 0 wraps
-90bf
+9e34
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-dfbe3358    Themes   Tube   Features   Info   Save & Exit
+a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 802144a6 │ Update theme                                            [arcade] │ Arcade: a pixel yak eats      │
 1f16b66d │                                                                  │ your packages. Segfault,      │
@@ -98,7 +98,7 @@ bcc45f2b │▎ • arcade         [━━━━━━━━━━━━━━�
 5cabb8d1 │  · railgun        ▕━━━━═━━━━═━━━━═━━━━═━━◈┄┄┄·┄┄┄┄┄·┄┄┄┄▏  62%   │ +3200                         │
 f4a57080 │  · katana         ⟨━━━━━━━━━━━━━━━━━━━━━━━▰▰▰⟩░──▫──▫──▫⟩  74%   │                               │
 88379c78 │  · boss-hp        ┃█████▓▒░·····························┃  86%   │ Classic series                │
-781dcfa5 │  · matrix         ⟦ｳｶｹｼｿﾂﾅﾈ1ｳｶｹｼｿﾂﾅﾈ1ｳｶｹｼｿﾂﾅﾈ1ｳｶｹｼｿﾂﾅﾈ1⠄⟧  97%   │                               │
+42540a2b │  · matrix          ﾍﾊｶｵｲﾋﾊﾇｳｲﾜﾈﾇﾄﾝﾜﾙﾅﾄﾁﾚﾙﾖﾂﾁｾﾗﾖﾓｿｾｻﾔﾓﾐｼ─·  97%   │                               │
 84572fb2 │  · synchro        ▕⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠢⢄⣀⡠⠔⠊⠉⠑⠤⣀⣀⠤⠒⠉⠉⠢⢄▏ 100%   │ F10 saves the selection.      │
 0161e195 │  · thermoptik     ▕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◉▏ 100%   │                               │
 df324a86 │  · konsens        ▕━╌╌╌╌╌╌╌╌╌┆╌╌╌╌╌╌╌╌╌┆╌╌╌╌╌╌╌╌╌ Κ Λ Α ▏   4%   │                               │
@@ -128,11 +128,11 @@ ad227a1b │    • • • • • · ·  4/7                                  
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
-== tube · 100x40, 0 wraps
-c427 e804
+== effects · 100x40, 0 wraps
+9dde 522d
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-03bd758a    Themes   Tube   Features   Info   Save & Exit
-6a104f4f ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+5a37fccf    Themes   Effects   Features   Info   Save & Exit
+0eb641f8 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 ffa3f632 │ Picture tube                                                     │ The screen of 1984: it        │
 6a76f273 │                                                                  │ lights up before a run        │
 59b4bcd8 │▎•── Picture tube       off                                       │ while yay already works       │
@@ -172,10 +172,10 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == tube on · 100x40, 0 wraps
-3362 45d4
+f852 3286
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-03bd758a    Themes   Tube   Features   Info   Save & Exit
-540d3ac9 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+5a37fccf    Themes   Effects   Features   Info   Save & Exit
+9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 ffa3f632 │ Picture tube                                                     │ The screen of 1984: it        │
 6a76f273 │                                                                  │ lights up before a run        │
 c9737dd2 │▎──• Picture tube       on                                        │ while yay already works       │
@@ -215,10 +215,10 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == tube off · 100x40, 0 wraps
-94f9
+fa58
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-03bd758a    Themes   Tube   Features   Info   Save & Exit
-540d3ac9 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+5a37fccf    Themes   Effects   Features   Info   Save & Exit
+9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 ffa3f632 │ Picture tube                                                     │ The screen of 1984: it        │
 6a76f273 │                                                                  │ lights up before a run        │
 59b4bcd8 │▎•── Picture tube       off                                       │ while yay already works       │
@@ -257,32 +257,118 @@ a2a439bf │                                                                  �
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
-== features · 100x40, 0 wraps
-253e
+== matrix chosen · 100x40, 0 wraps
+2c96 d1e5 2985 cafa
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
-e816a0e3 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
-f48b27d0 │ Profile                                               [Standard] │ Profile Quiet: headers and    │
-60bbfdfc │                                                                  │ bars only.                    │
-4bbee030 │▎ · Quiet       headers and bars only                             │                               │
-81675a1f │  • Standard    the theme's own picture, without the tube         │ A profile sets all switches   │
-9add4f0f │  · Cinema      everything on, with the picture tube              │ at once, including the        │
-bd9e5d0f │                                                                  │ picture tube. Afterwards      │
-71c18bc3 │ Features                                                         │ each feature can be toggled   │
-274ea613 │ ──• Pre-upgrade manifest       on                                │ on its own.                   │
-0897e505 │·•── Download graph             off                               │                               │
-cc88bc45 │·•── Installation mosaic        off                               │ Enter applies the profile.    │
-35c0065a │ ──• Hook stage                 on                                │                               │
-e3abc27a │ ──• End-of-run report          on                                │                               │
-f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
+a65aa954    Themes   Effects   Features   Info   Save & Exit
+003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+2ec6f92a │ Update theme                                            [matrix] │ Rain as fast as the line      │
+49b8ec27 │                                                                  │ delivers, names that decode   │
+5783f09c │  · mohawk-ii      ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%    │ while they arrive, and a      │
+1c7d1676 │  · mohawk         ▕────────────────────────────────────✧▏ 100%   │ white rabbit that every       │
+6af6262a │  · arcade         [y  ▪  ▪  ▪ ●▪  ▪  ▪  ▪● ▪  ▪ ж▪  ▪  ▪]   0%   │ package makes clearer         │
+1ee152c7 │  · railgun        ▕━═━━▏┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄┄┄·┄┄┄▏  11%   │                               │
+40886e46 │  · katana         ⟨━━━━━▰▰▰✧░──▫──▫──▫──▫──▫──▫──▫──▫──▫⟩  23%   │ Classic series                │
+71f8dd0b │  · boss-hp        ┃████████████████████████▓▒░··········┃  35%   │                               │
+7e764357 │▎ • matrix          ﾓｱｹｻﾆﾎﾐﾛｶｸﾃﾋﾍﾘｳｵﾀ────────────────────·  47%   │ F10 saves the selection.      │
+b2f31ef9 │  · synchro        ▕⠒⠉⠉⠒⠤⣀⣀⠔⠊⠉⠑⠢⢄⣀⡠⠒⠉⠉⠒⢄⣀⣀┃⠊⠉⢂⠤⣀⠔⠤⠊⠑⠒⠤⢄⡠⠤▏  59%   │                               │
+05df59c4 │  · thermoptik     ▕▒░░░░░░░░░░░░░░░░░░░░░░░░◉ ·  ·  ·  ·▏  70%   │                               │
+b0a6fb58 │  · konsens        ▕━━━━━━━━━━┃━━━━━━━━━┃━━━━╌╌╌╌╌ Κ Λ Α ▏  82%   │                               │
+468a9f2a │  · nachleuchten   ▕╌╌╌╌╌╌╌╌╌──────────═────━━═━━━━━━═▶─ ▏  94%   │                               │
+2bcfcb60 │  · random          ─────────────────────────────────────◉ 100%   │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
-0e2792fe │  · Pre-upgrade manifest        goes off                          │                               │
-8fea46da │  · Download graph                                                │                               │
-5c2d3a43 │  · Installation mosaic                                           │                               │
-761ab887 │  · Hook stage                  goes off                          │                               │
-314e9748 │  · End-of-run report           goes off                          │                               │
-65e8136a │  · Picture tube                                                  │                               │
+a5c33662 │ :: Proceed with installation? [Y/n] y                            │                               │
+254becb8 │ ▍FETCH   Retrieving packages...                                  │                               │
+63b85501 │    ｲｲ   ｸ  ｱ      ｹ  ｶ      ﾈﾏ     ﾃ       ﾃ   ﾜﾂ   ｶﾙﾆﾜ  ﾏ  ｷ   │                               │
+784baeb1 │    ﾘ    ﾒ  ｻ         ﾏ      ｽ      ｳ       ｽ   ﾛ    ﾆｷﾏｻ  ｹ  ﾉ   │                               │
+fbd60cf0 │    ｶ    ﾖ  ｺ ｺ              ﾛ              ｷ   ﾊ    ｺ ﾌﾛ  ｿ  ﾍ   │                               │
+0d1517dc │    ﾈ    ｹ  ﾘ ﾕ   ﾆ          ﾙ              ｽ   ｿ    ﾏ  ﾘ  ｻ  ﾒ   │                               │
+50f4e700 │        ﾐｽ  ｻ ﾗ   ﾇ          ﾜ              ｼ   ﾛ          ﾉ  ﾖ   │                               │
+098de9e3 │        ｵﾅ    ｹ   ﾅ     ｼ    ﾜ                             ﾀ  ﾇ   │                               │
+16111beb │        ﾎﾔ    ﾖ   ｱ    ｳﾀﾛ   ﾌ            ｴ                ﾍ  ﾙ   │                               │
+94be8627 │        ﾓｸ ｹ  ﾑ   ｻ    ﾀﾘｳ   ﾍ            ﾜ    ﾒ              ｵ   ├───────────────────────────────┤
+4c538156 │           ﾕ  ﾀ  ｱ     ﾄﾘｽ   ﾂ            ｼ    ｵ                  │ →←    Select tab              │
+5c558393 │    ──────────────────────────────────────━─────────────────────  │ ↑↓    Select entry            │
+f8a9c755 │    195.1 MiB of 304.8 MiB  196.4 MiB/s                           │ Enter Choose                  │
+764b4e76 │    linux-ﾀｴﾄｳﾜｴﾕﾘ                         65.9 MiB   47 %        │ Bksp  Undo entry              │
+690b019e │    zig-0.17.ﾛｻﾔｻﾗ                         45.9 MiB   67 %        │ F2    Language                │
+0852c556 │    mesa-1:26ﾀﾒﾆｾﾗ                         29.9 MiB   71 %        │ F5    Full demo               │
+548f7ea0 │    hyprland-0.58…                         18.4 MiB  ✓            │ F9    Defaults                │
+0f27e098 │    kitty-0.51.2-…                         15.9 MiB  ✓            │ F10   Save & Exit             │
+415b7070 │    systemd-259.5…                          9.8 MiB  ✓            │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
+
+== effects of matrix · 100x40, 0 wraps
+5b27 989f b484 66cf
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+5a37fccf    Themes   Effects   Features   Info   Save & Exit
+9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+811ef700 │ Effects                                                 [matrix] │ It sits in the rain, and      │
+69ec7ac2 │▎──• White rabbit              on                                 │ every package makes it        │
+9cb81f94 │ ──• Cloudburst                on                                 │ clearer. With shock wave or   │
+a260c7aa │ ──• Shock wave                on                                 │ rockets it jumps into its     │
+a42e2b73 │ •── Lightning                 off                                │ hole at the end, and they     │
+a780094a │ •── Time stands still         off                                │ come out of it. Off, rain,    │
+473df870 │ •── Rockets                   off                                │ list and finale have the      │
+f1938606 │ •── Two pills                 off                                │ picture for themselves.       │
+4b16b141 │ •── Picture tube              off                                │                               │
+abce99b2 │ Preview ──────────────────────────────────────────────────────── │ Enter or click toggles it.    │
+2e6f2f7c │    │   zig              0.17.0-1      → 0.17.1-2         68.50 M │                               │
+4bb88800 │    ────────────────────────────────────────────────              │                               │
+c03a0535 │    ▍ ⏻ Reboot recommended afterwards: new kernel (linux)         │                               │
+0d25b489 │    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)        │                               │
+c9beef32 │    ▍ • 2 major updates                                           │                               │
+8035fd83 │                                                                  │                               │
+7b70c526 │ ▍INSTALL Processing package changes...                           │                               │
+c9459e29 │ ▍WARN    warning: /etc/pacman.conf installed as /etc/pacman.conf │                               │
+5cf9065e │ Optional dependencies for kitty                                  │                               │
+2770f30f │     imagemagick: viewing images with icat [installed]            │                               │
+08c6a7b9 │           ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ           │                               │
+5553c10f │                   ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ         │                               │
+537ef19d │                 ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ         │                               │
+ec1cd000 │               ｲｳ              ﾓﾌｾｲｿﾚ            ｻﾗｷﾐﾖｱ           │                               │
+87446599 │               ﾌｱ                    ﾚｵ        ﾋﾛ      ﾇﾃ         │                               │
+00ead4f9 │             ﾅﾐ        ｶｷﾈｺ          ｳﾐ  ｹﾔﾅﾛ  ｸｸ      ﾒﾙ         ├───────────────────────────────┤
+982643e9 │             ｵﾌ        ｷｴﾄﾐ  ｿｺﾐﾂｺｽﾍｶ    ﾜﾌﾎﾍ    ﾘｹﾚﾕｾﾉ           │ →←    Select tab              │
+65eb2672 │                         linux · new kernel                       │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+31a4b3b3 │                                ｱｹ   ｷﾊ                           │ Bksp  Undo entry              │
+1b933fe4 │                       ﾌﾜｺｵｶﾎｱﾗｺﾒｶｹﾏﾎｹｼﾑｶﾎｿﾙﾘﾐ                    │ F2    Language                │
+c3e4bcbc │                    ｽﾁﾚｱﾂｻｵﾂﾅｻﾊｷｸｺｽﾎｵｱｾﾉｴﾎｻﾆﾃｿﾄﾖｻ                 │ F5    Full demo               │
+36e322cb │                       ﾊｽﾄﾉﾍｳﾍﾀｹｼｺｾｶｺﾆﾛﾒｻﾋﾒﾇﾃｹ                    │ F9    Defaults                │
+e8b09ef5 │    ───────────────────────────────────────────────────────────━  │ F10   Save & Exit             │
+36234589 │    ✓ 11 of 11 packages in 00:03 · 11 upgraded                    │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
+
+== next effect · 100x40, 0 wraps
+6745 7392 ce14 01e9 f96f eeb5 7da2 9403
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+5a37fccf    Themes   Effects   Features   Info   Save & Exit
+9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+607f3183 │ Effects                                                 [matrix] │ Before a run the rain comes   │
+a83b5c0b │ ──• White rabbit              on                                 │ down hard, the name stays     │
+769f7760 │▎──• Cloudburst                on                                 │ in it and its X strikes       │
+daccb052 │ ──• Shock wave                on                                 │ last. yay works meanwhile;    │
+f7d94712 │ •── Lightning                 off                                │ what it says waits for two    │
+82121830 │ •── Time stands still         off                                │ and a half seconds. A         │
+4f6a08e1 │ •── Rockets                   off                                │ question ends it at once.     │
+b969501c │ •── Two pills                 off                                │                               │
+1b2e70b2 │ •── Picture tube              off                                │ Enter or click toggles it.    │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+dc2f2a49 │     ﾑ   ｹ  ﾑｴ   ｾ      ﾗ   ﾘｲ      ﾅ    ﾜ   ﾃﾚﾌﾖﾛ ｷ  ﾋ    ﾏ ｻｵ   │                               │
+96b136ac │     ﾑ   ﾆ ﾈｶﾖ   ﾔ ｺｹ ﾎ ｲｸﾛﾗﾀﾇﾆ    ﾇﾕ    ﾆﾄﾕﾓﾗﾇﾕﾒﾇ ﾔ  ﾂｱｺ    ﾄﾕ   │                               │
+006797fe │     ﾄ ﾑ ﾕ ﾙﾑﾘ   ﾉ ﾒﾃ ﾘﾑﾖ    ﾈ ﾎﾃ  ﾓﾘ     ｼﾉﾅｻﾒｿｺ ﾔﾁ  ﾔﾇﾅ    ﾅｷ   │                               │
+b2441347 │     ｲ ﾀ ﾃ  ﾙｵﾄ  ﾃｽ   ｻｿﾇ    ﾀ ﾋﾃ    ｿｹ  ｵﾄ  ﾔ ﾗｼｳﾁﾚ ﾛﾋ      ﾗﾅ   │                               │
+54da4133 │       ｺ    ﾁｲ ﾖﾘﾎ    ｱｶﾃﾈｹﾖﾏﾆｿｽｺ      ﾘﾙ ﾜ  ｹ  ﾍ ﾃﾒﾔ   ｶ     ﾑ   │                               │
+4e85e962 │       ｻ     ｿ ﾛﾈﾁ    ｵﾄﾅ    ﾕ ﾃﾕ  ﾈ  ﾈﾊﾖ ﾄ  ｺ  ｵﾆｿ  ｵﾃ ｷ      ﾈ  │                               │
+bcda4f89 │      ｳﾂ  ﾈ    ﾋｽ     ﾁｻｺﾏ     ﾋｶ  ｶ  ｺｳｹ ﾗ  ｾ ｸﾅ ﾛ    ﾜｺ      ﾘ  │                               │
+f7b65e65 │      ﾐﾃ  ﾎ    ﾅﾁ ｼﾈ   ｹﾄﾅ     ﾒﾜ ﾋｿ  ｿﾏｴ      ﾛﾆ ﾋ    ｽｷ      ﾚ  │                               │
+a4c0988b │      ﾗﾑ  ｸ    ﾁ  ｳｱ ｿ   ｱ ｶ   ｲ  ｽﾅ ｻﾎﾍ    ｲ     ﾄ     ﾋ      ｸ  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -292,6 +378,393 @@ f57a6bff │   ╰ Table                       • only on changes  · always fu
 a92e33bb │                                                                  │ ↑↓    Select entry            │
 a89149dc │                                                                  │ Enter Choose                  │
 b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
+
+== next effect · 100x40, 0 wraps
+7384 8943 5a5a 63a1 eefa efbd 0389 8943
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+5a37fccf    Themes   Effects   Features   Info   Save & Exit
+9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+f103921e │ Effects                                                 [matrix] │ When everything is done and   │
+452f703d │ ──• White rabbit              on                                 │ yay is gone, a shock wave     │
+175a01d3 │ ──• Cloudburst                on                                 │ runs through the picture.     │
+cf4cf8e6 │▎──• Shock wave                on                                 │ About three seconds, a key    │
+ca072b3c │ •── Lightning                 off                                │ ends it.                      │
+f17bbfb4 │ •── Time stands still         off                                │                               │
+1ef71b1e │ •── Rockets                   off                                │ Enter or click toggles it.    │
+b969501c │ •── Two pills                 off                                │                               │
+4b16b141 │ •── Picture tube              off                                │                               │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+0f27db65 │    ⊙ Signing EFI bin…  ◉ sealed                                  │                               │
+a6d892f1 │    ◎ Performing snap…  Snapshot #2432 root                       │                               │
+1d739558 │           ｺｴﾆｲﾈｲﾋﾕﾂﾖ        ﾈｿﾐｾﾙｳﾅﾖ            ﾎﾅﾇﾏﾋﾛ           │                               │
+afc6eb93 │                   ﾚﾍ                ｱﾁ        ｸﾘ      ﾓﾃ         │                               │
+9d737a23 │                 ﾍﾘ                  ﾐｲ        ﾖﾂ      ｵﾛ         │                               │
+40d9710d │               ｼﾋ              ﾕﾀｸﾅﾗｽ            ﾕﾍｺﾒﾁｽ           │                               │
+a245ea06 │               ｶｾ                    ﾒﾁ        ﾖﾉ      ﾎﾏ         │                               │
+9564c613 │             ﾄﾜ        ﾏﾔｲｿ          ｸﾓ  ﾖｺﾇｻ  ﾌﾂ      ｹﾖ         │                               │
+aff68f73 │             ﾊﾃ        ﾆｺﾆﾍ  ｹﾔﾉﾔｿｴﾐｾ    ﾗﾅﾙﾁ    ﾑﾜﾈﾑﾒｾ           │                               │
+ace99ee9 │                         linuxﾁﾘﾐﾒﾚｾｸﾏﾏｷﾉﾜﾌ                       │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+71c9090e │                       ﾌﾑﾔﾑﾂﾆｱﾆﾜﾜｾｸﾅﾉｷﾚﾂﾍｼﾉﾕﾁｴ                    │                               │
+3e111f80 │                    ﾌﾁﾁﾊｵﾙﾍｳﾎｻｳﾀﾔﾙﾋｴﾂｺﾓﾗｴﾅﾘｴｴﾂｿﾘﾍ                 │                               │
+00c23b55 │                       ｷﾁﾉﾛﾀｾﾛﾐｾﾜﾒﾍﾆｳｱｽﾀｽﾛﾎﾚﾒｵ                    │                               │
+bfb51c67 │    ───────────────────────────────────────────────────────────━  ├───────────────────────────────┤
+2efc6088 │    ✓ 11 of 11 packages · 11 upgraded · 7 hooks                   │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
+
+== next effect · 100x40, 0 wraps
+96ee e6e0 2a1a 23ed 3219 972d 2816 a868
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+5a37fccf    Themes   Effects   Features   Info   Save & Exit
+9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+587c4ba6 │ Effects                                                 [matrix] │ Every package jumps out of    │
+522915ab │ ──• White rabbit              on                                 │ the list as a spark. Major    │
+93473a93 │ ──• Cloudburst                on                                 │ updates strike as             │
+278be5c1 │ ──• Shock wave                on                                 │ lightning.                    │
+f6311b02 │▎•── Lightning                 off                                │                               │
+5ccc2b4d │ •── Time stands still         off                                │ Enter or click toggles it.    │
+58850a72 │ •── Rockets                   off                                │                               │
+b969501c │ •── Two pills                 off                                │                               │
+4b16b141 │ •── Picture tube              off                                │                               │
+95f09982 │ Off. This is how it would look when on ───────────────────────── │                               │
+8d4cfa56 │    │ • apparmor         4.1.8-2       → 5.0.2-2           2.10 M │                               │
+8238100a │    │   tmux             3.8-1         → 3.8_a-1           0.42 M │                               │
+2e6f2f7c │    │   zig              0.17.0-1      → 0.17.1-2         68.50 M │                               │
+4bb88800 │    ────────────────────────────────────────────────              │                               │
+c03a0535 │    ▍ ⏻ Reboot recommended afterwards: new kernel (linux)         │                               │
+0d25b489 │    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)        │                               │
+c9beef32 │    ▍ • 2 major updates                                           │                               │
+8035fd83 │                                                                  │                               │
+7b70c526 │ ▍INSTALL Processing package changes...                           │                               │
+c9459e29 │ ▍WARN    warning: /etc/pacman.conf installed as /etc/pacman.conf │                               │
+60492bc8 │    ﾙ  ﾉ           ﾌ ﾃ          ﾈﾉ INSTALL  8/11 ﾃ      ｶ   ﾗ     │                               │
+f13d8e4f │    ﾖ            ﾎﾙｲ ﾕｿ          ｸ • linux ﾚ7.3.8.arch1-1   ｹ     │                               │
+e6869430 │    ｳ            ﾌｼﾇﾘｶﾖ       ﾌ  ﾋ • intel-ucode ﾚ20261111-1ｽ     │                               │
+2e3c3a7d │    ｶ             ｱｶｿｱｶﾏ━╲    ﾐ  ｻ •ﾕsystemdﾐ 259.5-1 ｺﾁﾘ   ｿ     │                               │
+2ed504d4 │    ﾅ       ｲ      ｸﾛﾘｼ   ━╲  ｹ  ﾑ •ﾚmesaﾎ 1:26.2.0-1 ｶﾊｾ   ﾛ     │                               │
+d7c653ed │    ﾓ       ｱ      ｺﾅｵﾖﾚﾈ   ━╲ｵ  ﾆ ◆ﾕhyprland  0.58.0-1ﾎﾑ  ﾖﾘ ﾂ   ├───────────────────────────────┤
+1d26129e │    ﾛ       ｲ      ﾜﾗﾗｿﾓﾐﾂ    ━╲ ﾗ ◆ﾌapparmor  5.0.2-2ﾜﾙﾀ  ｲﾅ ｳ   │ →←    Select tab              │
+51e8b845 │    ｲ    ｻ  ﾚﾔｻﾊｵﾓﾐﾆﾎｱﾌﾃﾏｽ   ﾑ  ━━ •ｲlibxkbcommon  1.13.3-1ﾑ  ｵ   │ ↑↓    Select entry            │
+e81d9547 │    ﾁ    ﾔ ﾁｾﾄﾂﾐﾕﾘﾛｻﾙﾑﾈﾏ     ｹ     •ｲpython-filelﾕｿﾗ   ﾀ   ﾁ  ﾜ   │ Enter Choose                  │
+a53f5318 │    ﾚ    ｷﾚﾚｽﾙﾑﾒﾒｺﾙｺﾖﾊﾂﾓ     ｿ              ｺ   ﾊ          ｱ  ﾊ   │ Bksp  Undo entry              │
+67de17c1 │         ﾓﾚﾈｻﾖﾛｺｾﾓﾖﾙﾒｺﾆﾑ     ｻ                  ﾃ          ｼ  ﾓ   │ F2    Language                │
+63f15207 │         ｵﾄﾎﾌｵﾁﾙﾏｿｽﾄﾍﾀﾈﾁﾖ    ﾏ                  ｼ          ﾅ  ﾆ   │ F5    Full demo               │
+d99c2b4a │        ｿﾊ  ｹｱﾔｱﾏｺﾙﾆﾐｽﾊﾅﾀ    ｿ                             ﾜ  ﾜ   │ F9    Defaults                │
+081e2f07 │    ──────────────────────────────────────────━─────────────────  │ F10   Save & Exit             │
+ee1311d8 │    8/11 packages                                                 │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
+
+== next effect · 100x40, 0 wraps
+43c0 dff6 8200 dff6 dff6 6c5b dff6 c3d3
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+5a37fccf    Themes   Effects   Features   Info   Save & Exit
+9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+5afdbdc3 │ Effects                                                 [matrix] │ While snapper takes its       │
+467cbb0b │ ──• White rabbit              on                                 │ snapshot after the            │
+77555bd1 │ ──• Cloudburst                on                                 │ installation, the rain        │
+9e4b734e │ ──• Shock wave                on                                 │ hangs in the air and only     │
+0329a9ea │ •── Lightning                 off                                │ the camera moves.             │
+31d76b38 │▎•── Time stands still         off                                │                               │
+1ef71b1e │ •── Rockets                   off                                │ Enter or click toggles it.    │
+b969501c │ •── Two pills                 off                                │                               │
+4b16b141 │ •── Picture tube              off                                │                               │
+95f09982 │ Off. This is how it would look when on ───────────────────────── │                               │
+0f27db65 │    ⊙ Signing EFI bin…  ◉ sealed                                  │                               │
+a6d892f1 │    ◎ Performing snap…  Snapshot #2432 root                       │                               │
+08c6a7b9 │           ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ           │                               │
+5553c10f │                   ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ         │                               │
+537ef19d │                 ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ         │                               │
+ec1cd000 │               ｲｳ              ﾓﾌｾｲｿﾚ            ｻﾗｷﾐﾖｱ           │                               │
+87446599 │               ﾌｱ                    ﾚｵ        ﾋﾛ      ﾇﾃ         │                               │
+68da8f2e │             ﾅﾐ        ｶｷﾈｺ          ｳﾐ  ｹﾔﾅﾛ  ｸｸ      ﾒﾙ         │                               │
+819e0eba │             ｵﾌ        ｷｴﾄﾐ  ｿｺﾐﾂｺｽﾍｶ    ﾜﾌﾎﾍ    ﾘｹﾚﾕｾﾉ           │                               │
+a8774c60 │                         linux · new kernel                       │                               │
+8035fd83 │                                                                  │                               │
+5fdea65e │                                ｱｹ   ｷﾊ                           │                               │
+e91531fe │                       ﾌｱﾘﾚﾒｴｻｴﾇﾒｶｹﾚﾎｹｼｱﾘﾁｹﾑﾘﾜ                    │                               │
+c6b24c1f │                    ﾐｹﾈﾗｵﾃﾊﾕﾎｺﾐﾜﾕｺｽﾎｵｱｾﾍｴｳﾘﾚｱﾅﾈﾀﾍ                 │                               │
+650ff6c5 │                       ｱﾆｱｷﾎｸﾀﾐｶﾘｼｿﾑﾎﾜｶﾘﾎﾈｴﾜﾄﾀ                    │                               │
+bfb51c67 │    ───────────────────────────────────────────────────────────━  ├───────────────────────────────┤
+2efc6088 │    ✓ 11 of 11 packages · 11 upgraded · 7 hooks                   │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
+
+== next effect · 100x40, 0 wraps
+a63a 4498 dd47 9dcf 3205 edae 4e41 3729
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+5a37fccf    Themes   Effects   Features   Info   Save & Exit
+9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+5efdf00d │ Effects                                                 [matrix] │ When everything is done,      │
+975029fb │ ──• White rabbit              on                                 │ code shoots up and bursts.    │
+4743b19e │ ──• Cloudburst                on                                 │ Six to seven seconds after    │
+d23b25bd │ ──• Shock wave                on                                 │ yay is gone, a key ends it.   │
+246430ef │ •── Lightning                 off                                │                               │
+5ccc2b4d │ •── Time stands still         off                                │ Enter or click toggles it.    │
+e94ea93b │▎•── Rockets                   off                                │                               │
+b969501c │ •── Two pills                 off                                │                               │
+4b16b141 │ •── Picture tube              off                                │                               │
+95f09982 │ Off. This is how it would look when on ───────────────────────── │                               │
+0f27db65 │    ⊙ Signing EFI bin…  ◉ sealed                                  │                               │
+a6d892f1 │    ◎ Performing snap…  Snapshot #2432 root                       │                               │
+08c6a7b9 │           ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ           │                               │
+5553c10f │                   ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ         │                               │
+537ef19d │                 ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ         │                               │
+ec1cd000 │               ｲｳ              ﾓﾌｾｲｿﾚ            ｻﾗｷﾐﾖｱ           │                               │
+87446599 │               ﾌｱ                    ﾚｵ        ﾋﾛ      ﾇﾃ         │                               │
+68da8f2e │             ﾅﾐ        ｶｷﾈｺ          ｳﾐ  ｹﾔﾅﾛ  ｸｸ      ﾒﾙ         │                               │
+819e0eba │             ｵﾌ        ｷｴﾄﾐ  ｿｺﾐﾂｺｽﾍｶ    ﾜﾌﾎﾍ    ﾘｹﾚﾕｾﾉ           │                               │
+a8774c60 │                         linux · new kernel                       │                               │
+8035fd83 │                                                                  │                               │
+5fdea65e │                                ｱｹ   ｷﾊ                           │                               │
+36f5d4ac │                       ｷﾍﾄﾛﾕﾘﾐｹﾒﾒｶｹﾄﾎｹｼﾏｿﾖﾇﾖｽｵ                    │                               │
+135a47b2 │                    ﾘﾏﾏﾑﾃﾜﾜﾉｳﾒﾍﾋﾂｺｽﾎｵｱｾｹｼﾅｳｴﾎｿｹﾐﾖ                 │                               │
+414b6b29 │                       ﾍﾐｽﾌﾒﾒｿﾛﾑﾘﾔﾓﾚﾇｳｷｹｱｻｹｷｽｱ                    │                               │
+bfb51c67 │    ───────────────────────────────────────────────────────────━  ├───────────────────────────────┤
+2efc6088 │    ✓ 11 of 11 packages · 11 upgraded · 7 hooks                   │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
+
+== next effect · 100x40, 0 wraps
+b62b 019d 019d 019d 019d 019d 019d 019d
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+5a37fccf    Themes   Effects   Features   Info   Save & Exit
+9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+049bbf32 │ Effects                                                 [matrix] │ Two pills above the           │
+09c24cd9 │ ──• White rabbit              on                                 │ question whether to           │
+8e635fa8 │ ──• Cloudburst                on                                 │ install. What yay asks and    │
+5c5a81ec │ ──• Shock wave                on                                 │ what it takes for an answer   │
+7a2d5c73 │ •── Lightning                 off                                │ stay as they are.             │
+f17bbfb4 │ •── Time stands still         off                                │                               │
+1ef71b1e │ •── Rockets                   off                                │ Enter or click toggles it.    │
+4957579b │▎•── Two pills                 off                                │                               │
+4b16b141 │ •── Picture tube              off                                │                               │
+95f09982 │ Off. This is how it would look when on ───────────────────────── │                               │
+1504a077 │ ▍PLAN    MANIFEST · 11 packages · 305.01 MiB download · net 3.95 │                               │
+7d3f45aa │    ◇ Kernel & boot · 2                                           │                               │
+a34c0326 │    │   intel-ucode      20260812-1    → 20261111-1        7.20 M │                               │
+03e14b7d │    │   linux            7.3.7.arch1-1 → 7.3.8.arch1-1   140.21 M │                               │
+ad2cfa43 │    ◇ Base system · 1                                             │                               │
+8d4292ad │    │   systemd          259.4-1       → 259.5-1           9.84 M │                               │
+fa1cc116 │    ◇ Graphics · 1                                                │                               │
+7cf66683 │    │   mesa             1:26.1.0-1    → 1:26.2.0-1       42.10 M │                               │
+349ff2f0 │    ◇ Hyprland & desktop · 2                                      │                               │
+055fb3d5 │    │ • hyprland         0.57.1-1      → 0.58.0-1         18.40 M │                               │
+47704f06 │    │   kitty            0.51.1-1      → 0.51.2-1         15.90 M │                               │
+b1a0fa6f │    ◇ Libraries · 2                                               │                               │
+ec0c6ab7 │    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0.31 M │                               │
+2f3ae2a0 │    │   python-filelock  4.2.2-1       → 4.2.3-1           0.03 M │                               │
+7b08337c │    ◇ Applications & tools · 3                                    │                               │
+3cbfa326 │    │ • apparmor         4.1.8-2       → 5.0.2-2           2.10 M ├───────────────────────────────┤
+e615ef06 │    │   tmux             3.8-1         → 3.8_a-1           0.42 M │ →←    Select tab              │
+145a2852 │    │   zig              0.17.0-1      → 0.17.1-2         68.50 M │ ↑↓    Select entry            │
+37030ec7 │    ────────────────────────────────────────────────              │ Enter Choose                  │
+0d1bc440 │    ▍ ⏻ Reboot recommended afterwards: new kernel (linux)         │ Bksp  Undo entry              │
+aeaba71c │    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)        │ F2    Language                │
+819816dd │    ▍ • 2 major updates                                           │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5912a101 │    (██) y  down the hole     (██) n  all stays as it was         │ F10   Save & Exit             │
+1eff00b3 │ :: Proceed with installation? [Y/n]                              │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
+
+== next effect · 100x40, 0 wraps
+3564 5e2a 5e2a 5e2a 5e2a 5e2a 5e2a 5e2a
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+5a37fccf    Themes   Effects   Features   Info   Save & Exit
+9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+096fe2af │ Effects                                                 [matrix] │ The screen of 1984: it        │
+3a00088a │ ──• White rabbit              on                                 │ lights up before a run        │
+f3665fbf │ ──• Cloudburst                on                                 │ while yay already works       │
+4f7c3d5f │ ──• Shock wave                on                                 │ underneath, and goes dark     │
+5aeab05c │ •── Lightning                 off                                │ at the end. If the run        │
+8bb2a552 │ •── Time stands still         off                                │ failed, the picture tears.    │
+b2961da6 │ •── Rockets                   off                                │ If there was nothing to do,   │
+c6077cbd │ •── Two pills                 off                                │ a test card stands in.        │
+6d62842c │▎•── Picture tube              off                                │                               │
+5ec33192 │     Costs              nothing: it only shows up when something  │ A question or a key ends it   │
+f37ea79b │     Applies to         Update · Install · Remove                 │ early. Kanji themes tell an   │
+b408597c │                                                                  │ episode instead. Queries,     │
+e4a59084 │ Preview ──────────────────────────────────────────────────────── │ pipes and scripts stay        │
+993ff901 │                                                                  │ untouched.                    │
+49732647 │ Off: a run begins with its head and ends with its report.        │                               │
+9f3cc0ee │                                                                  │ Enter toggles it.             │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
+
+== last effect switched · 100x40, 0 wraps
+1523
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+5a37fccf    Themes   Effects   Features   Info   Save & Exit
+9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+096fe2af │ Effects                                                 [matrix] │ The screen of 1984: it        │
+3a00088a │ ──• White rabbit              on                                 │ lights up before a run        │
+f3665fbf │ ──• Cloudburst                on                                 │ while yay already works       │
+4f7c3d5f │ ──• Shock wave                on                                 │ underneath, and goes dark     │
+5aeab05c │ •── Lightning                 off                                │ at the end. If the run        │
+8bb2a552 │ •── Time stands still         off                                │ failed, the picture tears.    │
+b2961da6 │ •── Rockets                   off                                │ If there was nothing to do,   │
+c6077cbd │ •── Two pills                 off                                │ a test card stands in.        │
+b2fc3a6d │▎──• Picture tube              on                                 │                               │
+5ec33192 │     Costs              nothing: it only shows up when something  │ A question or a key ends it   │
+f37ea79b │     Applies to         Update · Install · Remove                 │ early. Kanji themes tell an   │
+b408597c │                                                                  │ episode instead. Queries,     │
+e4a59084 │ Preview ──────────────────────────────────────────────────────── │ pipes and scripts stay        │
+993ff901 │                                                                  │ untouched.                    │
+2ccd2d73 │ The tube needs kitty. Elsewhere only the closing line knows more │                               │
+9f3cc0ee │                                                                  │ Enter toggles it.             │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+1e27a94b │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
+
+== arcade again · 100x40, 0 wraps
+155d
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+5a37fccf    Themes   Effects   Features   Info   Save & Exit
+0eb641f8 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+ffa3f632 │ Picture tube                                                     │ The screen of 1984: it        │
+6a76f273 │                                                                  │ lights up before a run        │
+c9737dd2 │▎──• Picture tube       on                                        │ while yay already works       │
+04afd1af │     Costs              nothing at the start, two seconds at the  │ underneath, and goes dark     │
+725a7a76 │     Applies to         Update · Install · Remove                 │ at the end. If the run        │
+e7397200 │                                                                  │ failed, the picture tears.    │
+e259ecbf │ Preview ──────────────────────────────────────────────────────── │ If there was nothing to do,   │
+cb762c17 │                                                                  │ a test card stands in.        │
+2ccd2d73 │ The tube needs kitty. Elsewhere only the closing line knows more │                               │
+407198ed │                                                                  │ A question or a key ends it   │
+25d4b831 │                                                                  │ early. Kanji themes tell an   │
+b408597c │                                                                  │ episode instead. Queries,     │
+def35188 │                                                                  │ pipes and scripts stay        │
+993ff901 │                                                                  │ untouched.                    │
+8035fd83 │                                                                  │                               │
+9f3cc0ee │                                                                  │ Enter toggles it.             │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+1e27a94b │                                                                  │ Bksp  Undo entry              │
+1e651090 │                                                                  │ F2    Language                │
+385e1dfa │                                                                  │ F5    Full demo               │
+a2a439bf │                                                                  │ F9    Defaults                │
+5d2ad70a │                                                                  │ F10   Save & Exit             │
+5eb42325 │                                                                  │ Esc   Quit                    │
+e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
+c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
+
+== features · 100x40, 0 wraps
+7c78
+db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
+b686e7ed    Themes   Effects   Features   Info   Save & Exit
+63e0ec3a ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+22ba6ae8 │ Profile                                                 [Cinema] │ Profile Quiet: headers and    │
+60bbfdfc │                                                                  │ bars only.                    │
+4bbee030 │▎ · Quiet       headers and bars only                             │                               │
+6d95eaca │  · Standard    the theme's own picture, without the tube         │ A profile sets all switches   │
+4f53fbf1 │  • Cinema      everything on, with the picture tube              │ at once, including the        │
+a1073f06 │                                                                  │ effects. Afterwards each      │
+81a1032f │ Features                                                         │ feature can be toggled on     │
+d211cdb8 │ ──• Pre-upgrade manifest       on                                │ its own.                      │
+1f288d05 │ ──• Download graph             on                                │                               │
+094161b2 │ ──• Installation mosaic        on                                │ Enter applies the profile.    │
+35c0065a │ ──• Hook stage                 on                                │                               │
+e3abc27a │ ──• End-of-run report          on                                │                               │
+f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
+8035fd83 │                                                                  │                               │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+0e2792fe │  · Pre-upgrade manifest        goes off                          │                               │
+57d1db6a │  · Download graph              goes off                          │                               │
+ad54ed7f │  · Installation mosaic         goes off                          │                               │
+761ab887 │  · Hook stage                  goes off                          │                               │
+314e9748 │  · End-of-run report           goes off                          │                               │
+2b0f3d77 │  · Picture tube                goes off                          │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
+609c2957 │                                                                  ├───────────────────────────────┤
+677c574e │                                                                  │ →←    Select tab              │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+a89149dc │                                                                  │ Enter Choose                  │
+1e27a94b │                                                                  │ Bksp  Undo entry              │
 1e651090 │                                                                  │ F2    Language                │
 385e1dfa │                                                                  │ F5    Full demo               │
 a2a439bf │                                                                  │ F9    Defaults                │
@@ -301,31 +774,31 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: standard · 100x40, 0 wraps
-4cde 5864 5864 5864
+14d4 34cc 2c9f 2c9f
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
-eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
-9c9ad0a1 │ Profile                                               [Standard] │ Profile Standard: the         │
+b686e7ed    Themes   Effects   Features   Info   Save & Exit
+b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+7ba6643f │ Profile                                                 [Cinema] │ Profile Standard: the         │
 99df99f5 │                                                                  │ theme's own picture,          │
 46158672 │  · Quiet       headers and bars only                             │ without the tube.             │
-673fc183 │▎ • Standard    the theme's own picture, without the tube         │                               │
-be6d4569 │  · Cinema      everything on, with the picture tube              │ mohawk-ii draws downloads     │
-ccdf42cf │                                                                  │ and installation as one       │
-a16cce58 │ Features                                                         │ picture, the other themes     │
-3a7f4fcd │ ──• Pre-upgrade manifest       on                                │ show their bars.              │
-0897e505 │·•── Download graph             off                               │                               │
-cc88bc45 │·•── Installation mosaic        off                               │ Enter applies the profile.    │
+5c2e4bd9 │▎ · Standard    the theme's own picture, without the tube         │                               │
+eebfdea8 │  • Cinema      everything on, with the picture tube              │ mohawk-ii and matrix draw     │
+f10d501e │                                                                  │ downloads and installation    │
+99fd0b54 │ Features                                                         │ as one picture, the other     │
+1d7fed1f │ ──• Pre-upgrade manifest       on                                │ themes show their bars.       │
+1f288d05 │ ──• Download graph             on                                │                               │
+094161b2 │ ──• Installation mosaic        on                                │ Enter applies the profile.    │
 35c0065a │ ──• Hook stage                 on                                │                               │
 e3abc27a │ ──• End-of-run report          on                                │                               │
 f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
 8fcf5066 │  • Pre-upgrade manifest                                          │                               │
-8fea46da │  · Download graph                                                │                               │
-5c2d3a43 │  · Installation mosaic                                           │                               │
+57d1db6a │  · Download graph              goes off                          │                               │
+ad54ed7f │  · Installation mosaic         goes off                          │                               │
 26604fab │  • Hook stage                                                    │                               │
 df391a30 │  • End-of-run report                                             │                               │
-65e8136a │  · Picture tube                                                  │                               │
+2b0f3d77 │  · Picture tube                goes off                          │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -334,7 +807,7 @@ df391a30 │  • End-of-run report                                             
 677c574e │                                                                  │ →←    Select tab              │
 a92e33bb │                                                                  │ ↑↓    Select entry            │
 a89149dc │                                                                  │ Enter Choose                  │
-b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e27a94b │                                                                  │ Bksp  Undo entry              │
 1e651090 │                                                                  │ F2    Language                │
 385e1dfa │                                                                  │ F5    Full demo               │
 a2a439bf │                                                                  │ F9    Defaults                │
@@ -344,31 +817,31 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: cinema · 100x40, 0 wraps
-91f7 8e99 8e99 8e99
+9fa6 e969 e969 e969
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
-eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
-5a211811 │ Profile                                               [Standard] │ Profile Cinema: everything    │
+b686e7ed    Themes   Effects   Features   Info   Save & Exit
+b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+93463ba5 │ Profile                                                 [Cinema] │ Profile Cinema: everything    │
 2461b204 │                                                                  │ on, with the picture tube.    │
 637b3923 │  · Quiet       headers and bars only                             │                               │
-81675a1f │  • Standard    the theme's own picture, without the tube         │ A profile sets all switches   │
-4da8faf6 │▎ · Cinema      everything on, with the picture tube              │ at once, including the        │
-bd9e5d0f │                                                                  │ picture tube. Afterwards      │
-71c18bc3 │ Features                                                         │ each feature can be toggled   │
-274ea613 │ ──• Pre-upgrade manifest       on                                │ on its own.                   │
-0897e505 │·•── Download graph             off                               │                               │
-cc88bc45 │·•── Installation mosaic        off                               │ Enter applies the profile.    │
+6d95eaca │  · Standard    the theme's own picture, without the tube         │ A profile sets all switches   │
+a18fc84e │▎ • Cinema      everything on, with the picture tube              │ at once, including the        │
+a1073f06 │                                                                  │ effects. Afterwards each      │
+81a1032f │ Features                                                         │ feature can be toggled on     │
+d211cdb8 │ ──• Pre-upgrade manifest       on                                │ its own.                      │
+1f288d05 │ ──• Download graph             on                                │                               │
+094161b2 │ ──• Installation mosaic        on                                │ Enter applies the profile.    │
 35c0065a │ ──• Hook stage                 on                                │                               │
 e3abc27a │ ──• End-of-run report          on                                │                               │
 f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
 8fcf5066 │  • Pre-upgrade manifest                                          │                               │
-24e2dddf │  • Download graph              comes on                          │                               │
-694676e0 │  • Installation mosaic         comes on                          │                               │
+a79928df │  • Download graph                                                │                               │
+641b259d │  • Installation mosaic                                           │                               │
 26604fab │  • Hook stage                                                    │                               │
 df391a30 │  • End-of-run report                                             │                               │
-3c2223df │  • Picture tube                comes on                          │                               │
+a9ac6f66 │  • Picture tube                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -377,7 +850,7 @@ df391a30 │  • End-of-run report                                             
 677c574e │                                                                  │ →←    Select tab              │
 a92e33bb │                                                                  │ ↑↓    Select entry            │
 a89149dc │                                                                  │ Enter Choose                  │
-b55c2e07 │                                                                  │ Bksp  Undo entry              │
+1e27a94b │                                                                  │ Bksp  Undo entry              │
 1e651090 │                                                                  │ F2    Language                │
 385e1dfa │                                                                  │ F5    Full demo               │
 a2a439bf │                                                                  │ F9    Defaults                │
@@ -387,20 +860,20 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: manifest · 100x40, 0 wraps
-c053 acb7 acb7 acb7
+2c14 7031 7031 7031
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
-eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
-0ba8b01b │ Profile                                               [Standard] │ The package list before the   │
+b686e7ed    Themes   Effects   Features   Info   Save & Exit
+b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+95eeddf8 │ Profile                                                 [Cinema] │ The package list before the   │
 b7ea46d2 │                                                                  │ confirmation becomes a        │
 c2753c53 │  · Quiet       headers and bars only                             │ manifest, grouped by kernel   │
-32e594f8 │  • Standard    the theme's own picture, without the tube         │ & boot, base system,          │
-659acad6 │  · Cinema      everything on, with the picture tube              │ graphics, Hyprland &          │
+e5bdd8e5 │  · Standard    the theme's own picture, without the tube         │ & boot, base system,          │
+7c530547 │  • Cinema      everything on, with the picture tube              │ graphics, Hyprland &          │
 b924db99 │                                                                  │ desktop, libraries,           │
 db2a18f0 │ Features                                                         │ applications and AUR. Major   │
 56fb56e7 │▎──• Pre-upgrade manifest       on                                │ version jumps stand out,      │
-dab094f0 │·•── Download graph             off                               │ small ones stay muted.        │
-b511cebe │·•── Installation mosaic        off                               │ Reboot and re-login hints     │
+5cfc2eb9 │ ──• Download graph             on                                │ small ones stay muted.        │
+061d5425 │ ──• Installation mosaic        on                                │ Reboot and re-login hints     │
 a3be80bf │ ──• Hook stage                 on                                │ appear before you say yes.    │
 e3abc27a │ ──• End-of-run report          on                                │                               │
 ddd717a7 │   ╰ Table                       • only on changes  · always full │ Applies to updates,           │
@@ -430,30 +903,30 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: download_graph · 100x40, 0 wraps
-cfd8 5dc2 75fe 097b
+ab22 8990 a5fc 82b7
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
-eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
-6a4624f0 │ Profile                                               [Standard] │ One overall picture instead   │
+b686e7ed    Themes   Effects   Features   Info   Save & Exit
+b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+44abbc9e │ Profile                                                 [Cinema] │ One overall picture instead   │
 e3132e27 │                                                                  │ of separate bars:             │
 d6dc87a9 │  · Quiet       headers and bars only                             │ throughput as a fine curve,   │
-644496ff │  • Standard    the theme's own picture, without the tube         │ total progress with time      │
-2b23ae46 │  · Cinema      everything on, with the picture tube              │ left, running downloads as    │
+cc125485 │  · Standard    the theme's own picture, without the tube         │ total progress with time      │
+842d5277 │  • Cinema      everything on, with the picture tube              │ left, running downloads as    │
 b0c7d439 │                                                                  │ hairlines. The curve stays    │
 fbc2a0a6 │ Features                                                         │ with a summary at the end.    │
 59434a38 │ ──• Pre-upgrade manifest       on                                │                               │
-710886ef │▎•── Download graph             off                               │ Applies to updates,           │
-0b4de4bd │·•── Installation mosaic        off                               │ installs and removals.        │
+a7ee226c │▎──• Download graph             on                                │ Applies to updates,           │
+2ad06615 │ ──• Installation mosaic        on                                │ installs and removals.        │
 6126fb39 │ ──• Hook stage                 on                                │ Queries, pipes and scripts    │
 99d404ad │ ──• End-of-run report          on                                │ stay untouched.               │
 f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
 0fd01c3b │                                                                  │ Enter or click toggles it.    │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
-a154999a │ Off. This is how it would look when on:                          │ One run without any of it:    │
-3804c898 │ ⬇ [FETCH] Retrieving packages...                                 │ yayx --still                  │
-532e5aaf │    ╭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀                             │                               │
+8af8a9b4 │ ⬇ [FETCH] Retrieving packages...                                 │ One run without any of it:    │
+048b3ea7 │    ╭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀                             │ yayx --still                  │
 e4be1e97 │    ╰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⣤⣤⣤⣤⣤⣤⣄⣀⣀⣀⣀⣀⣀⡀⣀⣀⣀                             │                               │
 c9dd289c │    ✓ 8 packages · 304.2 MiB in 00:02 · Ø 124.2 MiB/s · peak 293. │                               │
+8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -463,7 +936,7 @@ c9dd289c │    ✓ 8 packages · 304.2 MiB in 00:02 · Ø 124.2 MiB/s · peak 2
 677c574e │                                                                  │ →←    Select tab              │
 a92e33bb │                                                                  │ ↑↓    Select entry            │
 a89149dc │                                                                  │ Enter Choose                  │
-1e27a94b │                                                                  │ Bksp  Undo entry              │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
 1e651090 │                                                                  │ F2    Language                │
 385e1dfa │                                                                  │ F5    Full demo               │
 a2a439bf │                                                                  │ F9    Defaults                │
@@ -473,30 +946,30 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 100x40, 0 wraps
-3568 47b0 3801 53e2
+6d45 167f cead d1a3
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
-eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
-d242190b │ Profile                                               [Standard] │ Each package is a dot in      │
+b686e7ed    Themes   Effects   Features   Info   Save & Exit
+b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+db549b26 │ Profile                                                 [Cinema] │ Each package is a dot in      │
 9bd9a909 │                                                                  │ the grid. It lights up        │
 8524e103 │  · Quiet       headers and bars only                             │ while being processed and     │
-cbcf8e86 │  • Standard    the theme's own picture, without the tube         │ glows on. In the theme        │
-b0b0a034 │  · Cinema      everything on, with the picture tube              │ mohawk-ii the packages        │
-28c16026 │                                                                  │ forge the Λ blade instead.    │
-7de8949f │ Features                                                         │ Messages such as .pacnew      │
-ac23d473 │ ──• Pre-upgrade manifest       on                                │ appear above as usual.        │
-0897e505 │·•── Download graph             off                               │                               │
-2806ee7b │▎•── Installation mosaic        off                               │ Applies to updates,           │
-7ae05e99 │ ──• Hook stage                 on                                │ installs and removals.        │
-994fb319 │ ──• End-of-run report          on                                │ Queries, pipes and scripts    │
-4a54e40a │   ╰ Table                       • only on changes  · always full │ stay untouched.               │
-8035fd83 │                                                                  │                               │
-abce99b2 │ Preview ──────────────────────────────────────────────────────── │ Enter or click toggles it.    │
-27f7397f │ Off. This is how it would look when on:                          │                               │
-ad6aaf56 │    │   kitty            0.51.1-1      → 0.51.2-1         15.90 M │ One run without any of it:    │
-8e0c647d │    ◇ Libraries · 2                                               │ yayx --still                  │
-d2bf560f │    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0.31 M │                               │
-31490540 │    │   python-filelock  4.2.2-1       → 4.2.3-1           0.03 M │                               │
+462ddf82 │  · Standard    the theme's own picture, without the tube         │ glows on. In mohawk-ii the    │
+db4d9cca │  • Cinema      everything on, with the picture tube              │ packages forge the Λ blade    │
+9e7acfcb │                                                                  │ instead, in matrix they       │
+721e8f0e │ Features                                                         │ draw a white rabbit out of    │
+8597b680 │ ──• Pre-upgrade manifest       on                                │ the rain. Messages such as    │
+99fcbd51 │ ──• Download graph             on                                │ .pacnew appear above as       │
+534e45e4 │▎──• Installation mosaic        on                                │ usual.                        │
+35c0065a │ ──• Hook stage                 on                                │                               │
+1b428376 │ ──• End-of-run report          on                                │ Applies to updates,           │
+2ed385d6 │   ╰ Table                       • only on changes  · always full │ installs and removals.        │
+5af28415 │                                                                  │ Queries, pipes and scripts    │
+b6ef7e54 │ Preview ──────────────────────────────────────────────────────── │ stay untouched.               │
+40982d87 │    │ • hyprland         0.57.1-1      → 0.58.0-1         18.40 M │                               │
+ec34c6f8 │    │   kitty            0.51.1-1      → 0.51.2-1         15.90 M │ Enter or click toggles it.    │
+89a65d40 │    ◇ Libraries · 2                                               │                               │
+5d6672a3 │    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0.31 M │ One run without any of it:    │
+380a6ae1 │    │   python-filelock  4.2.2-1       → 4.2.3-1           0.03 M │ yayx --still                  │
 a82336bf │    ◇ Applications & tools · 3                                    │                               │
 c582ccfb │    │ • apparmor         4.1.8-2       → 5.0.2-2           2.10 M │                               │
 7dad9d20 │    │   tmux             3.8-1         → 3.8_a-1           0.42 M │                               │
@@ -506,7 +979,7 @@ d2efa815 │    ─────────────────────�
 175e7edf │    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)        │ →←    Select tab              │
 1185586c │    ▍ • 2 major updates                                           │ ↑↓    Select entry            │
 a89149dc │                                                                  │ Enter Choose                  │
-6eb496b8 │ ⚙ [INSTALL] Processing package changes...                        │ Bksp  Undo entry              │
+b2c0db3e │ ⚙ [INSTALL] Processing package changes...                        │ Bksp  Undo entry              │
 31ad3fa3 │ ▲ WARN warning: /etc/pacman.conf installed as /etc/pacman.conf.p │ F2    Language                │
 a93f3fe0 │ Optional dependencies for kitty                                  │ F5    Full demo               │
 dc452dbf │     imagemagick: viewing images with icat [installed]            │ F9    Defaults                │
@@ -516,20 +989,20 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: hook_stage · 100x40, 0 wraps
-d90c 24d5 57ec 86c3
+b702 4221 92ee 8d19
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
-eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
-8dceb60e │ Profile                                               [Standard] │ Every hook with icon and      │
+b686e7ed    Themes   Effects   Features   Info   Save & Exit
+b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+3f4c050a │ Profile                                                 [Cinema] │ Every hook with icon and      │
 06e86773 │                                                                  │ status. Small scenes for      │
 18ec6685 │  · Quiet       headers and bars only                             │ the initramfs build           │
-c9901b2a │  • Standard    the theme's own picture, without the tube         │ (progress estimated from      │
-80c40ba3 │  · Cinema      everything on, with the picture tube              │ earlier runs in               │
+8333853b │  · Standard    the theme's own picture, without the tube         │ (progress estimated from      │
+5c96ec13 │  • Cinema      everything on, with the picture tube              │ earlier runs in               │
 8c29927e │                                                                  │ pacman.log), the Secure       │
 8cacdbab │ Features                                                         │ Boot seal, snapper            │
 26b16e22 │ ──• Pre-upgrade manifest       on                                │ snapshots and DKMS modules.   │
-0897e505 │·•── Download graph             off                               │                               │
-1706a0b0 │·•── Installation mosaic        off                               │ Applies to updates,           │
+1f288d05 │ ──• Download graph             on                                │                               │
+fa452e52 │ ──• Installation mosaic        on                                │ Applies to updates,           │
 ae9a6596 │▎──• Hook stage                 on                                │ installs and removals.        │
 994fb319 │ ──• End-of-run report          on                                │ Queries, pipes and scripts    │
 4a54e40a │   ╰ Table                       • only on changes  · always full │ stay untouched.               │
@@ -540,8 +1013,8 @@ abce99b2 │ Preview ───────────────────�
 f98e585a │    ⏻ Reloading syste…                                            │ yayx --still                  │
 c410e8e3 │    ⊞ Updating module…                                            │                               │
 6add642f │    ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │                               │
-cbcb668c │    • • • • • · ·  4/7                                            │                               │
-5d859266 │    ◈ Updating initra… · 2 s                                      │                               │
+8ecdbbce │    • • • • • · ·  4/7                                            │                               │
+f8572d52 │    ◈ Updating initra… · 2 s                                      │                               │
 ca8f25ce │      initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈───•───┈┈┈┈   00: │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -559,20 +1032,20 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: report · 100x40, 0 wraps
-9952 5321 5321 5321
+83ed b6a4 b6a4 b6a4
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
-eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
-27fe8439 │ Profile                                               [Standard] │ yay's side notes (not in      │
+b686e7ed    Themes   Effects   Features   Info   Save & Exit
+b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+c7a91d28 │ Profile                                                 [Cinema] │ yay's side notes (not in      │
 1385b399 │                                                                  │ the AUR, no maintainer,       │
 29720a87 │  · Quiet       headers and bars only                             │ flagged out of date, newer    │
-de3c0912 │  • Standard    the theme's own picture, without the tube         │ locally) are collected at     │
-ab3357d7 │  · Cinema      everything on, with the picture tube              │ the end in the REPORT         │
+59bc2cc6 │  · Standard    the theme's own picture, without the tube         │ locally) are collected at     │
+46f1a54f │  • Cinema      everything on, with the picture tube              │ the end in the REPORT         │
 c7eb9d79 │                                                                  │ table, plus unneeded          │
 48d71997 │ Features                                                         │ packages, pending .pacnew     │
 10b9736c │ ──• Pre-upgrade manifest       on                                │ files and a full AUR cache.   │
-9cba9949 │·•── Download graph             off                               │ A memory marks new findings   │
-0bbb8835 │·•── Installation mosaic        off                               │ and strikes out resolved      │
+4f5bd40d │ ──• Download graph             on                                │ A memory marks new findings   │
+bac56e8f │ ──• Installation mosaic        on                                │ and strikes out resolved      │
 85a0761e │ ──• Hook stage                 on                                │ ones once, AGE shows how      │
 2e8460be │▎──• End-of-run report          on                                │ long a finding has been       │
 c0d831fa │   ╰ Table                       • only on changes  · always full │ known. If nothing happened,   │
@@ -602,20 +1075,20 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: table · 100x40, 0 wraps
-3f74 76ee 76ee 76ee
+d705 7f16 7f16 7f16
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
-eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
-24f04ae6 │ Profile                                               [Standard] │ Only on changes (default):    │
+b686e7ed    Themes   Effects   Features   Info   Save & Exit
+b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+a6ac3ea2 │ Profile                                                 [Cinema] │ Only on changes (default):    │
 a64b492b │                                                                  │ the full table appears when   │
 f34206a8 │  · Quiet       headers and bars only                             │ a finding is new or has       │
-5c34f00c │  • Standard    the theme's own picture, without the tube         │ been resolved. Otherwise      │
-105f6002 │  · Cinema      everything on, with the picture tube              │ only the quiet line is        │
+afa4c7e6 │  · Standard    the theme's own picture, without the tube         │ been resolved. Otherwise      │
+a6e528e7 │  • Cinema      everything on, with the picture tube              │ only the quiet line is        │
 74b477fc │                                                                  │ shown at the end. Always      │
 73cf8df7 │ Features                                                         │ full: the whole table after   │
 965dcb1c │ ──• Pre-upgrade manifest       on                                │ every update, even without    │
-ccc17221 │·•── Download graph             off                               │ changes. The full table is    │
-1d6ec5c4 │·•── Installation mosaic        off                               │ available any time with       │
+60dc51e5 │ ──• Download graph             on                                │ changes. The full table is    │
+0a146c7c │ ──• Installation mosaic        on                                │ available any time with       │
 04d94e0b │ ──• Hook stage                 on                                │ yayx --report.                │
 e3abc27a │ ──• End-of-run report          on                                │                               │
 2ae819ea │▎  ╰ Table                       • only on changes  · always full │ Enter or click toggles it.    │
@@ -645,20 +1118,20 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == table always full · 100x40, 0 wraps
-37e2
+c302
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
-eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
-24f04ae6 │ Profile                                               [Standard] │ Only on changes (default):    │
+b686e7ed    Themes   Effects   Features   Info   Save & Exit
+b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+a6ac3ea2 │ Profile                                                 [Cinema] │ Only on changes (default):    │
 a64b492b │                                                                  │ the full table appears when   │
 f34206a8 │  · Quiet       headers and bars only                             │ a finding is new or has       │
-5c34f00c │  • Standard    the theme's own picture, without the tube         │ been resolved. Otherwise      │
-105f6002 │  · Cinema      everything on, with the picture tube              │ only the quiet line is        │
+afa4c7e6 │  · Standard    the theme's own picture, without the tube         │ been resolved. Otherwise      │
+a6e528e7 │  • Cinema      everything on, with the picture tube              │ only the quiet line is        │
 74b477fc │                                                                  │ shown at the end. Always      │
 73cf8df7 │ Features                                                         │ full: the whole table after   │
 965dcb1c │ ──• Pre-upgrade manifest       on                                │ every update, even without    │
-ccc17221 │·•── Download graph             off                               │ changes. The full table is    │
-1d6ec5c4 │·•── Installation mosaic        off                               │ available any time with       │
+60dc51e5 │ ──• Download graph             on                                │ changes. The full table is    │
+0a146c7c │ ──• Installation mosaic        on                                │ available any time with       │
 04d94e0b │ ──• Hook stage                 on                                │ yayx --report.                │
 e3abc27a │ ──• End-of-run report          on                                │                               │
 7f8a2283 │▎  ╰ Table                       · only on changes  • always full │ Enter or click toggles it.    │
@@ -688,18 +1161,18 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == quiet · 100x40, 0 wraps
-b782
+dc66
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-c2bd1fdd    Themes   Tube   Features   Info   Save & Exit
-eee37c41 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+b686e7ed    Themes   Effects   Features   Info   Save & Exit
+b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 b02c30da │ Profile                                                  [Quiet] │ Profile Quiet: headers and    │
 60bbfdfc │                                                                  │ bars only.                    │
 0cde9b5c │▎ • Quiet       headers and bars only                             │                               │
 6d95eaca │  · Standard    the theme's own picture, without the tube         │ A profile sets all switches   │
 9add4f0f │  · Cinema      everything on, with the picture tube              │ at once, including the        │
-bd9e5d0f │                                                                  │ picture tube. Afterwards      │
-71c18bc3 │ Features                                                         │ each feature can be toggled   │
-d1a9b98f │·•── Pre-upgrade manifest       off                               │ on its own.                   │
+a1073f06 │                                                                  │ effects. Afterwards each      │
+81a1032f │ Features                                                         │ feature can be toggled on     │
+921ae67c │·•── Pre-upgrade manifest       off                               │ its own.                      │
 0897e505 │·•── Download graph             off                               │                               │
 cc88bc45 │·•── Installation mosaic        off                               │ Enter applies the profile.    │
 d4079f13 │·•── Hook stage                 off                               │                               │
@@ -731,10 +1204,10 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == info · 100x40, 0 wraps
-f39c
+c636
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-071cb6ab    Themes   Tube   Features   Info   Save & Exit
-d5e75d32 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+20f28485    Themes   Effects   Features   Info   Save & Exit
+e0fed648 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 d2104bcc │ This machine                                                     │ The report as it was after    │
 51010ace │                                                                  │ the last run, from memory.    │
 1730ef1f │                                                                  │ yay does not start for it.    │
@@ -774,13 +1247,13 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == save and exit · 100x40, 0 wraps
-393a
+40a5
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-bed5294e    Themes   Tube   Features   Info   Save & Exit
-3c01aa33 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+2315a921    Themes   Effects   Features   Info   Save & Exit
+30ad4f4d ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 34a65651 │ Save & Exit                                                      │ Saves theme, language,        │
-29c6c1d7 │                                                                  │ picture tube and features     │
-a975cf10 │▎Save changes and exit                                            │ and closes the setup.         │
+6e3b82d2 │                                                                  │ effects and features and      │
+cb75439d │▎Save changes and exit                                            │ closes the setup.             │
 d731a64b │ Discard changes and exit                                         │                               │
 6dc645ae │ Save changes                                                     │                               │
 764c7d73 │ Load defaults                                                    │                               │
@@ -793,9 +1266,9 @@ a5bf16cb │ Pre-upgrade manifest   on → off                                  
 02814554 │ Hook stage             on → off                                  │                               │
 99a1a78a │ End-of-run report      on → off                                  │                               │
 55683db1 │ Report table           only on changes → always full             │                               │
-8035fd83 │                                                                  │                               │
-8035fd83 │                                                                  │                               │
-8035fd83 │                                                                  │                               │
+01b0174d │ White rabbit           on → off                                  │                               │
+1d3a0168 │ Cloudburst             on → off                                  │                               │
+c1a72be8 │ Shock wave             on → off                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -817,35 +1290,35 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == question · 100x40, 0 wraps
-342f
+9388
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-bed5294e    Themes   Tube   Features   Info   Save & Exit
-3c01aa33 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+2315a921    Themes   Effects   Features   Info   Save & Exit
+30ad4f4d ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 34a65651 │ Save & Exit                                                      │ Saves theme, language,        │
-29c6c1d7 │                                                                  │ picture tube and features     │
-a975cf10 │▎Save changes and exit                                            │ and closes the setup.         │
+6e3b82d2 │                                                                  │ effects and features and      │
+cb75439d │▎Save changes and exit                                            │ closes the setup.             │
 d731a64b │ Discard changes and exit                                         │                               │
 6dc645ae │ Save changes                                                     │                               │
 764c7d73 │ Load defaults                                                    │                               │
 8035fd83 │                                                                  │                               │
 f62d2c1d │ Changes ──────────────────────────────────────────────────────── │                               │
-cb9039a0 │ Update theme           mohawk-ii → arcade                        │                               │
-a5bf16cb │ Pre-upgrade manifest   on → off                                  │                               │
-c8895795 │ Download graph    ╭─ Save & Exit ────────────────────────────────────────────╮                   │
+11a2b6e6 │ Update theme      ╭─ Save & Exit ────────────────────────────────────────────╮                   │
+09fd441c │ Pre-upgrade manif │                                                          │                   │
+379152bc │ Download graph    │  Save configuration and exit?                            │                   │
 0a30c88b │ Installation mosa │                                                          │                   │
-fff11b1d │ Hook stage        │  Save configuration and exit?                            │                   │
-101dc2f2 │ End-of-run report │                                                          │                   │
-24278681 │ Report table      │  Update theme           mohawk-ii → arcade               │                   │
-e8fc53ac │                   │  Pre-upgrade manifest   on → off                         │                   │
-676dbc97 │                   │  Download graph         on → off                         │                   │
-f45fd10f │                   │  Installation mosaic    on → off                         │                   │
-b127589e │                   │  Hook stage             on → off                         │                   │
-41cacc84 │                   │  End-of-run report      on → off                         │                   │
+63f07784 │ Hook stage        │  Update theme           mohawk-ii → arcade               │                   │
+c2b03f2b │ End-of-run report │  Pre-upgrade manifest   on → off                         │                   │
+718733ac │ Report table      │  Download graph         on → off                         │                   │
+319c4529 │ White rabbit      │  Installation mosaic    on → off                         │                   │
+f1f652aa │ Cloudburst        │  Hook stage             on → off                         │                   │
+a80600c8 │ Shock wave        │  End-of-run report      on → off                         │                   │
 023e8b0e │                   │  Report table           only on changes → always full    │                   │
+56974831 │                   │  White rabbit           on → off                         │                   │
+9dc4011a │                   │  Cloudburst             on → off                         │                   │
+505c1c19 │                   │  Shock wave             on → off                         │                   │
 a6e1bc6c │                   │                                                          │                   │
 2b18e3c3 │                   │                    [ Yes ]    [ No ]                     │                   │
 1b882b96 │                   ╰──────────────────────────────────────────────────────────╯                   │
-8035fd83 │                                                                  │                               │
 609c2957 │                                                                  ├───────────────────────────────┤
 677c574e │                                                                  │ →←    Select tab              │
 a92e33bb │                                                                  │ ↑↓    Select entry            │
@@ -860,35 +1333,35 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == defaults? · 100x40, 0 wraps
-87d6
+592c
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
-bed5294e    Themes   Tube   Features   Info   Save & Exit
-39a468f3 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
+2315a921    Themes   Effects   Features   Info   Save & Exit
+27d232a7 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 34a65651 │ Save & Exit                                                      │ Saves theme, language,        │
-29c6c1d7 │                                                                  │ picture tube and features     │
-a975cf10 │▎Save changes and exit                                            │ and closes the setup.         │
+6e3b82d2 │                                                                  │ effects and features and      │
+cb75439d │▎Save changes and exit                                            │ closes the setup.             │
 d731a64b │ Discard changes and exit                                         │                               │
 6dc645ae │ Save changes                                                     │                               │
 764c7d73 │ Load defaults                                                    │                               │
 8035fd83 │                                                                  │                               │
 f62d2c1d │ Changes ──────────────────────────────────────────────────────── │                               │
-cb9039a0 │ Update theme           mohawk-ii → arcade                        │                               │
-a5bf16cb │ Pre-upgrade manifest   on → off                                  │                               │
-ea033a3f │ Download graph    ╭─ Defaults ───────────────────────────────────────────────╮                   │
+420593b6 │ Update theme      ╭─ Defaults ───────────────────────────────────────────────╮                   │
+09fd441c │ Pre-upgrade manif │                                                          │                   │
+321d7178 │ Download graph    │  Load defaults?                                          │                   │
 0a30c88b │ Installation mosa │                                                          │                   │
-43f5aa6a │ Hook stage        │  Load defaults?                                          │                   │
-101dc2f2 │ End-of-run report │                                                          │                   │
-9bd0427d │ Report table      │  Update theme           arcade → mohawk-ii               │                   │
-3e4719c6 │                   │  Pre-upgrade manifest   off → on                         │                   │
-643b5d50 │                   │  Download graph         off → on                         │                   │
-c7c4388d │                   │  Installation mosaic    off → on                         │                   │
-0ebe1d00 │                   │  Hook stage             off → on                         │                   │
-02c270d8 │                   │  End-of-run report      off → on                         │                   │
+c970e26f │ Hook stage        │  Update theme           arcade → mohawk-ii               │                   │
+59b5f3e8 │ End-of-run report │  Pre-upgrade manifest   off → on                         │                   │
+501d9e97 │ Report table      │  Download graph         off → on                         │                   │
+9cb60d72 │ White rabbit      │  Installation mosaic    off → on                         │                   │
+f0f595a5 │ Cloudburst        │  Hook stage             off → on                         │                   │
+201506fa │ Shock wave        │  End-of-run report      off → on                         │                   │
 7aaaed45 │                   │  Report table           always full → only on changes    │                   │
+2fc48722 │                   │  White rabbit           off → on                         │                   │
+2a99c85e │                   │  Cloudburst             off → on                         │                   │
+7cb907ab │                   │  Shock wave             off → on                         │                   │
 a6e1bc6c │                   │                                                          │                   │
 2b18e3c3 │                   │                    [ Yes ]    [ No ]                     │                   │
 1b882b96 │                   ╰──────────────────────────────────────────────────────────╯                   │
-8035fd83 │                                                                  │                               │
 609c2957 │                                                                  ├───────────────────────────────┤
 677c574e │                                                                  │ →←    Select tab              │
 a92e33bb │                                                                  │ ↑↓    Select entry            │
@@ -903,7 +1376,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == saved, half a second later · 100x40, 0 wraps
-a521 3ed4
+4eee 7e4e
 e2bde459
 e2bde459
 e2bde459
@@ -921,7 +1394,7 @@ e2bde459
 e2bde459
 e2bde459
 e2bde459
-01de9cbd                   [━━━━━━━━━━━━━━━━━━━━━━━━━Y ▪  ▪  ▪● ▪  ▪  ▪ ӂ▪  ▪  ▪  ▪ ]  45%
+70ae6eab                   [━━━━━━━━━━━━━━━━━━━━━━━━━Y ▪  ▪  ▪● ▪  ▪  ▪ ӂ▪  ▪  ▪  ▪ ]  45%
 e2bde459
 bb3739be                                         Configuration saved
 1fa39bd0                                            arcade · none
@@ -929,7 +1402,7 @@ e2bde459
 9ec36604                             No reboot needed. The next yay runs with it.
 
 == saved · 100x40, 0 wraps
-af11 ada4 bf0f 86d2 86d2 86d2
+7f63 3870 39bb 86d2 86d2 86d2
 e2bde459
 e2bde459
 e2bde459

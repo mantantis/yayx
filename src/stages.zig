@@ -12,6 +12,7 @@ const lines = @import("lines.zig");
 const draw = @import("draw.zig");
 const sysinfo = @import("sysinfo.zig");
 const classic = @import("classic.zig");
+const matrix = @import("matrix.zig");
 const Ctx = draw.Ctx;
 const List = draw.List;
 const Rgb = text.Rgb;
@@ -54,6 +55,9 @@ pub const Run = struct {
     versions: std.StringHashMapUnmanaged([2][]const u8) = .empty,
     majors: std.StringHashMapUnmanaged(void) = .empty,
     sys: ?*sysinfo.Sys = null,
+    /// The hooks may stay in the picture of the installation.
+    hooks: bool = false,
+    den: ?*matrix.Den = null,
 
     pub fn note(r: *Run, line: []const u8) Error!void {
         try r.commit.append(r.keep, try r.keep.dupe(u8, line));
@@ -162,6 +166,7 @@ pub const Checks = struct {
     }
 
     fn frame(s: *Checks, x: Ctx, _: *Run, _: f64) Error!List {
+        if (x.k.theme == .matrix) return matrix.locks(x, s.names[0..s.n], s.pcts[0..s.n]);
         var out: []const u8 = "";
         for ([_][]const u8{ "   ", "  ", " " }) |gap| {
             var b: text.Buf = .empty;
@@ -267,6 +272,7 @@ pub const Download = struct {
     sampled: f64 = 0,
     ticks: usize = 0,
     got: bool = false,
+    rain: matrix.Rain = .{},
 
     pub fn init(gpa: Allocator, now: f64) Download {
         return .{ .screen = .{ .gpa = gpa }, .t0 = now };
@@ -383,11 +389,13 @@ pub const Download = struct {
     }
 
     fn frame(s: *Download, x: Ctx, _: *Run, now: f64) Error!List {
+        if (x.k.theme == .matrix) return matrix.transfers(s, x, now, false);
         if (x.k.theme != .mohawk_ii) return classic.transfers(s, x, now, false);
         return s.render(x, now, false);
     }
 
     fn finish(s: *Download, x: Ctx, _: *Run, now: f64) Error!List {
+        if (x.k.theme == .matrix) return matrix.transfers(s, x, now, true);
         if (x.k.theme != .mohawk_ii) return classic.transfers(s, x, now, true);
         return s.render(x, now, true);
     }
@@ -471,9 +479,13 @@ pub const Forge = struct {
     n: usize = 0,
     cur: usize = 0,
     items: std.AutoArrayHashMapUnmanaged(usize, Item) = .empty,
+    /// In `matrix` the hooks run beside the rabbit.
+    after: ?Hooks = null,
+    show: matrix.Show = .{},
 
-    fn feed(s: *Forge, _: Ctx, run: *Run, seg: Seg, now: f64) Error!Take {
+    fn feed(s: *Forge, x: Ctx, run: *Run, seg: Seg, now: f64) Error!Take {
         const t = text.trim(seg.plain);
+        if (s.after) |*hooks| return hooks.feed(x, run, seg, now);
         if (t.len == 0) return .yes;
         if (lines.op(seg.plain)) |op| {
             if (op.i == 0 or op.i > op.n or op.n > max) return .no;
@@ -496,8 +508,20 @@ pub const Forge = struct {
             if (op.pct >= 100 and e.value_ptr.t1 == null) e.value_ptr.t1 = now;
             return .yes;
         }
-        if (std.mem.startsWith(u8, t, "::")) return .no;
+        if (std.mem.startsWith(u8, t, "::")) {
+            if (x.k.theme != .matrix or !run.hooks or !seg.eol() or matrix.pictureRows(x) == null or !s.complete() or !lines.isHooks(text.trim(t[2..]))) return .no;
+            s.after = .{ .t0 = now, .pre = false };
+            return .note;
+        }
         return if (seg.eol()) .note else .yes; // swallow a scriptlet's intermediate states
+    }
+
+    /// Every package is through.
+    pub fn complete(s: *const Forge) bool {
+        if (s.n == 0) return false;
+        var done: usize = 0;
+        for (s.items.values()) |it| done += @intFromBool(it.t1 != null);
+        return done >= s.n;
     }
 
     pub fn label(x: Ctx, k: lines.Kind) []const u8 {
@@ -526,12 +550,19 @@ pub const Forge = struct {
     }
 
     fn frame(s: *Forge, x: Ctx, run: *Run, now: f64) Error!List {
+        if (x.k.theme == .matrix and matrix.pictureRows(x) != null) return matrix.forge(s, x, run, now, null);
         if (x.k.theme != .mohawk_ii) return classic.mosaic(s, x, run, now, false);
         return s.render(x, run, now, false);
     }
 
     fn finish(s: *Forge, x: Ctx, run: *Run, now: f64) Error!List {
         if (s.items.count() == 0) return .empty;
+        if (x.k.theme == .matrix and (s.after != null or matrix.pictureRows(x) != null)) {
+            const failed = if (s.after) |*hooks| try hooks.finish(x, run, now) else List.empty;
+            var out = try matrix.forge(s, x, run, now, 1e3);
+            if (s.after) |hooks| if (hooks.failed > 0) try out.appendSlice(x.a, failed.items);
+            return out;
+        }
         if (x.k.theme != .mohawk_ii) return classic.mosaic(s, x, run, now, true);
         return s.render(x, run, now, true);
     }
@@ -685,6 +716,21 @@ pub const Hooks = struct {
         return .yes;
     }
 
+    /// A snapshot is being taken right now.
+    pub fn snapping(s: *const Hooks) bool {
+        if (s.hooks.items.len == 0) return false;
+        const h = s.hooks.items[s.hooks.items.len - 1];
+        return h.t1 == null and std.mem.eql(u8, h.icon, "◎");
+    }
+
+    /// How far the hooks are, as far as anybody can tell.
+    pub fn part(s: *const Hooks, now: f64) f64 {
+        const n = @max(1, s.n, s.hooks.items.len);
+        var done: f64 = 0;
+        for (s.hooks.items) |h| done += if (h.t1 != null) 1 else if (h.usual) |u| @min(0.9, (now - h.t0) / @max(0.1, u)) else 0;
+        return done / flt(n);
+    }
+
     fn output(x: Ctx, run: *Run, h: *Hook, t: []const u8, now: f64) Error!void {
         const k = run.keep;
         if (std.mem.startsWith(u8, t, "==> dkms ")) {
@@ -792,7 +838,7 @@ pub const Hooks = struct {
         for (h.msgs.items) |m| try run.note(try fmt(x.a, "       {f}{s}" ++ reset, .{ m.col, m.s }));
     }
 
-    fn detail(x: Ctx, h: *const Hook) Error![]const u8 {
+    pub fn detail(x: Ctx, h: *const Hook) Error![]const u8 {
         const a = x.a;
         const dim = x.k.tones.dim;
         const val = x.k.tones.val;
@@ -919,7 +965,7 @@ pub const Hooks = struct {
         return out;
     }
 
-    fn finish(s: *Hooks, x: Ctx, run: *Run, now: f64) Error!List {
+    pub fn finish(s: *Hooks, x: Ctx, run: *Run, now: f64) Error!List {
         try s.close(x, run, now);
         const n = s.hooks.items.len;
         if (n == 0) return .empty;
