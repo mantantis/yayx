@@ -104,6 +104,10 @@ pub fn phaseLine(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
         .mohawk => return fmt(a, "{s}" ++ reset ++ " {f}{s}" ++ reset ++ " {f}{s}" ++ reset, .{
             try needle(x, heat(x, p)), heat(x, p), try text.pad(a, tag, 7), theme.body_ink, body,
         }),
+        .matrix => {
+            const hot = if (err) x.k.p.pink else if (p == .WARN) theme.amber else theme.matrix_green;
+            return fmt(a, "{f}▍{s}" ++ reset ++ " {f}{s}" ++ reset, .{ hot, try text.pad(a, tag, 7), x.k.tones.ink, body });
+        },
         else => {
             const c = x.k.p;
             const icon: []const u8, const hue = switch (p) {
@@ -158,6 +162,7 @@ pub fn demoDone(x: Ctx) Error![]const u8 {
 /// Command and theme, before yay starts.
 pub fn banner(x: Ctx, cmd: []const u8) Error![]const u8 {
     const c = x.k.p;
+    if (x.k.theme == .matrix) return fmt(x.a, bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}matrix · {s}" ++ reset ++ "\r\n", .{ theme.matrix_green, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 18)) });
     const shown = if (text.count(cmd) > 44) try fmt(x.a, "{s}...", .{cmd[0..text.offset(cmd, 41)]}) else cmd;
     const bar = try fmt(x.a, "{f}│" ++ reset, .{c.track});
     return fmt(x.a, "{f}╭─" ++ reset ++ " {s} " ++ bold ++ "{f}Λ YAYX" ++ reset ++ " {s} {f}{s}" ++ reset ++ " {s} {s} {s} \x1b[2m{f}{s}" ++ reset ++ "\r\n", .{

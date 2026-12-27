@@ -107,19 +107,33 @@ pub fn command(l: Lang) []const u8 {
     return if (l == .de) "yay -Syu  (Vorführung)" else "yay -Syu  (demonstration)";
 }
 
-pub fn tape(a: Allocator, l: Lang, cols: usize) Error![]const Piece {
-    return (try scene(a, l, cols, .all)).pieces;
+pub fn tape(a: Allocator, l: Lang, cols: usize, t: config.Theme) Error![]const Piece {
+    return (try scene(a, l, cols, .all, t)).pieces;
 }
 
-pub const Scene = enum { all, manifest, download, install, hooks };
+/// `finale` is the end of the hooks and what comes after, `begin` has nothing but the opening.
+pub const Scene = enum { all, manifest, download, install, hooks, finale, begin };
 /// The first `before` pieces only prepare the scene.
 pub const Cut = struct { pieces: []const Piece, before: usize = 0 };
 
 /// One part of the upgrade, for the previews of the setup.
-pub fn scene(a: Allocator, l: Lang, cols: usize, which: Scene) Error!Cut {
+pub fn scene(a: Allocator, l: Lang, cols: usize, which: Scene, theme_: config.Theme) Error!Cut {
     var t: Tape = .{ .a = a, .l = l, .cols = cols, .room = @max(20, cols -| 19) };
     switch (which) {
-        .all => try t.play(),
+        .all => {
+            try t.play();
+            // its finale belongs to the end of a run, and building goes on after this line
+            if (theme_ != .matrix) try t.build();
+        },
+        .begin => {},
+        .finale => {
+            try t.table();
+            try t.changes();
+            try t.after();
+            var before = t.out.items.len;
+            while (std.mem.indexOf(u8, t.out.items[before - 1].bytes, "snapper post") == null) before -= 1;
+            return .{ .pieces = t.out.items, .before = before - 1 };
+        },
         .manifest => {
             try t.table();
             try t.say(1.1, ":: {s} ", .{t.question()});
@@ -210,6 +224,9 @@ const Tape = struct {
         try p.say(0.3, "(2/2) Waiting for limine-snapper-sync to finish...\r\n", .{});
         try p.changes();
         try p.after();
+    }
+
+    fn build(p: *Tape) Error!void {
         try p.say(0.3, "==> {s}: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)\r\n", .{p.t("Making package", "Erstelle Paket")});
     }
 

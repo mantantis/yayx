@@ -29,7 +29,7 @@ fn round(v: f64) i64 {
 }
 
 /// Even noise 0..1.
-fn noise(a: i64, b: i64, c: i64) f64 {
+pub fn noise(a: i64, b: i64, c: i64) f64 {
     var h: u32 = @truncate(@as(u64, @bitCast(a *% 374761393 +% b *% 668265263 +% c *% 2246822519)));
     h = (h ^ (h >> 13)) *% 1274126177;
     return flt((h ^ (h >> 16)) & 0xFFFF) / 65535.0;
@@ -358,31 +358,25 @@ fn bossEnd(p: *Pen, edge: Rgb, hot: Rgb) Error![]const u8 {
     return p.out.items;
 }
 
-// -- matrix: katakana streaming into the core ---------------------------------
+// -- matrix: code until everything has arrived ---------------------------------
 
 fn matrix(p: *Pen) Error![]const u8 {
-    const c = p.k.p;
-    const t = p.t;
-    const px = p.sheet != null;
+    const green = theme.matrix_green;
+    const deep = rgb(10, 52, 38);
     const done = p.pct >= 100;
-    try p.open(c.primary, "⟦");
-    if (px) try p.grid(if (p.even()) .chip_a else .chip_b);
-    const n = if (px) p.w - 4 else p.w;
-    const filled = round(p.part() * flt(n));
-    for (0..@intCast(n)) |u| {
+    const filled = round(p.part() * flt(p.w));
+    try p.raw(" ");
+    for (0..@intCast(p.w)) |u| {
         const i: i64 = @intCast(u);
         const behind = filled - i;
-        if (done) {
-            try p.fat(lerp(c.primary, c.accent, flt(@mod(i, 5)) / 4), "█");
+        if (done) { // read and understood
+            try p.put(lerp(deep, green, flt(i + 1) / flt(p.w)), "─");
         } else if (behind > 0) {
-            const g = glyph("ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ01", i * 3 + t);
-            if (behind <= 3) {
-                try p.fat(if (behind == 1) c.white else c.accent, g);
-            } else try p.put(lerp(rgb(22, 95, 75), c.primary, wave((flt(i) - flt(t) * 0.7) * 0.5)), g);
-        } else try p.put(c.track, glyph("⠁⠂⠄⠈⠐⠠", i + t));
+            const g = glyph("ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ", i * 7 + @divFloor(p.t, 2 + @mod(i, 3)));
+            try p.put(if (behind == 1) rgb(226, 255, 240) else lerp(deep, green, @exp(-flt(behind - 2) / @max(4.0, flt(p.w) * 0.3))), g);
+        } else try p.put(rgb(22, 34, 30), "─");
     }
-    if (px) try p.grid(.core);
-    return p.close(if (done and px) c.accent else c.primary, "⟧", if (done and px) c.accent else c.primary, c.accent);
+    return p.close(if (done) green else rgb(22, 34, 30), if (done) "◉" else "·", rgb(206, 222, 214), green);
 }
 
 // -- synchro: two waves find each other ---------------------------------------

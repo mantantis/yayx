@@ -376,6 +376,14 @@ fn exitCode(status: u32) u8 {
 /// A key ends the film but not the rest, and stays for whoever reads next.
 pub fn curtain(st: *Stream, code: u8, write: *const fn ([]const u8) void) error{OutOfMemory}!void {
     try runOut(st, write); // yay was quicker than the tube
+    if (st.bow) |*b| b.t0 = clock();
+    var hurry = false;
+    var none: [0]posix.pollfd = .{};
+    while (try st.encore(code, clock(), hurry)) |picture| {
+        write(picture);
+        const pause = 1000 / @import("matrix.zig").fps;
+        if (hurry) _ = std.c.poll(&none, 0, pause) else hurry = keyWithin(pause); // a key stays, and would not wait
+    }
     write(try st.close(code, clock()));
     if (st.film) |*f| f.t0 = clock(); // it plays from here on
     while (if (st.film) |f| !f.handedOver() else false) write(if (keyWithin(0)) st.hush() else try st.tick(clock()));

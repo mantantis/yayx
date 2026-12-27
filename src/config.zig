@@ -10,6 +10,7 @@ const Io = std.Io;
 const lang_mod = @import("lang.zig");
 const Lang = lang_mod.Lang;
 const Text = lang_mod.Text;
+const Fx = @import("matrix.zig").Fx;
 
 pub const Profile = enum {
     quiet,
@@ -91,7 +92,7 @@ pub const Theme = enum {
 
     /// Downloads and installation are part of its drawing. The other themes are made of bars.
     pub fn paints(self: Theme) bool {
-        return self == .mohawk_ii;
+        return self == .mohawk_ii or self == .matrix;
     }
 
     pub fn parse(raw: []const u8) ?Theme {
@@ -125,7 +126,7 @@ pub const Theme = enum {
             .railgun => Text.in(.{ .en = "Plasma railgun & target lock", .de = "Plasma-Railgun mit Zielkreuz" }, l),
             .katana => Text.in(.{ .en = "Neon blade slicing a data crystal", .de = "Neon-Klinge zerteilt Datenkristall" }, l),
             .boss_hp => Text.in(.{ .en = "Boss health bar melting down", .de = "Boss-Lebensbalken schmilzt herunter" }, l),
-            .matrix => Text.in(.{ .en = "Katakana stream into a cyber core", .de = "Katakana-Datenstrom zum Kern" }, l),
+            .matrix => Text.in(.{ .en = "Rain that knows something, and a white rabbit", .de = "Regen, der etwas weiß, und ein weißes Kaninchen" }, l),
             .synchro => Text.in(.{ .en = "Dual Braille oscilloscope waves", .de = "Doppel-Braille-Oszilloskop-Wellen" }, l),
             .thermoptik => Text.in(.{ .en = "Cloaked stealth bar revealing at 85%", .de = "Getarnter Balken, enttarnt ab 85 %" }, l),
             .konsens => Text.in(.{ .en = "Three Fates (K / L / A) voting bar", .de = "Drei Moiren (K / L / A) am Faden" }, l),
@@ -146,18 +147,42 @@ pub const Config = struct {
     report_always_full: bool = false,
     /// The tube before and after a run, or the episode of a kanji theme.
     tube: bool = false,
+    // Effects of `matrix`, named after the fields of `Fx`.
+    matrix_rabbit: bool = true,
+    matrix_burst: bool = true,
+    matrix_wave: bool = true,
+    matrix_bolts: bool = false,
+    matrix_freeze: bool = false,
+    matrix_rockets: bool = false,
+    matrix_pills: bool = false,
+
+    pub fn fx(self: Config) Fx {
+        var out: Fx = .{};
+        inline for (comptime std.meta.fieldNames(Fx)) |name| @field(out, name) = @field(self, "matrix_" ++ name);
+        return out;
+    }
+
+    fn setFx(self: *Config, v: Fx) void {
+        inline for (comptime std.meta.fieldNames(Fx)) |name| @field(self, "matrix_" ++ name) = @field(v, name);
+    }
 
     /// The profile these switches add up to, null for a choice of one's own.
     pub fn profile(self: Config) ?Profile {
         for (std.enums.values(Profile)) |p| {
             var other = self;
             other.applyProfile(p);
+            if (self.theme != .matrix) other.setFx(self.fx()); // they do not show
             if (self.eql(other)) return p;
         }
         return null;
     }
 
     pub fn applyProfile(self: *Config, p: Profile) void {
+        self.setFx(switch (p) {
+            .quiet => .{ .rabbit = false, .burst = false, .wave = false },
+            .standard => .{},
+            .cinema => .{ .bolts = true, .freeze = true, .rockets = true, .pills = true },
+        });
         switch (p) {
             .quiet => {
                 self.manifest = false;
@@ -189,8 +214,10 @@ pub const Config = struct {
     /// Puts on another theme. The standard profile goes along, a choice of one's own stays.
     pub fn wear(self: *Config, t: Theme) void {
         const before = self.profile();
+        const effects = self.fx();
         self.theme = t;
         if (before) |p| self.applyProfile(p);
+        self.setFx(effects);
     }
 
     /// Environment variables hold for one call; never save the result.
@@ -249,6 +276,10 @@ pub const Config = struct {
                 if (parseBool(val)) |v| cfg.report_always_full = v;
             } else if (std.mem.eql(u8, key, "tube") or std.mem.eql(u8, key, "cycles")) { // its name before 0.1.0
                 if (parseBool(val)) |v| cfg.tube = v;
+            } else inline for (comptime std.meta.fieldNames(Fx)) |name| {
+                if (std.mem.eql(u8, key, "matrix_" ++ name)) if (parseBool(val)) |v| {
+                    @field(cfg, "matrix_" ++ name) = v;
+                };
             }
         }
         return cfg;
@@ -265,6 +296,13 @@ pub const Config = struct {
         report,
         report_always_full,
         tube,
+        matrix_rabbit,
+        matrix_burst,
+        matrix_wave,
+        matrix_bolts,
+        matrix_freeze,
+        matrix_rockets,
+        matrix_pills,
 
         fn of(name: []const u8) ?Key {
             if (std.mem.eql(u8, name, "cycles")) return .tube; // its name before 0.1.0
@@ -288,6 +326,18 @@ pub const Config = struct {
         return self.into(gpa, "# yayx configuration — edited by `yayx --setup` or by hand\n");
     }
 
+    /// Effects of a theme only get a line where they differ from the profile.
+    fn goesWithoutSaying(self: Config, key: Key) bool {
+        var plain: Config = .{};
+        const untouched = std.meta.eql(self.fx(), plain.fx());
+        if (self.profile()) |p| plain.applyProfile(p);
+        // whoever wears another theme and never chose any reads nothing about them
+        if (self.theme != .matrix and untouched) plain.setFx(self.fx());
+        return switch (key) {
+            inline else => |k| if (comptime std.mem.startsWith(u8, @tagName(k), "matrix_")) @field(self, @tagName(k)) == @field(plain, @tagName(k)) else false,
+        };
+    }
+
     /// `raw` with these settings in it. Comments and whatever else yayx does not know stay as they are.
     pub fn into(self: Config, gpa: Allocator, raw: []const u8) Allocator.Error![]u8 {
         var out: std.ArrayList(u8) = .empty;
@@ -307,7 +357,7 @@ pub const Config = struct {
             try out.print(gpa, "{t} = {s}\n", .{ key, self.value(key) });
         }
         for (std.enums.values(Key)) |key| {
-            if (!written.contains(key)) try out.print(gpa, "{t} = {s}\n", .{ key, self.value(key) });
+            if (!written.contains(key) and !self.goesWithoutSaying(key)) try out.print(gpa, "{t} = {s}\n", .{ key, self.value(key) });
         }
         return out.toOwnedSlice(gpa);
     }
@@ -471,6 +521,32 @@ test "standard is the picture a theme is made for" {
         cfg.wear(.arcade);
         try testing.expect(cfg.profile() == p and cfg.download_graph == (p == .cinema));
     }
+}
+
+test "effects follow the profile, and a choice of one's own survives everything" {
+    var cfg = Config.parse("theme = matrix\n");
+    try testing.expect(cfg.download_graph and cfg.profile() == .standard and std.meta.eql(cfg.fx(), Fx{}));
+    const short = try cfg.format(testing.allocator);
+    defer testing.allocator.free(short);
+    try testing.expect(std.mem.indexOf(u8, short, "matrix_") == null);
+
+    cfg.matrix_bolts = true;
+    try testing.expectEqual(null, cfg.profile());
+    cfg.wear(.arcade);
+    cfg.wear(.matrix);
+    const own = try cfg.format(testing.allocator);
+    defer testing.allocator.free(own);
+    try testing.expect(std.mem.indexOf(u8, own, "matrix_bolts = true\n") != null);
+    try testing.expect(cfg.eql(Config.parse(own)) and cfg.matrix_bolts and cfg.matrix_burst);
+
+    for (std.enums.values(Profile)) |p| {
+        cfg.applyProfile(p);
+        try testing.expectEqual(p, cfg.profile().?);
+        const text = try cfg.format(testing.allocator);
+        defer testing.allocator.free(text);
+        try testing.expect(cfg.eql(Config.parse(text)));
+    }
+    try testing.expect(cfg.matrix_rockets and cfg.matrix_pills);
 }
 
 /// A place for `save` to work in. The configuration is `yayx/config`.

@@ -20,6 +20,7 @@ const Roles = @import("ichor.zig").Roles;
 const theme = @import("theme.zig");
 const tube = @import("tube.zig");
 const classic = @import("classic.zig");
+const matrix = @import("matrix.zig");
 const bars = @import("bars.zig");
 const episode = @import("episode.zig");
 const Sheet = @import("sprites.zig").Sheet;
@@ -57,6 +58,8 @@ pub const Options = struct {
     /// Marks the start of the installation; title and forecast are up to the caller.
     /// The tube before and after a run; in the kanji themes an episode around it.
     tube: bool = false,
+    /// What the theme `matrix` does on top of its picture.
+    fx: matrix.Fx = .{},
     lang: Lang = .en,
     features: Features = .{},
     cols: usize = 100,
@@ -168,12 +171,21 @@ pub const Stream = struct {
     /// The tube lit up for this run, so it also goes dark.
     lit: bool = false,
     film: ?tube.Film = null,
+    storm: ?Storm = null,
+    bow: ?Bow = null,
+    /// The next question is the one about the plan, and gets its pills.
+    pills: bool = false,
     wiped: [48]u8 = undefined,
     /// Ctrl+C, or a no to yay's question: ending early is no failure then.
     called_off: bool = false,
     pacnew: []const []const u8 = &.{},
     /// Drawing failed; whoever draws after the run should not.
     broken: bool = false,
+
+    /// The cloudburst of `matrix`. What yay says meanwhile waits here.
+    const Storm = struct { t0: f64, held: text.Buf = .empty, fed: f64, head: []const u8, drawn: usize = 0 };
+    /// The finale, played over the last picture once yay is gone.
+    const Bow = struct { forge: stages.Forge, t0: f64, end: f64, drawn: usize };
 
     pub fn create(gpa: Allocator, px: ?*kitty.Pixels, o: Options) Error!*Stream {
         const s = try gpa.create(Stream);
@@ -189,7 +201,8 @@ pub const Stream = struct {
             .t0 = o.now,
             .now = o.now,
         };
-        s.run = .{ .gpa = gpa, .keep = s.keep.allocator(), .sys = o.sys };
+        s.run = .{ .gpa = gpa, .keep = s.keep.allocator(), .sys = o.sys, .hooks = o.features.hooks };
+        s.kit.fx = o.fx;
         return s;
     }
 
@@ -214,7 +227,8 @@ pub const Stream = struct {
     /// Milliseconds the caller may wait for new data before the next `tick`.
     pub fn patience(s: *const Stream) c_int {
         if (s.pending.items.len > 0 or s.film != null) return 15;
-        return if (s.stage != null) 1000 / fps else 100;
+        if (s.storm != null) return 1000 / matrix.fps;
+        return if (s.stage != null) @divTrunc(1000, s.pace()) else 100;
     }
 
     pub fn ctx(s: *Stream) Ctx {
@@ -233,6 +247,11 @@ pub const Stream = struct {
     /// The kanji themes tell an episode, all others have the tube.
     fn episodes(s: *const Stream) bool {
         return s.o.tube and theme.kanji(s.kit.theme);
+    }
+
+    /// Frames per second of a living block.
+    fn pace(s: *const Stream) c_int {
+        return if (s.kit.theme == .matrix) matrix.fps else fps;
     }
 
     fn m2(s: *const Stream) bool {
@@ -259,6 +278,13 @@ pub const Stream = struct {
         const x = s.ctx();
         const head = if (s.m2()) try draw.opening(x, cmd, if (full) s.o.sys else null, still) else try classic.banner(x, cmd);
         s.lit = full and s.o.tube and !s.episodes();
+        if (s.kit.theme == .matrix) { // it has its own way to begin
+            if (full and s.kit.fx.burst and matrix.burstFits(x)) {
+                s.storm = .{ .t0 = now, .fed = now, .head = try s.keep.allocator().dupe(u8, head) };
+                try s.pour();
+            } else try s.put(head);
+            return s.out.items;
+        }
         const air: usize = if (std.mem.startsWith(u8, head, "\r\n")) 2 else 0;
         try s.put(head[0..air]);
         // the light ends up in the line of the last 30 days, or else in the sign in front
@@ -291,6 +317,46 @@ pub const Stream = struct {
 
     pub fn feed(s: *Stream, bytes: []const u8, now: f64) Error![]const u8 {
         s.begin(now);
+        if (s.storm) |*storm| {
+            try storm.held.appendSlice(s.keep.allocator(), bytes);
+            storm.fed = now;
+            try s.pour();
+        } else try s.take(bytes);
+        return s.out.items;
+    }
+
+    /// The next picture of the storm, or its end: time is up, or somebody asks something.
+    fn pour(s: *Stream) Error!void {
+        const storm = &s.storm.?;
+        const t = s.now - storm.t0;
+        const open = storm.held.items.len > 0 and std.mem.indexOfScalar(u8, "\r\n", storm.held.items[storm.held.items.len - 1]) == null;
+        if (t >= matrix.burst_seconds or open and s.now - storm.fed >= prompt_grace) return s.clearUp();
+        const list = try matrix.burst(s.ctx(), t);
+        try s.put("\x1b[?2026h\x1b[?25l");
+        try s.wipe(storm.drawn);
+        try s.block(list.items);
+        try s.put("\x1b[?2026l");
+        storm.drawn = list.items.len;
+    }
+
+    fn clearUp(s: *Stream) Error!void {
+        const storm = s.storm orelse return;
+        try s.wipe(storm.drawn);
+        try s.put("\x1b[?25h");
+        try s.put(storm.head);
+        s.storm = null;
+        try s.take(storm.held.items);
+    }
+
+    /// Up to the first of `n` lines, and everything from there on is gone.
+    fn wipe(s: *Stream, n: usize) Error!void {
+        try s.put("\r");
+        if (n > 0) try s.put(try fmt(s.tmp.allocator(), "\x1b[{d}A", .{n}));
+        try s.put("\x1b[J");
+    }
+
+    fn take(s: *Stream, bytes: []const u8) Error!void {
+        const now = s.now;
         try s.pending.ensureUnusedCapacity(s.gpa, s.carried + bytes.len);
         s.pending.appendSliceAssumeCapacity(s.carry[0..s.carried]);
         s.pending.appendSliceAssumeCapacity(bytes);
@@ -368,12 +434,15 @@ pub const Stream = struct {
         s.pending.clearRetainingCapacity();
         s.pending.appendSliceAssumeCapacity(rest);
         if (rest.len > 0) s.pending_at = now;
-        return s.out.items;
     }
 
     /// No new data: release a held piece if it is a question, and keep the stage moving.
     pub fn tick(s: *Stream, now: f64) Error![]const u8 {
         s.begin(now);
+        if (s.storm != null) {
+            try s.pour();
+            return s.out.items;
+        }
         if (try s.flushPending(false)) s.pending.clearRetainingCapacity();
         if (s.stage) |st| if (s.dirty or st.animating() or s.run.commit.items.len > 0) try s.show();
         try s.roll();
@@ -382,11 +451,55 @@ pub const Stream = struct {
 
     pub fn finish(s: *Stream, now: f64) Error![]const u8 {
         s.begin(now);
+        try s.clearUp();
         try s.pending.appendSlice(s.gpa, s.carry[0..s.carried]);
         s.carried = 0;
         if (try s.flushPending(true)) s.pending.clearRetainingCapacity();
         try s.endPlan();
-        try s.endStage();
+        if (!try s.beginBow()) try s.endStage();
+        return s.out.items;
+    }
+
+    /// Instead of the last picture of a stage the first one of its finale. `encore` has the rest.
+    fn beginBow(s: *Stream) Error!bool {
+        const st = s.stage orelse return false;
+        const end = matrix.finale(s.kit.fx);
+        const x = s.ctx();
+        if (s.kit.theme != .matrix or end == 0 or st != .forge or !st.forge.complete()) return false;
+        if ((matrix.pictureRows(x) orelse return false) + 4 > s.o.rows) return false;
+        var f = st.forge;
+        if (f.after) |*hooks| {
+            const said = try hooks.finish(x, &s.run, s.now);
+            if (hooks.failed > 0) for (said.items) |l| try s.run.note(l);
+        }
+        s.stage = null;
+        const list = try matrix.forge(&f, x, &s.run, s.now, 0);
+        try s.put("\x1b[?2026h");
+        try s.above();
+        try s.block(list.items);
+        try s.put("\x1b[?25h\x1b[?2026l");
+        s.drawn = 0;
+        s.bow = .{ .forge = f, .t0 = s.now, .end = end, .drawn = list.items.len };
+        return true;
+    }
+
+    /// The next picture of the finale, null when it is over. After a failure the last one comes
+    /// at once, and if somebody is in a hurry, as soon as the rabbit is in its hole.
+    pub fn encore(s: *Stream, code: u8, now: f64, hurry: bool) Error!?[]const u8 {
+        const b = if (s.bow) |*b| b else return null;
+        s.begin(now);
+        const t = now - b.t0;
+        const over = code != 0 or t >= b.end or hurry and t >= matrix.landing(s.kit.fx);
+        const taken = b.forge.t0;
+        b.forge.t0 = taken + t; // the run is over, its clock stands
+        const list = try matrix.forge(&b.forge, s.ctx(), &s.run, now, if (over) 1e3 else t);
+        b.forge.t0 = taken;
+        try s.put("\x1b[?2026h\x1b[?25l");
+        try s.wipe(b.drawn);
+        try s.block(list.items);
+        try s.put(if (over) "\x1b[?25h\x1b[?2026l" else "\x1b[?2026l");
+        b.drawn = list.items.len;
+        if (over) s.bow = null;
         return s.out.items;
     }
 
@@ -431,6 +544,7 @@ pub const Stream = struct {
             write(l);
             write(reset ++ "\r\n");
         }
+        if (s.storm) |storm| write(storm.held.items);
         write(s.held_plan);
         write(s.held_report);
         write(s.pending.items);
@@ -543,6 +657,11 @@ pub const Stream = struct {
             s.asking = true;
             return true;
         };
+        if (s.pills and lines.yesNo(t) != null) {
+            s.pills = false;
+            try s.put(try matrix.pills(s.ctx()));
+            try s.put("\r\n");
+        }
         try s.put(seg);
         s.asking = true;
         return true;
@@ -598,7 +717,7 @@ pub const Stream = struct {
             s.plan = p;
             return;
         };
-        if (f.download and s.m2()) if (lines.op(seg.plain)) |op| if (op.kind == null) {
+        if (f.download and s.kit.theme.paints()) if (lines.op(seg.plain)) |op| if (op.kind == null) {
             try s.header(.VERIFY, s.ctx().t("Checking packages …", "Pakete werden geprüft …"));
             try s.put("\r\n");
             s.enter(.{ .checks = .{} });
@@ -769,6 +888,7 @@ pub const Stream = struct {
         s.plan = null;
         if (p.rows.items.len == 0) return s.put(p.raw.items);
         s.run.download = p.download;
+        s.pills = s.kit.theme == .matrix and s.kit.fx.pills;
         const k = s.keep.allocator();
         for (p.rows.items) |r| {
             try s.run.versions.put(k, r.name, .{ r.old, r.new });
@@ -807,7 +927,9 @@ pub const Stream = struct {
 
     fn show(s: *Stream) Error!void {
         const st = &(s.stage orelse return);
-        if (s.run.commit.items.len == 0 and s.now - s.last_draw < 1.0 / @as(f64, fps)) return;
+        // at the faster pace a poll that comes back a hair early must not cost a picture
+        const least = if (s.kit.theme == .matrix) 0.95 / @as(f64, matrix.fps) else 1.0 / @as(f64, fps);
+        if (s.run.commit.items.len == 0 and s.now - s.last_draw < least) return;
         const list = try st.frame(s.ctx(), &s.run, s.now);
         const room = @max(3, s.o.rows -| 3);
         const cut = list.items.len -| room;
@@ -886,7 +1008,7 @@ pub const Stream = struct {
                 ridge, try text.spaces(x.a, from), pic, if (row == 1) c.ink else c.dim, said,
             }));
         } else if (idle) try b.print(x.a, " · {s}", .{x.t("nothing to do", "nichts zu tun")});
-        if (lit and !card) try s.play(if (lost) .lost else .off, .{ .cols = s.o.cols, .line = 0.5, .from = 3.5, .to = 3.5 });
+        if (lit and !card and (lost or s.kit.theme != .matrix)) try s.play(if (lost) .lost else .off, .{ .cols = s.o.cols, .line = 0.5, .from = 3.5, .to = 3.5 });
         try s.put(try fmt(x.a, "{f}╰──" ++ reset ++ "{f}●" ++ reset ++ " {s}" ++ reset, .{ c.frame, c.accent, if (lost) b.items else try x.hl(b.items, c.dim, c.val) }));
         const rest = x.width() -| 6 -| text.width(b.items);
         if (lit and rest > 3) if (!lost) {
@@ -910,12 +1032,14 @@ fn play(pieces: []const demo.Piece, px: ?*kitty.Pixels, o: Options) ![]const u8 
     var out: text.Buf = .empty;
     errdefer out.deinit(testing.allocator);
     var now = o.now;
+    if (o.fx.burst and o.theme == .matrix) try out.appendSlice(testing.allocator, try s.opening("yay -Syu", true, false, now));
     for (pieces) |p| {
         try out.appendSlice(testing.allocator, try s.feed(p.bytes, now));
         const end = now + p.pause;
         while (now < end) : (now += 1.0 / 15.0) try out.appendSlice(testing.allocator, try s.tick(now));
     }
     try out.appendSlice(testing.allocator, try s.finish(now));
+    while (try s.encore(0, now, false)) |bytes| : (now += 0.2) try out.appendSlice(testing.allocator, bytes);
     try out.appendSlice(testing.allocator, try s.close(0, now));
     return out.toOwnedSlice(testing.allocator);
 }
@@ -934,7 +1058,7 @@ test "a whole upgrade in both languages" {
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
     for ([_]Lang{ .en, .de }) |l| {
-        const out = try play(try demo.tape(arena.allocator(), l, 100), null, .{ .lang = l });
+        const out = try play(try demo.tape(arena.allocator(), l, 100, .mohawk_ii), null, .{ .lang = l });
         defer testing.allocator.free(out);
         try expectShows(out, if (l == .en)
             &.{ "PLAN     11 packages · 305.01 MiB download", "Reboot afterwards", "8 packages in", "✓ Disk space", "2 pre hooks", "✓ 11 upgraded in", "/etc/pacman.conf.pacnew", "7 hooks", " · 11 packages" }
@@ -946,7 +1070,7 @@ test "a whole upgrade in both languages" {
 test "every theme shows the whole upgrade" {
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
-    const tape = try demo.tape(arena.allocator(), .en, 100);
+    const tape = try demo.tape(arena.allocator(), .en, 100, .mohawk_ii);
     for (theme.Theme.all) |t| {
         if (t == .random or t == .mohawk_ii) continue;
         const out = try play(tape, null, .{ .theme = t, .tube = true });
@@ -1170,6 +1294,103 @@ test "rescue shows what was held back, once" {
     try testing.expect(std.mem.endsWith(u8, Sink.got.items, head ++ last));
 }
 
+const bright: Options = .{ .theme = .matrix, .cols = 120, .rows = 40, .features = .{ .manifest = true, .download = true, .forge = true, .hooks = true }, .fx = .{ .burst = true, .wave = true, .rockets = true, .bolts = true, .freeze = true, .pills = true } };
+
+test "a cloudburst ends by itself, and at once for a question" {
+    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+    for ([_]struct { said: []const u8, by: f64 }{
+        .{ .said = ":: Synchronizing package databases...\r\n", .by = matrix.burst_seconds + 0.2 },
+        .{ .said = "[sudo] password for maus: ", .by = 1 },
+        .{ .said = "", .by = matrix.burst_seconds + 0.2 },
+    }) |way| {
+        const s: *Stream = try .create(testing.allocator, null, bright);
+        defer s.destroy();
+        _ = try s.opening("yay -Syu", true, false, 0);
+        try testing.expect(s.storm != null);
+        var out: text.Buf = .empty;
+        try out.appendSlice(a, try s.feed(way.said, 0.1));
+        var now: f64 = 0.1;
+        while (s.storm != null) : (now += 0.04) {
+            try testing.expect(now < way.by);
+            try out.appendSlice(a, try s.tick(now));
+        }
+        try out.appendSlice(a, try s.tick(now + 1));
+        try expectShows(out.items, &.{"yay -Syu"});
+        if (way.by == 1) try expectShows(out.items, &.{"[sudo] password for maus: "});
+    }
+}
+
+test "rescue has what came during the cloudburst" {
+    const Sink = struct {
+        var got: text.Buf = .empty;
+        fn write(b: []const u8) void {
+            got.appendSlice(testing.allocator, b) catch {};
+        }
+    };
+    defer Sink.got.deinit(testing.allocator);
+    const s: *Stream = try .create(testing.allocator, null, bright);
+    defer s.destroy();
+    _ = try s.opening("yay -Syu", true, false, 0);
+    _ = try s.feed("strange \xc3", 0.1);
+    _ = try s.feed("\xa4 line\r\n", 0.2);
+    s.rescue(&Sink.write);
+    try testing.expectEqual(1, std.mem.count(u8, Sink.got.items, "strange \xc3\xa4 line\r\n"));
+}
+
+test "the finale comes after a good run, and nobody has to wait for it" {
+    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+    const tape = try demo.tape(a, .en, 120, .matrix);
+    const Way = struct { o: Options = bright, code: u8 = 0, hurry: bool = false, bow: bool = true, pictures: usize = 1 };
+    var no_fx = bright;
+    no_fx.fx = .{ .rabbit = false, .burst = false, .wave = false, .rockets = false };
+    var no_rabbit = bright;
+    no_rabbit.fx.rabbit = false;
+    var small = bright;
+    small.rows = 12;
+    var other = bright;
+    other.theme = .katana;
+    for ([_]Way{
+        .{ .pictures = 60 },
+        .{ .o = no_rabbit, .pictures = 60 },
+        .{ .code = 1 },
+        .{ .hurry = true, .pictures = 20 },
+        .{ .o = no_rabbit, .hurry = true },
+        .{ .o = no_fx, .bow = false },
+        .{ .o = small, .bow = false },
+        .{ .o = other, .bow = false },
+    }) |way| {
+        const s: *Stream = try .create(testing.allocator, null, way.o);
+        defer s.destroy();
+        var now: f64 = 0;
+        _ = try s.opening("yay -Syu", true, false, now);
+        for (tape) |p| {
+            _ = try s.feed(p.bytes, now);
+            const end = now + p.pause;
+            while (now < end) : (now += 1.0 / 15.0) _ = try s.tick(now);
+        }
+        while (s.storm != null) : (now += 0.05) _ = try s.tick(now);
+        _ = try s.finish(now);
+        try testing.expectEqual(way.bow, s.bow != null);
+        var pictures: usize = 0;
+        var last: []const u8 = "";
+        while (try s.encore(way.code, now, way.hurry)) |bytes| : (now += 0.05) {
+            pictures += 1;
+            last = try a.dupe(u8, bytes);
+            try testing.expect(pictures < 400);
+        }
+        if (way.bow) {
+            try testing.expect(if (way.pictures == 1) pictures == 1 else pictures >= way.pictures and (!way.hurry or pictures < 30));
+            try testing.expect(std.mem.indexOf(u8, last, "\x1b[?25h") != null);
+        } else try testing.expectEqual(0, pictures);
+        try testing.expectEqual(null, try s.encore(0, now, false));
+        _ = try s.close(way.code, now);
+    }
+}
+
 test "damaged input in any size of window" {
     var rnd_state: std.Random.DefaultPrng = .init(2026);
     const rnd = rnd_state.random();
@@ -1182,7 +1403,7 @@ test "damaged input in any size of window" {
         const cols = rnd.intRangeAtMost(usize, 20, 230);
         const l: Lang = if (round % 2 == 0) .en else .de;
         var all: text.Buf = .empty;
-        for (try demo.tape(a, l, rnd.intRangeAtMost(usize, 20, 230))) |p| try all.appendSlice(a, p.bytes);
+        for (try demo.tape(a, l, rnd.intRangeAtMost(usize, 20, 230), .mohawk_ii)) |p| try all.appendSlice(a, p.bytes);
         const bytes = all.items;
         for (0..round * 4) |_| { // overwrite, repeat and drop pieces
             const at = rnd.uintLessThan(usize, bytes.len - 40);
@@ -1212,6 +1433,7 @@ test "damaged input in any size of window" {
             .lang = l,
             .cols = cols,
             .rows = rnd.intRangeAtMost(usize, 4, 60),
+            .fx = if (round % 2 == 0) .{} else .{ .rabbit = round % 4 == 1, .bolts = true, .freeze = true, .rockets = true, .pills = true },
             .features = .{ .manifest = on, .download = on, .forge = on, .hooks = on },
         });
         testing.allocator.free(out);

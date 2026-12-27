@@ -20,6 +20,7 @@ const ichor = @import("ichor.zig");
 const kitty = @import("kitty.zig");
 const lang = @import("lang.zig");
 const look = @import("look.zig");
+const Fx = @import("matrix.zig").Fx;
 const pages = @import("pages.zig");
 const pty = @import("pty.zig");
 const runner = @import("runner.zig");
@@ -37,7 +38,7 @@ pub const fps = 20;
 /// Seconds without a key until only a faint sign is left on the screen.
 pub const rest_after = 180.0;
 
-pub const Tab = enum { themes, tube, features, info, finish };
+pub const Tab = enum { themes, effects, features, info, finish };
 
 pub const Item = enum {
     quiet,
@@ -89,12 +90,19 @@ pub fn differs(a: Config, b: Config, f: Field) bool {
 }
 
 /// What a profile sets.
-const profiled = [_]Field{ .manifest, .download_graph, .install_mosaic, .hook_stage, .report, .tube };
+const profiled = [_]Field{ .manifest, .download_graph, .install_mosaic, .hook_stage, .report, .tube } ++ matrix_effects;
+
+const matrix_effects = [_]Field{ .matrix_rabbit, .matrix_burst, .matrix_wave, .matrix_bolts, .matrix_freeze, .matrix_rockets, .matrix_pills };
+
+/// What the tab "Effects" offers for a theme: its own ones first.
+pub fn effectsOf(t: Theme) []const Field {
+    return if (t == .matrix) &(matrix_effects ++ [_]Field{.tube}) else &.{.tube};
+}
 
 pub const Action = enum { save_exit, discard_exit, save, defaults };
 
 /// What a click on a place means.
-pub const Target = union(enum) { key: Key, tab: Tab, theme: usize, tube, item: Item, paper: usize, action: Action, answer: bool };
+pub const Target = union(enum) { key: Key, tab: Tab, theme: usize, effect: usize, item: Item, paper: usize, action: Action, answer: bool };
 pub const Hit = struct { y: usize, from: usize, to: usize, target: Target };
 
 pub const Mouse = struct { button: usize, x: usize, y: usize };
@@ -256,7 +264,7 @@ pub const Screen = struct {
 
 /// A scene and what it was set up for.
 pub const Stage = struct {
-    pub const For = struct { which: demo.Scene, cols: usize, rows: usize, lang: Lang, theme: Theme };
+    pub const For = struct { which: demo.Scene, cols: usize, rows: usize, lang: Lang, theme: Theme, fx: Fx };
 
     as: For,
     scene: scene.Scene,
@@ -427,10 +435,10 @@ pub const Setup = struct {
 
     // -- keys -------------------------------------------------------------------
 
-    pub fn entries(tab: Tab) usize {
-        return switch (tab) {
+    fn entries(s: *const Setup) usize {
+        return switch (s.tab) {
             .themes => Theme.all.len,
-            .tube => 1,
+            .effects => effectsOf(s.pend.theme).len,
             .info => std.enums.values(Paper.Kind).len,
             .features => std.enums.values(Item).len,
             .finish => std.enums.values(Action).len,
@@ -439,7 +447,7 @@ pub const Setup = struct {
 
     fn move(s: *Setup, by: isize) void {
         const at = s.cursor.getPtr(s.tab);
-        const last: isize = @intCast(entries(s.tab) - 1);
+        const last: isize = @intCast(s.entries() - 1);
         at.* = @intCast(std.math.clamp(@as(isize, @intCast(at.*)) + by, 0, last));
     }
 
@@ -452,6 +460,12 @@ pub const Setup = struct {
         return @fromBackingInt(@intCast(s.cursor.get(.features)));
     }
 
+    /// The effect under the cursor. Another theme may have fewer.
+    pub fn effect(s: *const Setup) Field {
+        const list = effectsOf(s.pend.theme);
+        return list[@min(s.cursor.get(.effects), list.len - 1)];
+    }
+
     pub fn action(s: *const Setup) Action {
         return @fromBackingInt(@intCast(s.cursor.get(.finish)));
     }
@@ -459,10 +473,15 @@ pub const Setup = struct {
     fn activate(s: *Setup) void {
         switch (s.tab) {
             .themes => s.pend.wear(Theme.all[s.cursor.get(.themes)]),
-            .tube => {
-                s.pend.tube = !s.pend.tube;
-                s.flipped = .{ .field = .tube, .at = s.now };
-                if (s.pend.tube) s.lit += 1;
+            .effects => {
+                const f = s.effect();
+                switch (f) {
+                    inline else => |t| if (@FieldType(Config, @tagName(t)) == bool) {
+                        @field(s.pend, @tagName(t)) = !@field(s.pend, @tagName(t));
+                    },
+                }
+                s.flipped = .{ .field = f, .at = s.now };
+                if (f == .tube and s.pend.tube) s.lit += 1;
             },
             .features => {
                 const i = s.item();
@@ -491,7 +510,7 @@ pub const Setup = struct {
     pub fn undoable(s: *const Setup) bool {
         return switch (s.tab) {
             .themes => differs(s.pend, s.saved, .theme),
-            .tube => differs(s.pend, s.saved, .tube),
+            .effects => differs(s.pend, s.saved, s.effect()),
             .features => if (s.item().field()) |f| differs(s.pend, s.saved, f) else if (s.saved.profile()) |p| s.pend.profile() != p else for (profiled) |f| {
                 if (differs(s.pend, s.saved, f)) break true;
             } else false,
@@ -508,7 +527,7 @@ pub const Setup = struct {
                 if (standard) s.pend.applyProfile(.standard);
                 s.cursor.set(.themes, themeIndex(s.pend.theme));
             },
-            .tube => s.undo(.tube),
+            .effects => s.undo(s.effect()),
             .features => if (s.item().field()) |f| s.undo(f) else if (s.saved.profile()) |p| s.pend.applyProfile(p) else for (profiled) |f| s.undo(f),
             .info, .finish => {},
         }
@@ -610,7 +629,7 @@ pub const Setup = struct {
                         s.move(if (ch == '+') 1 else -1);
                         s.activate();
                     },
-                    .tube, .features => s.activate(),
+                    .effects, .features => s.activate(),
                     else => {},
                 },
                 '1'...'5' => s.tab = @fromBackingInt(@intCast(ch - '1')),
@@ -643,7 +662,10 @@ pub const Setup = struct {
                     s.cursor.set(.themes, n);
                     s.activate();
                 },
-                .tube => s.activate(),
+                .effect => |n| {
+                    s.cursor.set(.effects, n);
+                    s.activate();
+                },
                 .item => |n| {
                     s.cursor.set(.features, @backingInt(n));
                     s.activate();
