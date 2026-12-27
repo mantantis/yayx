@@ -47,9 +47,10 @@ pub const Look = struct {
         return r.stdout;
     }
 
+    /// `ask` with names at the end, which never count as options.
     pub fn askAbout(k: Look, head: []const []const u8, names: []const []const u8) Error![]const u8 {
         if (names.len == 0) return "";
-        return k.ask(try std.mem.concat(k.a, []const u8, &.{ head, names }), 5);
+        return k.ask(try std.mem.concat(k.a, []const u8, &.{ head, &.{"--"}, names }), 5);
     }
 
     /// `$XDG_…` or its usual place below the home directory.
@@ -102,11 +103,13 @@ pub const Look = struct {
     }
 
     /// Writes next to the old file and swaps them, so that a crash never leaves half a file.
+    /// What runs and crashes on a computer is nobody else's business, so only its owner may read it.
     pub fn replace(k: Look, path: []const u8, data: []const u8) !void {
         const cwd = Io.Dir.cwd();
         try cwd.createDirPath(k.h.io, std.fs.path.dirname(path).?);
         const tmp = try fmt(k.a, "{s}.tmp", .{path});
-        try cwd.writeFile(k.h.io, .{ .sub_path = tmp, .data = data });
+        cwd.deleteFile(k.h.io, tmp) catch {}; // a leftover would keep its permissions
+        try cwd.writeFile(k.h.io, .{ .sub_path = tmp, .data = data, .flags = .{ .exclusive = true, .permissions = .fromMode(0o600) } });
         try cwd.rename(tmp, cwd, path, k.h.io);
     }
 };

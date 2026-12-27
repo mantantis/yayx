@@ -42,11 +42,13 @@ def check(name, ok, info=""):
         print("FAILED", name, info)
 
 
-def session(kind, word, code, *, after=None, limit=20, tube=False, flags=0):
+def session(kind, word, code, *, after=None, limit=20, tube=False, flags=0, old=""):
     """Runs the stand-in; returns output, exit status, its own log, the error log and whether the terminal was put back."""
     with tempfile.TemporaryDirectory() as d:
         script, mark, log = (os.path.join(d, n) for n in ("fake.py", "mark", "error.log"))
         open(script, "w").write(code)
+        if old:
+            open(log, "w").write(old)
         master, slave = pty.openpty()
         fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 100, 0, 0))
         before = termios.tcgetattr(slave)
@@ -139,6 +141,14 @@ def crowded():
     check("non-blocking terminal", r[1] == 0 and n == 20000, (r[1], n))
 
 
+def full_log():
+    """The error log does not grow for good, but what is new gets in."""
+    line = "1790000000 drawing failed: before\n"
+    for n, stays in ((10, True), (4000, False)):
+        log = session("panic", "50%", FAKE, old=line * n)[3]
+        check(f"error log of {n} lines", log.count("drawing failed") == (n + 1 if stays else 1) and "before" not in log.splitlines()[-1], (len(log), log[-200:]))
+
+
 def background():
     """A process left behind keeps the terminal open: yayx must end with yay all the same."""
     code = FAKE.replace("sys.exit(7)", "import subprocess; subprocess.Popen(['sleep', '15'], start_new_session=True); sys.exit(7)")
@@ -176,7 +186,7 @@ def window():
 
 jobs = [(survives, k, w) for k in ("error", "panic", "segv", "stack") for w in ("beta   1", "Gesamtgr", "fortsetzen", "50%", "Warnung", "Reloading")]
 jobs += [(survives, k, w, True) for k in ("error", "panic", "segv", "stack") for w in ("50%", "the curtain")] + [(survives, "none", "", True)]
-jobs += [(survives, "loop", w) for w in ("50%", "Reloading")] + [(from_the_start, k) for k in ("panic", "segv", "stack", "loop")] + [(paste,), (crowded,)]
+jobs += [(survives, "loop", w) for w in ("50%", "Reloading")] + [(from_the_start, k) for k in ("panic", "segv", "stack", "loop")] + [(paste,), (crowded,), (full_log,)]
 jobs += [(survives, "none", ""), (survives, "raw", ""), (survives, "late", ""), (background,), (signals,), (window,)]
 with ThreadPoolExecutor(8) as pool:
     for f in [pool.submit(*j) for j in jobs]:

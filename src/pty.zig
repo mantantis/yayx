@@ -476,11 +476,15 @@ fn onEndless(_: posix.SIG) callconv(.c) void {
     emergency("no end in sight");
 }
 
+/// Room for well over a thousand failures. After that the log starts over.
+const log_max = 64 * 1024;
+
 fn note(o: Options, why: []const u8) void {
     const path = o.error_log orelse return;
     const fd = std.c.open(path.ptr, .{ .ACCMODE = .WRONLY, .CREAT = true, .APPEND = true, .CLOEXEC = true, .NOFOLLOW = true }, @as(c_uint, 0o600));
     if (fd < 0) return;
     defer _ = std.c.close(fd);
+    if (std.c.lseek(fd, 0, std.c.SEEK.END) > log_max) _ = std.c.ftruncate(fd, 0);
     var line: [512]u8 = undefined;
     var ts: linux.timespec = undefined;
     _ = linux.clock_gettime(.REALTIME, &ts);

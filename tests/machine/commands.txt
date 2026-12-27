@@ -69,44 +69,44 @@ $ pactree -l -d 1 hyprland
 hyprland
 aquamarine
 mesa
-$ pacman -Qi hyprland
+$ pacman -Qi -- hyprland
 Name            : hyprland
 Version         : 1-1
 Required By     : None
 Installed Size  : 4.20 MiB
 Install Reason  : Explicitly installed
-$ pacman -Qi quickshell
+$ pacman -Qi -- quickshell
 Name            : quickshell
 Version         : 1-1
 Required By     : None
 Installed Size  : 4.20 MiB
 Install Reason  : Explicitly installed
-$ pacman -Qi wireplumber
+$ pacman -Qi -- wireplumber
 Name            : wireplumber
 Version         : 1-1
 Required By     : pipewire-session
 Installed Size  : 4.20 MiB
 Install Reason  : Explicitly installed
-$ pacman -Qi pipewire
+$ pacman -Qi -- pipewire
 Name            : pipewire
 Version         : 1-1
 Required By     : easyeffects  hyprland  quickshell
                   wireplumber  krita
 Installed Size  : 4.20 MiB
 Install Reason  : Explicitly installed
-$ pacman -Qi linux
+$ pacman -Qi -- linux
 Name            : linux
 Version         : 1-1
 Required By     : None
 Installed Size  : 4.20 MiB
 Install Reason  : Explicitly installed
-$ pacman -Qi tmux
+$ pacman -Qi -- tmux
 Name            : tmux
 Version         : 1-1
 Required By     : None
 Installed Size  : 4.20 MiB
 Install Reason  : Explicitly installed
-$ pacman -Qi easyeffects
+$ pacman -Qi -- easyeffects
 Name            : easyeffects
 Version         : 1-1
 Required By     : None
@@ -118,7 +118,7 @@ $ pacdiff -o
 $ pacman -Qdtq
 rust
 spdlog
-$ pacman -Qi rust spdlog
+$ pacman -Qi -- rust spdlog
 Name            : rust
 Required By     : None
 Installed Size  : 436.90 MiB
@@ -128,5 +128,5 @@ Required By     : None
 Installed Size  : 2.10 MiB
 $ systemctl is-enabled paccache.timer
 disabled
-$ pacman -Qmq wireplumber
+$ pacman -Qmq -- wireplumber
 wireplumber
