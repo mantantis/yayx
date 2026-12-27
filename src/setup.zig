@@ -701,15 +701,28 @@ pub const Setup = struct {
 
 const window_font = facts.window_font;
 
-/// The setup in a Kitty window of its own, for launchers without a terminal.
-/// Returns only if there is no Kitty.
+/// The setup in a terminal window of its own, for launchers without a terminal.
+/// Prefers the active terminal when inside Ghostty, otherwise kitty then Ghostty.
 pub fn openWindow(k: look.Look) !void {
     const me = try std.process.executablePathAlloc(k.h.io, k.a);
     const plex = text.has(try k.ask(&.{ "fc-list", window_font, "family" }, 3), window_font);
-    const head = [_][]const u8{ "kitty", "--class", "yayx-setup", "--title", "yayx Setup Utility" };
-    const font = [_][]const u8{ "-o", "font_family=" ++ window_font };
-    const argv = try std.mem.concat(k.a, []const u8, &.{ &head, if (plex) &font else &.{}, &.{ me, "--setup" } });
-    return std.process.replace(k.h.io, .{ .argv = argv });
+    const order: [2]runner.Terminal = if (runner.terminal(k.h.env) == .ghostty) .{ .ghostty, .kitty } else .{ .kitty, .ghostty };
+    for (order) |term| switch (term) {
+        .kitty => {
+            const head = [_][]const u8{ "kitty", "--class", "yayx-setup", "--title", "yayx Setup Utility" };
+            const font = [_][]const u8{ "-o", "font_family=" ++ window_font };
+            const argv = try std.mem.concat(k.a, []const u8, &.{ &head, if (plex) &font else &.{}, &.{ me, "--setup" } });
+            std.process.replace(k.h.io, .{ .argv = argv }) catch {};
+        },
+        .ghostty => {
+            const head = [_][]const u8{ "ghostty", "--class=yayx-setup", "--title=yayx Setup Utility" };
+            const font = [_][]const u8{"--font-family=" ++ window_font};
+            const argv = try std.mem.concat(k.a, []const u8, &.{ &head, if (plex) &font else &.{}, &.{ "-e", me, "--setup" } });
+            std.process.replace(k.h.io, .{ .argv = argv }) catch {};
+        },
+        .other => {},
+    };
+    return error.FileNotFound;
 }
 
 const enter = "\x1b[?1049h\x1b[?25l\x1b[?1000h\x1b[?1006h\x1b[2J";
@@ -721,13 +734,15 @@ const Pictures = struct {
     px: kitty.Pixels,
     sheet: sprites.Sheet,
 
-    fn open(app: runner.App, s: *Setup) !*Pictures {
+    fn open(app: runner.App, s: *Setup, gfx: runner.Graphics) !*Pictures {
         const out = try app.gpa.create(Pictures);
         errdefer app.gpa.destroy(out);
         var seed: [4]u8 = undefined;
         app.io.random(&seed);
         out.gpa = app.gpa;
         out.px = try .init(app.gpa, s.c, pty.Window.get().cell() orelse .{}, std.mem.readInt(u32, &seed, .little));
+        out.px.animations = gfx.animations;
+        out.px.bg = gfx.bg;
         errdefer out.px.deinit();
         out.sheet = try .init(app.gpa, s.p);
         s.px = &out.px;
@@ -780,7 +795,7 @@ const Input = struct {
     }
 };
 
-pub fn run(app: runner.App, saved: Config, sys_lang: Lang, voice: ?Lang, pixels: bool) !void {
+pub fn run(app: runner.App, saved: Config, sys_lang: Lang, voice: ?Lang, gfx: runner.Graphics) !void {
     if (!pty.interactive()) {
         try Io.File.stderr().writeStreamingAll(app.io, Text.in(.{
             .en = "yayx: --setup requires an interactive terminal.\n",
@@ -796,7 +811,7 @@ pub fn run(app: runner.App, saved: Config, sys_lang: Lang, voice: ?Lang, pixels:
     s.p = .load(app.gpa, app.io, app.env);
     s.next_episode = episode.count(app.gpa, app.io, app.env, false);
     s.dress();
-    var pictures: ?*Pictures = if (pixels) try .open(app, &s) else null;
+    var pictures: ?*Pictures = if (gfx.pictures) try .open(app, &s, gfx) else null;
     defer if (pictures) |p| p.close(&s);
 
     const before = try pty.getTermios(posix.STDIN_FILENO);
@@ -834,11 +849,11 @@ pub fn run(app: runner.App, saved: Config, sys_lang: Lang, voice: ?Lang, pixels:
                     try pages.read(app, &s, w.ws.col);
                 },
                 .demo => {
-                    try show(app, &s, pixels);
+                    try show(app, &s, gfx);
                     if (pictures) |p| {
                         p.close(&s);
                         pictures = null;
-                        pictures = try .open(app, &s);
+                        pictures = try .open(app, &s, gfx);
                     }
                     s.screen.whole = true;
                     s.awake = pty.clock();
@@ -850,14 +865,14 @@ pub fn run(app: runner.App, saved: Config, sys_lang: Lang, voice: ?Lang, pixels:
 }
 
 /// The whole demo, on the ordinary screen. A key ends it.
-fn show(app: runner.App, s: *Setup, pixels: bool) !void {
+fn show(app: runner.App, s: *Setup, gfx: runner.Graphics) !void {
     var arena: std.heap.ArenaAllocator = .init(app.gpa);
     defer arena.deinit();
     var cfg = s.pend;
     cfg.wear(runner.drawn(app.io, if (s.tab == .themes) Theme.all[s.cursor.get(.themes)] else cfg.theme));
     try runner.writeStdout(app.io, leave);
     const mine: runner.App = .{ .gpa = app.gpa, .arena = arena.allocator(), .io = app.io, .env = app.env };
-    const whole = try runner.playDemo(mine, cfg, pixels, s.language(), true, true);
+    const whole = try runner.playDemo(mine, cfg, gfx, s.language(), true, true);
     if (whole) {
         try runner.writeStdout(app.io, try text.fmt(arena.allocator(), "\x1b[0m\r\n  {f}{s}" ++ text.reset ++ " ", .{
             s.c.text_dim,

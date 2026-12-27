@@ -85,7 +85,7 @@ def survives(kind, word, tube=False):
     out, code, mark, log, same = session(kind, word, FAKE, tube=tube)
     n, t = f"{kind} at {word!r}" + (" with the tube" if tube else ""), plain(out)
     if tube:
-        check(n + ": no film stays", out.count("C=1,z=10,") == out.count("a=d,d=I,i=5242885") + out.count("a=d,d=I,i=5242886") > 0, (out.count("C=1,z=10,"), re.findall("a=d,d=I,i=\\d+", out)))
+        check(n + ": no film stays", out.count("C=1,z=10,") == out.count("a=d,d=I,i=5242887") + out.count("a=d,d=I,i=5242888") > 0, (out.count("C=1,z=10,"), re.findall("a=d,d=I,i=\\d+", out)))
     check(n + ": exit status", code == 7, code)
     check(n + ": yay undisturbed", mark == "done\n", mark)
     check(n + ": terminal restored", same)

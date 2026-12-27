@@ -246,6 +246,10 @@ def shape():
     check("the report waits for the film", 0 < raw.rfind("a=d,d=I") < raw.find("pacdiff"), (raw.rfind("a=d,d=I"), raw.find("pacdiff")))
     check("queries have no tube", "C=1,z=10," not in run(["-Ss", "x"], bare=False, KITTY_WINDOW_ID="1", **failed)[1])
     check("pictures", "\x1b_G" not in run(["--no-sprites", "--demo-all"], KITTY_WINDOW_ID="1")[1])
+    g14 = run(["-Syu"], bare=False, TERM_PROGRAM="ghostty", TERM_PROGRAM_VERSION="1.4.0-arch2", **failed)[1]
+    check("ghostty 1.4+ plays both films", g14.count("C=1,z=10,") == g14.count("a=d,d=I") == 2, (g14.count("C=1,z=10,"), g14.count("a=d,d=I")))
+    g13 = run(["-Syu"], bare=False, TERM_PROGRAM="ghostty", TERM_PROGRAM_VERSION="1.3.0", **failed)[1]
+    check("ghostty <1.4 draws static pictures without film", "\x1b_G" in g13 and "C=1,z=10," not in g13, (g13.count("\x1b_G"), g13.count("C=1,z=10,")))
 
 
 def window():

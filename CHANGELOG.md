@@ -12,6 +12,7 @@ All notable changes to yayx are documented here. The format follows
 - Effects for `nachleuchten`: light painting, tunnel and late braking, on by default, and rain and oncoming traffic. In the config they are `nachleuchten_paint`, `nachleuchten_tunnel`, `nachleuchten_slide`, `nachleuchten_rain` and `nachleuchten_traffic`.
 - Effects for `boss-hp`: fog gate, second form, "boss felled" and "YOU DIED", on by default, and phantoms and messages. In the config they are `boss_hp_gate`, `boss_hp_phase`, `boss_hp_felled`, `boss_hp_death`, `boss_hp_phantoms` and `boss_hp_messages`.
 - Effects for `railgun`: range rings, on by default, and MRSI salvo and Mach cones. In the config they are `railgun_rings`, `railgun_mrsi` and `railgun_mach`.
+- Native Ghostty support: real pixel graphics in Ghostty, full animations and the picture tube from Ghostty 1.4+, `--setup-window` fallback, and OSC 11 terminal background matching so the picture tube blends seamlessly on non-black terminal themes.
 
 ### Changed
 - Theme `matrix` is drawn anew: code rain as dense as the download is fast, package names that decode as they arrive, and a white rabbit in the rain that every package makes clearer. The hooks run beside it, and at the end it leaves through its hole.

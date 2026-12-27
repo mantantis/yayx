@@ -45,10 +45,19 @@ pub const Facts = struct {
         f.me = try home(k, std.process.executablePathAlloc(app.io, a) catch "");
         var buf: [Io.Dir.max_path_bytes]u8 = undefined;
         f.config = try home(k, try a.dupe(u8, config.configPath(app.env, &buf) orelse ""));
-        if (runner.inKitty(app.env)) {
-            var it = std.mem.tokenizeAny(u8, try k.ask(&.{ "kitty", "--version" }, 3), " \r\n");
-            f.terminal = try text.fmt(a, "kitty {s}", .{if (it.next() != null) it.next() orelse "" else ""});
-        } else f.terminal = app.env.get("TERM_PROGRAM") orelse app.env.get("TERM") orelse "";
+        switch (runner.terminal(app.env)) {
+            .kitty => {
+                var it = std.mem.tokenizeAny(u8, try k.ask(&.{ "kitty", "--version" }, 3), " \r\n");
+                f.terminal = try text.fmt(a, "kitty {s}", .{if (it.next() != null) it.next() orelse "" else ""});
+            },
+            .ghostty => if (app.env.get("TERM_PROGRAM_VERSION")) |v| {
+                f.terminal = try text.fmt(a, "ghostty {s}", .{v});
+            } else {
+                var it = std.mem.tokenizeAny(u8, try k.ask(&.{ "ghostty", "+version" }, 3), " \r\n");
+                f.terminal = try text.fmt(a, "ghostty {s}", .{if (it.next() != null) it.next() orelse "" else ""});
+            },
+            .other => f.terminal = app.env.get("TERM_PROGRAM") orelse app.env.get("TERM") orelse "",
+        }
         f.yay = installed(k, "yay") catch "";
         f.alpm = library(k) catch "";
         f.plex = text.has(try k.ask(&.{ "fc-list", window_font, "family" }, 3), window_font);

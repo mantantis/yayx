@@ -172,7 +172,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == tube on · 100x40, 0 wraps
-f852 3286
+9a3c 016d
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -184,7 +184,7 @@ c9737dd2 │▎──• Picture tube       on                                  
 e7397200 │                                                                  │ failed, the picture tears.    │
 e259ecbf │ Preview ──────────────────────────────────────────────────────── │ If there was nothing to do,   │
 cb762c17 │                                                                  │ a test card stands in.        │
-2ccd2d73 │ The tube needs kitty. Elsewhere only the closing line knows more │                               │
+d89c1344 │ Needs kitty or Ghostty 1.4+ — elsewhere only the closing line.   │                               │
 407198ed │                                                                  │ A question or a key ends it   │
 25d4b831 │                                                                  │ early. Kanji themes tell an   │
 b408597c │                                                                  │ episode instead. Queries,     │
@@ -645,7 +645,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == last effect switched · 100x40, 0 wraps
-1523
+9f93
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -663,7 +663,7 @@ f37ea79b │     Applies to         Update · Install · Remove                 
 b408597c │                                                                  │ episode instead. Queries,     │
 e4a59084 │ Preview ──────────────────────────────────────────────────────── │ pipes and scripts stay        │
 993ff901 │                                                                  │ untouched.                    │
-2ccd2d73 │ The tube needs kitty. Elsewhere only the closing line knows more │                               │
+d89c1344 │ Needs kitty or Ghostty 1.4+ — elsewhere only the closing line.   │                               │
 9f3cc0ee │                                                                  │ Enter toggles it.             │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -688,7 +688,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade again · 100x40, 0 wraps
-d36d
+5e40
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 0eb641f8 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -700,7 +700,7 @@ c9737dd2 │▎──• Picture tube       on                                  
 e7397200 │                                                                  │ failed, the picture tears.    │
 e259ecbf │ Preview ──────────────────────────────────────────────────────── │ If there was nothing to do,   │
 cb762c17 │                                                                  │ a test card stands in.        │
-2ccd2d73 │ The tube needs kitty. Elsewhere only the closing line knows more │                               │
+d89c1344 │ Needs kitty or Ghostty 1.4+ — elsewhere only the closing line.   │                               │
 407198ed │                                                                  │ A question or a key ends it   │
 25d4b831 │                                                                  │ early. Kanji themes tell an   │
 b408597c │                                                                  │ episode instead. Queries,     │
