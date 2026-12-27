@@ -58,6 +58,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
     exe.root_module.link_libc = true;
+    exe.pie = true;
     b.installArtifact(exe);
 
     const tools = b.step("tools", "Build the test tools (fault injection)");

@@ -17,7 +17,7 @@ FAKES = {
     "yay": 'echo ":: Synchronizing package databases..."; ${YAY_SAYS:+echo "$YAY_SAYS"}; [ -z "$YAY_GRUMBLES" ] || echo "$YAY_GRUMBLES" >&2; echo "the end"; exit ${YAY_CODE:-0}',
     "kitty": "",
     "fc-list": 'echo "$1"',
-    "pacman": 'ls -l /proc/$$/fd | grep -q ptmx && echo "pacman holds the terminal" >> "$CALLS"; [ "$1" = -Qqo ] && echo owner-of-it; exit 0',
+    "pacman": 'ls -l /proc/$$/fd | grep -q ptmx && echo "pacman holds the terminal" >> "$CALLS"; [ "$1" = -Qqo ] && echo owner-of-it; [ "$1" = -Qdtq ] && echo "$ORPHAN"; exit 0',
     "journalctl": """case "$*" in
 *MESSAGE_ID*) sleep ${JOURNAL_SLEEP:-0}; echo '{"__REALTIME_TIMESTAMP":"1800000000123000","COREDUMP_EXE":"/usr/bin/true","COREDUMP_SIGNAL_NAME":"SIGSEGV"}'; echo nonsense;;
 *) echo "1790000000.5 first line";;
@@ -89,6 +89,8 @@ def run(args, *, tty=True, config=None, installed=True, bare=True, first=(), roo
         code = p.wait(10)
         read = lambda n: (d / n).read_text() if (d / n).exists() else ""
         crashes = read("state/yayx/crashes.json")
+        for f in (d / "state").glob("yayx/*.json"):
+            check(f"{args}: {f.name} is nobody else's business", f.stat().st_mode & 0o77 == 0, oct(f.stat().st_mode))
         out = out.decode(errors="replace")
         return code, re.sub(r"\x1b_G.*?\x1b\\|\x1b\[[0-9;:?]*[A-Za-z]", "", out) if bare else out, read("calls").splitlines(), read("config/yayx/config"), json.loads(crashes)["crashes"] if crashes else None
 
@@ -139,6 +141,19 @@ def helpers():
     calls = run(["-Syu"])[2]
     check("the report asks pacman", any(c.startswith("pacman <") for c in calls), calls)
     check("yay's terminal stays with yayx", "pacman holds the terminal" not in calls, calls)
+
+
+def odd_name():
+    """A name that looks like an option is a name."""
+    calls = [c for c in run(["-Syu"], ORPHAN="--root=x")[2] if "--root=x" in c]
+    check("odd package name", calls and all("<--> <--root=x>" in c for c in calls), calls)
+
+
+def anywhere():
+    """Position-independent, so that nobody knows beforehand where its code lies."""
+    with open(BIN, "rb") as f:
+        head = f.read(18)
+    check("position-independent", struct.unpack_from("<H", head, 16)[0] == 3, head)  # ET_DYN
 
 
 def as_root(tty):
@@ -251,11 +266,11 @@ jobs += [(passes, [f, "-Qu"], ["-Qu"], t) for f in flags + ["--theme=konsens", "
 jobs += [(passes, a, a, t) for a in ([], ["-Qu", "--quiet"], ["-S", "x", "--answerclean=None", "--noconfirm"]) for t in (True, False)]
 jobs += [(passes, a, a, t) for a in (["-S", "--", "--setup"], ["--", "--raport"], ["-Rns", "--", "--tube"]) for t in (True, False)]
 jobs += [(f, t) for f in (saving_on_the_way, not_saved) for t in (True, False)]
-jobs += [(crashes, a, True) for a in ([], ["-Syu"], ["-S", "x"], ["-Rns", "x"], ["--still", "-Syu"], ["-Yc"], ["--", "x"])]
-jobs += [(crashes, a, False) for a in (["-Qu"], ["-Ss", "x"], ["-Sc"])]
+jobs += [(crashes, a, True) for a in ([], ["-Syu"], ["-S", "x"], ["-Rns", "x"], ["--still", "-Syu"], ["-Yc"], ["--", "x"], ["--sync", "--refresh", "--sysupgrade"], ["--noconfirm"])]
+jobs += [(crashes, a, False) for a in (["-Qu"], ["-Ss", "x"], ["-Sc"], ["--sync", "--search", "x"], ["--help"])]
 jobs += [(f, t) for f in (missing, as_root) for t in (True, False)]
 jobs += [(slip, *w) for w in (("--setpu", "--setup"), ("-setup", "--setup"), ("--raport", "--report"), ("--them=katana", "--theme"))]
-jobs += [(saving,), (lasting,), (shape,), (window,), (itself,), (helpers,), (aside,), (in_german,)]
+jobs += [(saving,), (lasting,), (shape,), (window,), (itself,), (helpers,), (aside,), (in_german,), (odd_name,), (anywhere,)]
 with ThreadPoolExecutor(8) as pool:
     for f in [pool.submit(*j) for j in jobs]:
         f.result()

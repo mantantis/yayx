@@ -819,7 +819,7 @@ fn wayBack(v: View, k: Look, e: Event, cured: ?Event, now: f64) Error![]const []
                 e.name,
                 c.dim,
             }));
-        } else if (text.trim(try k.ask(&.{ "pacman", "-Qmq", e.name }, 5)).len > 0) {
+        } else if (text.trim(try k.askAbout(&.{ "pacman", "-Qmq" }, &.{e.name})).len > 0) {
             try out.append(a, try fmt(a, "    {f}{s}" ++ reset, .{ c.dim, v.t(
                 "AUR package, and the old build is gone. That leaves the snapshot or a rebuild from the old PKGBUILD.",
                 "AUR-Paket, und der alte Bau ist nicht mehr da. Bleibt der Schnappschuss oder ein Neubau aus dem alten PKGBUILD.",

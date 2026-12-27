@@ -116,6 +116,16 @@ fn oneOff(a: []const u8, b: []const u8) bool {
     return short[i] == long[i + 1] and short[i + 1] == long[i] and eql(u8, short[i + 2 ..], long[i + 2 ..]);
 }
 
+/// The letters behind the long names that decide what a call does.
+const letters: std.StaticStringMap(u8) = .initComptime(.{
+    .{ "--sync", 'S' },        .{ "--upgrade", 'U' },      .{ "--remove", 'R' },     .{ "--yay", 'Y' },
+    .{ "--query", 'Q' },       .{ "--files", 'F' },        .{ "--database", 'D' },   .{ "--deptest", 'T' },
+    .{ "--version", 'V' },     .{ "--show", 'P' },         .{ "--web", 'W' },        .{ "--build", 'B' },
+    .{ "--getpkgbuild", 'G' }, .{ "--help", 'h' },         .{ "--sysupgrade", 'u' }, .{ "--search", 's' },
+    .{ "--info", 'i' },        .{ "--list", 'l' },         .{ "--groups", 'g' },     .{ "--print", 'p' },
+    .{ "--clean", 'c' },       .{ "--downloadonly", 'w' },
+});
+
 /// What a call does to the system. A bare word starts yay's search, which may install.
 pub const Run = enum { query, update, install, remove };
 
@@ -128,31 +138,37 @@ pub fn runOf(args: []const []const u8) Run {
     var op: ?u8 = null;
     var query = false;
     var update = false;
-    var long = false;
     var clean = false;
+    var help = false;
+    var long = false;
     var names: usize = 0;
     var only_names = false;
     for (args) |a| {
-        if (only_names) {
+        if (only_names or a.len < 2 or a[0] != '-') {
             names += 1;
-        } else if (std.mem.eql(u8, a, "--")) {
+            continue;
+        }
+        if (std.mem.eql(u8, a, "--")) {
             only_names = true;
-        } else if (std.mem.startsWith(u8, a, "--")) {
-            long = true;
-            clean = clean or std.mem.eql(u8, a, "--clean");
-        } else if (a.len > 1 and a[0] == '-') {
-            for (a[1..]) |ch| {
-                if (op == null and std.ascii.isUpper(ch)) {
-                    op = ch;
-                } else {
-                    query = query or std.mem.indexOfScalar(u8, "silgpcw", ch) != null;
-                    update = update or ch == 'u';
-                    clean = clean or ch == 'c';
-                }
+            continue;
+        }
+        const is_long = a[1] == '-';
+        long = long or is_long;
+        for (if (!is_long) a[1..] else if (letters.getIndex(a)) |n| letters.values()[n..][0..1] else "") |ch| {
+            if (op == null and std.ascii.isUpper(ch)) {
+                op = ch;
+            } else {
+                query = query or std.mem.indexOfScalar(u8, "silgpcw", ch) != null;
+                update = update or ch == 'u';
+                clean = clean or ch == 'c';
+                help = help or ch == 'h';
             }
-        } else names += 1;
+        }
     }
-    return switch (op orelse return if (args.len == 0) .update else if (names > 0 and !long) .install else .query) {
+    // without an operation yay searches for the names, and without names it upgrades. A name
+    // may also be the value of a long option
+    const what = op orelse return if (names > 0) (if (long) .query else .install) else if (help or clean) .query else .update;
+    return switch (what) {
         'S' => if (query) .query else if (update) .update else if (names > 0) .install else .query,
         'U' => if (names > 0) .install else .query,
         'R' => if (names > 0) .remove else .query,
@@ -174,6 +190,37 @@ test runOf {
     try testing.expectEqual(Run.install, runOf(&.{ "-S", "zig" }));
     try testing.expectEqual(Run.remove, runOf(&.{ "-Rns", "zig" }));
     try testing.expectEqual(Run.remove, runOf(&.{"-Yc"}));
+}
+
+test "long names count like the letters" {
+    const cases = [_]struct { Run, []const []const u8 }{
+        .{ .update, &.{ "--sync", "--refresh", "--sysupgrade" } },
+        .{ .update, &.{ "--sync", "-yu", "--noconfirm" } },
+        .{ .update, &.{ "-Sy", "--sysupgrade" } },
+        .{ .install, &.{ "--sync", "zig" } },
+        .{ .install, &.{ "--upgrade", "x.zst" } },
+        .{ .remove, &.{ "--remove", "--recursive", "zig" } },
+        .{ .remove, &.{ "--yay", "--clean" } },
+        .{ .query, &.{ "--sync", "--search", "zig" } },
+        .{ .query, &.{ "--sync", "--info", "zig" } },
+        .{ .query, &.{ "-S", "--print", "zig" } },
+        .{ .query, &.{ "--sync", "--clean" } },
+        .{ .query, &.{ "--query", "--upgrades" } },
+        .{ .query, &.{ "--show", "--stats" } },
+        // no operation and no name: yay upgrades
+        .{ .update, &.{"--noconfirm"} },
+        .{ .update, &.{ "--devel", "--answerclean=None" } },
+        .{ .query, &.{"--help"} },
+        .{ .query, &.{"-h"} },
+        .{ .query, &.{"--clean"} },
+        .{ .query, &.{"--version"} },
+        // these may be the value of the option in front of them
+        .{ .query, &.{ "--editor", "iro" } },
+    };
+    for (cases) |c| {
+        errdefer std.debug.print("{any}\n", .{c[1]});
+        try testing.expectEqual(c[0], runOf(c[1]));
+    }
 }
 
 /// A yayx option never reaches yay, not even when it is wrong: what would be left
