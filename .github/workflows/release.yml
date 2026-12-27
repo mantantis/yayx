@@ -1,5 +1,6 @@
 # A tag v1.2.3 on main becomes a draft of a release. Publishing it stays a decision of
-# its own, because after that nothing about it can be changed.
+# its own, because after that nothing about it can be changed. A version with a hyphen,
+# like v1.2.3-rc.1, is marked as a pre-release and never becomes the latest one.
 # Pull requests that touch this only try it out.
 name: Release
 
@@ -88,4 +89,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" --draft --verify-tag --title "yayx ${TAG#v}" --notes-file notes.md yayx-*.tar.gz SHA256SUMS
+        run: |
+          case $TAG in *-*) pre=true ;; *) pre=false ;; esac
+          gh release create "$TAG" --draft --verify-tag --prerelease="$pre" --title "yayx ${TAG#v}" --notes-file notes.md yayx-*.tar.gz SHA256SUMS

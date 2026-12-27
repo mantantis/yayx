@@ -63,7 +63,8 @@ For the maintainer. The version is in `build.zig.zon` and `src/runner.zig`, and
 `[Unreleased]` in the changelog becomes `[x.y.z]`. Once that is on `main`, a tag
 `vx.y.z` there builds the archive for every x86-64 processor, tries it out, signs
 where it comes from and leaves a draft with the notes from the changelog. Published
-releases cannot be changed, so look at the draft first.
+releases cannot be changed, so look at the draft first. `x.y.z-rc.1` works the same
+way and becomes a pre-release, good for trying out the way there.
 
 `tools/release.sh <new directory>` builds the same archive at home, and
 `gh attestation verify <archive> --repo mantantis/yayx` tells whether one was built here.
