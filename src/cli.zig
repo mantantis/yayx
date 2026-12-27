@@ -4,7 +4,7 @@
 //! Command-line parsing for yayx.
 //!
 //! yayx accepts its own flags in English (with German aliases) and passes every
-//! remaining argument straight through to `/usr/bin/yay`.
+//! remaining argument straight through to `/usr/bin/yay`, as well as everything behind `--`.
 
 const std = @import("std");
 const Allocator = std.mem.Allocator;
@@ -131,8 +131,13 @@ pub fn runOf(args: []const []const u8) Run {
     var long = false;
     var clean = false;
     var names: usize = 0;
+    var only_names = false;
     for (args) |a| {
-        if (std.mem.startsWith(u8, a, "--")) {
+        if (only_names) {
+            names += 1;
+        } else if (std.mem.eql(u8, a, "--")) {
+            only_names = true;
+        } else if (std.mem.startsWith(u8, a, "--")) {
             long = true;
             clean = clean or std.mem.eql(u8, a, "--clean");
         } else if (a.len > 1 and a[0] == '-') {
@@ -180,6 +185,10 @@ pub fn parse(gpa: Allocator, argv: []const []const u8) Allocator.Error!Parsed {
     var i: usize = 0;
     while (i < argv.len) : (i += 1) {
         const a = argv[i];
+        if (std.mem.eql(u8, a, "--")) { // from here on there are only names, whatever they look like
+            try out.yay_args.appendSlice(gpa, argv[i..]);
+            break;
+        }
         const eq = std.mem.indexOfScalar(u8, a, '=');
         const name = a[0 .. eq orelse a.len];
         const option = options.get(name) orelse {
@@ -228,8 +237,13 @@ pub fn parse(gpa: Allocator, argv: []const []const u8) Allocator.Error!Parsed {
             },
         }
     }
-    if (out.action == .run_yay and out.save.any()) out.action = .save;
+    if (out.action == .run_yay and out.save.any() and !asksForMore(out.yay_args.items)) out.action = .save;
     return out;
+}
+
+/// Is there anything for yay to do besides its upgrade?
+fn asksForMore(yay_args: []const []const u8) bool {
+    return yay_args.len > 1 or yay_args.len == 1 and !std.mem.eql(u8, yay_args[0], "--");
 }
 
 /// False when the value makes no sense.
@@ -364,4 +378,33 @@ test "several settings are saved at once, whatever else is asked for" {
     try testing.expectEqual(config.Theme.katana, c.theme_override.?);
     try testing.expectEqual(Action.run_yay, c.action);
     try testing.expectEqual(1, c.yay_args.items.len);
+}
+
+test "a setting in front of a command does not swallow it" {
+    var a = try parse(testing.allocator, &.{ "--tube", "on", "-Syu" });
+    defer a.deinit(testing.allocator);
+    try testing.expectEqual(Action.run_yay, a.action);
+    try testing.expectEqual(true, a.save.tube.?);
+    try testing.expectEqualStrings("-Syu", a.yay_args.items[0]);
+
+    // nothing for yay to do: a bare yay would upgrade the system
+    for ([_][]const []const u8{ &.{"--tube=on"}, &.{ "--tube=on", "--still" }, &.{ "--tube=on", "--" } }) |argv| {
+        var b = try parse(testing.allocator, argv);
+        defer b.deinit(testing.allocator);
+        try testing.expectEqual(Action.save, b.action);
+    }
+}
+
+test "behind -- everything belongs to yay" {
+    const argv = [_][]const u8{ "--theme=katana", "-S", "--", "--setup", "--tube", "--raport", "--", "--still" };
+    var p = try parse(testing.allocator, &argv);
+    defer p.deinit(testing.allocator);
+    try testing.expectEqual(Action.run_yay, p.action);
+    try testing.expect(p.bad_arg == null and !p.still and !p.save.any());
+    try testing.expectEqual(argv.len - 1, p.yay_args.items.len);
+    for (argv[1..], p.yay_args.items) |want, got| try testing.expectEqualStrings(want, got);
+
+    try testing.expectEqual(Run.install, runOf(&.{ "--", "zig" }));
+    try testing.expectEqual(Run.install, runOf(&.{ "-S", "--", "-u" }));
+    try testing.expectEqual(Run.remove, runOf(&.{ "-R", "--", "--clean" }));
 }

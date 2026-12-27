@@ -6,7 +6,8 @@
 //! If stdin/stdout is not a terminal, or if PTY setup fails, yayx replaces
 //! itself directly with `/usr/bin/yay` so an update is never blocked.
 //! Inside a terminal, `yay` runs in a pseudo-terminal and its output goes
-//! through a `Stream`. Should drawing ever fail, by error, panic or a fatal
+//! through a `Stream`. What the shell has sent elsewhere with `2>` goes there
+//! directly. Should drawing ever fail, by error, panic or a fatal
 //! signal, or by not coming to an end, the same loop carries on without the
 //! stream: closing the pseudo-terminal would hit pacman with SIGHUP in the
 //! middle of an update. If it fails before yay has started, yay starts bare.
@@ -223,10 +224,17 @@ pub fn run(gpa: Allocator, yay: [:0]const u8, args: []const []const u8, o: Optio
     const ws = Window.get().ws;
     const before: ?posix.termios = getTermios(posix.STDIN_FILENO) catch null;
 
+    // forkpty puts the pseudo-terminal on stderr, too, even if the shell has sent that elsewhere
+    const aside: c_int = if (isatty(posix.STDERR_FILENO) == 0) std.c.fcntl(posix.STDERR_FILENO, linux.F.DUPFD_CLOEXEC, @as(c_int, 3)) else -1;
+    defer if (aside >= 0) {
+        _ = std.c.close(aside);
+    };
+
     var master: c_int = -1;
     const pid = forkpty(&master, null, null, &ws);
     if (pid < 0) return execRaw(gpa, yay, args);
     if (pid == 0) {
+        if (aside >= 0) _ = std.c.dup2(aside, posix.STDERR_FILENO);
         _ = execvp(yay, argv.ptr);
         std.c._exit(127);
     }
