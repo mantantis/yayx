@@ -6,7 +6,9 @@ All notable changes to yayx are documented here. The format follows
 
 ## [Unreleased]
 
-Everything that will be in 0.1.0.
+## [0.1.0-rc.1] - 2026-12-27
+
+The rehearsal for 0.1.0, above all of the release itself. What is listed here will be in 0.1.0.
 
 ### The run
 - Theme `mohawk-ii`, the default: manifest, download mountains, Λ blade, hook stage and update pulse in one drawing, as kitty pixels or Braille, with a palette of its own or from ICHOR.
