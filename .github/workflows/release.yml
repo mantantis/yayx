@@ -1,0 +1,91 @@
+# A tag v1.2.3 on main becomes a draft of a release. Publishing it stays a decision of
+# its own, because after that nothing about it can be changed.
+# Pull requests that touch this only try it out.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+    paths: [.github/workflows/release.yml, tools/release.sh]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the archive
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: The tag has to be on main
+        if: github.ref_type == 'tag'
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      - name: Set up Zig 0.17.1
+        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+        with:
+          version: 0.17.1
+          use-cache: false # nothing from other runs gets into a release
+
+      - name: Build and pack
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: tools/release.sh "$RUNNER_TEMP/release" "$TAG"
+
+      - name: Try out what was packed
+        run: |
+          cd "$RUNNER_TEMP/release"
+          sha256sum --check SHA256SUMS
+          mkdir unpacked
+          tar -xzf yayx-*.tar.gz -C unpacked --strip-components=1
+          cd "$GITHUB_WORKSPACE"
+          python3 tools/run_test.py "$RUNNER_TEMP/release/unpacked/yayx"
+          python3 tools/setup_test.py "$RUNNER_TEMP/release/unpacked/yayx"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: |
+            ${{ runner.temp }}/release/yayx-*.tar.gz
+            ${{ runner.temp }}/release/SHA256SUMS
+            ${{ runner.temp }}/release/notes.md
+          if-no-files-found: error
+          retention-days: 7
+
+  draft:
+    name: Draft the release
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # the draft
+      id-token: write # the signature
+      attestations: write # the proof of origin
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+
+      - name: Sign where it comes from
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: yayx-*.tar.gz
+
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" --draft --verify-tag --title "yayx ${TAG#v}" --notes-file notes.md yayx-*.tar.gz SHA256SUMS
