@@ -305,46 +305,42 @@ fn synchro(p: *Pen) Error![]const u8 {
     return p.close(edge, "▏", eva_orange, eva_green);
 }
 
-// -- thermoptik: a cloaked bar, breaking cover at 85 % ------------------------
+// -- thermoptik: hot where it is working, cold where it is done ---------------
 
-const thermo_cyan = rgb(90, 225, 255);
-const thermo_deep = rgb(0, 105, 128);
-const thermo_track = rgb(24, 34, 38);
+/// `t` lets the air shake. Zero stands still.
+pub fn embers(out: *text.Buf, a: Allocator, cells: usize, part: f64, t: i64) Allocator.Error!void {
+    const at = text.idx(text.halfEven(text.clamp01(part) * flt(cells), 1));
+    const hot = [_][]const u8{ "▓", "▒", "▒", "░", "░" };
+    for (0..cells) |i| {
+        if (i < at) {
+            const near = @exp(-flt(at - (i + 1)) / @max(3, flt(cells) * 0.12));
+            try out.print(a, "{f}━", .{lerp(theme.haze_blue, theme.haze_pale, if (at < cells) near else 0)});
+        } else if (at > 0 and i - at < hot.len) {
+            const shake: usize = if (t == 0) 0 else @intFromBool(noise(@intCast(i), t, 7) > 0.6);
+            try out.print(a, "{f}{s}", .{ lerp(theme.haze_pink, rgb(96, 26, 72), flt(i - at) / 5), hot[@min(hot.len - 1, i - at + shake)] });
+        } else try out.print(a, "{f}·", .{rgb(40, 52, 62)});
+    }
+    try out.appendSlice(a, reset);
+}
+
+/// The other way round: what has arrived is hot.
+pub fn scorch(out: *text.Buf, a: Allocator, cells: usize, part: f64) Allocator.Error!void {
+    const at = text.idx(text.halfEven(text.clamp01(part) * flt(cells), 1));
+    for (0..cells) |i| {
+        if (i >= at) {
+            try out.print(a, "{f}━", .{rgb(18, 58, 82)});
+            continue;
+        }
+        const near = @exp(-flt(at - (i + 1)) / @max(4, flt(cells) * 0.22));
+        try out.print(a, "{f}━", .{if (i + 1 == at and at < cells) rgb(255, 196, 216) else lerp(rgb(118, 32, 86), theme.haze_pink, near)});
+    }
+    try out.appendSlice(a, reset);
+}
 
 fn thermoptik(p: *Pen) Error![]const u8 {
-    const px = p.sheet != null and p.w >= 10;
-    const eye: i64 = if (px) 2 else 1;
-    const done = p.pct >= 100;
-    const edge = if (done) thermo_cyan else thermo_track;
-    const n = p.w - eye;
-    try p.open(edge, "▕");
-    if (done) {
-        for (0..@intCast(n)) |u| {
-            const i: i64 = @intCast(u);
-            var c = lerp(thermo_deep, thermo_cyan, flt(i) / flt(@max(1, n - 1)));
-            if (@mod(i - p.t, n + 8) < 2) c = lerp(c, rgb(235, 252, 255), 0.75);
-            try p.fat(c, "━");
-        }
-        if (px) try p.show(.{ .icon = .eye_open }) else try p.fat(thermo_cyan, "◉");
-        return p.close(edge, "▏", thermo_cyan, thermo_cyan);
-    }
-    const at = round(p.part() * flt(n));
-    const unstable = @max(0.0, (flt(p.pct) - 85) / 15.0);
-    const t = flt(p.t);
-    var i: i64 = 0;
-    while (i < p.w) : (i += 1) {
-        if (i == at) {
-            if (px) try p.show(.{ .icon = if (@mod(@divFloor(p.t, 5), 2) == 0) .eye_a else .eye_b }) else try p.fat(thermo_cyan, "◉");
-            i += eye - 1;
-        } else if (i < at) {
-            const ripple = 0.5 + 0.5 * @sin(flt(i) * 0.9 - t * 0.5) * @cos(flt(i) * 0.31 + t * 0.17);
-            const r = noise(i, @divFloor(p.t, 2), 7);
-            if (unstable > 0 and r < unstable * 0.4) {
-                try p.put(lerp(thermo_deep, thermo_cyan, noise(i, p.t, 3)), if (r < unstable * 0.15) "▓" else "━");
-            } else try p.put(lerp(rgb(6, 10, 12), rgb(36, 56, 64), @min(1.0, ripple * 0.85 + r * 0.25)), if (ripple > 0.78) "▒" else "░");
-        } else if (@mod(i, 3) == 0) try p.put(thermo_track, "·") else try p.raw(" ");
-    }
-    return p.close(edge, "▏", lerp(rgb(60, 80, 88), thermo_cyan, p.part() * p.part()), thermo_cyan);
+    try p.raw(" ");
+    try embers(&p.out, p.a, @intCast(p.w), p.part(), if (p.pct >= 100) 0 else @divFloor(p.t, 2) + 1);
+    return p.close(theme.haze_blue, " ", rgb(214, 230, 238), theme.haze_blue);
 }
 
 // -- nachleuchten: a line of light, as the shutter sees it ---------------------
@@ -377,7 +373,6 @@ pub fn badge(a: Allocator, k: *Kit) Error![]const u8 {
         const list: []const Sprite = switch (k.theme) {
             .matrix => &.{ .{ .grid = .chip_a }, .{ .grid = .core } },
             .synchro => &.{ .{ .icon = .hex_a }, .{ .icon = .sync_ok } },
-            .thermoptik => &.{.{ .icon = .eye_open }},
             .nachleuchten => &.{ .{ .icon = .tail_a }, .{ .icon = .spark } },
             .arcade => &.{
                 .{ .grid = .yak_wide },
@@ -386,7 +381,7 @@ pub fn badge(a: Allocator, k: *Kit) Error![]const u8 {
                 .{ .bug = .{ .who = .leak, .b = false } },
                 .{ .bug = .{ .who = .deadlock, .b = false } },
             },
-            .mohawk_ii, .railgun, .boss_hp, .random => &.{},
+            .mohawk_ii, .railgun, .boss_hp, .thermoptik, .random => &.{},
         };
         var out: text.Buf = .empty;
         for (list, 0..) |sprite, i| {
@@ -400,7 +395,7 @@ pub fn badge(a: Allocator, k: *Kit) Error![]const u8 {
         .boss_hp => text.fmt(a, bold ++ "{f}†" ++ reset, .{theme.boss_gold}),
         .matrix => text.fmt(a, bold ++ "{f}⟦ｱ⟧" ++ reset, .{c.primary}),
         .synchro => text.fmt(a, bold ++ "{f}◢◤{f}≈" ++ reset, .{ eva_orange, eva_green }),
-        .thermoptik => text.fmt(a, bold ++ "{f}◉" ++ reset, .{thermo_cyan}),
+        .thermoptik => text.fmt(a, "{f}░{f}▒{f}█" ++ reset, .{ text.shade(theme.haze_pink, 0.7), theme.haze_pink, theme.haze_blue }),
         .nachleuchten => text.fmt(a, bold ++ "{f}━▶" ++ reset, .{theme.night_red}),
         .arcade => text.fmt(a, bold ++ "{f}Y" ++ reset ++ " {f}ж{f}ӝ{f}җ{f}ӂ" ++ reset, .{
             c.gold, sprites.bugs[0][0], sprites.bugs[1][0], sprites.bugs[2][0], sprites.bugs[3][0],
@@ -415,9 +410,8 @@ pub fn trophy(a: Allocator, k: *Kit) Error![]const u8 {
     return s.cell(a, switch (k.theme) {
         .matrix => .{ .grid = .core },
         .synchro => .{ .icon = .sync_ok },
-        .thermoptik => .{ .icon = .eye_open },
         .nachleuchten => .{ .icon = .spark },
-        .arcade, .railgun, .boss_hp, .mohawk_ii, .random => .{ .grid = .star },
+        .arcade, .railgun, .boss_hp, .thermoptik, .mohawk_ii, .random => .{ .grid = .star },
     });
 }
 

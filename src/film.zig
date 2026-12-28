@@ -3,8 +3,9 @@
 
 //! `boss-hp`, `matrix` and `nachleuchten` make one film of a whole run: something
 //! before it, the downloads, installation and hooks in the same picture, and a
-//! finale. `railgun` draws in the same place, but tells no story. This is what the
-//! rest of the program needs to know about any of them.
+//! finale. `railgun` draws in the same place, but tells no story, and `thermoptik` is
+//! one picture that melts and sets again. This is what the rest of the program needs
+//! to know about any of them.
 
 const Theme = @import("config.zig").Theme;
 const draw = @import("draw.zig");
@@ -14,6 +15,7 @@ const matrix = @import("matrix.zig");
 const night = @import("night.zig");
 const boss = @import("boss.zig");
 const rails = @import("rails.zig");
+const thermo = @import("thermo.zig");
 const Ctx = draw.Ctx;
 const List = draw.List;
 const Error = text.Error;
@@ -26,13 +28,14 @@ pub const Fx = struct {
     nachleuchten: night.Fx = .{},
     boss_hp: boss.Fx = .{},
     railgun: rails.Fx = .{},
+    thermoptik: thermo.Fx = .{},
 };
 
 pub fn plays(t: Theme) bool {
     return which(t) != null;
 }
 
-const Reel = enum { matrix, night, boss, rails };
+const Reel = enum { matrix, night, boss, rails, thermo };
 
 fn which(t: Theme) ?Reel {
     return switch (t) {
@@ -40,6 +43,7 @@ fn which(t: Theme) ?Reel {
         .nachleuchten => .night,
         .boss_hp => .boss,
         .railgun => .rails,
+        .thermoptik => .thermo,
         else => null,
     };
 }
@@ -54,6 +58,7 @@ pub fn opens(x: Ctx) f64 {
         .night => if (fx.nachleuchten.paint and night.paintFits(x)) night.paint_seconds else 0,
         .boss => if (fx.boss_hp.gate and boss.gateFits(x)) @import("arena.zig").gate_seconds else 0,
         .rails => 0,
+        .thermo => if (fx.thermoptik.cold and thermo.coldFits(x)) thermo.cold_seconds else 0,
     };
 }
 
@@ -63,6 +68,7 @@ pub fn opening(x: Ctx, t: f64) Error!List {
         .night => night.opening(x, t),
         .boss => boss.opening(x, t),
         .rails => .empty,
+        .thermo => thermo.opening(x, t),
     };
 }
 
@@ -72,7 +78,7 @@ pub fn opening(x: Ctx, t: f64) Error!List {
 pub fn rows(x: Ctx) ?usize {
     return switch (which(x.k.theme) orelse return null) {
         .matrix => matrix.pictureRows(x),
-        .night, .boss, .rails => @import("reel.zig").pictureRows(x),
+        .night, .boss, .rails, .thermo => @import("reel.zig").pictureRows(x),
     };
 }
 
@@ -82,6 +88,7 @@ pub fn transfers(s: *stages.Download, x: Ctx, run: *stages.Run, now: f64, final:
         .night => night.transfers(s, x, run, now, final),
         .boss => boss.transfers(s, x, run, now, final),
         .rails => rails.transfers(s, x, run, now, final),
+        .thermo => thermo.transfers(s, x, run, now, final),
     };
 }
 
@@ -92,6 +99,7 @@ pub fn forge(s: *stages.Forge, x: Ctx, run: *stages.Run, now: f64, bow: ?f64) Er
         .night => night.forge(s, x, run, now, bow),
         .boss => boss.forge(s, x, run, now, bow),
         .rails => rails.forge(s, x, run, now, bow),
+        .thermo => thermo.forge(s, x, run, now, bow),
     };
 }
 
@@ -105,6 +113,7 @@ pub fn finale(x: Ctx, s: *const stages.Forge, run: *const stages.Run) f64 {
         .night => if (fx.nachleuchten.slide) night.slide_seconds else 0,
         .boss => if (fx.boss_hp.felled) boss.felled_seconds else 0,
         .rails => rails.finale(x, s, run),
+        .thermo => if (fx.thermoptik.snap) thermo.snap_seconds else 0,
     };
 }
 

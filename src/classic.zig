@@ -72,12 +72,10 @@ pub fn phaseLine(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
                 bg, try lettering(x, w, !err, ink), bg, ink, tag, hot, paper, body,
             });
         },
-        .thermoptik => {
-            const hot = if (err) rgb(235, 20, 40) else if (p == .WARN) theme.amber else rgb(90, 225, 255);
-            const deep = rgb(0, 105, 128);
-            return fmt(a, "{f}⟨{f}{s}{f}⟩" ++ reset ++ " {f}{s}" ++ reset ++ " {f}//" ++ reset ++ " {f}{s}" ++ reset, .{
-                deep, hot, x.k.word(w), deep, rgb(110, 140, 150), try text.pad(a, tag, 7), deep, rgb(205, 225, 230), body,
-            });
+        .thermoptik => { // it sets while you read it
+            const cold = if (err) x.k.p.pink else if (p == .WARN) theme.amber else theme.haze_blue;
+            const hot = if (p == .WARN) theme.amber else theme.haze_pink;
+            return fmt(a, "{f}░{f}▒{f}█ " ++ bold ++ "{s}" ++ reset ++ " {f}{s}" ++ reset, .{ shade(hot, 0.6), hot, cold, try text.pad(a, tag, 7), x.k.tones.ink, body });
         },
         .nachleuchten => { // a tail light in front of every phase
             const hot = if (err) x.k.p.pink else if (p == .WARN) theme.amber else theme.night_red;
@@ -144,6 +142,7 @@ pub fn banner(x: Ctx, cmd: []const u8) Error![]const u8 {
     if (x.k.theme == .matrix) return fmt(x.a, bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}matrix · {s}" ++ reset ++ "\r\n", .{ theme.matrix_green, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 18)) });
     if (x.k.theme == .nachleuchten) return fmt(x.a, "{f}━{f}━{f}╸" ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}nachleuchten · {s}" ++ reset ++ "\r\n", .{ shade(theme.night_red, 0.35), shade(theme.night_red, 0.7), lerp(theme.night_red, .white, 0.45), theme.night_red, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 27)) });
     if (x.k.theme == .railgun) return fmt(x.a, "{f}─{f}┼{f}─ " ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}railgun · {s}" ++ reset ++ "\r\n", .{ shade(theme.rail_amber, 0.5), lerp(theme.rail_amber, .white, 0.45), shade(theme.rail_amber, 0.5), theme.rail_amber, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 23)) });
+    if (x.k.theme == .thermoptik) return fmt(x.a, "{f}░{f}▒{f}█ " ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}thermoptik · {s}" ++ reset ++ "\r\n", .{ shade(theme.haze_pink, 0.6), theme.haze_pink, theme.haze_blue, theme.haze_blue, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 26)) });
     if (x.k.theme == .boss_hp) return fmt(x.a, "{f}† " ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}boss-hp · {s}" ++ reset ++ "\r\n", .{ theme.boss_red, theme.boss_gold, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 21)) });
     const shown = if (text.count(cmd) > 44) try fmt(x.a, "{s}...", .{cmd[0..text.offset(cmd, 41)]}) else cmd;
     const bar = try fmt(x.a, "{f}│" ++ reset, .{c.track});

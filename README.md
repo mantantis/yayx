@@ -119,7 +119,9 @@ whose windows are your packages, and in `boss-hp` the kernel waits under an ecli
 three health bars. If the run fails, you know the words. `railgun` is a 1984 fire
 control computer on amber phosphor: downloads charge a bank of capacitors over an
 oscilloscope, and every package arcs onto its real size in KiB/MiB on a logarithmic
-firing table. In kitty and Ghostty they are drawn with real pixels (animations and the
+firing table. In `thermoptik` heat is the cloak: downloads melt the mark of your system
+until nothing can be made out, and every package lets the new one set, line by line.
+In kitty and Ghostty they are drawn with real pixels (animations and the
 picture tube need Ghostty 1.4+); other terminals, and anything inside tmux, get blocks,
 Braille and text.
 

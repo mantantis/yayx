@@ -12,6 +12,7 @@ All notable changes to yayx are documented here. The format follows
 - Effects for `nachleuchten`: light painting, tunnel and late braking, on by default, and rain and oncoming traffic. In the config they are `nachleuchten_paint`, `nachleuchten_tunnel`, `nachleuchten_slide`, `nachleuchten_rain` and `nachleuchten_traffic`.
 - Effects for `boss-hp`: fog gate, second form, "boss felled" and "YOU DIED", on by default, and phantoms and messages. In the config they are `boss_hp_gate`, `boss_hp_phase`, `boss_hp_felled`, `boss_hp_death`, `boss_hp_phantoms` and `boss_hp_messages`.
 - Effects for `railgun`: range rings, on by default, and MRSI salvo and Mach cones. In the config they are `railgun_rings`, `railgun_mrsi` and `railgun_mach`.
+- Effects for `thermoptik`: cold start, heat wave, snap and the real CPU temperature, all on by default. In the config they are `thermoptik_cold`, `thermoptik_flare`, `thermoptik_snap` and `thermoptik_sensor`.
 - Native Ghostty support: real pixel graphics in Ghostty, full animations and the picture tube from Ghostty 1.4+, `--setup-window` fallback, and OSC 11 terminal background matching so the picture tube blends seamlessly on non-black terminal themes.
 
 ### Changed
@@ -19,6 +20,7 @@ All notable changes to yayx are documented here. The format follows
 - Theme `nachleuchten` is drawn anew, as one long exposure: every download is a tail light on the road, the skyline is the speed of the download, every installed package lights windows, the hooks are the lamps of a tunnel, and at the end a motorcycle brakes under the new kernel version.
 - Theme `boss-hp` is drawn anew, as a fight under an eclipse: the most important package gives the boss its name, downloads are spears, packages strikes, and the hooks wake its second form. What is left to do is its health. After a failed run it says "YOU DIED", with the reason below.
 - Theme `railgun` is drawn anew, as a 1984 fire control computer on amber phosphor: downloads charge a bank of capacitors over an oscilloscope, every package arcs onto its real size in KiB/MiB on a logarithmic firing table with live package telemetry beside it, and every hook draws a range ring. What remains at the end is the diagram of that run.
+- Theme `thermoptik` is drawn anew: heat is the cloak. Your system stands there cold, downloads melt it line by line like a raster effect of 1984, a line of light looks for it while pacman checks, and every installed package lets the new one set from its feet to its top. It has the picture tube now instead of an episode, and no kanji.
 
 ### Removed
 - Themes `mohawk`, `katana` and `konsens`. A config that still names one of them gets `mohawk-ii`.

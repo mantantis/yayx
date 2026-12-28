@@ -151,6 +151,10 @@ pub const Sys = struct {
     packages: usize = 0,
     pulse: ?Pulse = null,
     hooks: ?std.StringHashMapUnmanaged(f64) = null,
+    /// Where the processor says how hot it is, "" if it does not.
+    probe: ?[]const u8 = null,
+    warm: struct { at: f64 = -1, v: ?f64 = null } = .{},
+    line: [64]u8 = undefined,
 
     pub fn load(keep: Allocator, io: Io) Sys {
         var s: Sys = .{ .keep = keep, .io = io };
@@ -182,6 +186,37 @@ pub const Sys = struct {
 
     fn at(s: *Sys, path: []const u8) Allocator.Error![]const u8 {
         return std.mem.concat(s.keep, u8, &.{ s.root, path });
+    }
+
+    /// Degrees of the processor, asked at most once a second.
+    pub fn warmth(s: *Sys, now: f64) ?f64 {
+        if (now - s.warm.at < 1 and now >= s.warm.at) return s.warm.v;
+        const path = s.probe orelse found: {
+            s.probe = s.findProbe() catch "";
+            break :found s.probe.?;
+        };
+        s.warm = .{ .at = now, .v = null };
+        if (path.len == 0) return null;
+        const v = std.fmt.parseFloat(f64, s.glance(path) orelse return null) catch return null;
+        if (v > 0 and v < 150_000) s.warm.v = v / 1000;
+        return s.warm.v;
+    }
+
+    fn findProbe(s: *Sys) Allocator.Error![]const u8 {
+        for (0..24) |i| {
+            const dir = try s.at(try std.fmt.allocPrint(s.keep, "/sys/class/hwmon/hwmon{d}", .{i}));
+            const name = s.glance(try std.mem.concat(s.keep, u8, &.{ dir, "/name" })) orelse continue;
+            for ([_][]const u8{ "coretemp", "k10temp", "zenpower" }) |known| {
+                if (std.mem.eql(u8, name, known)) return std.mem.concat(s.keep, u8, &.{ dir, "/temp1_input" });
+            }
+        }
+        return "";
+    }
+
+    /// A file of one short line, read without keeping anything of it.
+    fn glance(s: *Sys, path: []const u8) ?[]const u8 {
+        const got = Io.Dir.cwd().readFile(s.io, path, &s.line) catch return null;
+        return std.mem.trim(u8, got, " \n");
     }
 
     fn countPackages(s: *Sys) !usize {

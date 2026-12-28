@@ -218,9 +218,13 @@ pub const Canvas = struct {
     pub fn rgba(c: Canvas) Error![]u8 {
         const out = try c.a.alloc(u8, c.px.len * 4);
         for (c.px, 0..) |v, i| {
+            const o = out[i * 4 ..][0..4];
+            if (@max(v[0], v[1], v[2]) <= 0) { // most of a picture is night
+                o.* = @splat(0);
+                continue;
+            }
             const e = develop(v);
             const peak = @max(e[0], e[1], e[2]);
-            const o = out[i * 4 ..][0..4];
             // a hair of noise, or dark gradients would show their steps
             const grain = kitty.bayer[i / c.w & 3][i % c.w & 3] / 16;
             const solid: u8 = @intFromFloat(@min(255, peak * 252 + @as(f32, @floatCast(grain))));
