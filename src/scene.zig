@@ -194,7 +194,7 @@ test "the small screen follows a stream" {
 test "every scene plays in every size and starts over" {
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
-    for ([_]@FieldType(stream.Options, "theme"){ .mohawk_ii, .matrix, .nachleuchten, .boss_hp, .railgun }) |theme| for (std.enums.values(demo.Scene)) |which| for ([_][2]usize{ .{ 56, 5 }, .{ 76, 12 }, .{ 76, 15 } }) |z| {
+    for ([_]@FieldType(stream.Options, "theme"){ .mohawk_ii, .matrix, .nachleuchten, .boss_hp, .railgun, .thermoptik }) |theme| for (std.enums.values(demo.Scene)) |which| for ([_][2]usize{ .{ 56, 5 }, .{ 76, 12 }, .{ 76, 15 } }) |z| {
         const all: @FieldType(stream.Options, "fx") = .{ .matrix = .{ .rabbit = z[1] != 12, .bolts = true, .freeze = true, .rockets = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true }, .boss_hp = .{ .phantoms = true, .messages = true }, .railgun = .{ .mrsi = true, .mach = true } };
         var sc: Scene = .init(testing.allocator, null, which, .{ .theme = theme, .fx = all, .cols = z[0] + 1, .rows = z[1] + 3, .lang = .de });
         defer sc.deinit();

@@ -31,6 +31,8 @@ pub const arena = @import("arena.zig");
 pub const boss = @import("boss.zig");
 pub const range = @import("range.zig");
 pub const rails = @import("rails.zig");
+pub const haze = @import("haze.zig");
+pub const thermo = @import("thermo.zig");
 
 pub const rabbit = @import("rabbit.zig");
 pub const episode = @import("episode.zig");
@@ -69,6 +71,8 @@ test {
     _ = boss;
     _ = range;
     _ = rails;
+    _ = haze;
+    _ = thermo;
 
     _ = episode;
     _ = tube;

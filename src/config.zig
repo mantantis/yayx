@@ -120,7 +120,7 @@ pub const Theme = enum {
             .boss_hp => Text.in(.{ .en = "Your packages, a fog gate and a boss with three bars", .de = "Deine Pakete, eine Nebelwand und ein Boss mit drei Balken" }, l),
             .matrix => Text.in(.{ .en = "Rain that knows something, and a white rabbit", .de = "Regen, der etwas weiß, und ein weißes Kaninchen" }, l),
             .synchro => Text.in(.{ .en = "Dual Braille oscilloscope waves", .de = "Doppel-Braille-Oszilloskop-Wellen" }, l),
-            .thermoptik => Text.in(.{ .en = "Cloaked stealth bar revealing at 85%", .de = "Getarnter Balken, enttarnt ab 85 %" }, l),
+            .thermoptik => Text.in(.{ .en = "Heat is the cloak: your system melts and sets again", .de = "Hitze ist die Tarnung: Dein System schmilzt und erstarrt neu" }, l),
             .nachleuchten => Text.in(.{ .en = "A night ride: tail lights, a town and a tunnel", .de = "Nachtfahrt: Rücklichter, eine Stadt und ein Tunnel" }, l),
             .random => Text.in(.{ .en = "Pick a different theme every run", .de = "Bei jedem Lauf ein anderes Theme" }, l),
         };
@@ -160,6 +160,10 @@ pub const Config = struct {
     railgun_rings: bool = true,
     railgun_mrsi: bool = false,
     railgun_mach: bool = false,
+    thermoptik_cold: bool = true,
+    thermoptik_flare: bool = true,
+    thermoptik_snap: bool = true,
+    thermoptik_sensor: bool = true,
 
     /// Every effect: whose it is, its name there and its key here.
     const effects = blk: {
@@ -200,7 +204,7 @@ pub const Config = struct {
 
     pub fn applyProfile(self: *Config, p: Profile) void {
         self.setFx(switch (p) {
-            .quiet => .{ .matrix = .{ .rabbit = false, .burst = false, .wave = false }, .nachleuchten = .{ .paint = false, .tunnel = false, .slide = false }, .boss_hp = .{ .gate = false, .phase = false, .felled = false, .death = false }, .railgun = .{ .rings = false } },
+            .quiet => .{ .matrix = .{ .rabbit = false, .burst = false, .wave = false }, .nachleuchten = .{ .paint = false, .tunnel = false, .slide = false }, .boss_hp = .{ .gate = false, .phase = false, .felled = false, .death = false }, .railgun = .{ .rings = false }, .thermoptik = .{ .cold = false, .flare = false, .snap = false, .sensor = false } },
             .standard => .{},
             .cinema => .{ .matrix = .{ .bolts = true, .freeze = true, .rockets = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true }, .boss_hp = .{ .phantoms = true, .messages = true }, .railgun = .{ .mrsi = true, .mach = true } },
         });
@@ -338,6 +342,10 @@ pub const Config = struct {
         railgun_rings,
         railgun_mrsi,
         railgun_mach,
+        thermoptik_cold,
+        thermoptik_flare,
+        thermoptik_snap,
+        thermoptik_sensor,
 
         fn of(name: []const u8) ?Key {
             if (std.mem.eql(u8, name, "cycles")) return .tube; // its name before 0.1.0

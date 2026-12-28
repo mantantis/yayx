@@ -691,6 +691,7 @@ pub fn main(init: std.process.Init) !void {
         .{ .run = .{ .theme = .nachleuchten, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .run = .{ .theme = .boss_hp, .cols = 120, .all = true } },
         .{ .run = .{ .theme = .boss_hp, .lang = .en, .cols = 60, .rows = 20, .still = true } },
+        .{ .run = .{ .theme = .thermoptik, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .run = .{ .theme = .railgun, .cols = 120, .all = true } },
         .{ .run = .{ .theme = .railgun, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .run = .{ .theme = .matrix, .cols = 120, .rabbit = false } },

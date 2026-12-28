@@ -205,6 +205,7 @@ pub const Stream = struct {
         };
         s.run = .{ .gpa = gpa, .keep = s.keep.allocator(), .sys = o.sys, .hooks = o.features.hooks };
         s.kit.fx = o.fx;
+        if (o.sys) |sys| s.kit.kernel = sys.kernel;
         return s;
     }
 
@@ -1315,6 +1316,11 @@ const rail_shot: Options = blk: {
     o.theme = .railgun;
     break :blk o;
 };
+const meltdown: Options = blk: {
+    var o = bright;
+    o.theme = .thermoptik;
+    break :blk o;
+};
 const night_ride: Options = blk: {
     var o = bright;
     o.theme = .nachleuchten;
@@ -1402,6 +1408,8 @@ test "the finale comes after a good run, and nobody has to wait for it" {
     not_felled.fx.boss_hp.felled = false;
     var no_mrsi = rail_shot;
     no_mrsi.fx.railgun.mrsi = false;
+    var no_snap = meltdown;
+    no_snap.fx.thermoptik.snap = false;
     var no_rabbit = bright;
     no_rabbit.fx.matrix.rabbit = false;
     var small = bright;
@@ -1426,6 +1434,10 @@ test "the finale comes after a good run, and nobody has to wait for it" {
         .{ .o = rail_shot, .code = 1 },
         .{ .o = rail_shot, .hurry = true },
         .{ .o = no_mrsi, .bow = false },
+        .{ .o = meltdown, .pictures = 30 },
+        .{ .o = meltdown, .code = 1 },
+        .{ .o = meltdown, .hurry = true },
+        .{ .o = no_snap, .bow = false },
         .{ .o = no_fx, .bow = false },
         .{ .o = small, .bow = false },
         .{ .o = other, .bow = false },

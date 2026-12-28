@@ -113,6 +113,10 @@ pub const night_glow = rgb(255, 150, 130);
 /// Of `railgun`: phosphor amber, and where the beam is fresh.
 pub const rail_amber = rgb(255, 148, 28);
 pub const rail_glow = rgb(255, 214, 118);
+/// Of `thermoptik`: cold, thawing and hot.
+pub const haze_blue = rgb(44, 166, 226);
+pub const haze_pale = rgb(168, 214, 236);
+pub const haze_pink = rgb(255, 84, 160);
 
 /// Colors by meaning. `signal` = your turn, `system` = commands, `time` = wait,
 /// `ok` = done, `info` = good to know.
@@ -159,6 +163,7 @@ pub const Tones = struct {
             .nachleuchten => rgb(214, 128, 118),
             .boss_hp => rgb(206, 176, 128),
             .railgun => rgb(214, 162, 84),
+            .thermoptik => rgb(110, 176, 210),
             else => p.secondary,
         };
         const hue = vivid(second);
@@ -166,7 +171,7 @@ pub const Tones = struct {
         return .{
             .accent = switch (t) {
                 .synchro => rgb(255, 112, 0),
-                .thermoptik => rgb(90, 225, 255),
+                .thermoptik => haze_blue,
                 .nachleuchten => night_red,
                 .boss_hp => boss_gold,
                 .railgun => rail_amber,
@@ -206,9 +211,9 @@ fn vivid(c: Rgb) Rgb {
     return rgb(out[0], out[1], out[2]);
 }
 
-/// Phase names of the two themes that bow to Japan are kanji.
+/// Phase names of the theme that bows to Japan are kanji.
 pub fn kanji(t: Theme) bool {
-    return t == .synchro or t == .thermoptik;
+    return t == .synchro;
 }
 
 /// Themes with their own phase lines instead of `[TAG]`.
@@ -221,6 +226,8 @@ pub const Kit = struct {
     gpa: Allocator,
     theme: Theme = .mohawk_ii,
     p: Palette = .{},
+    /// The one that is running, "" if nobody asked.
+    kernel: []const u8 = "",
     roles: Roles = .{},
     tones: Tones = .from(.{}),
     /// Null outside Kitty.

@@ -1,6 +1,6 @@
 == themes · 100x40, 0 wraps
-48b4 0413 5eae a53c 403a 8612 58cf 638c 7564 aed4 da12 70f5 5118 1169 c31a f192 f1de 1479 97c8 caae b6eb 3657 52b3 8dde
-7df3 4829 166f d247 a991 63ac
+c54b c32a 13e6 562d aa3e 974a 2835 4cd1 e632 8583 3f49 3562 f2c5 fcdc 98fa 13b5 bad3 e602 a300 30b1 35d7 b9df a869 7f9f
+2d65 3bcf 06d4 9fc7 5efc 9668
 af4e740e   F2 Auto · English                      yayx Setup Utility
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -13,7 +13,7 @@ cf09c4ac │  · arcade         [━━━━y ▪  ▪ ●▪  ▪  ▪  ▪●
 907a7f8e │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆﾈｱﾛ────────────────────·  47%   │ ARKHE                         │
 98242e12 │  · nachleuchten    ────────────────━━━━━━───────────────   59%   │ Is saved.                     │
 884202fa │  · synchro        ▕⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠┃⠉⠑⠢⢄⣀⠔⠒⠊⠉⠒▏  70%   │                               │
-6c78f817 │  · thermoptik     ▕░░░░▒▒░░░░░░░░▒▒░░░░░░░░▒▒▒░░░◉  ·  ·▏  82%   │                               │
+cba49b10 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▓▒░░░··   82%   │                               │
 362fa243 │  · random          ⣀⠤⠤⠤⠔⠒⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠑⠒⠒⠒⠢⠤⠤⠄⡀   94%   │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
@@ -43,7 +43,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade marked · 100x40, 0 wraps
-ac70 e59e 6327 6c55 d11f 3b97 c1f9 a12b e5d7 62e0 e97c dca5
+e5e8 ee48 df82 d7c7 858c f021 e121 fefa 332b 32ab 474f 077f
 af4e740e   F2 Auto · English                      yayx Setup Utility
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -56,7 +56,7 @@ fa9a591b │  · railgun         ⣀⠤⠤⠤⠔⠒⠒⠒⠊⠁⠁⠁⠁⠁⠁�
 2672c2a2 │  · matrix          ﾁﾃﾝﾖﾘﾅｾﾀﾚﾓﾕﾂｻｽﾗﾐﾒｿ───────────────────·  49%   │                               │
 3d63e015 │  · nachleuchten    ─────────────────━━━━━━──────────────   61%   │ Classic series                │
 5d84419b │  · synchro        ▕⠒⠉⠉⠢⢄⣀⡠⠔⠊⠉⠑⠤⣀⣀⠤⠒⠉⠉⠢⢄⣀⡠⠔⠉⠉⠑⠤┃⡠⠒⠊⠑⠒⠤⣀⡠⠤▏  73%   │ Enter or click selects it.    │
-085092d6 │  · thermoptik     ▕░░▒▒░░░░░░░░▒▒░░░░░░░░░▒▒░░░░░◉  ·  ·▏  84%   │                               │
+c5109573 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▓▒░░░·   84%   │                               │
 bafd3930 │  · random         ▕⠒⠉⠉⠢⢄⣀⡠⠔⠊⠉⠑⠤⣀⣀⠤⠒⠉⠉⠢⢄⣀⡠⠔⠉⠉⠑⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀┃▏  96%   │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
@@ -86,7 +86,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 100x40, 0 wraps
-c3df
+fee7
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -99,7 +99,7 @@ afb77b6a │  · railgun         ⣀⠤⠤⠤⠔⠒⠒⠒⠊⠉⠉⠉⠉⠉⠉�
 62eef50a │  · matrix          ﾌﾊｶｴｲﾋﾉﾇｳｱﾜﾈﾆﾄﾝﾛﾙﾅﾃﾁﾚﾘﾖﾂﾀｾﾗ──────────·  73%   │                               │
 103dbacf │  · nachleuchten    ─────────────────────────━━━━━━──────   84%   │ Classic series                │
 e305a683 │  · synchro        ▕⣀⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢┃▏  96%   │                               │
-57ce0486 │  · thermoptik     ▕━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◉▏ 100%   │ F10 saves the selection.      │
+ba6506d0 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  100%   │ F10 saves the selection.      │
 59000a0a │  · random         ▕⣀⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀▏ 100%   │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
@@ -258,7 +258,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == matrix chosen · 100x40, 0 wraps
-f19a 729e d453 58aa
+b2f7 41a2 00cd 4a35
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -271,7 +271,7 @@ f6c5a4a1 │  · arcade         [══════════════ +200
 9da80b5d │▎ • matrix          ﾒﾝｹｺﾅﾎﾏﾚ─────────────────────────────·  21%   │ Classic series                │
 7834e26c │  · nachleuchten    ──────━━━━━━─────────────────────────   33%   │                               │
 168b572d │  · synchro        ▕⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉┃⠤⣀⠒⠢⠊⠑⠒⢄⣀⠔⠒⠊⠡⠒⢂⣀⡐⠤⠉▏  45%   │ F10 saves the selection.      │
-6bd35716 │  · thermoptik     ▕░░░░░░░░░▒▒░░░░░░░░▒◉·  ·  ·  ·  ·  ·▏  56%   │                               │
+8ba5751b │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━▓▒▒░░···········   56%   │                               │
 204800a4 │  · random         [════════════════════════y  ▪  ▪  ▪  җ]  68%   │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
@@ -688,7 +688,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade again · 100x40, 0 wraps
-5e40
+881f
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 0eb641f8 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -774,7 +774,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: standard · 100x40, 0 wraps
-784a fdd8 a2d4 a2d4
+72c1 1eb1 5738 5738
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -783,14 +783,14 @@ b7748c8c ╭──────────────────────�
 46158672 │  · Quiet       headers and bars only                             │ without the tube.             │
 5c2e4bd9 │▎ · Standard    the theme's own picture, without the tube         │                               │
 2eb725a0 │  • Cinema      everything on, with the picture tube              │ mohawk-ii, railgun,           │
-06745ef7 │                                                                  │ boss-hp, matrix and           │
-6a891409 │ Features                                                         │ nachleuchten draw downloads   │
-833b9c0d │ ──• Pre-upgrade manifest       on                                │ and installation as one       │
-76fba8ef │ ──• Download graph             on                                │ picture, the other themes     │
-2c925214 │ ──• Installation mosaic        on                                │ show their bars.              │
-35c0065a │ ──• Hook stage                 on                                │                               │
-6b6d7217 │ ──• End-of-run report          on                                │ Enter applies the profile.    │
-f57a6bff │   ╰ Table                       • only on changes  · always full │                               │
+39b5cd00 │                                                                  │ boss-hp, matrix,              │
+d50deffc │ Features                                                         │ nachleuchten and thermoptik   │
+6c5d9282 │ ──• Pre-upgrade manifest       on                                │ draw downloads and            │
+15d3b20b │ ──• Download graph             on                                │ installation as one           │
+890c46d0 │ ──• Installation mosaic        on                                │ picture, the other themes     │
+d0cd167d │ ──• Hook stage                 on                                │ show their bars.              │
+e3abc27a │ ──• End-of-run report          on                                │                               │
+d3d536ed │   ╰ Table                       • only on changes  · always full │ Enter applies the profile.    │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
 8fcf5066 │  • Pre-upgrade manifest                                          │                               │
@@ -946,7 +946,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 100x40, 0 wraps
-e4af fe91 eb35 c881
+8d23 ce25 3d93 6b1b
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -961,20 +961,20 @@ c923fe16 │ ──• Pre-upgrade manifest       on                            
 6592d7fa │ ──• Download graph             on                                │ they light the windows of a   │
 2a926127 │▎──• Installation mosaic        on                                │ town, in boss-hp each one     │
 c86940c8 │ ──• Hook stage                 on                                │ is a strike, in railgun a     │
-0d300ffa │ ──• End-of-run report          on                                │ shot on the firing table.     │
-c14f6ed4 │   ╰ Table                       • only on changes  · always full │ Messages such as .pacnew      │
-1cc3ae29 │                                                                  │ appear above as usual.        │
-69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
-0d25fba9 │    │ • hyprland         0.57.1-1      → 0.58.0-1         18.40 M │ Applies to updates,           │
-b3f1c482 │    │   kitty            0.51.1-1      → 0.51.2-1         15.90 M │ installs and removals.        │
-8d148c2f │    ◇ Libraries · 2                                               │ Queries, pipes and scripts    │
-56bdc5c2 │    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0.31 M │ stay untouched.               │
-31490540 │    │   python-filelock  4.2.2-1       → 4.2.3-1           0.03 M │                               │
-fe4c6a1e │    ◇ Applications & tools · 3                                    │ Enter or click toggles it.    │
+c6b1d235 │ ──• End-of-run report          on                                │ shot on the firing table,     │
+92095a29 │   ╰ Table                       • only on changes  · always full │ in thermoptik they let a      │
+a33f746d │                                                                  │ molten picture set.           │
+4601eee6 │ Preview ──────────────────────────────────────────────────────── │ Messages such as .pacnew      │
+11c5dab4 │    │ • hyprland         0.57.1-1      → 0.58.0-1         18.40 M │ appear above as usual.        │
+810f9ff5 │    │   kitty            0.51.1-1      → 0.51.2-1         15.90 M │                               │
+5409b0fd │    ◇ Libraries · 2                                               │ Applies to updates,           │
+6d0d018e │    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0.31 M │ installs and removals.        │
+3a077e8c │    │   python-filelock  4.2.2-1       → 4.2.3-1           0.03 M │ Queries, pipes and scripts    │
+0ebbd8b2 │    ◇ Applications & tools · 3                                    │ stay untouched.               │
 c582ccfb │    │ • apparmor         4.1.8-2       → 5.0.2-2           2.10 M │                               │
-67052e17 │    │   tmux             3.8-1         → 3.8_a-1           0.42 M │ One run without any of it:    │
-6f81bf98 │    │   zig              0.17.0-1      → 0.17.1-2         68.50 M │ yayx --still                  │
-d2efa815 │    ────────────────────────────────────────────────              │                               │
+4381814f │    │   tmux             3.8-1         → 3.8_a-1           0.42 M │ Enter or click toggles it.    │
+d4840645 │    │   zig              0.17.0-1      → 0.17.1-2         68.50 M │                               │
+ea0578a6 │    ────────────────────────────────────────────────              │ One run without any of it:    │
 483d3ca2 │    ▍ ⏻ Reboot recommended afterwards: new kernel (linux)         ├───────────────────────────────┤
 175e7edf │    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)        │ →←    Select tab              │
 1185586c │    ▍ • 2 major updates                                           │ ↑↓    Select entry            │
@@ -1247,7 +1247,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == save and exit · 100x40, 0 wraps
-4491
+0ad5
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 2315a921    Themes   Effects   Features   Info   Save & Exit
 30ad4f4d ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1277,10 +1277,10 @@ d8b8c8d2 │ Second form            on → off                                  
 6269471d │ Boss felled            on → off                                  │                               │
 31ecddd9 │ YOU DIED               on → off                                  │                               │
 74ee85ed │ Range rings            on → off                                  ├───────────────────────────────┤
-677c574e │                                                                  │ →←    Select tab              │
-a92e33bb │                                                                  │ ↑↓    Select entry            │
-a89149dc │                                                                  │ Enter Choose                  │
-b55c2e07 │                                                                  │ Bksp  Undo entry              │
+a5569a04 │ Cold start             on → off                                  │ →←    Select tab              │
+625b0f78 │ Heat wave              on → off                                  │ ↑↓    Select entry            │
+620d48c9 │ Snap                   on → off                                  │ Enter Choose                  │
+9edd188e │ CPU temperature        on → off                                  │ Bksp  Undo entry              │
 1e651090 │                                                                  │ F2    Language                │
 385e1dfa │                                                                  │ F5    Full demo               │
 a2a439bf │                                                                  │ F9    Defaults                │
@@ -1290,41 +1290,41 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == question · 100x40, 0 wraps
-f04f
+6e83
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 2315a921    Themes   Effects   Features   Info   Save & Exit
 30ad4f4d ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 34a65651 │ Save & Exit                                                      │ Saves theme, language,        │
 6e3b82d2 │                                                                  │ effects and features and      │
-cb75439d │▎Save changes and exit                                            │ closes the setup.             │
-d731a64b │ Discard changes and exit                                         │                               │
-4ef60f7d │ Save changes      ╭─ Save & Exit ────────────────────────────────────────────╮                   │
+1dd22756 │▎Save changes and  ╭─ Save & Exit ────────────────────────────────────────────╮ etup.             │
+04021c9b │ Discard changes a │                                                          │                   │
+a024e385 │ Save changes      │  Save configuration and exit?                            │                   │
 3bfdcdc5 │ Load defaults     │                                                          │                   │
-ee0dbc9b │                   │  Save configuration and exit?                            │                   │
-65f8f3c0 │ Changes ───────── │                                                          │                   │
-d2c2b03b │ Update theme      │  Update theme           mohawk-ii → arcade               │                   │
-59f32451 │ Pre-upgrade manif │  Pre-upgrade manifest   on → off                         │                   │
-f4db90dd │ Download graph    │  Download graph         on → off                         │                   │
-873a5d28 │ Installation mosa │  Installation mosaic    on → off                         │                   │
-2683a5fb │ Hook stage        │  Hook stage             on → off                         │                   │
-a5e1c241 │ End-of-run report │  End-of-run report      on → off                         │                   │
-94d649de │ Report table      │  Report table           only on changes → always full    │                   │
-f4c7c704 │ White rabbit      │  White rabbit           on → off                         │                   │
-3fba2c7a │ Cloudburst        │  Cloudburst             on → off                         │                   │
-c6a1b922 │ Shock wave        │  Shock wave             on → off                         │                   │
-0dba9bd8 │ Light painting    │  Light painting         on → off                         │                   │
-f188e622 │ Tunnel            │  Tunnel                 on → off                         │                   │
-992583bb │ Late braking      │  Late braking           on → off                         │                   │
-89cfba2b │ Fog gate          │  Fog gate               on → off                         │                   │
-1d74bc6b │ Second form       │  Second form            on → off                         │                   │
-67188c0f │ Boss felled       │  Boss felled            on → off                         │                   │
-c795b358 │ YOU DIED          │  YOU DIED               on → off                         │                   │
-8a7c4c93 │ Range rings       │  Range rings            on → off                         │ ──────────────────┤
-086641aa │                   │                                                          │  tab              │
-7f61923d │                   │                    [ Yes ]    [ No ]                     │  entry            │
-1b882b96 │                   ╰──────────────────────────────────────────────────────────╯                   │
-b55c2e07 │                                                                  │ Bksp  Undo entry              │
-1e651090 │                                                                  │ F2    Language                │
+cf9189bc │                   │  Update theme           mohawk-ii → arcade               │                   │
+742a9bea │ Changes ───────── │  Pre-upgrade manifest   on → off                         │                   │
+d0529cba │ Update theme      │  Download graph         on → off                         │                   │
+bcecad50 │ Pre-upgrade manif │  Installation mosaic    on → off                         │                   │
+ad32e3a2 │ Download graph    │  Hook stage             on → off                         │                   │
+f3e13b58 │ Installation mosa │  End-of-run report      on → off                         │                   │
+8890a2d3 │ Hook stage        │  Report table           only on changes → always full    │                   │
+06b8dfe1 │ End-of-run report │  White rabbit           on → off                         │                   │
+1b0ac7d3 │ Report table      │  Cloudburst             on → off                         │                   │
+fd5ae349 │ White rabbit      │  Shock wave             on → off                         │                   │
+791bfbde │ Cloudburst        │  Light painting         on → off                         │                   │
+f719d533 │ Shock wave        │  Tunnel                 on → off                         │                   │
+75631421 │ Light painting    │  Late braking           on → off                         │                   │
+86d729eb │ Tunnel            │  Fog gate               on → off                         │                   │
+38d4a724 │ Late braking      │  Second form            on → off                         │                   │
+3f9df59f │ Fog gate          │  Boss felled            on → off                         │                   │
+c9eafc9c │ Second form       │  YOU DIED               on → off                         │                   │
+babf4de9 │ Boss felled       │  Range rings            on → off                         │                   │
+2a70cf1c │ YOU DIED          │  Cold start             on → off                         │                   │
+f96a3913 │ Range rings       │  Heat wave              on → off                         │ ──────────────────┤
+18414150 │ Cold start        │  Snap                   on → off                         │  tab              │
+36a10129 │ Heat wave         │  CPU temperature        on → off                         │  entry            │
+488d6158 │ Snap              │                                                          │                   │
+06de0ef9 │ CPU temperature   │                    [ Yes ]    [ No ]                     │ ntry              │
+f80f350a │                   ╰──────────────────────────────────────────────────────────╯ ge                │
 385e1dfa │                                                                  │ F5    Full demo               │
 a2a439bf │                                                                  │ F9    Defaults                │
 5d2ad70a │                                                                  │ F10   Save & Exit             │
@@ -1333,41 +1333,41 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == defaults? · 100x40, 0 wraps
-7e33
+d348
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 2315a921    Themes   Effects   Features   Info   Save & Exit
 27d232a7 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 34a65651 │ Save & Exit                                                      │ Saves theme, language,        │
 6e3b82d2 │                                                                  │ effects and features and      │
-cb75439d │▎Save changes and exit                                            │ closes the setup.             │
-d731a64b │ Discard changes and exit                                         │                               │
-681c69ce │ Save changes      ╭─ Defaults ───────────────────────────────────────────────╮                   │
+d522d0c7 │▎Save changes and  ╭─ Defaults ───────────────────────────────────────────────╮ etup.             │
+04021c9b │ Discard changes a │                                                          │                   │
+19ac4633 │ Save changes      │  Load defaults?                                          │                   │
 3bfdcdc5 │ Load defaults     │                                                          │                   │
-01c9de91 │                   │  Load defaults?                                          │                   │
-65f8f3c0 │ Changes ───────── │                                                          │                   │
-5553b98c │ Update theme      │  Update theme           arcade → mohawk-ii               │                   │
-87c31a98 │ Pre-upgrade manif │  Pre-upgrade manifest   off → on                         │                   │
-c36340c9 │ Download graph    │  Download graph         off → on                         │                   │
-c67926a9 │ Installation mosa │  Installation mosaic    off → on                         │                   │
-66dc683d │ Hook stage        │  Hook stage             off → on                         │                   │
-b613d039 │ End-of-run report │  End-of-run report      off → on                         │                   │
-87d4b3e5 │ Report table      │  Report table           always full → only on changes    │                   │
-39c40df2 │ White rabbit      │  White rabbit           off → on                         │                   │
-52d30307 │ Cloudburst        │  Cloudburst             off → on                         │                   │
-3dbc988a │ Shock wave        │  Shock wave             off → on                         │                   │
-7aa83ec7 │ Light painting    │  Light painting         off → on                         │                   │
-10006c23 │ Tunnel            │  Tunnel                 off → on                         │                   │
-5131c952 │ Late braking      │  Late braking           off → on                         │                   │
-58a39b73 │ Fog gate          │  Fog gate               off → on                         │                   │
-e32099d3 │ Second form       │  Second form            off → on                         │                   │
-76048579 │ Boss felled       │  Boss felled            off → on                         │                   │
-8b13595c │ YOU DIED          │  YOU DIED               off → on                         │                   │
-57e657a4 │ Range rings       │  Range rings            off → on                         │ ──────────────────┤
-086641aa │                   │                                                          │  tab              │
-7f61923d │                   │                    [ Yes ]    [ No ]                     │  entry            │
-1b882b96 │                   ╰──────────────────────────────────────────────────────────╯                   │
-b55c2e07 │                                                                  │ Bksp  Undo entry              │
-1e651090 │                                                                  │ F2    Language                │
+6b952707 │                   │  Update theme           arcade → mohawk-ii               │                   │
+46c4a361 │ Changes ───────── │  Pre-upgrade manifest   off → on                         │                   │
+fae2428c │ Update theme      │  Download graph         off → on                         │                   │
+811681f0 │ Pre-upgrade manif │  Installation mosaic    off → on                         │                   │
+10b60dd2 │ Download graph    │  Hook stage             off → on                         │                   │
+c1625179 │ Installation mosa │  End-of-run report      off → on                         │                   │
+5f839d6c │ Hook stage        │  Report table           always full → only on changes    │                   │
+0bc0a81b │ End-of-run report │  White rabbit           off → on                         │                   │
+962e2c50 │ Report table      │  Cloudburst             off → on                         │                   │
+4b2e1ad1 │ White rabbit      │  Shock wave             off → on                         │                   │
+06d5776d │ Cloudburst        │  Light painting         off → on                         │                   │
+660c5e66 │ Shock wave        │  Tunnel                 off → on                         │                   │
+fcd38393 │ Light painting    │  Late braking           off → on                         │                   │
+83ba258c │ Tunnel            │  Fog gate               off → on                         │                   │
+15c9d75c │ Late braking      │  Second form            off → on                         │                   │
+70ee33c7 │ Fog gate          │  Boss felled            off → on                         │                   │
+688083a0 │ Second form       │  YOU DIED               off → on                         │                   │
+15ff4689 │ Boss felled       │  Range rings            off → on                         │                   │
+285c8efc │ YOU DIED          │  Cold start             off → on                         │                   │
+5b16ed68 │ Range rings       │  Heat wave              off → on                         │ ──────────────────┤
+7cd484cd │ Cold start        │  Snap                   off → on                         │  tab              │
+3b9b9cdb │ Heat wave         │  CPU temperature        off → on                         │  entry            │
+488d6158 │ Snap              │                                                          │                   │
+06de0ef9 │ CPU temperature   │                    [ Yes ]    [ No ]                     │ ntry              │
+f80f350a │                   ╰──────────────────────────────────────────────────────────╯ ge                │
 385e1dfa │                                                                  │ F5    Full demo               │
 a2a439bf │                                                                  │ F9    Defaults                │
 5d2ad70a │                                                                  │ F10   Save & Exit             │
