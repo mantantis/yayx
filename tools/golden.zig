@@ -348,7 +348,7 @@ const World = struct {
     }
 
     fn sys(w: *const World) yayx.sysinfo.Sys {
-        var s: yayx.sysinfo.Sys = .{ .keep = w.a, .io = w.io, .root = w.root, .host = "arch", .device = "Atlas 14 HX AI", .kernel = "7.3.7-arch1-1", .packages = 1700 };
+        var s: yayx.sysinfo.Sys = .{ .keep = w.a, .io = w.io, .root = w.root, .host = "arch", .device = "Atlas 14 HX AI", .kernel = "7.3.7-arch1-1", .packages = 1700, .memory = 32_348_692 };
         s.pulse = yayx.sysinfo.pulse(s.tail(yayx.sysinfo.pacman_log, 1 << 20).?, yayx.sysinfo.today().?);
         return s;
     }
@@ -407,6 +407,7 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
             .boss_hp = if (r.all) .{ .phantoms = true, .messages = true } else .{},
             .nachleuchten = if (r.all) .{ .rain = true, .traffic = true } else .{},
             .railgun = if (r.all) .{ .mrsi = true, .mach = true } else .{},
+            .crt84 = .{ .logo = !r.all },
         },
         .features = .{ .manifest = on, .download = on, .forge = on, .hooks = on },
         .cols = r.cols,
@@ -690,6 +691,8 @@ pub fn main(init: std.process.Init) !void {
         .{ .run = .{ .theme = .boss_hp, .cols = 120, .all = true } },
         .{ .run = .{ .theme = .boss_hp, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .run = .{ .theme = .thermoptik, .lang = .en, .cols = 60, .rows = 20, .still = true } },
+        .{ .run = .{ .theme = .crt84, .cols = 120, .all = true } },
+        .{ .run = .{ .theme = .crt84, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .run = .{ .theme = .railgun, .cols = 120, .all = true } },
         .{ .run = .{ .theme = .railgun, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .run = .{ .theme = .matrix, .cols = 120, .rabbit = false } },

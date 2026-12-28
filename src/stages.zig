@@ -18,6 +18,7 @@ const night = @import("night.zig");
 const boss = @import("boss.zig");
 const rails = @import("rails.zig");
 const thermo = @import("thermo.zig");
+const crt = @import("crt.zig");
 const Ctx = draw.Ctx;
 const List = draw.List;
 const Rgb = text.Rgb;
@@ -120,7 +121,7 @@ pub const Stage = union(enum) {
     }
 
     pub fn animating(s: Stage) bool {
-        return s != .checks or s.checks.haze.at != null;
+        return s != .checks or s.checks.haze.at != null or s.checks.scan.at != null;
     }
 };
 
@@ -147,6 +148,7 @@ pub const Checks = struct {
     pcts: [8]usize = undefined,
     n: usize = 0,
     haze: thermo.Clock = .{},
+    scan: crt.Clock = .{},
 
     fn feed(s: *Checks, x: Ctx, run: *Run, seg: Seg, _: f64) Error!Take {
         if (text.trim(seg.plain).len == 0) return .yes;
@@ -178,6 +180,7 @@ pub const Checks = struct {
 
     fn frame(s: *Checks, x: Ctx, run: *Run, now: f64) Error!List {
         if (x.k.theme == .thermoptik) if (try thermo.lull(&s.haze, x, now, (try s.finish(x, run, now)).items[0])) |list| return list;
+        if (x.k.theme == .crt84) if (try crt.lull(&s.scan, x, run, now, (try s.finish(x, run, now)).items[0])) |list| return list;
         return s.finish(x, run, now);
     }
 
@@ -289,6 +292,7 @@ pub const Download = struct {
     fight: boss.Fight = .{},
     shot: rails.Clock = .{},
     haze: thermo.Clock = .{},
+    scan: crt.Clock = .{},
 
     pub fn init(gpa: Allocator, now: f64) Download {
         return .{ .screen = .{ .gpa = gpa }, .t0 = now };
@@ -522,6 +526,7 @@ pub const Forge = struct {
     fight: boss.Fight = .{},
     shot: rails.Clock = .{},
     haze: thermo.Clock = .{},
+    scan: crt.Clock = .{},
 
     fn feed(s: *Forge, x: Ctx, run: *Run, seg: Seg, now: f64) Error!Take {
         const t = text.trim(seg.plain);

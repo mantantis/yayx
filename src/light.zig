@@ -56,6 +56,8 @@ pub const Canvas = struct {
     px: []V,
     /// Made of dots: a line is one of them wide and never dimmer for being thin.
     dots: bool = false,
+    /// A color stays what it is, however bright.
+    pure: bool = false,
 
     /// Height of one cell in units (where one column is one unit).
     pub fn aspect(cell: ?kitty.Cell) f32 {
@@ -207,9 +209,9 @@ pub const Canvas = struct {
     // -- the picture --------------------------------------------------------
 
     /// What the film shows of so much light. Very bright red turns hot, not just red.
-    fn develop(v: V) [3]f32 {
+    fn develop(c: Canvas, v: V) [3]f32 {
         const peak = @max(v[0], v[1], v[2]);
-        const spill = @max(0, peak - 1.1) * 0.22;
+        const spill = if (c.pure) 0 else @max(0, peak - 1.1) * 0.22;
         const e = splat(1) - @exp(-(v + splat(spill)) * splat(1.5));
         return .{ @max(0, e[0]), @max(0, e[1]), @max(0, e[2]) };
     }
@@ -223,7 +225,7 @@ pub const Canvas = struct {
                 o.* = @splat(0);
                 continue;
             }
-            const e = develop(v);
+            const e = c.develop(v);
             const peak = @max(e[0], e[1], e[2]);
             // a hair of noise, or dark gradients would show their steps
             const grain = kitty.bayer[i / c.w & 3][i % c.w & 3] / 16;
@@ -252,7 +254,7 @@ pub const Canvas = struct {
                 var four: [4][3]f32 = undefined;
                 var sum: [4]f32 = undefined;
                 for (0..4) |k| {
-                    four[k] = develop(c.px[(r * 2 + k / 2) * c.w + x * 2 + k % 2]);
+                    four[k] = c.develop(c.px[(r * 2 + k / 2) * c.w + x * 2 + k % 2]);
                     sum[k] = four[k][0] + four[k][1] + four[k][2];
                 }
                 const lo = @min(sum[0], sum[1], sum[2], sum[3]);
@@ -299,7 +301,7 @@ pub const Canvas = struct {
                 var best: [3]f32 = @splat(0);
                 for (0..4) |dy| for (0..2) |dx| {
                     const py = r * 4 + dy;
-                    const e = develop(c.px[py * c.w + x * 2 + dx]);
+                    const e = c.develop(c.px[py * c.w + x * 2 + dx]);
                     const peak = @max(e[0], e[1], e[2]);
                     // soft light becomes fewer dots, a line stays one
                     if (peak < 0.10 + 0.014 * @as(f32, @floatCast(kitty.bayer[py & 3][(x * 2 + dx) & 3]))) continue;

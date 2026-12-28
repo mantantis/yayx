@@ -117,6 +117,9 @@ pub const rail_glow = rgb(255, 214, 118);
 pub const haze_blue = rgb(44, 166, 226);
 pub const haze_pale = rgb(168, 214, 236);
 pub const haze_pink = rgb(255, 84, 160);
+/// Of `crt84`: amber phosphor, and where the beam is.
+pub const crt_amber = rgb(255, 168, 40);
+pub const crt_glow = rgb(255, 226, 150);
 
 /// Colors by meaning. `signal` = your turn, `system` = commands, `time` = wait,
 /// `ok` = done, `info` = good to know.
@@ -164,6 +167,7 @@ pub const Tones = struct {
             .boss_hp => rgb(206, 176, 128),
             .railgun => rgb(214, 162, 84),
             .thermoptik => rgb(110, 176, 210),
+            .crt84 => rgb(222, 158, 66),
             else => p.secondary,
         };
         const hue = vivid(second);
@@ -171,6 +175,7 @@ pub const Tones = struct {
         return .{
             .accent = switch (t) {
                 .thermoptik => haze_blue,
+                .crt84 => crt_amber,
                 .nachleuchten => night_red,
                 .boss_hp => boss_gold,
                 .railgun => rail_amber,
@@ -222,6 +227,9 @@ pub const Kit = struct {
     p: Palette = .{},
     /// The one that is running, "" if nobody asked.
     kernel: []const u8 = "",
+    /// How much memory there is, in KiB, and how many packages. 0 if nobody asked.
+    memory: u64 = 0,
+    packages: usize = 0,
     roles: Roles = .{},
     tones: Tones = .from(.{}),
     /// Null outside Kitty.

@@ -28,6 +28,8 @@ pub const Look = struct {
     ink: Rgb,
     dim: Rgb,
     faint: Rgb,
+    /// Major updates and whatever failed. Null: pink, as everywhere.
+    loud: ?Rgb = null,
     bar: *const fn (Ctx, usize, f64) Error![]const u8,
 };
 
@@ -62,10 +64,27 @@ pub fn both(x: Ctx, left: []const u8, right: []const u8) Error![]const u8 {
     return fmt(x.a, "   {s}{s}{s}" ++ reset, .{ left, try text.spaces(x.a, w - used), right });
 }
 
+/// What is on its way, and how far it is. At most `room` lines.
+pub fn downloads(x: Ctx, o: Look, items: []const lines.Transfer, room: usize, out: *List) Error!void {
+    var left = room;
+    const nw: usize = @min(34, span(x) -| 30);
+    // unfinished ones first, so that the list never stands still
+    for ([_]bool{ false, true }) |ready| for (items) |d| {
+        if ((d.pct >= 100) != ready or left == 0) continue;
+        left -= 1;
+        try out.append(x.a, try fmt(x.a, "   {f}{s}  {f}{s}  {s} {f}{s}" ++ reset, .{
+            if (ready) o.faint else o.ink,                     try text.fitPad(x.a, d.name, nw),
+            o.faint,                                           try text.padLeft(x.a, try x.size(d.xfer), 10),
+            try o.bar(x, span(x) - nw - 19, flt(d.pct) / 100), if (ready) x.k.tones.ok else o.dim,
+            if (ready) "  ✓" else try fmt(x.a, "{d:>3}", .{d.pct}),
+        }));
+    };
+}
+
 /// The newest one on top, the others cool down.
 pub fn packageLine(x: Ctx, o: Look, run: *stages.Run, it: stages.Forge.Item, age: usize) Error![]const u8 {
     const major = it.kind != .remove and run.majors.contains(it.name);
-    const hot = if (major) x.k.p.pink else o.hot;
+    const hot = if (major) o.loud orelse x.k.p.pink else o.hot;
     const cool = 1 - 0.17 * flt(age);
     const v = run.versions.get(it.name) orelse .{ "", "" };
     const nw: usize = @min(28, span(x) / 3);
@@ -78,7 +97,7 @@ pub fn packageLine(x: Ctx, o: Look, run: *stages.Run, it: stages.Forge.Item, age
 pub fn hookLine(x: Ctx, o: Look, h: *const stages.Hooks.Hook, now: f64, age: usize) Error![]const u8 {
     const busy = h.t1 == null;
     const cool = 1 - 0.17 * flt(age);
-    const hot = if (h.failed) x.k.p.pink else if (busy) o.glow else o.done;
+    const hot = if (h.failed) o.loud orelse x.k.p.pink else if (busy) o.glow else o.done;
     const nw: usize = @min(44, span(x) / 2);
     const left = try fmt(x.a, "{f}{s} {f}{s}", .{ lerp(.black, hot, cool), if (h.failed) "✗" else if (busy) "◌" else "●", lerp(.black, o.ink, cool), try text.fitPad(x.a, std.mem.trimEnd(u8, h.desc, ". …"), nw) });
     const el = now - h.t0;
@@ -98,7 +117,7 @@ pub fn verdict(s: *stages.Forge, x: Ctx, o: Verdict) Error![]const u8 {
     const a = x.a;
     var b: text.Buf = .empty;
     try b.print(a, "{f}{s} {f}{d} {s} {d} {s}", .{
-        if (o.torn) x.k.p.pink else x.k.tones.ok,
+        if (o.torn) o.look.loud orelse x.k.p.pink else x.k.tones.ok,
         if (o.torn) "✗" else "✓",
         o.look.ink,
         o.done,
@@ -112,7 +131,7 @@ pub fn verdict(s: *stages.Forge, x: Ctx, o: Verdict) Error![]const u8 {
     for (std.enums.values(lines.Kind)) |k| if (o.counts.get(k) > 0) try more.append(a, try fmt(a, "{f}{d} {s}", .{ o.look.dim, o.counts.get(k), stages.Forge.label(x, k) }));
     if (s.after) |k| try more.append(a, try fmt(a, "{f}{d} {s}", .{ o.look.dim, k.hooks.items.len, text.plural(k.hooks.items.len, x.t("hook", "Hook"), x.t("hooks", "Hooks")) }));
     if (!o.torn) for (s.items.values()) |it| if (it.kind != .remove and lines.isKernel(it.name)) {
-        try more.append(a, try fmt(a, "{f}{s}", .{ x.k.p.pink, x.t("reboot recommended", "Neustart empfohlen") }));
+        try more.append(a, try fmt(a, "{f}{s}", .{ o.look.loud orelse x.k.p.pink, x.t("reboot recommended", "Neustart empfohlen") }));
         break;
     };
     for (more.items) |m| {

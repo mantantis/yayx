@@ -113,7 +113,7 @@ package adds to the Λ blade, and pink appears only where you should look twice.
   <img src="assets/mohawk-ii.webp" alt="mohawk-ii in the middle of an upgrade: the finished download mountain and the half-forged blade at package 8 of 11" width="880">
 </p>
 
-Six more come along, and `random` draws lots. Three of them are films of their own:
+Seven more come along, and `random` draws lots. Three of them are films of their own:
 `matrix` is code rain with a white rabbit in it, `nachleuchten` a night ride past a city
 whose windows are your packages, and in `boss-hp` the kernel waits under an eclipse with
 three health bars. If the run fails, you know the words. `railgun` is a 1984 fire
@@ -121,6 +121,11 @@ control computer on amber phosphor: downloads charge a bank of capacitors over a
 oscilloscope, and every package arcs onto its real size in KiB/MiB on a logarithmic
 firing table. In `thermoptik` heat is the cloak: downloads melt the mark of your system
 until nothing can be made out, and every package lets the new one set, line by line.
+And `crt84` is an amber PC of 1984 that counts your real memory before it starts:
+downloads go to a 5¼-inch diskette that turns as fast as your line is, every package
+gets sectors as large as it is, and the kernel belongs to track 0. The hooks verify it
+track by track, and then the machine starts from it. If the run fails, there is a sector
+it cannot read.
 In kitty and Ghostty they are drawn with real pixels (animations and the
 picture tube need Ghostty 1.4+); other terminals, and anything inside tmux, get blocks,
 Braille and text.

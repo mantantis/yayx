@@ -33,6 +33,9 @@ pub const range = @import("range.zig");
 pub const rails = @import("rails.zig");
 pub const haze = @import("haze.zig");
 pub const thermo = @import("thermo.zig");
+pub const rom = @import("rom.zig");
+pub const floppy = @import("floppy.zig");
+pub const crt = @import("crt.zig");
 
 pub const rabbit = @import("rabbit.zig");
 pub const tube = @import("tube.zig");
@@ -72,6 +75,9 @@ test {
     _ = rails;
     _ = haze;
     _ = thermo;
+    _ = rom;
+    _ = floppy;
+    _ = crt;
 
     _ = tube;
     _ = draw;

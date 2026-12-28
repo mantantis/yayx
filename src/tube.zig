@@ -35,18 +35,18 @@ const glyph_a = [_]Point{ .{ 99, 0 }, .{ 689, 0 }, .{ 821, 264 }, .{ 1575, 264 }
 const hole_a = [_]Point{ .{ 968, 606 }, .{ 1199, 1072 }, .{ 1430, 606 } };
 const glyph_x = [_]Point{ .{ 0, 0 }, .{ 684, 0 }, .{ 1104, 432 }, .{ 1522, 0 }, .{ 2204, 0 }, .{ 1478, 668 }, .{ 2184, 1350 }, .{ 1502, 1350 }, .{ 1104, 908 }, .{ 704, 1350 }, .{ 20, 1350 }, .{ 722, 668 } };
 
-const Letter = struct { at: f64, rings: []const []const Point };
-const letters = [4]Letter{
+pub const Letter = struct { at: f64, rings: []const []const Point };
+pub const letters = [4]Letter{
     .{ .at = 0, .rings = &.{&glyph_y} },
     .{ .at = 2092, .rings = &.{ &glyph_a, &hole_a } },
     .{ .at = 4288, .rings = &.{&glyph_y} },
     .{ .at = 6544, .rings = &.{&glyph_x} },
 };
-const wide = 8748.0;
-const tall = 1350.0;
+pub const wide = 8748.0;
+pub const tall = 1350.0;
 
 /// Where a horizontal line at height `y` enters and leaves the letter.
-fn crossings(l: Letter, y: f64, out: *[8]f64) []f64 {
+pub fn crossings(l: Letter, y: f64, out: *[8]f64) []f64 {
     var n: usize = 0;
     for (l.rings) |ring| for (ring, 0..) |a, i| {
         const b = ring[(i + 1) % ring.len];
@@ -61,7 +61,7 @@ fn crossings(l: Letter, y: f64, out: *[8]f64) []f64 {
 /// Seven strips from top to bottom; the letters are put together from them.
 const cuts = [8]f64{ 0, 0.16, 0.32, 0.48, 0.63, 0.77, 0.91, 1.02 };
 /// Dark slits, wider towards the bottom.
-const slits = [4][2]f64{ .{ 0.47, 0.020 }, .{ 0.615, 0.028 }, .{ 0.755, 0.037 }, .{ 0.89, 0.046 } };
+pub const slits = [4][2]f64{ .{ 0.47, 0.020 }, .{ 0.615, 0.028 }, .{ 0.755, 0.037 }, .{ 0.89, 0.046 } };
 
 // -- colors -------------------------------------------------------------------------
 

@@ -105,6 +105,7 @@ pub fn bar(a: Allocator, k: *Kit, cells: usize, pct: usize, key: []const u8) Err
         .boss_hp => bossHp(&p),
         .matrix => matrix(&p),
         .thermoptik => thermoptik(&p),
+        .crt84 => crt84(&p),
         .nachleuchten => nachleuchten(&p),
         .arcade, .random, .mohawk_ii => arcade(&p, key),
     };
@@ -293,6 +294,27 @@ fn thermoptik(p: *Pen) Error![]const u8 {
     return p.close(theme.haze_blue, " ", rgb(214, 230, 238), theme.haze_blue);
 }
 
+// -- crt84: sectors of a diskette ----------------------------------------------
+
+/// Written, the one below the head, and empty.
+pub fn sectors(out: *text.Buf, a: Allocator, cells: usize, part: f64) Allocator.Error!void {
+    const at = text.idx(text.halfEven(text.clamp01(part) * flt(cells), 1));
+    for (0..cells) |i| {
+        if (i > at or i == at and at == 0 and part <= 0) {
+            try out.print(a, "{f}▄", .{rgb(46, 29, 9)});
+        } else if (i == at) {
+            try out.print(a, "{f}▄", .{theme.crt_glow});
+        } else try out.print(a, "{f}▄", .{lerp(.black, theme.crt_amber, 0.86)});
+    }
+    try out.appendSlice(a, reset);
+}
+
+fn crt84(p: *Pen) Error![]const u8 {
+    try p.raw(" ");
+    try sectors(&p.out, p.a, @intCast(p.w), p.part());
+    return p.close(theme.crt_amber, " ", rgb(240, 214, 170), theme.crt_amber);
+}
+
 // -- nachleuchten: a line of light, as the shutter sees it ---------------------
 
 /// Long since cooled on the left, white where it is now.
@@ -334,7 +356,7 @@ pub fn trophy(a: Allocator, k: *Kit) Error![]const u8 {
     return s.cell(a, switch (k.theme) {
         .matrix => .{ .grid = .core },
         .nachleuchten => .{ .icon = .spark },
-        .arcade, .railgun, .boss_hp, .thermoptik, .mohawk_ii, .random => .{ .grid = .star },
+        .arcade, .railgun, .boss_hp, .thermoptik, .crt84, .mohawk_ii, .random => .{ .grid = .star },
     });
 }
 

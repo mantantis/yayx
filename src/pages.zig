@@ -416,6 +416,7 @@ fn aboutTheme(th: Theme) Text {
         .boss_hp => .{ .en = "The most important package waits under an eclipse. Downloads become spears, packages strikes, hooks wake its second form. What is left to do is its health: three bars, then ash", .de = "Das wichtigste Paket wartet unter einer Finsternis. Downloads werden zu Speeren, Pakete zu Hieben, die Hooks wecken seine zweite Form. Was noch zu tun ist, ist sein Leben: drei Balken, dann Asche" },
         .matrix => .{ .en = "Rain as fast as the line delivers, names that decode while they arrive, and a white rabbit that every package makes clearer", .de = "Regen, so schnell wie die Leitung liefert, Namen, die sich beim Laden entschlüsseln, und ein weißes Kaninchen, das mit jedem Paket klarer wird" },
         .thermoptik => .{ .en = "Heat is the cloak: downloads melt your system until nothing can be made out, every installed package lets the new one set, line by line as in 1984. Whatever is still pink at the end went wrong", .de = "Hitze ist die Tarnung: Downloads schmelzen dein System, bis nichts mehr zu erkennen ist, jedes installierte Paket lässt das neue erstarren, Zeile für Zeile wie 1984. Was am Ende noch pink ist, ging schief" },
+        .crt84 => .{ .en = "An amber PC of 1984: downloads are written to a diskette that turns as fast as your line is, every package gets sectors as large as it is, the hooks verify them, and then the machine starts from it. A sector that cannot be read went wrong", .de = "Ein Bernstein-PC von 1984: Downloads landen auf einer Diskette, die so schnell dreht, wie deine Leitung lädt, jedes Paket belegt Sektoren nach seiner Größe, die Hooks prüfen sie, und dann startet der Rechner davon. Ein unlesbarer Sektor ging schief" },
         .nachleuchten => .{ .en = "A night ride on long exposure: every download is a tail light, the skyline is the speed of the line, every package lights its windows, the hooks are the lamps of a tunnel", .de = "Eine Nachtfahrt mit offener Blende: Jeder Download ist ein Rücklicht, die Skyline ist das Tempo der Leitung, jedes Paket macht seine Fenster hell, die Hooks sind die Lampen im Tunnel" },
         .random => .{ .en = "Every update rolls one of the themes: the lucky bag for the undecided", .de = "Jedes Update würfelt eines der Themes neu: die Wundertüte für Unentschlossene" },
     };
@@ -453,6 +454,7 @@ fn effectsPage(s: *Setup, r: Area) Error!void {
         .boss_hp = .{ .gate = false, .phase = s.pend.boss_hp_phase, .felled = false, .death = false },
         .railgun = .{ .rings = false },
         .thermoptik = .{ .cold = false, .flare = s.pend.thermoptik_flare, .snap = false },
+        .crt84 = .{ .memory = false, .sector = s.pend.crt84_sector, .reboot = false, .logo = s.pend.crt84_logo },
     };
     const which: demo.Scene = switch (f) {
         .matrix_rabbit => scene: {
@@ -548,6 +550,23 @@ fn effectsPage(s: *Setup, r: Area) Error!void {
             break :scene .finale;
         },
         .thermoptik_sensor => .download,
+        .crt84_memory => scene: {
+            fx.crt84.memory = true;
+            break :scene .begin;
+        },
+        .crt84_sector => scene: {
+            fx.crt84.sector = true;
+            break :scene .install;
+        },
+        .crt84_reboot => scene: {
+            fx.crt84.reboot = true;
+            break :scene .finale;
+        },
+        .crt84_logo => scene: {
+            fx.crt84.reboot = true;
+            fx.crt84.logo = true;
+            break :scene .finale;
+        },
         else => scene: {
             fx.matrix.pills = true;
             break :scene .manifest;
@@ -701,6 +720,22 @@ fn aboutEffect(f: setup.Field) Text {
             .en = "Shows how hot your processor really is during a run. The picture itself follows the packages. Needs a sensor the kernel knows, and is not part of the preview.",
             .de = "Zeigt während eines Laufs, wie heiß dein Prozessor wirklich ist. Das Bild selbst folgt den Paketen. Braucht einen Sensor, den der Kernel kennt, und fehlt in der Vorschau.",
         },
+        .crt84_memory => .{
+            .en = "Before a run the machine counts its memory, as much as yours really has, and somebody puts a diskette in. yay works meanwhile; what it says waits for two seconds. A question ends it at once.",
+            .de = "Vor einem Lauf zählt der Rechner seinen Speicher durch, so viel wie in deinem wirklich steckt, und jemand legt eine Diskette ein. yay arbeitet derweil, seine Ausgabe wartet gut zwei Sekunden. Eine Rückfrage beendet es sofort.",
+        },
+        .crt84_sector => .{
+            .en = "The kernel belongs to track 0. While it gets there, the screen turns solid amber and shows its version.",
+            .de = "Der Kernel gehört in Spur 0. Kommt er dort an, schlägt der Schirm in Vollbernstein um und zeigt seine Version.",
+        },
+        .crt84_reboot => .{
+            .en = "When everything is done, the machine goes off and starts from the new diskette. Less than three seconds after yay is gone, a key ends it. Your computer keeps running, of course.",
+            .de = "Ist alles fertig, geht der Rechner aus und startet von der neuen Diskette. Keine drei Sekunden, nachdem yay fertig ist, eine Taste beendet es. Dein Computer läuft natürlich weiter.",
+        },
+        .crt84_logo => .{
+            .en = "YAYX above the last picture, its X strikes at the end. Off, the version of the kernel has the screen for itself.",
+            .de = "YAYX steht über dem letzten Bild, das X schlägt zum Schluss ein. Ausgeschaltet gehört der Schirm ganz der Kernelversion.",
+        },
         else => .{
             .en = "The screen of 1984: it lights up before a run while yay already works underneath, and goes dark at the end. If the run failed, the picture tears. If there was nothing to do, a test card stands in.",
             .de = "Der Bildschirm von 1984: Er geht vor einem Lauf an, während yay darunter schon arbeitet, und erlischt am Ende. Ist der Lauf gescheitert, reißt das Bild. Gab es nichts zu tun, steht dort ein Testbild.",
@@ -724,8 +759,8 @@ const words = std.EnumArray(Item, Words).init(.{
         .de = "Statt einzelner Balken ein Gesamtbild: Durchsatz als feiner Verlauf, Gesamtfortschritt mit Restzeit, die laufenden Downloads als Haarlinien. Am Ende bleibt der Verlauf mit Bilanz stehen.",
     } },
     .install_mosaic = .{ .name = .{ .en = "Installation mosaic", .de = "Installations-Mosaik" }, .short = .{ .en = "Mosaic", .de = "Mosaik" }, .help = .{
-        .en = "Each package is a dot in the grid. It lights up while being processed and glows on. In mohawk-ii the packages forge the Λ blade instead, in matrix they draw a white rabbit out of the rain, in nachleuchten they light the windows of a town, in boss-hp each one is a strike, in railgun a shot on the firing table, in thermoptik they let a molten picture set. Messages such as .pacnew appear above as usual.",
-        .de = "Jedes Paket ist ein Punkt im Raster. Er leuchtet beim Verarbeiten auf und glüht nach. In mohawk-ii schmieden die Pakete stattdessen die Λ-Klinge, in matrix holen sie ein weißes Kaninchen aus dem Regen, in nachleuchten machen sie die Fenster einer Stadt hell, in boss-hp ist jedes ein Hieb, in railgun ein Schuss in der Schusstafel, in thermoptik lassen sie ein geschmolzenes Bild erstarren. Meldungen wie .pacnew erscheinen wie gewohnt darüber.",
+        .en = "Each package is a dot in the grid. It lights up while being processed and glows on. In mohawk-ii the packages forge the Λ blade instead, in matrix they draw a white rabbit out of the rain, in nachleuchten they light the windows of a town, in boss-hp each one is a strike, in railgun a shot on the firing table, in thermoptik they let a molten picture set, in crt84 they catch the lines of a picture tube. Messages such as .pacnew appear above as usual.",
+        .de = "Jedes Paket ist ein Punkt im Raster. Er leuchtet beim Verarbeiten auf und glüht nach. In mohawk-ii schmieden die Pakete stattdessen die Λ-Klinge, in matrix holen sie ein weißes Kaninchen aus dem Regen, in nachleuchten machen sie die Fenster einer Stadt hell, in boss-hp ist jedes ein Hieb, in railgun ein Schuss in der Schusstafel, in thermoptik lassen sie ein geschmolzenes Bild erstarren, in crt84 fangen sie die Zeilen einer Bildröhre ein. Meldungen wie .pacnew erscheinen wie gewohnt darüber.",
     } },
     .hook_stage = .{ .name = .{ .en = "Hook stage", .de = "Hook-Bühne" }, .short = .{ .en = "Hooks", .de = "Hooks" }, .help = .{
         .en = "Every hook with icon and status. Small scenes for the initramfs build (progress estimated from earlier runs in pacman.log), the Secure Boot seal, snapper snapshots and DKMS modules.",
@@ -773,6 +808,10 @@ fn fieldName(f: setup.Field) Text {
         .thermoptik_flare => .{ .en = "Heat wave", .de = "Hitzewelle" },
         .thermoptik_snap => .{ .en = "Snap", .de = "Einrasten" },
         .thermoptik_sensor => .{ .en = "CPU temperature", .de = "CPU-Temperatur" },
+        .crt84_memory => .{ .en = "Memory test", .de = "Speichertest" },
+        .crt84_sector => .{ .en = "Boot sector", .de = "Bootsektor" },
+        .crt84_reboot => .{ .en = "Restart", .de = "Neustart" },
+        .crt84_logo => .{ .en = "Name on the screen", .de = "Schriftzug" },
         .manifest => words.get(.manifest).name,
         .download_graph => words.get(.download_graph).name,
         .install_mosaic => words.get(.install_mosaic).name,
@@ -1233,7 +1272,7 @@ fn help(s: *Setup) Error![]const []const u8 {
                     try paint(s, &.{ .{ null, t(s, "Profile ", "Profil ") }, .{ null, say(s, w.name) }, .{ null, ": " }, .{ null, say(s, w.help) }, .{ null, "." } }),
                     "",
                     if (i == .standard)
-                        t(s, "mohawk-ii, railgun, boss-hp, matrix, nachleuchten and thermoptik draw downloads and installation as one picture, the other themes show their bars.", "mohawk-ii, railgun, boss-hp, matrix, nachleuchten und thermoptik zeichnen Downloads und Installation als ein Bild, die anderen Themes zeigen ihre Balken.")
+                        t(s, "mohawk-ii, railgun, boss-hp, matrix, nachleuchten, thermoptik and crt84 draw downloads and installation as one picture, the other themes show their bars.", "mohawk-ii, railgun, boss-hp, matrix, nachleuchten, thermoptik und crt84 zeichnen Downloads und Installation als ein Bild, die anderen Themes zeigen ihre Balken.")
                     else
                         t(s, "A profile sets all switches at once, including the effects. Afterwards each feature can be toggled on its own.", "Ein Profil setzt alle Schalter auf einmal, auch die Effekte. Danach lässt sich jede Funktion einzeln umschalten."),
                     "",
