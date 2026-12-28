@@ -1,6 +1,6 @@
 == themes · 60x18, 0 wraps
-5774 0be9 0810 ff51 fe83 9dcd da3e 2db4 86fd 79df 4f96 1638 acb1 7608 404b 9eae fc83 77f0 7e93 87bf c7c4 5716 012b f6d6
-edfc d0cd ed65 68b8 a216 4a8b
+c98d ea8c 72eb 673a b985 cfd0 4197 bb4b 08b7 29a0 4e72 0a1f 6777 ca52 067d 7254 143d 9114 8e71 cdda d55d 1051 283d 708f
+84d5 50bd 4dd3 93b9 842c 982b
 7a21719b   F2 Auto · Deutsch  yayx Setup Utility
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -12,7 +12,7 @@ d0a05089 │  · railgun         ⣀⠤⠤⠔⠒⠒⠊⠁⠁⠁⠁⠁⠁⠁⠁�
 099344df │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━────────   35%   │
 248b30b8 │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆ───────────────·  47%   │
 bf98bb91 │  · nachleuchten    ────────────━━━━━────────────   59%   │
-48f999b6 │  · synchro        ▕⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀⣀⠤⠊┃⠡⢄⡠⡠⠔⠒⠉⠑▏  70% ↓ │
+bcff5356 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━▓▒░░░····   70% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 8a02194c │ ◇  SYNC     Paketdatenbanken werden synchronisiert …     │
@@ -21,7 +21,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade marked · 60x18, 0 wraps
-e2cf 229a ca6a 6cd4 1e5f c6b9 bf5d e5ee 08a1 2be4 5bc0 1e86
+6808 2cff 43a7 6c61 33cf a878 e817 9fd4 c209 4f11 deac 0fe8
 7a21719b   F2 Auto · Deutsch  yayx Setup Utility
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -33,7 +33,7 @@ b6f641c6 │▎ · arcade         [━━━━y ▪ ●▪  ▪  ▪ ●▪  �
 6f88f345 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━────────   37%   │
 aa5eea39 │  · matrix          ﾁﾃﾝﾖﾘﾅｾﾀﾚﾓﾕﾂｻｽ───────────────·  49%   │
 dbb892f7 │  · nachleuchten    ─────────────━━━━━───────────   61%   │
-9e9fcbf4 │  · synchro        ▕⠒⠉⠉⠢⢄⣀⡠⠔⠊⠉⠑⠤⣀⣀⠤⠒⠉⠉⠢⢄⣀┃⠒⠊⠑⠢⣀⣀⡠▏  73% ↓ │
+ec4c3029 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━▒▒▒░░···   73% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 ae1c0b54 │ ◈ [SYNC] Paketdatenbanken werden synchronisiert …        │
@@ -42,7 +42,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade chosen · 60x18, 0 wraps
-dc06
+9159
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -54,7 +54,7 @@ d02d9b9f │  · railgun         ⣀⠤⠤⠔⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠁�
 ed60cdd3 │  · boss-hp         ━━━━━━━━━━━━━━───────────────   61%   │
 8d80e12e │  · matrix          ﾌﾊｶｴｲﾋﾉﾇｳｱﾜﾈﾆﾄﾝﾛﾙﾅﾃﾁﾚ────────·  73%   │
 36e0b211 │  · nachleuchten    ───────────────────━━━━━─────   84%   │
-0de9b792 │  · synchro        ▕⣀⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒┃▏  96% ↓ │
+1687f670 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━▒   96% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 ae1c0b54 │ ◈ [SYNC] Paketdatenbanken werden synchronisiert …        │
@@ -126,7 +126,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == matrix chosen · 60x18, 0 wraps
-8081 7062 5536 18d6
+0f8e c0c4 3e89 7995
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -138,7 +138,7 @@ adbe129b │ Update-Theme                                    [matrix] │
 c444d8e3 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    9%   │
 39cd1d3e │▎ • matrix          ﾒﾝｹｺﾅﾎ───────────────────────·  21%   │
 b9f5460d │  · nachleuchten    ─────━━━━━───────────────────   33%   │
-b0b471b0 │  · synchro        ▕⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀┃⠒⠉⠑⣀⠤⣀⠒⠢⠊⠑⠒⢄⣀⠔⠒▏  45% ↓ │
+c459864c │  · thermoptik      ━━━━━━━━━━━━━▒▒▒░░···········   45% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
 52255552 │ ▍SYNC    Paketdatenbanken werden synchronisiert …        │
@@ -336,7 +336,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade again · 60x18, 0 wraps
-20d2
+9bd3
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 4c3a2013 ╭──────────────────────────────────────────────────────────╮

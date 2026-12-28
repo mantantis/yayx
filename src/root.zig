@@ -35,7 +35,6 @@ pub const haze = @import("haze.zig");
 pub const thermo = @import("thermo.zig");
 
 pub const rabbit = @import("rabbit.zig");
-pub const episode = @import("episode.zig");
 pub const tube = @import("tube.zig");
 pub const draw = @import("draw.zig");
 pub const stages = @import("stages.zig");
@@ -74,7 +73,6 @@ test {
     _ = haze;
     _ = thermo;
 
-    _ = episode;
     _ = tube;
     _ = draw;
     _ = stages;

@@ -410,9 +410,9 @@ test "options of yay and pacman pass through" {
 }
 
 test "several settings are saved at once, whatever else is asked for" {
-    var a = try parse(testing.allocator, &.{ "--set-theme=synchro", "--tube", "on", "--set-lang", "de", "--themes" });
+    var a = try parse(testing.allocator, &.{ "--set-theme=thermoptik", "--tube", "on", "--set-lang", "de", "--themes" });
     defer a.deinit(testing.allocator);
-    try testing.expectEqual(Changes{ .theme = .synchro, .tube = true, .language = .de }, a.save);
+    try testing.expectEqual(Changes{ .theme = .thermoptik, .tube = true, .language = .de }, a.save);
     try testing.expectEqual(Action.themes, a.action);
 
     var b = try parse(testing.allocator, &.{ "--set-lang", "de" });

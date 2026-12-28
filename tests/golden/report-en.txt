@@ -40,8 +40,8 @@ c0c28e3b │ · quickshell  local 0.3.2… resolves it… 2 mo  │
 7bebe69f │ · libretro-m… flagged out… fine for -g… today │
 77b5ac59 ╰─ ! check  ↓ clean up  ○ wait  · info ─────────╯
 
-== --report, synchro · 50x10, 0 wraps
-70c44eea ╭─ REPORT 状況 · as of 12/20 18:30 ─────────────╮
+== --report, arcade · 50x10, 0 wraps
+428bf162 ╭─ REPORT · as of 12/20 18:30 ──────────────────╮
 9d1cc67e │   PACKAGE     STATUS       ACTION       AGE   │
 e7d574bc │   ─────────── ──────────── ──────────── ───── │
 189a68a2 │ ! /etc/pacma… .pacnew pen… sudo pacdiff today │
@@ -64,8 +64,8 @@ cc1cfa9a │ · quickshell          local 0.3.2-1.1 > extra 0.3.… resolves its
 f7af60e6 │ · libretro-mrboom-git flagged out of date           fine for -git   today │
 10c69641 ╰─ ! check  ↓ clean up  ○ wait  · info ─────────────────────────────────────╯
 
-== --report, synchro · 78x10, 0 wraps
-047ab3b9 ╭─ REPORT 状況 · as of 12/20 18:30 · 439.0 MiB reclaimable ─────────────────╮
+== --report, arcade · 78x10, 0 wraps
+034b85e9 ╭─ REPORT · as of 12/20 18:30 · 439.0 MiB reclaimable ──────────────────────╮
 2d50d140 │   PACKAGE             STATUS                        ACTION          AGE   │
 74619834 │   ─────────────────── ───────────────────────────── ─────────────── ───── │
 bc3ae08f │ ! /etc/pacman.conf    .pacnew pending               sudo pacdiff    today │
@@ -88,8 +88,8 @@ aaa0fe8a │ ○ makemkv             flagged out of date             wait       
 8ee770aa │ · libretro-mrboom-git flagged out of date             fine for -git   today │
 c3315f3c ╰─ ! check  ↓ clean up  ○ wait  · info ───────────────────────────────────────╯
 
-== --report, synchro · 140x10, 0 wraps
-fc5f8d52 ╭─ REPORT 状況 · as of 12/20 18:30 · 439.0 MiB reclaimable ───────────────────╮
+== --report, arcade · 140x10, 0 wraps
+ec1d00c9 ╭─ REPORT · as of 12/20 18:30 · 439.0 MiB reclaimable ────────────────────────╮
 e7f5cfef │   PACKAGE             STATUS                          ACTION          AGE   │
 58321c56 │   ─────────────────── ─────────────────────────────── ─────────────── ───── │
 761c2ccf │ ! /etc/pacman.conf    .pacnew pending                 sudo pacdiff    today │

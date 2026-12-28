@@ -354,7 +354,7 @@ const World = struct {
     }
 
     fn view(w: *const World, l: Lang, th: Theme, cols: usize) yayx.report.View {
-        return .{ .a = w.a, .c = .of(th, .{}, .{}), .l = l, .width = cols - 1, .cols = cols, .links = true, .today = yayx.sysinfo.today().?, .kanji = yayx.theme.kanji(th) };
+        return .{ .a = w.a, .c = .of(th, .{}, .{}), .l = l, .width = cols - 1, .cols = cols, .links = true, .today = yayx.sysinfo.today().? };
     }
 };
 
@@ -378,8 +378,8 @@ const Job = union(enum) { run: Run, signal: Theme, race: bool, case: Lang, repor
 fn nameOf(a: Allocator, j: Job) ![]const u8 {
     return switch (j) {
         .run => |r| text.fmt(a, "run-{s}-{t}-{d}{s}{s}{s}{s}{s}", .{
-            r.theme.keyName(),             r.lang,                                                                      r.cols,
-            if (r.pixels) "" else "-text", if (!r.tube) "" else if (yayx.theme.kanji(r.theme)) "-episode" else "-tube", if (r.still) "-still" else "",
+            r.theme.keyName(),             r.lang,                             r.cols,
+            if (r.pixels) "" else "-text", if (!r.tube) "" else "-tube",       if (r.still) "-still" else "",
             if (r.all) "-effects" else "", if (r.rabbit) "" else "-no-rabbit",
         }),
         .signal => |t| text.fmt(a, "signal-{s}", .{t.keyName()}),
@@ -397,7 +397,6 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
     var sys = w.sys();
     var now: f64 = 1000;
     const on = !r.still;
-    const framed = r.tube and yayx.theme.kanji(r.theme);
     const st: *yayx.stream.Stream = try .create(a, if (r.pixels) &px else null, .{
         .lang = r.lang,
         .theme = r.theme,
@@ -418,7 +417,7 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
         .links = true,
     });
     var t: Term = try .init(a, r.cols, r.rows);
-    try s.see(&t, if (framed) try st.title((try yayx.episode.cardFor(a, &.{"-Syu"})).?, 26, "yay -Syu", false) else try st.opening("yay -Syu", on, r.still, now));
+    try s.see(&t, try st.opening("yay -Syu", on, r.still, now));
     while (st.storm != null) : (now += 1.0 / 15.0) try s.see(&t, try st.tick(now));
     try s.next();
     for (try yayx.demo.tape(a, r.lang, r.cols, r.theme)) |p| {
@@ -433,7 +432,6 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
     try s.see(&t, try st.close(0, now));
     try s.see(&t, try st.report(now));
     while (st.film != null) : (now += 1.0 / 15.0) try s.see(&t, try st.tick(now));
-    if (framed) try s.see(&t, try st.forecast(0, now));
     try s.next();
     try s.take("yay -Syu", &t);
 }
@@ -487,7 +485,7 @@ fn caseStudy(s: *Shots, w: *const World, l: Lang) !void {
         const r = try yayx.case.show(w.view(l, .mohawk_ii, cols), w.host(), q, 30, 45);
         try s.lines(try text.fmt(s.a, "--case {s} → {d}", .{ q, r.code }), cols, r.lines);
     }
-    try s.lines("--case in 50 cells", 50, (try yayx.case.show(w.view(l, .synchro, 50), w.host(), "", 30, 14)).lines);
+    try s.lines("--case in 50 cells", 50, (try yayx.case.show(w.view(l, .arcade, 50), w.host(), "", 30, 14)).lines);
 }
 
 /// A run that finds known, resolved and changed notes, then `--report`.
@@ -506,7 +504,7 @@ fn reports(s: *Shots, w: *const World, l: Lang) !void {
         s.step = .init(0);
         try s.take(what, &t);
     }
-    for ([_]usize{ 50, 78, 140 }) |cols| for ([_]Theme{ .mohawk_ii, .synchro }) |th|
+    for ([_]usize{ 50, 78, 140 }) |cols| for ([_]Theme{ .mohawk_ii, .arcade }) |th|
         try s.lines(try text.fmt(a, "--report, {s}", .{th.keyName()}), cols, try yayx.report.fromMemory(w.view(l, th, cols), w.host()));
 }
 

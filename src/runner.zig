@@ -8,7 +8,6 @@ const std = @import("std");
 const Io = std.Io;
 const config = @import("config.zig");
 const demo = @import("demo.zig");
-const episode = @import("episode.zig");
 const ichor = @import("ichor.zig");
 const kitty = @import("kitty.zig");
 const lang = @import("lang.zig");
@@ -102,7 +101,6 @@ pub fn tableView(app: App, cfg: config.Config, l: Lang) report.View {
     return .{
         .a = app.arena,
         .c = .of(t, .load(app.gpa, app.io, env), ichor.load(app.gpa, app.io, env)),
-        .kanji = theme.kanji(t),
         .l = l,
         .width = @max(40, pty.Window.get().ws.col -| 1),
         .cols = if (Io.File.stdout().isTty(app.io) catch false) pty.Window.get().ws.col else std.math.maxInt(usize),
@@ -175,11 +173,7 @@ pub fn playDemo(app: App, cfg: config.Config, gfx: Graphics, l: Lang, banner: bo
     defer closeStream(s);
     const io = app.io;
     if (s.o.report) |*r| r.extra = try report.sample(app.arena, l, sysinfo.today() orelse 0);
-    const framed = cfg.tube and theme.kanji(s.kit.theme);
-    if (banner) try writeStdout(io, if (framed)
-        try s.title((try episode.cardFor(app.arena, &.{"-Syu"})).?, episode.count(app.gpa, io, app.env, false), "yay -Syu", true)
-    else
-        try s.opening(demo.command(l), true, pulseRests(app.env), pty.clock()));
+    if (banner) try writeStdout(io, try s.opening(demo.command(l), true, pulseRests(app.env), pty.clock()));
     while (s.storm != null) { // nothing to show underneath, unlike in a real run
         if (skippable) {
             if (pty.keyWithin(s.patience())) return false;
@@ -201,7 +195,7 @@ pub fn playDemo(app: App, cfg: config.Config, gfx: Graphics, l: Lang, banner: bo
     }
     try writeStdout(io, try s.finish(pty.clock()));
     try pty.curtain(s, 0, &pty.toScreen);
-    try writeStdout(io, if (framed) try s.forecast(0, pty.clock()) else try s.demoDone());
+    try writeStdout(io, try s.demoDone());
     return true;
 }
 

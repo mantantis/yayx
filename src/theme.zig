@@ -170,7 +170,6 @@ pub const Tones = struct {
         const steel = lerp(body_ink, hue, 0.38);
         return .{
             .accent = switch (t) {
-                .synchro => rgb(255, 112, 0),
                 .thermoptik => haze_blue,
                 .nachleuchten => night_red,
                 .boss_hp => boss_gold,
@@ -211,14 +210,9 @@ fn vivid(c: Rgb) Rgb {
     return rgb(out[0], out[1], out[2]);
 }
 
-/// Phase names of the theme that bows to Japan are kanji.
-pub fn kanji(t: Theme) bool {
-    return t == .synchro;
-}
-
 /// Themes with their own phase lines instead of `[TAG]`.
 pub fn quietHeads(t: Theme) bool {
-    return kanji(t) or @import("film.zig").plays(t);
+    return @import("film.zig").plays(t);
 }
 
 /// Everything about the theme of a run. Lives as long as the run does.
@@ -251,11 +245,6 @@ pub const Kit = struct {
 
     pub fn deinit(k: *Kit) void {
         k.scores.deinit(k.gpa);
-    }
-
-    /// The second name of a phase, empty where the theme has none.
-    pub fn word(k: *const Kit, w: lines.Word) []const u8 {
-        return if (kanji(k.theme)) w.kanji() else "";
     }
 
     pub fn score(k: *Kit, key: []const u8) text.Error!usize {

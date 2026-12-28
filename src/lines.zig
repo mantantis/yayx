@@ -29,61 +29,6 @@ pub const Phase = enum {
     ERR,
 };
 
-/// Everything a theme has a name for: the phases, and a few places beside them.
-pub const Word = enum {
-    SYNC,
-    PLAN,
-    ASK,
-    FETCH,
-    VERIFY,
-    UPGRADE,
-    INSTALL,
-    AUR,
-    HOOKS,
-    CLEAN,
-    STAGE,
-    WARN,
-    ERR,
-    REPORT,
-    CASE,
-    SEAL,
-    BOOT,
-    REMOVE,
-    SEARCH,
-    PREVIEW,
-    END,
-
-    pub fn of(p: Phase) Word {
-        return @fromBackingInt(@backingInt(p));
-    }
-
-    pub fn kanji(w: Word) []const u8 {
-        return switch (w) {
-            .SYNC => "同期",
-            .PLAN => "計画",
-            .ASK => "確認",
-            .FETCH => "受信",
-            .VERIFY => "検証",
-            .UPGRADE => "更新",
-            .INSTALL => "導入",
-            .AUR => "構築",
-            .HOOKS => "実行",
-            .CLEAN => "清掃",
-            .STAGE => "進行",
-            .WARN => "警告",
-            .ERR => "異常",
-            .REPORT => "状況",
-            .CASE => "事件",
-            .SEAL => "封印",
-            .BOOT => "起動",
-            .REMOVE => "除去",
-            .SEARCH => "探索",
-            .PREVIEW => "次回予告",
-            .END => "終",
-        };
-    }
-};
-
 pub fn phaseOf(body: []const u8) Phase {
     if (hasAny(body, &.{ "synchroni", "datenbank", "database" })) return .SYNC;
     if (hasAny(body, &.{ "systemaktualisierung", "full system upgrade", "aur", "durchsuche", "searching" })) return .UPGRADE;

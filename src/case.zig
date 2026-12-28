@@ -392,7 +392,7 @@ const Cell = struct {
 const Line = struct { sym: []const u8, hue: Rgb, cells: [4]Cell };
 
 fn head(v: View) Error![]const u8 {
-    return report.heading(v, .CASE);
+    return report.heading(v, "CASE");
 }
 
 /// A table like the report, with the verdict in its lower edge.

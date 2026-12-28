@@ -106,27 +106,18 @@ pub const View = struct {
     links: bool,
     /// Day number, for the AGE column.
     today: i64,
-    /// The heads get their kanji.
-    kanji: bool = false,
-
-    pub fn word(v: View, w: lines.Word) []const u8 {
-        return if (v.kanji) w.kanji() else "";
-    }
 
     pub fn t(v: View, en: []const u8, de: []const u8) []const u8 {
         return if (v.l == .en) en else de;
     }
 
     fn head(v: View) Error![]const u8 {
-        return heading(v, .REPORT);
+        return heading(v, "REPORT");
     }
 };
 
-/// "REPORT", or "REPORT 状況"
-pub fn heading(v: View, w: lines.Word) Error![]const u8 {
-    const name = v.word(w);
-    if (name.len == 0) return fmt(v.a, "{f}{s}", .{ v.c.accent, @tagName(w) });
-    return fmt(v.a, "{f}{s} {f}{s}", .{ v.c.accent, @tagName(w), shade(v.c.system, 0.85), name });
+pub fn heading(v: View, name: []const u8) Error![]const u8 {
+    return fmt(v.a, "{f}{s}", .{ v.c.accent, name });
 }
 
 // -- collecting --------------------------------------------------------------

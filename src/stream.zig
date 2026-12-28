@@ -22,7 +22,6 @@ const tube = @import("tube.zig");
 const classic = @import("classic.zig");
 const film = @import("film.zig");
 const bars = @import("bars.zig");
-const episode = @import("episode.zig");
 const Sheet = @import("sprites.zig").Sheet;
 const Lang = @import("lang.zig").Lang;
 const Ctx = draw.Ctx;
@@ -53,10 +52,9 @@ pub const Options = struct {
     theme: theme.Theme = .mohawk_ii,
     roles: Roles = .{},
     palette: theme.Palette = .{},
-    /// Pictures of the classic themes, the episodes and the tube, in Kitty.
+    /// Pictures of the classic themes and the tube, in Kitty.
     sheet: ?*Sheet = null,
-    /// Marks the start of the installation; title and forecast are up to the caller.
-    /// The tube before and after a run; in the kanji themes an episode around it.
+    /// The tube before and after a run.
     tube: bool = false,
     /// What the films do on top of their pictures.
     fx: film.Fx = .{},
@@ -166,8 +164,6 @@ pub const Stream = struct {
     guest: Guest = .{},
     /// In the middle of a line that is too long to wait for its end.
     endless: bool = false,
-    /// The transition of an episode has been shown.
-    parted: bool = false,
     /// The tube lit up for this run, so it also goes dark.
     lit: bool = false,
     film: ?tube.Film = null,
@@ -247,11 +243,6 @@ pub const Stream = struct {
         };
     }
 
-    /// The kanji themes tell an episode, all others have the tube.
-    fn episodes(s: *const Stream) bool {
-        return s.o.tube and theme.kanji(s.kit.theme);
-    }
-
     /// Frames per second of a living block.
     fn pace(s: *const Stream) c_int {
         return if (film.plays(s.kit.theme)) film.fps else fps;
@@ -280,7 +271,7 @@ pub const Stream = struct {
         s.begin(now);
         const x = s.ctx();
         const head = if (s.m2()) try draw.opening(x, cmd, if (full) s.o.sys else null, still) else try classic.banner(x, cmd);
-        s.lit = full and s.o.tube and !s.episodes();
+        s.lit = full and s.o.tube;
         s.mortal = full;
         if (film.plays(s.kit.theme)) { // it has its own way to begin
             if (full and film.opens(x) > 0) {
@@ -295,20 +286,6 @@ pub const Stream = struct {
         const pulse = s.m2() and std.mem.count(u8, head[air..], "\r\n") > 1;
         if (s.lit) try s.play(.on, if (pulse) .{ .cols = s.o.cols, .line = 1.8, .from = 3, .to = 3 + sysinfo.days_shown } else .{ .cols = s.o.cols, .line = 0.5, .from = 0, .to = 3 });
         try s.put(head[air..]);
-        return s.out.items;
-    }
-
-    /// Title card of an episode, in place of `opening`.
-    pub fn title(s: *Stream, card: episode.Card, nr: usize, cmd: []const u8, in_demo: bool) Error![]const u8 {
-        s.begin(s.now);
-        try s.put(try episode.title(s.ctx(), card, nr, cmd, in_demo));
-        return s.out.items;
-    }
-
-    /// End of an episode, after yay's exit and the report.
-    pub fn forecast(s: *Stream, code: u8, now: f64) Error![]const u8 {
-        s.begin(now);
-        try s.put(try episode.forecast(s.ctx(), .{ .code = code, .seconds = now - s.t0, .run = &s.run, .pacnew = s.pacnew }));
         return s.out.items;
     }
 
@@ -529,7 +506,6 @@ pub const Stream = struct {
             .width = @max(40, s.o.cols -| 1),
             .links = s.o.links,
             .today = sysinfo.today() orelse 0,
-            .kanji = theme.kanji(s.kit.theme),
         }, &s.notes, end);
         for (list) |l| {
             try text.clip(&s.out, s.gpa, l, s.o.cols -| 1);
@@ -681,7 +657,7 @@ pub const Stream = struct {
             s.asking = false;
         };
         if (seg.eol() and (s.asking or lines.yesNo(seg.plain) != null)) s.called_off = lines.isNo(seg.plain);
-        if ((s.o.report != null or s.episodes()) and seg.eol()) try s.notes.see(s.keep.allocator(), text.trim(seg.plain));
+        if (s.o.report != null and seg.eol()) try s.notes.see(s.keep.allocator(), text.trim(seg.plain));
         if (s.plan != null) {
             if (try s.planTakes(seg)) return;
             try s.endPlan();
@@ -794,10 +770,6 @@ pub const Stream = struct {
     fn header(s: *Stream, p: lines.Phase, body: []const u8) Error!void {
         const x = s.ctx();
         if (p != .WARN and p != .ERR) s.hooking = p == .HOOKS;
-        if (s.episodes() and !s.parted and lines.isProcessing(body)) {
-            s.parted = true;
-            try s.put(try episode.transition(x));
-        }
         if (!s.m2()) return s.put(try classic.phaseLine(x, p, body));
         if (p == .WARN or p == .ERR) { // interjections do not interrupt the phase
             if (s.phase == null) s.phase = p;
@@ -1087,7 +1059,6 @@ test "every theme shows the whole upgrade" {
         const out = try play(tape, null, .{ .theme = t, .tube = true });
         defer testing.allocator.free(out);
         try expectShows(out, &.{ "MANIFEST · 11 packages · 305.01 MiB download", "Reboot recommended", "✓ 11 of 11 packages in", "11 upgraded", "7 hooks", "/etc/pacman.conf.pacnew" });
-        if (theme.kanji(t)) try expectShows(out, &.{"END OF PART A"});
     }
 }
 
@@ -1264,7 +1235,7 @@ test "characters may arrive in halves" {
 }
 
 test "nothing slips in behind a password prompt" {
-    for ([_]theme.Theme{ .mohawk_ii, .nachleuchten, .synchro }) |t| for ([_][2][]const u8{ .{ "[sudo] password for maus: ", "maus:" }, .{ ":: Proceed with installation? [Y/n] ", "[Y/n]" } }) |question| {
+    for ([_]theme.Theme{ .mohawk_ii, .nachleuchten, .arcade }) |t| for ([_][2][]const u8{ .{ "[sudo] password for maus: ", "maus:" }, .{ ":: Proceed with installation? [Y/n] ", "[Y/n]" } }) |question| {
         const out = try play(&.{
             .{ .bytes = ":: Synchronizing package databases...\r\n extra is up to date\r\n", .pause = 0.5 },
             .{ .bytes = question[0], .pause = 1 },

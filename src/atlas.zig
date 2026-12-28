@@ -7,9 +7,6 @@
 pub const Pack = enum {
     pixels,
     icons,
-    kanji,
-    kanji_big,
-    figures,
     no_signal,
 
     pub fn file(p: Pack) []const u8 {
@@ -22,11 +19,8 @@ pub const Pack = enum {
     pub fn shape(p: Pack) Shape {
         return switch (p) {
             .pixels => .text,
-            .icons => .{ .color = .{ .w = 32, .h = 32, .n = 9 } },
-            .kanji => .{ .letters = .{ .w = 32, .h = 32, .n = 35 } },
-            .kanji_big => .{ .letters = .{ .w = 64, .h = 64, .n = 11 } },
+            .icons => .{ .color = .{ .w = 32, .h = 32, .n = 1 } },
             .no_signal => .{ .light = .{ .w = 160, .h = 24, .n = 1 } },
-            .figures => .{ .letters = .{ .w = 32, .h = 64, .n = 10 } },
         };
     }
 };
@@ -41,6 +35,4 @@ pub const Shape = union(enum) {
     color: Tiles,
     /// One byte per pixel: how much light.
     light: Tiles,
-    /// White lettering on black, packed as two pixels per byte.
-    letters: Tiles,
 };

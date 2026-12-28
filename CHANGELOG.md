@@ -23,7 +23,7 @@ All notable changes to yayx are documented here. The format follows
 - Theme `thermoptik` is drawn anew: heat is the cloak. Your system stands there cold, downloads melt it line by line like a raster effect of 1984, a line of light looks for it while pacman checks, and every installed package lets the new one set from its feet to its top. It has the picture tube now instead of an episode, and no kanji.
 
 ### Removed
-- Themes `mohawk`, `katana` and `konsens`. A config that still names one of them gets `mohawk-ii`.
+- Themes `mohawk`, `katana`, `konsens` and `synchro`, and with the last one the episodes and the kanji. A config that still names one of them gets `mohawk-ii`.
 
 ## [0.1.0] - 2026-12-27
 

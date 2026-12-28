@@ -113,7 +113,7 @@ package adds to the Λ blade, and pink appears only where you should look twice.
   <img src="assets/mohawk-ii.webp" alt="mohawk-ii in the middle of an upgrade: the finished download mountain and the half-forged blade at package 8 of 11" width="880">
 </p>
 
-Seven more come along, and `random` draws lots. Three of them are films of their own:
+Six more come along, and `random` draws lots. Three of them are films of their own:
 `matrix` is code rain with a white rabbit in it, `nachleuchten` a night ride past a city
 whose windows are your packages, and in `boss-hp` the kernel waits under an eclipse with
 three health bars. If the run fails, you know the words. `railgun` is a 1984 fire

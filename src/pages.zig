@@ -10,7 +10,6 @@ const classic = @import("classic.zig");
 const config = @import("config.zig");
 const demo = @import("demo.zig");
 const draw = @import("draw.zig");
-const episode = @import("episode.zig");
 const facts = @import("facts.zig");
 const lang = @import("lang.zig");
 const lines = @import("lines.zig");
@@ -416,7 +415,6 @@ fn aboutTheme(th: Theme) Text {
         .railgun => .{ .en = "1984 fire control computer on amber phosphor: downloads charge a bank of capacitors over an oscilloscope, every package lands at its real size in KiB/MiB on a logarithmic firing table, every hook draws a range ring", .de = "Feuerleitrechner von 1984 auf bernsteinfarbenem Phosphor: Downloads laden eine Kondensatorbank über einem Oszilloskop, jedes Paket landet auf seiner echten Größe in KiB/MiB auf einer logarithmischen Schusstafel, jeder Hook zieht einen Entfernungsring" },
         .boss_hp => .{ .en = "The most important package waits under an eclipse. Downloads become spears, packages strikes, hooks wake its second form. What is left to do is its health: three bars, then ash", .de = "Das wichtigste Paket wartet unter einer Finsternis. Downloads werden zu Speeren, Pakete zu Hieben, die Hooks wecken seine zweite Form. Was noch zu tun ist, ist sein Leben: drei Balken, dann Asche" },
         .matrix => .{ .en = "Rain as fast as the line delivers, names that decode while they arrive, and a white rabbit that every package makes clearer", .de = "Regen, so schnell wie die Leitung liefert, Namen, die sich beim Laden entschlüsseln, und ein weißes Kaninchen, das mit jedem Paket klarer wird" },
-        .synchro => .{ .en = "Two waves find each other: orange chaos → green sync, Mincho warning panels", .de = "Zwei Wellen finden zueinander: Orange-Chaos → grüner Gleichlauf, Mincho-Warnpanels" },
         .thermoptik => .{ .en = "Heat is the cloak: downloads melt your system until nothing can be made out, every installed package lets the new one set, line by line as in 1984. Whatever is still pink at the end went wrong", .de = "Hitze ist die Tarnung: Downloads schmelzen dein System, bis nichts mehr zu erkennen ist, jedes installierte Paket lässt das neue erstarren, Zeile für Zeile wie 1984. Was am Ende noch pink ist, ging schief" },
         .nachleuchten => .{ .en = "A night ride on long exposure: every download is a tail light, the skyline is the speed of the line, every package lights its windows, the hooks are the lamps of a tunnel", .de = "Eine Nachtfahrt mit offener Blende: Jeder Download ist ein Rücklicht, die Skyline ist das Tempo der Leitung, jedes Paket macht seine Fenster hell, die Hooks sind die Lampen im Tunnel" },
         .random => .{ .en = "Every update rolls one of the themes: the lucky bag for the undecided", .de = "Jedes Update würfelt eines der Themes neu: die Wundertüte für Unentschlossene" },
@@ -427,7 +425,6 @@ fn series(th: Theme) Text {
     return switch (th) {
         .mohawk_ii => .{ .en = "ARKHE", .de = "ARKHE" },
         .random => .{ .en = "Random", .de = "Zufall" },
-        .synchro, .thermoptik => .{ .en = "Anime series", .de = "Anime-Reihe" },
         else => .{ .en = "Classic series", .de = "Klassische Reihe" },
     };
 }
@@ -591,22 +588,12 @@ fn tubeCard(s: *Setup, r: Area, y: usize) Error!void {
     s.endStage();
     const on = s.pend.tube;
     const th = s.shown(s.pend.theme);
-    const told = theme.kanji(th);
-    const x = ctx(s, th, r.w + 1);
     for ([_][2][]const u8{
-        if (told) .{ t(s, "Next episode", "Nächste Folge"), try episode.name(x, s.next_episode) } else .{ t(s, "Costs", "Kostet"), if (film.plays(th)) t(s, "nothing: it only shows up when something is wrong or idle", "nichts: kommt nur bei Störung oder Leerlauf") else t(s, "nothing at the start, two seconds at the end", "am Anfang nichts, am Ende zwei Sekunden") },
+        .{ t(s, "Costs", "Kostet"), if (film.plays(th)) t(s, "nothing: it only shows up when something is wrong or idle", "nichts: kommt nur bei Störung oder Leerlauf") else t(s, "nothing at the start, two seconds at the end", "am Anfang nichts, am Ende zwei Sekunden") },
         .{ t(s, "Applies to", "Gilt für"), t(s, "Update · Install · Remove", "Update · Installation · Entfernen") },
     }, y..) |p, row| try put(s, r, row, try paint(s, &.{ .{ null, "    " }, .{ calm(s), try padded(s, p[0], 19) }, .{ s.c.text_dim, p[1] } }));
     try preview(s, r, y + 3, t(s, "Preview", "Vorschau"));
     if (!on) return put(s, r, y + 5, try paint(s, &.{.{ s.c.text_dim, t(s, "Off: a run begins with its head and ends with its report.", "Aus: Ein Lauf beginnt mit dem Kopf und endet mit dem Lagebericht.") }}));
-    if (told) {
-        const card = (try episode.cardFor(ar(s), &.{"-Syu"})).?;
-        var it = std.mem.splitSequence(u8, try episode.title(x, card, s.next_episode, "yay -Syu", true), "\r\n");
-        _ = it.next(); // starts with an empty line
-        var at = y + 4;
-        while (it.next()) |line| : (at += 1) try put(s, r, at, line);
-        return;
-    }
     const px = s.px orelse return put(s, r, y + 5, try paint(s, &.{.{ s.c.text_dim, t(s, "Needs kitty or Ghostty 1.4+ — elsewhere only the closing line.", "Braucht kitty oder Ghostty 1.4+ — sonst nur die Schlusszeile.") }}));
     if (!px.animations) return put(s, r, y + 5, try paint(s, &.{.{ s.c.text_dim, t(s, "Needs kitty or Ghostty 1.4+ — elsewhere only the closing line.", "Braucht kitty oder Ghostty 1.4+ — sonst nur die Schlusszeile.") }}));
     for (try tube.picture(ar(s), px, s.c, r.w + 1, r.bottom -| (y + 4), s.lit, s.lit > 0), y + 4..) |line, row| try put(s, r, row, line);
@@ -974,7 +961,6 @@ fn reportView(s: *Setup, th: Theme, w: usize) report.View {
         .width = @max(40, w),
         .links = false,
         .today = sysinfo.today() orelse 0,
-        .kanji = theme.kanji(th),
     };
 }
 
@@ -1233,12 +1219,9 @@ fn help(s: *Setup) Error![]const []const u8 {
             if (s.dirty()) try out.appendSlice(a, &.{ "", t(s, "F10 saves the selection.", "F10 speichert die Auswahl.") });
         },
         .effects => if (s.effect() != .tube) try out.appendSlice(a, &.{ say(s, aboutEffect(s.effect())), "", toggles }) else try out.appendSlice(a, &.{
-            if (theme.kanji(s.shown(s.pend.theme)))
-                t(s, "In this theme every run is an episode: a title card with its number, a transition before the installation and a preview at the end.", "In diesem Theme ist jeder Lauf eine Folge: Titelkarte mit Nummer, ein Trenner vor der Installation und eine Vorschau am Ende.")
-            else
-                say(s, aboutEffect(.tube)),
+            say(s, aboutEffect(.tube)),
             "",
-            t(s, "A question or a key ends it early. Kanji themes tell an episode instead. Queries, pipes and scripts stay untouched.", "Eine Rückfrage oder eine Taste beendet es vorzeitig. Kanji-Themes erzählen stattdessen eine Folge. Abfragen, Pipes und Skripte bleiben unberührt."),
+            t(s, "A question or a key ends it early. Queries, pipes and scripts stay untouched.", "Eine Rückfrage oder eine Taste beendet es vorzeitig. Abfragen, Pipes und Skripte bleiben unberührt."),
             "",
             t(s, "Enter toggles it.", "Enter schaltet um."),
         }),

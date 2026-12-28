@@ -19,7 +19,6 @@ const List = draw.List;
 const Rgb = text.Rgb;
 const Error = text.Error;
 const Phase = lines.Phase;
-const Word = lines.Word;
 const rgb = theme.rgb;
 const lerp = text.lerp;
 const shade = text.shade;
@@ -40,38 +39,11 @@ fn panel(a: Allocator, c: Rgb) Error![]const u8 {
     return fmt(a, "\x1b[48;2;{d};{d};{d}m", .{ c.r, c.g, c.b });
 }
 
-/// The name of a phase as rendered lettering, in Kitty, or as plain text.
-pub fn lettering(x: Ctx, w: Word, dark: bool, c: Rgb) Error![]const u8 {
-    const s = x.k.word(w);
-    if (s.len == 0) return "";
-    if (x.k.sheet) |sheet| pictures: {
-        var out: text.Buf = .empty;
-        var i: usize = 0;
-        while (i < s.len) {
-            const g = text.next(s[i..]);
-            const n = sprites.Sprite.smallKanji(g.cp) orelse break :pictures;
-            try out.appendSlice(x.a, try sheet.cell(x.a, if (dark) .{ .ink = n } else .{ .lit = n }));
-            i += g.len;
-        }
-        return out.items;
-    }
-    return fmt(x.a, "{f}{s}", .{ c, s });
-}
-
 pub fn phaseLine(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
     const a = x.a;
     const tag = @tagName(p);
-    const w: Word = .of(p);
     const err = p == .ERR;
     switch (x.k.theme) {
-        .synchro => {
-            const hot = if (err) rgb(235, 20, 40) else rgb(255, 112, 0);
-            const ink = if (err) paper else rgb(14, 8, 4);
-            const bg = try panel(a, hot);
-            return fmt(a, "{s}" ++ bold ++ " {s}{s}" ++ bold ++ "{f} {s} " ++ reset ++ "{f}▶" ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset, .{
-                bg, try lettering(x, w, !err, ink), bg, ink, tag, hot, paper, body,
-            });
-        },
         .thermoptik => { // it sets while you read it
             const cold = if (err) x.k.p.pink else if (p == .WARN) theme.amber else theme.haze_blue;
             const hot = if (p == .WARN) theme.amber else theme.haze_pink;

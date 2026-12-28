@@ -1,6 +1,6 @@
 == themes · 116x30, 0 wraps
-a762 1d90 0ee0 db56 6ff1 2dc0 759c 086e 7016 c496 209f 9559 2aba 8e70 b6d2 68c3 e8a2 4350 71a6 7d6d 3081 52e8 6dde 2ff4
-d347 ccc7 9e73 ee97 d06a 7cb7
+578c 17e7 2a43 b4e5 69cc c4b2 df67 5779 a62d d567 c9af 241d 00ce ea9b 06d4 117a 8f2d 7e4c 2ff3 8e7b bf72 ee36 c3a1 2b5a
+e91a ed0f a0ba 3cde bf28 0eb2
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -12,14 +12,14 @@ d2e287bb │▎ • mohawk-ii      ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 c27ae02d │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━─────────────   35%   │ ARKHE                               │
 33507774 │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆﾈｱﾛﾝﾆﾃﾅﾛ─────────────────────────·  47%   │ Ist gespeichert.                    │
 4ead5c1c │  · nachleuchten    ────────────────────━━━━━━━━───────────────────   59%   │                                     │
-652bfa14 │  · synchro        ▕▒▒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤┃⠔⠒⠊⠉⠒⠤⣀⡠⠤⠊⠉⠑⠢▏  70%   │                                     │
-6d1122e7 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▒▒▒░░···   82%   │                                     │
-6de38125 │  · Zufall          ⣀⡠⠤⠤⠤⠔⠒⠒⠒⠒⠒⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠒⠒⠒⠒⠒⠢⠤⠤⠄⠄⡀   94%   │                                     │
+af490341 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▓▒▒░░·········   70%   │                                     │
+f103e6b7 │  · Zufall          ━━━━━━━━━━━━───────────────────────────────────   82%   │                                     │
 7324fefc │                                                                            │                                     │
 121a254c │ Vorschau ───────────────────────────────────────────────────────────────── │                                     │
-97ee89b5 │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒                                                           │                                     │
-e5ed3d2d │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒    ✓ 11 aktualisiert in 00:03                             │                                     │
-87285254 │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒                                                           ├─────────────────────────────────────┤
+12a03bff │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                                                │                                     │
+d4238f97 │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                                                │                                     │
+8734ef39 │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                                                │                                     │
+770c2c21 │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                                                ├─────────────────────────────────────┤
 a05a0e80 │ │                                                                          │ →←    Reiter wählen                 │
 929dfe57 │ ◇  HOOKS    Post-transaction-Hooks werden gestartet …              T+00:09 │ ↑↓    Eintrag wählen                │
 13551f0a │ │  ⏻ Arming ConditionNeeds…                                                │ Enter Auswählen                     │
@@ -33,7 +33,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade marked · 116x30, 0 wraps
-5ccf 8f3d 4f1a 1cba 6705 0457 804f c2c7 5bb3 545c b40a 3d88
+57e1 0cce ce2c ef73 573e 8a73 9b42 d00e d1f2 27e0 b981 235f
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -45,11 +45,11 @@ cfaf1fa6 │ Update-Theme                                                   [moh
 69e9f411 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━──────────────   37%   │                                     │
 00e3f17b │  · matrix          ﾁﾃﾝﾖﾘﾅｾﾀﾚﾓﾕﾂｻｽﾗﾐﾒｿｸｺﾔﾍﾏ────────────────────────·  49%   │ Klassische Reihe                    │
 e43c9065 │  · nachleuchten    ─────────────────────━━━━━━━━──────────────────   61%   │ Enter oder Klick wählt es aus.      │
-2700f121 │  · synchro        ▕▒▒⠒⠉⠉⠢⢄⣀⡠⠔⠊⠉⠑⠤⣀⣀⠤⠒⠉⠉⠢⢄⣀⡠⠔⠉⠉⠑⠤⣀⣀⠤⠊⠉⠑┃⣀⡠⠤⠊⠉⠑⠢⣀⡠⡠⠊▏  73%   │                                     │
-71af7353 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▒▒▒░░···   84%   │                                     │
-c3934428 │  · Zufall         ▕▒▒⠒⠉⠉⠢⢄⣀⡠⠔⠊⠉⠑⠤⣀⣀⠤⠒⠉⠉⠢⢄⣀⡠⠔⠉⠉⠑⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀┃⠔▏  96%   │                                     │
+ab9605fa │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▒▒▒░░········   73%   │                                     │
+c6cea2a0 │  · Zufall         ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   84%    │                                     │
 7324fefc │                                                                            │                                     │
 121a254c │ Vorschau ───────────────────────────────────────────────────────────────── │                                     │
+eed5090b │ ( 9/11) Aktualisiert wird kitty                    [══════ +3200 ═▒▒] 100% │                                     │
 617904d3 │ Optionale Abhängigkeiten für kitty                                         │                                     │
 ef4159f2 │     imagemagick: Bilder mit icat anzeigen [installiert]                    │                                     │
 d4084b4a │ (10/11) Aktualisiert wird zig                      [══════ +3200 ═▒▒] 100% ├─────────────────────────────────────┤
@@ -66,7 +66,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 116x30, 0 wraps
-f57f
+8f12
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -78,11 +78,11 @@ c31dcd74 │  · railgun         ⣀⡠⠤⠤⠤⠔⠒⠒⠒⠒⠒⠉⠉⠉⠉�
 cb900ada │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━─────────────────────────   61%   │                                     │
 f9311599 │  · matrix          ﾌﾊｶｴｲﾋﾉﾇｳｱﾜﾈﾆﾄﾝﾛﾙﾅﾃﾁﾚﾘﾖﾂﾀｾﾗﾕﾓｿｽｻﾔﾒ─────────────·  73%   │ Klassische Reihe                    │
 a26b245c │  · nachleuchten    ───────────────────────────────━━━━━━━━────────   84%   │                                     │
-decef476 │  · synchro        ▕▒▒⣀⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒┃⣀▏  96%   │ F10 speichert die Auswahl.          │
-02d68107 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  100%   │                                     │
-138ecf68 │  · Zufall         ▕▒▒⣀⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀▏ 100%   │                                     │
+573b074d │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▓▒   96%   │ F10 speichert die Auswahl.          │
+b3833325 │  · Zufall         ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  100%    │                                     │
 7324fefc │                                                                            │                                     │
 121a254c │ Vorschau ───────────────────────────────────────────────────────────────── │                                     │
+eed5090b │ ( 9/11) Aktualisiert wird kitty                    [══════ +3200 ═▒▒] 100% │                                     │
 617904d3 │ Optionale Abhängigkeiten für kitty                                         │                                     │
 ef4159f2 │     imagemagick: Bilder mit icat anzeigen [installiert]                    │                                     │
 d4084b4a │ (10/11) Aktualisiert wird zig                      [══════ +3200 ═▒▒] 100% ├─────────────────────────────────────┤
@@ -99,7 +99,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == effects · 116x30, 0 wraps
-87b0 d9c6
+6142 5876
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 a7d719b7 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -112,12 +112,12 @@ ef516025 │     Kostet             am Anfang nichts, am Ende zwei Sekunden     
 4e6836f5 │ Vorschau ───────────────────────────────────────────────────────────────── │ Testbild.                           │
 7324fefc │                                                                            │                                     │
 0b7b81b8 │ Aus: Ein Lauf beginnt mit dem Kopf und endet mit dem Lagebericht.          │ Eine Rückfrage oder eine Taste      │
-acbd23a0 │                                                                            │ beendet es vorzeitig.               │
-85baf1d5 │                                                                            │ Kanji-Themes erzählen stattdessen   │
-811cf5c5 │                                                                            │ eine Folge. Abfragen, Pipes und     │
-3ca6fd5a │                                                                            │ Skripte bleiben unberührt.          │
+3db317fa │                                                                            │ beendet es vorzeitig. Abfragen,     │
+e928b029 │                                                                            │ Pipes und Skripte bleiben           │
+5210ea0d │                                                                            │ unberührt.                          │
 7324fefc │                                                                            │                                     │
 e33123b3 │                                                                            │ Enter schaltet um.                  │
+7324fefc │                                                                            │                                     │
 575c5483 │                                                                            ├─────────────────────────────────────┤
 96dbec27 │                                                                            │ →←    Reiter wählen                 │
 f59c8662 │                                                                            │ ↑↓    Eintrag wählen                │
@@ -132,7 +132,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == tube on · 116x30, 0 wraps
-d843 38b1
+8321 cff8
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 74f20403 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -145,12 +145,12 @@ ef516025 │     Kostet             am Anfang nichts, am Ende zwei Sekunden     
 4e6836f5 │ Vorschau ───────────────────────────────────────────────────────────────── │ Testbild.                           │
 0ad67959 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │                                     │
 85ca550b │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Eine Rückfrage oder eine Taste      │
-faa9a06f │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ beendet es vorzeitig.               │
-2554f7e5 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Kanji-Themes erzählen stattdessen   │
-7ec0f6aa │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ eine Folge. Abfragen, Pipes und     │
-8867e7c3 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Skripte bleiben unberührt.          │
-330542da │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │                                     │
-e33123b3 │                                                                            │ Enter schaltet um.                  │
+afd51e63 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ beendet es vorzeitig. Abfragen,     │
+9c10583b │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Pipes und Skripte bleiben           │
+e7911147 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ unberührt.                          │
+1689a12a │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │                                     │
+3044612b │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Enter schaltet um.                  │
+7324fefc │                                                                            │                                     │
 575c5483 │                                                                            ├─────────────────────────────────────┤
 96dbec27 │                                                                            │ →←    Reiter wählen                 │
 f59c8662 │                                                                            │ ↑↓    Eintrag wählen                │
@@ -165,7 +165,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == tube off · 116x30, 0 wraps
-2f3e
+207e
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 74f20403 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -178,12 +178,12 @@ ef516025 │     Kostet             am Anfang nichts, am Ende zwei Sekunden     
 4e6836f5 │ Vorschau ───────────────────────────────────────────────────────────────── │ Testbild.                           │
 7324fefc │                                                                            │                                     │
 0b7b81b8 │ Aus: Ein Lauf beginnt mit dem Kopf und endet mit dem Lagebericht.          │ Eine Rückfrage oder eine Taste      │
-acbd23a0 │                                                                            │ beendet es vorzeitig.               │
-85baf1d5 │                                                                            │ Kanji-Themes erzählen stattdessen   │
-811cf5c5 │                                                                            │ eine Folge. Abfragen, Pipes und     │
-3ca6fd5a │                                                                            │ Skripte bleiben unberührt.          │
+3db317fa │                                                                            │ beendet es vorzeitig. Abfragen,     │
+e928b029 │                                                                            │ Pipes und Skripte bleiben           │
+5210ea0d │                                                                            │ unberührt.                          │
 7324fefc │                                                                            │                                     │
 e33123b3 │                                                                            │ Enter schaltet um.                  │
+7324fefc │                                                                            │                                     │
 575c5483 │                                                                            ├─────────────────────────────────────┤
 96dbec27 │                                                                            │ →←    Reiter wählen                 │
 f59c8662 │                                                                            │ ↑↓    Eintrag wählen                │
@@ -198,7 +198,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == matrix chosen · 116x30, 0 wraps
-49cf 482d 8fa5 4353
+0c1a 98ca 7c4c d74b
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -210,23 +210,23 @@ e7b40d7e │  · railgun         ⣀⡠⠤⠤⠤⠔⠒⠒⠒⠒⠒⠉⠉⠉⠉�
 2e260ea8 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    9%   │                                     │
 bdaac723 │▎ • matrix          ﾒﾝｹｺﾅﾎﾏﾚｶｷ─────────────────────────────────────·  21%   │ Klassische Reihe                    │
 9322178d │  · nachleuchten    ────────━━━━━━━━───────────────────────────────   33%   │                                     │
-71d9b1c4 │  · synchro        ▕▒▒⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀┃⠢⠊⠑⠒⢄⣀⠔⠒⠊⠡⠒⢂⣀⡐⠤⠉⠉⠊⢂⡠⢄⡠⠑⠒▏  45%   │ F10 speichert die Auswahl.          │
-30a252c2 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━▒▒▒░░················   56%   │                                     │
-d83a5ea8 │  · Zufall         [═══━═══━═══━═══━═══━═══━═══━═══▒▒▪  ▪  ▪  ▪  ▒▒]  68%   │                                     │
+6bd9535a │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━▓▒▒░░·····················   45%   │ F10 speichert die Auswahl.          │
+053963e1 │  · Zufall          ━━━━━━━━━━━━━━━━━━━━━━━━───────────────────────   56%   │                                     │
 7324fefc │                                                                            │                                     │
 121a254c │ Vorschau ───────────────────────────────────────────────────────────────── │                                     │
 959854e0 │ ▍FETCH   Pakete werden empfangen …                                         │                                     │
 cc8768ba │    ｲｲﾂ  ｸ  ｱ      ｹ ﾗｶ       ﾏ  ｽ  ﾃ  ﾅ ﾓ ｿﾃ   ﾜﾂ   ｶﾙﾘﾜ  ﾏｴ ｷ   ﾇ  ﾌﾜ     │                                     │
-6a9b17df │    ﾘｼﾘ  ﾒ  ﾏ      ﾍ  ﾏ      ﾔﾇ  ｴ  ｳ  ﾕ ﾑ ﾂﾅ   ｽｶ   ﾄｶﾏｻ  ｹﾐ ﾉ ﾍ ﾙ   ｴｷ    ├─────────────────────────────────────┤
-5fe7bc84 │    ｶﾕ   ﾖ  ｳ ｺ    ﾙ  ｺ      ﾚﾇ     ｼ    ﾗ  ｷ   ﾊﾏ   ｺﾐﾌﾋ  ｿﾔ ﾍ ﾄ      ﾚ    │ →←    Reiter wählen                 │
-f02395cd │    ﾜﾋ   ﾓ  ﾘ ﾕ       ﾐ      ﾙ      ﾀ       ｽ   ｿﾓ   ｽﾏﾗﾘ  ｻ  ﾓ ｸ      ﾂ    │ ↑↓    Eintrag wählen                │
-493cfaa5 │    ﾊ    ｽ  ｻ ﾄ       ｿ      ﾜ      ﾀ       ｸ   ﾛ    ﾘｳ ﾋ  ﾊ  ﾖ ﾈ      ﾇ    │ Enter Auswählen                     │
-5583c6a5 │    ────────────────────────────────────────────━─────────────────────────  │ Rück  Eintrag zurücksetzen          │
-6c507923 │    195,1 MiB von 304,8 MiB  196,4 MiB/s           5/8 Pakete · noch 00:01  │ F2    Sprache                       │
-ac0e6a70 │    linux-7.3.8ﾄﾊﾂｷｺﾗﾄﾈﾚﾖｵｵｳ               65,9 MiB   47 %                  │ F5    Volle Demo                    │
-969f399c │    zig-0.17.1-2ﾐﾍﾐﾅﾉｸﾚ                    45,9 MiB   67 %                  │ F9    Standardwerte                 │
-28aeb819 │    mesa-1:26.2.0-1ｿｵｼﾏﾀﾕｽ                 29,9 MiB   71 %                  │ F10   Speichern & Beenden           │
-e2043b9c │    hyprland-0.58.0-1-x86_64               18,4 MiB  ✓                      │ Esc   Beenden                       │
+005b2914 │    ﾘｼﾘ  ﾒ  ﾏ      ﾍ  ﾏ      ﾔﾇ  ｴ  ｳ  ﾕ ﾑ ﾂﾅ   ｽｶ   ﾄｶﾏｻ  ｹﾐ ﾉ ﾍ ﾙ   ｴｷ    │                                     │
+16ad3e99 │    ｶﾕ   ﾖ  ｳ ｺ    ﾙ  ｺ      ﾚﾇ     ｼ    ﾗ  ｷ   ﾊﾏ   ｺﾐﾌﾋ  ｿﾔ ﾍ ﾄ      ﾚ    ├─────────────────────────────────────┤
+8a01b1eb │    ﾜﾋ   ﾓ  ﾘ ﾕ       ﾐ      ﾙ      ﾀ       ｽ   ｿﾓ   ｽﾏﾗﾘ  ｻ  ﾓ ｸ      ﾂ    │ →←    Reiter wählen                 │
+48927a21 │    ﾊ    ｽ  ｻ ﾄ       ｿ      ﾜ      ﾀ       ｸ   ﾛ    ﾘｳ ﾋ  ﾊ  ﾖ ﾈ      ﾇ    │ ↑↓    Eintrag wählen                │
+e137e4f2 │    ────────────────────────────────────────────━─────────────────────────  │ Enter Auswählen                     │
+5296f7df │    195,1 MiB von 304,8 MiB  196,4 MiB/s           5/8 Pakete · noch 00:01  │ Rück  Eintrag zurücksetzen          │
+2bcd7576 │    linux-7.3.8ﾄﾊﾂｷｺﾗﾄﾈﾚﾖｵｵｳ               65,9 MiB   47 %                  │ F2    Sprache                       │
+153872a5 │    zig-0.17.1-2ﾐﾍﾐﾅﾉｸﾚ                    45,9 MiB   67 %                  │ F5    Volle Demo                    │
+990dcf99 │    mesa-1:26.2.0-1ｿｵｼﾏﾀﾕｽ                 29,9 MiB   71 %                  │ F9    Standardwerte                 │
+7e6404b3 │    hyprland-0.58.0-1-x86_64               18,4 MiB  ✓                      │ F10   Speichern & Beenden           │
+d91523b7 │    kitty-0.51.2-1-x86_64                  15,9 MiB  ✓                      │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
@@ -462,7 +462,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 116x30, 0 wraps
-db59 3be1 3be1 3be1 3be1 3be1 3be1 3be1
+c382 24db 24db 24db 24db 24db 24db 24db
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 74f20403 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -475,12 +475,12 @@ c6a31da7 │ •── Blitze                    aus                            
 9a7f509e │ •── Raketen                   aus                                          │ Testbild.                           │
 2826a6fb │ •── Zwei Pillen               aus                                          │                                     │
 3c78ff4b │▎•── Bildröhre                 aus                                          │ Eine Rückfrage oder eine Taste      │
-85de4b45 │     Kostet             nichts: kommt nur bei Störung oder Leerlauf         │ beendet es vorzeitig.               │
-03b74ef8 │     Gilt für           Update · Installation · Entfernen                   │ Kanji-Themes erzählen stattdessen   │
-811cf5c5 │                                                                            │ eine Folge. Abfragen, Pipes und     │
-ce26ee42 │ Vorschau ───────────────────────────────────────────────────────────────── │ Skripte bleiben unberührt.          │
-7324fefc │                                                                            │                                     │
-246244e8 │ Aus: Ein Lauf beginnt mit dem Kopf und endet mit dem Lagebericht.          │ Enter schaltet um.                  │
+e5c72035 │     Kostet             nichts: kommt nur bei Störung oder Leerlauf         │ beendet es vorzeitig. Abfragen,     │
+97ad6a90 │     Gilt für           Update · Installation · Entfernen                   │ Pipes und Skripte bleiben           │
+5210ea0d │                                                                            │ unberührt.                          │
+121a254c │ Vorschau ───────────────────────────────────────────────────────────────── │                                     │
+e33123b3 │                                                                            │ Enter schaltet um.                  │
+54b67e26 │ Aus: Ein Lauf beginnt mit dem Kopf und endet mit dem Lagebericht.          │                                     │
 575c5483 │                                                                            ├─────────────────────────────────────┤
 96dbec27 │                                                                            │ →←    Reiter wählen                 │
 f59c8662 │                                                                            │ ↑↓    Eintrag wählen                │
@@ -495,7 +495,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == last effect switched · 116x30, 0 wraps
-fa51
+9c8b
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 74f20403 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -508,12 +508,12 @@ c6a31da7 │ •── Blitze                    aus                            
 9a7f509e │ •── Raketen                   aus                                          │ Testbild.                           │
 2826a6fb │ •── Zwei Pillen               aus                                          │                                     │
 99dc7171 │▎──• Bildröhre                 an                                           │ Eine Rückfrage oder eine Taste      │
-85de4b45 │     Kostet             nichts: kommt nur bei Störung oder Leerlauf         │ beendet es vorzeitig.               │
-03b74ef8 │     Gilt für           Update · Installation · Entfernen                   │ Kanji-Themes erzählen stattdessen   │
-811cf5c5 │                                                                            │ eine Folge. Abfragen, Pipes und     │
-ce26ee42 │ Vorschau ───────────────────────────────────────────────────────────────── │ Skripte bleiben unberührt.          │
-0ad67959 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │                                     │
-e64acad6 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Enter schaltet um.                  │
+e5c72035 │     Kostet             nichts: kommt nur bei Störung oder Leerlauf         │ beendet es vorzeitig. Abfragen,     │
+97ad6a90 │     Gilt für           Update · Installation · Entfernen                   │ Pipes und Skripte bleiben           │
+5210ea0d │                                                                            │ unberührt.                          │
+121a254c │ Vorschau ───────────────────────────────────────────────────────────────── │                                     │
+ba4bb797 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Enter schaltet um.                  │
+e359879c │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │                                     │
 85c6dd31 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ├─────────────────────────────────────┤
 64b6eec0 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ →←    Reiter wählen                 │
 1211cbb8 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ ↑↓    Eintrag wählen                │
@@ -528,7 +528,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade again · 116x30, 0 wraps
-01c1
+6e9d
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 a7d719b7 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -541,12 +541,12 @@ ef516025 │     Kostet             am Anfang nichts, am Ende zwei Sekunden     
 4e6836f5 │ Vorschau ───────────────────────────────────────────────────────────────── │ Testbild.                           │
 0ad67959 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │                                     │
 85ca550b │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Eine Rückfrage oder eine Taste      │
-faa9a06f │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ beendet es vorzeitig.               │
-2554f7e5 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Kanji-Themes erzählen stattdessen   │
-7ec0f6aa │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ eine Folge. Abfragen, Pipes und     │
-8867e7c3 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Skripte bleiben unberührt.          │
-330542da │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │                                     │
-e33123b3 │                                                                            │ Enter schaltet um.                  │
+afd51e63 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ beendet es vorzeitig. Abfragen,     │
+9c10583b │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Pipes und Skripte bleiben           │
+e7911147 │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ unberührt.                          │
+1689a12a │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │                                     │
+3044612b │ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ │ Enter schaltet um.                  │
+7324fefc │                                                                            │                                     │
 575c5483 │                                                                            ├─────────────────────────────────────┤
 96dbec27 │                                                                            │ →←    Reiter wählen                 │
 f59c8662 │                                                                            │ ↑↓    Eintrag wählen                │
@@ -1077,7 +1077,7 @@ e2bde459
 0ba3048e                                  Kein Neustart nötig. Das nächste yay läuft damit.
 
 == saved · 116x30, 0 wraps
-a103 1667 aa8c 481b 481b 481b
+a103 1667 3342 736a 736a 736a
 e2bde459
 e2bde459
 e2bde459
@@ -1090,7 +1090,7 @@ e2bde459
 e2bde459
 e2bde459
 e2bde459
-5f55b704                           [═══════════════════════════════════════════════ +400 ═▒▒] 100%
+aaeab076                           [═══════════════════════════════════════════════ +800 ═▒▒] 100%
 e2bde459
 ce2f869b                                              Konfiguration gespeichert
 3e49f0ff                                                    arcade · keine
