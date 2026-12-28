@@ -239,7 +239,7 @@ TABS = {"de": ("Themes", "Effekte", "Funktionen", "Info", "Speichern & Beenden")
 WORDS = {"de": ("Update-Theme", "Gilt für", "Manifest vor dem", "Diese Maschine", "Änderungen verwerfen"),
          "en": ("Update theme", "Applies to", "Pre-upgrade manifest", "This machine", "Discard changes")}
 
-FIRST_EFFECT = {("nachleuchten", "de"): "Lichtmalerei", ("nachleuchten", "en"): "Light painting", ("boss-hp", "de"): "Nebelwand", ("boss-hp", "en"): "Fog gate", ("thermoptik", "de"): "Kaltstart"}
+FIRST_EFFECT = {("nachleuchten", "de"): "Lichtmalerei", ("nachleuchten", "en"): "Light painting", ("boss-hp", "de"): "Nebelwand", ("boss-hp", "en"): "Fog gate", ("thermoptik", "de"): "Kaltstart", ("crt84", "de"): "Speichertest"}
 
 
 def sound(s):
@@ -495,7 +495,7 @@ def killed(new):
 
 
 SIZES = ((116, 30), (100, 40), (89, 30), (60, 18), (200, 60))
-jobs = [every_page(c, r, l, t) for i, (c, r) in enumerate(SIZES) for l, t in (("de", ("mohawk-ii", "thermoptik", "nachleuchten")[i % 3]), ("en", ("arcade", "boss-hp", "random")[i % 3]))]
+jobs = [every_page(c, r, l, t) for i, (c, r) in enumerate(SIZES) for l, t in (("de", ("mohawk-ii", "thermoptik", "nachleuchten", "crt84")[i % 4]), ("en", ("arcade", "boss-hp", "random")[i % 3]))]
 jobs += [too_small, saving, saving_stays, discarding, not_writable, language, language_of_the_call, features, tube, effects, defaults, mouse, taking_back, papers, full_demo, pictures, odd_input, killed]
 
 

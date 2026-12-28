@@ -1,6 +1,6 @@
 == themes · 116x30, 0 wraps
-578c 17e7 2a43 b4e5 69cc c4b2 df67 5779 a62d d567 c9af 241d 00ce ea9b 06d4 117a 8f2d 7e4c 2ff3 8e7b bf72 ee36 c3a1 2b5a
-e91a ed0f a0ba 3cde bf28 0eb2
+daa6 3d15 baa2 619a e099 528c 47b8 45c5 385a 60c7 9041 8547 9799 6750 6004 bc6c 22ed cb17 e021 d25b 3dce 2dd1 12be 348e
+5c80 eb0b 65df 2db7 27f4 a649
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -13,13 +13,13 @@ c27ae02d │  · boss-hp         ━━━━━━━━━━━━━━━�
 33507774 │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆﾈｱﾛﾝﾆﾃﾅﾛ─────────────────────────·  47%   │ Ist gespeichert.                    │
 4ead5c1c │  · nachleuchten    ────────────────────━━━━━━━━───────────────────   59%   │                                     │
 af490341 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▓▒▒░░·········   70%   │                                     │
-f103e6b7 │  · Zufall          ━━━━━━━━━━━━───────────────────────────────────   82%   │                                     │
+decc89d3 │  · crt84           ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄   82%   │                                     │
+6de38125 │  · Zufall          ⣀⡠⠤⠤⠤⠔⠒⠒⠒⠒⠒⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠒⠒⠒⠒⠒⠢⠤⠤⠄⠄⡀   94%   │                                     │
 7324fefc │                                                                            │                                     │
 121a254c │ Vorschau ───────────────────────────────────────────────────────────────── │                                     │
-12a03bff │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                                                │                                     │
-d4238f97 │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                                                │                                     │
-8734ef39 │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                                                │                                     │
-770c2c21 │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                                                ├─────────────────────────────────────┤
+97ee89b5 │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒                                                           │                                     │
+e5ed3d2d │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒    ✓ 11 aktualisiert in 00:03                             │                                     │
+87285254 │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒                                                           ├─────────────────────────────────────┤
 a05a0e80 │ │                                                                          │ →←    Reiter wählen                 │
 929dfe57 │ ◇  HOOKS    Post-transaction-Hooks werden gestartet …              T+00:09 │ ↑↓    Eintrag wählen                │
 13551f0a │ │  ⏻ Arming ConditionNeeds…                                                │ Enter Auswählen                     │
@@ -33,7 +33,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade marked · 116x30, 0 wraps
-57e1 0cce ce2c ef73 573e 8a73 9b42 d00e d1f2 27e0 b981 235f
+731a 1daf 236e 8645 a176 f7bc f492 36df 56fc 0323 5342 1bfe
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -46,10 +46,10 @@ cfaf1fa6 │ Update-Theme                                                   [moh
 00e3f17b │  · matrix          ﾁﾃﾝﾖﾘﾅｾﾀﾚﾓﾕﾂｻｽﾗﾐﾒｿｸｺﾔﾍﾏ────────────────────────·  49%   │ Klassische Reihe                    │
 e43c9065 │  · nachleuchten    ─────────────────────━━━━━━━━──────────────────   61%   │ Enter oder Klick wählt es aus.      │
 ab9605fa │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▒▒▒░░········   73%   │                                     │
-c6cea2a0 │  · Zufall         ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   84%    │                                     │
+8a25aaec │  · crt84           ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄   84%   │                                     │
+358d19d3 │  · Zufall          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▓▒   96%   │                                     │
 7324fefc │                                                                            │                                     │
 121a254c │ Vorschau ───────────────────────────────────────────────────────────────── │                                     │
-eed5090b │ ( 9/11) Aktualisiert wird kitty                    [══════ +3200 ═▒▒] 100% │                                     │
 617904d3 │ Optionale Abhängigkeiten für kitty                                         │                                     │
 ef4159f2 │     imagemagick: Bilder mit icat anzeigen [installiert]                    │                                     │
 d4084b4a │ (10/11) Aktualisiert wird zig                      [══════ +3200 ═▒▒] 100% ├─────────────────────────────────────┤
@@ -66,7 +66,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 116x30, 0 wraps
-8f12
+ae72
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -79,10 +79,10 @@ cb900ada │  · boss-hp         ━━━━━━━━━━━━━━━�
 f9311599 │  · matrix          ﾌﾊｶｴｲﾋﾉﾇｳｱﾜﾈﾆﾄﾝﾛﾙﾅﾃﾁﾚﾘﾖﾂﾀｾﾗﾕﾓｿｽｻﾔﾒ─────────────·  73%   │ Klassische Reihe                    │
 a26b245c │  · nachleuchten    ───────────────────────────────━━━━━━━━────────   84%   │                                     │
 573b074d │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▓▒   96%   │ F10 speichert die Auswahl.          │
-b3833325 │  · Zufall         ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  100%    │                                     │
+a4c00462 │  · crt84           ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%   │                                     │
+f1f69c5c │  · Zufall          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  100%   │                                     │
 7324fefc │                                                                            │                                     │
 121a254c │ Vorschau ───────────────────────────────────────────────────────────────── │                                     │
-eed5090b │ ( 9/11) Aktualisiert wird kitty                    [══════ +3200 ═▒▒] 100% │                                     │
 617904d3 │ Optionale Abhängigkeiten für kitty                                         │                                     │
 ef4159f2 │     imagemagick: Bilder mit icat anzeigen [installiert]                    │                                     │
 d4084b4a │ (10/11) Aktualisiert wird zig                      [══════ +3200 ═▒▒] 100% ├─────────────────────────────────────┤
@@ -198,7 +198,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == matrix chosen · 116x30, 0 wraps
-0c1a 98ca 7c4c d74b
+3bbf e485 0f12 20a8
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -211,22 +211,22 @@ e7b40d7e │  · railgun         ⣀⡠⠤⠤⠤⠔⠒⠒⠒⠒⠒⠉⠉⠉⠉�
 bdaac723 │▎ • matrix          ﾒﾝｹｺﾅﾎﾏﾚｶｷ─────────────────────────────────────·  21%   │ Klassische Reihe                    │
 9322178d │  · nachleuchten    ────────━━━━━━━━───────────────────────────────   33%   │                                     │
 6bd9535a │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━▓▒▒░░·····················   45%   │ F10 speichert die Auswahl.          │
-053963e1 │  · Zufall          ━━━━━━━━━━━━━━━━━━━━━━━━───────────────────────   56%   │                                     │
+d5c4bb11 │  · crt84           ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄   56%   │                                     │
+d83a5ea8 │  · Zufall         [═══━═══━═══━═══━═══━═══━═══━═══▒▒▪  ▪  ▪  ▪  ▒▒]  68%   │                                     │
 7324fefc │                                                                            │                                     │
 121a254c │ Vorschau ───────────────────────────────────────────────────────────────── │                                     │
 959854e0 │ ▍FETCH   Pakete werden empfangen …                                         │                                     │
 cc8768ba │    ｲｲﾂ  ｸ  ｱ      ｹ ﾗｶ       ﾏ  ｽ  ﾃ  ﾅ ﾓ ｿﾃ   ﾜﾂ   ｶﾙﾘﾜ  ﾏｴ ｷ   ﾇ  ﾌﾜ     │                                     │
-005b2914 │    ﾘｼﾘ  ﾒ  ﾏ      ﾍ  ﾏ      ﾔﾇ  ｴ  ｳ  ﾕ ﾑ ﾂﾅ   ｽｶ   ﾄｶﾏｻ  ｹﾐ ﾉ ﾍ ﾙ   ｴｷ    │                                     │
-16ad3e99 │    ｶﾕ   ﾖ  ｳ ｺ    ﾙ  ｺ      ﾚﾇ     ｼ    ﾗ  ｷ   ﾊﾏ   ｺﾐﾌﾋ  ｿﾔ ﾍ ﾄ      ﾚ    ├─────────────────────────────────────┤
-8a01b1eb │    ﾜﾋ   ﾓ  ﾘ ﾕ       ﾐ      ﾙ      ﾀ       ｽ   ｿﾓ   ｽﾏﾗﾘ  ｻ  ﾓ ｸ      ﾂ    │ →←    Reiter wählen                 │
-48927a21 │    ﾊ    ｽ  ｻ ﾄ       ｿ      ﾜ      ﾀ       ｸ   ﾛ    ﾘｳ ﾋ  ﾊ  ﾖ ﾈ      ﾇ    │ ↑↓    Eintrag wählen                │
-e137e4f2 │    ────────────────────────────────────────────━─────────────────────────  │ Enter Auswählen                     │
-5296f7df │    195,1 MiB von 304,8 MiB  196,4 MiB/s           5/8 Pakete · noch 00:01  │ Rück  Eintrag zurücksetzen          │
-2bcd7576 │    linux-7.3.8ﾄﾊﾂｷｺﾗﾄﾈﾚﾖｵｵｳ               65,9 MiB   47 %                  │ F2    Sprache                       │
-153872a5 │    zig-0.17.1-2ﾐﾍﾐﾅﾉｸﾚ                    45,9 MiB   67 %                  │ F5    Volle Demo                    │
-990dcf99 │    mesa-1:26.2.0-1ｿｵｼﾏﾀﾕｽ                 29,9 MiB   71 %                  │ F9    Standardwerte                 │
-7e6404b3 │    hyprland-0.58.0-1-x86_64               18,4 MiB  ✓                      │ F10   Speichern & Beenden           │
-d91523b7 │    kitty-0.51.2-1-x86_64                  15,9 MiB  ✓                      │ Esc   Beenden                       │
+6a9b17df │    ﾘｼﾘ  ﾒ  ﾏ      ﾍ  ﾏ      ﾔﾇ  ｴ  ｳ  ﾕ ﾑ ﾂﾅ   ｽｶ   ﾄｶﾏｻ  ｹﾐ ﾉ ﾍ ﾙ   ｴｷ    ├─────────────────────────────────────┤
+5fe7bc84 │    ｶﾕ   ﾖ  ｳ ｺ    ﾙ  ｺ      ﾚﾇ     ｼ    ﾗ  ｷ   ﾊﾏ   ｺﾐﾌﾋ  ｿﾔ ﾍ ﾄ      ﾚ    │ →←    Reiter wählen                 │
+f02395cd │    ﾜﾋ   ﾓ  ﾘ ﾕ       ﾐ      ﾙ      ﾀ       ｽ   ｿﾓ   ｽﾏﾗﾘ  ｻ  ﾓ ｸ      ﾂ    │ ↑↓    Eintrag wählen                │
+493cfaa5 │    ﾊ    ｽ  ｻ ﾄ       ｿ      ﾜ      ﾀ       ｸ   ﾛ    ﾘｳ ﾋ  ﾊ  ﾖ ﾈ      ﾇ    │ Enter Auswählen                     │
+5583c6a5 │    ────────────────────────────────────────────━─────────────────────────  │ Rück  Eintrag zurücksetzen          │
+6c507923 │    195,1 MiB von 304,8 MiB  196,4 MiB/s           5/8 Pakete · noch 00:01  │ F2    Sprache                       │
+ac0e6a70 │    linux-7.3.8ﾄﾊﾂｷｺﾗﾄﾈﾚﾖｵｵｳ               65,9 MiB   47 %                  │ F5    Volle Demo                    │
+969f399c │    zig-0.17.1-2ﾐﾍﾐﾅﾉｸﾚ                    45,9 MiB   67 %                  │ F9    Standardwerte                 │
+28aeb819 │    mesa-1:26.2.0-1ｿｵｼﾏﾀﾕｽ                 29,9 MiB   71 %                  │ F10   Speichern & Beenden           │
+e2043b9c │    hyprland-0.58.0-1-x86_64               18,4 MiB  ✓                      │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
@@ -528,7 +528,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade again · 116x30, 0 wraps
-6e9d
+fc98
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 a7d719b7 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -594,7 +594,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: standard · 116x30, 0 wraps
-203f 8054 8054 8054
+62eb c15a c15a c15a
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 619430cb    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 1a739137 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -602,8 +602,8 @@ c36b3e66 ╰──────────────────────�
 fdd7c062 │                                                                            │ Themes, ohne Bildröhre.             │
 5c1fc290 │  · Still       nur Kopfzeilen und Balken                                   │                                     │
 b50f4110 │▎ · Standard    das Bild des Themes, ohne Bildröhre                         │ mohawk-ii, railgun, boss-hp,        │
-6d223cf6 │  • Kino        alles an, mit Bildröhre                                     │ matrix, nachleuchten und            │
-0a3fc9da │                                                                            │ thermoptik zeichnen Downloads und   │
+559644e3 │  • Kino        alles an, mit Bildröhre                                     │ matrix, nachleuchten, thermoptik    │
+e1396865 │                                                                            │ und crt84 zeichnen Downloads und    │
 2ea1da1f │ Funktionen                                                                 │ Installation als ein Bild, die      │
 b577caed │ ──• Manifest vor dem „Ja“      an                                          │ anderen Themes zeigen ihre          │
 118e3fed │ ──• Download-Gesamtbild        an                                          │ Balken.                             │
@@ -726,7 +726,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 116x30, 0 wraps
-a6a7 2fd2 86a3 8e71
+3a90 684c 49f9 aa04
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 619430cb    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 1a739137 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -743,8 +743,8 @@ e96457b4 │                                                                    
 5ac694ec │ ──• Hook-Bühne                 an                                          │ railgun ein Schuss in der           │
 4b520fe4 │ ──• Lagebericht am Ende        an                                          │ Schusstafel, in thermoptik lassen   │
 f6ae446c │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │ sie ein geschmolzenes Bild          │
-8f59c0af │                                                                            │ erstarren. Meldungen wie .pacnew    │
-fffafff6 │ Vorschau ───────────────────────────────────────────────────────────────── │ erscheinen wie gewohnt darüber.     │
+08a091a0 │                                                                            │ erstarren, in crt84 fangen sie      │
+d6c2a4b6 │ Vorschau ───────────────────────────────────────────────────────────────── │ die Zeilen einer Bildröhre ein.     │
 f6fcfe98 │    ▍ ⏻ Danach Neustart empfohlen: neuer Kernel (linux)                     ├─────────────────────────────────────┤
 cf3d1b13 │    ▍ ↪ Danach neu anmelden: Hyprland-Stack (hyprland)                      │ →←    Reiter wählen                 │
 72a35304 │    ▍ • 2 große Versionssprünge                                             │ ↑↓    Eintrag wählen                │
@@ -1077,7 +1077,7 @@ e2bde459
 0ba3048e                                  Kein Neustart nötig. Das nächste yay läuft damit.
 
 == saved · 116x30, 0 wraps
-a103 1667 3342 736a 736a 736a
+a103 1667 aa8c 481b 481b 481b
 e2bde459
 e2bde459
 e2bde459
@@ -1090,7 +1090,7 @@ e2bde459
 e2bde459
 e2bde459
 e2bde459
-aaeab076                           [═══════════════════════════════════════════════ +800 ═▒▒] 100%
+5f55b704                           [═══════════════════════════════════════════════ +400 ═▒▒] 100%
 e2bde459
 ce2f869b                                              Konfiguration gespeichert
 3e49f0ff                                                    arcade · keine

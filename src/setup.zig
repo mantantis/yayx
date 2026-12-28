@@ -89,7 +89,7 @@ pub fn differs(a: Config, b: Config, f: Field) bool {
 }
 
 /// What a profile sets.
-const profiled = [_]Field{ .manifest, .download_graph, .install_mosaic, .hook_stage, .report, .tube } ++ matrix_effects ++ night_effects ++ boss_effects ++ rail_effects ++ thermo_effects;
+const profiled = [_]Field{ .manifest, .download_graph, .install_mosaic, .hook_stage, .report, .tube } ++ matrix_effects ++ night_effects ++ boss_effects ++ rail_effects ++ thermo_effects ++ crt_effects;
 
 const matrix_effects = [_]Field{ .matrix_rabbit, .matrix_burst, .matrix_wave, .matrix_bolts, .matrix_freeze, .matrix_rockets, .matrix_pills };
 
@@ -101,6 +101,8 @@ const rail_effects = [_]Field{ .railgun_rings, .railgun_mrsi, .railgun_mach };
 
 const thermo_effects = [_]Field{ .thermoptik_cold, .thermoptik_flare, .thermoptik_snap, .thermoptik_sensor };
 
+const crt_effects = [_]Field{ .crt84_memory, .crt84_sector, .crt84_reboot, .crt84_logo };
+
 /// What the tab "Effects" offers for a theme: its own ones first.
 pub fn effectsOf(t: Theme) []const Field {
     return switch (t) {
@@ -109,6 +111,7 @@ pub fn effectsOf(t: Theme) []const Field {
         .boss_hp => &(boss_effects ++ [_]Field{.tube}),
         .railgun => &(rail_effects ++ [_]Field{.tube}),
         .thermoptik => &(thermo_effects ++ [_]Field{.tube}),
+        .crt84 => &(crt_effects ++ [_]Field{.tube}),
         else => &.{.tube},
     };
 }

@@ -140,6 +140,13 @@ pub fn pulse(log: []const u8, now: i64) ?Pulse {
     return out;
 }
 
+/// "MemTotal:       32348692 kB" → 32348692
+fn total(meminfo: []const u8) u64 {
+    var it = std.mem.tokenizeAny(u8, meminfo, " \n");
+    while (it.next()) |w| if (std.mem.eql(u8, w, "MemTotal:")) return std.fmt.parseInt(u64, it.next() orelse "", 10) catch 0;
+    return 0;
+}
+
 pub const Sys = struct {
     keep: Allocator,
     io: Io,
@@ -149,6 +156,8 @@ pub const Sys = struct {
     device: []const u8 = "",
     kernel: []const u8 = "",
     packages: usize = 0,
+    /// In KiB, as the kernel says it.
+    memory: u64 = 0,
     pulse: ?Pulse = null,
     hooks: ?std.StringHashMapUnmanaged(f64) = null,
     /// Where the processor says how hot it is, "" if it does not.
@@ -166,6 +175,7 @@ pub const Sys = struct {
         const name = s.read("/sys/class/dmi/id/product_name", 4096) orelse "";
         s.device = model(keep, name) catch "";
         s.packages = s.countPackages() catch 0;
+        s.memory = total(s.glance("/proc/meminfo") orelse ""); // it is in the first line
         if (today()) |now| s.pulse = pulse(s.tail(pacman_log, 6 << 20) orelse "", now);
         return s;
     }
@@ -363,4 +373,10 @@ test "model names" {
     const a = arena.allocator();
     try testing.expectEqualStrings("Atlas 14 HX AI", try model(a, "Atlas 14 HX AI B1XYZG\n"));
     try testing.expectEqualStrings("", try model(a, "To Be Filled By O.E.M."));
+}
+
+test "how much memory there is" {
+    try testing.expectEqual(32348692, total("MemTotal:       32348692 kB\nMemFree:         2498000 kB\n"));
+    try testing.expectEqual(0, total("MemTotal:"));
+    try testing.expectEqual(0, total(""));
 }

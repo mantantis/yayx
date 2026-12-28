@@ -201,7 +201,11 @@ pub const Stream = struct {
         };
         s.run = .{ .gpa = gpa, .keep = s.keep.allocator(), .sys = o.sys, .hooks = o.features.hooks };
         s.kit.fx = o.fx;
-        if (o.sys) |sys| s.kit.kernel = sys.kernel;
+        if (o.sys) |sys| {
+            s.kit.kernel = sys.kernel;
+            s.kit.memory = sys.memory;
+            s.kit.packages = sys.packages;
+        }
         return s;
     }
 
@@ -1292,6 +1296,11 @@ const meltdown: Options = blk: {
     o.theme = .thermoptik;
     break :blk o;
 };
+const office: Options = blk: {
+    var o = bright;
+    o.theme = .crt84;
+    break :blk o;
+};
 const night_ride: Options = blk: {
     var o = bright;
     o.theme = .nachleuchten;
@@ -1381,6 +1390,8 @@ test "the finale comes after a good run, and nobody has to wait for it" {
     no_mrsi.fx.railgun.mrsi = false;
     var no_snap = meltdown;
     no_snap.fx.thermoptik.snap = false;
+    var no_reboot = office;
+    no_reboot.fx.crt84.reboot = false;
     var no_rabbit = bright;
     no_rabbit.fx.matrix.rabbit = false;
     var small = bright;
@@ -1409,6 +1420,10 @@ test "the finale comes after a good run, and nobody has to wait for it" {
         .{ .o = meltdown, .code = 1 },
         .{ .o = meltdown, .hurry = true },
         .{ .o = no_snap, .bow = false },
+        .{ .o = office, .pictures = 40 },
+        .{ .o = office, .code = 1 },
+        .{ .o = office, .hurry = true },
+        .{ .o = no_reboot, .bow = false },
         .{ .o = no_fx, .bow = false },
         .{ .o = small, .bow = false },
         .{ .o = other, .bow = false },

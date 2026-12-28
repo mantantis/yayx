@@ -49,6 +49,10 @@ pub fn phaseLine(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
             const hot = if (p == .WARN) theme.amber else theme.haze_pink;
             return fmt(a, "{f}░{f}▒{f}█ " ++ bold ++ "{s}" ++ reset ++ " {f}{s}" ++ reset, .{ shade(hot, 0.6), hot, cold, try text.pad(a, tag, 7), x.k.tones.ink, body });
         },
+        .crt84 => { // whatever it does, it does it to drive A
+            const hot = if (err or p == .WARN) theme.crt_glow else theme.crt_amber;
+            return fmt(a, "{f}A> " ++ bold ++ "{f}{s}" ++ reset ++ " {f}{s}" ++ reset, .{ shade(theme.crt_amber, 0.6), hot, try text.pad(a, tag, 7), x.k.tones.ink, body });
+        },
         .nachleuchten => { // a tail light in front of every phase
             const hot = if (err) x.k.p.pink else if (p == .WARN) theme.amber else theme.night_red;
             return fmt(a, "{f}━{f}━{f}╸" ++ reset ++ bold ++ "{f}{s}" ++ reset ++ " {f}{s}" ++ reset, .{ shade(hot, 0.35), shade(hot, 0.7), lerp(hot, .white, 0.45), hot, try text.pad(a, tag, 7), x.k.tones.ink, body });
@@ -115,6 +119,7 @@ pub fn banner(x: Ctx, cmd: []const u8) Error![]const u8 {
     if (x.k.theme == .nachleuchten) return fmt(x.a, "{f}━{f}━{f}╸" ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}nachleuchten · {s}" ++ reset ++ "\r\n", .{ shade(theme.night_red, 0.35), shade(theme.night_red, 0.7), lerp(theme.night_red, .white, 0.45), theme.night_red, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 27)) });
     if (x.k.theme == .railgun) return fmt(x.a, "{f}─{f}┼{f}─ " ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}railgun · {s}" ++ reset ++ "\r\n", .{ shade(theme.rail_amber, 0.5), lerp(theme.rail_amber, .white, 0.45), shade(theme.rail_amber, 0.5), theme.rail_amber, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 23)) });
     if (x.k.theme == .thermoptik) return fmt(x.a, "{f}░{f}▒{f}█ " ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}thermoptik · {s}" ++ reset ++ "\r\n", .{ shade(theme.haze_pink, 0.6), theme.haze_pink, theme.haze_blue, theme.haze_blue, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 26)) });
+    if (x.k.theme == .crt84) return fmt(x.a, "{f}A> " ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}crt84 · {s}" ++ reset ++ "\r\n", .{ shade(theme.crt_amber, 0.6), theme.crt_amber, theme.crt_glow, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 20)) });
     if (x.k.theme == .boss_hp) return fmt(x.a, "{f}† " ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}boss-hp · {s}" ++ reset ++ "\r\n", .{ theme.boss_red, theme.boss_gold, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 21)) });
     const shown = if (text.count(cmd) > 44) try fmt(x.a, "{s}...", .{cmd[0..text.offset(cmd, 41)]}) else cmd;
     const bar = try fmt(x.a, "{f}│" ++ reset, .{c.track});

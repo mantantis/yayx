@@ -1,0 +1,93 @@
+== yay -Syu · 80x24, 0 wraps
+2bb6 5114 e4aa 5a09 fb99 a777 06be 2dae 80dd 5102 b19b 6831 0277 6abe 5650 0228 25cd 66e1 6920 0fc2 e784 915e cca6 ed5d
+092c 2e31 2d98 ed22 b1a3 f891 fb6a 71d2 280a 7ae5 66f7 21e5 42ed f1fd b1ce 0901 1a3c 30a1 5291 179e 8b31 3d56 3e65 51bc
+6285 6f8a 3eab 33e3 f78f 63b6 255e c0c6 1810 08e4 3888 3023 7cda b47a d71d e0d7 02e8 02e8 b273 1992 1469 ec68 acc4 a1ad
+7388 0986 e86e 506f e4ae 0b34 8fda fa22 9d6d 0912 b685 3264 d3b5 1d21 e965 682d 42ab 99d1 e95e bf9f fd3b 0e50 d9ee 46b4
+ca4e 03ec 55a5 e9b9 7aaa b25f 155a 36cf c336 b490 ca65 525f daff bd2e 5b17 84fc 302d 1def fd7a eb5a 137f f994 c6c5 c219
+be6c 50ac 5465 df18 4858 ec6a c2ef c044 af23 d97f 7b23 7399 493c 2ecd b37d 652f 84c7 dc68 0dfb 9cd6 8071 3d0b 73fe 4fe4
+5035 0b92 8d75 c538 ddc6 4581 1d64 b688 8493 58b2 5f56 a7a2 0b75 b2d7 90bd a3fe 4b82 a0fd 8cbb 9339 fde3 98e8 902f af9f
+8853 9828 d439 9cd4 a983 290a 97dd b2dc f91a 6c3b 625f 2408 a638 4ba5 00f1 d987 40df 3364 99d3 1153 d191 0594 a762 98fd
+7b74 4300 77dc 5f34 d857 6bcd 70f1 dd22 ce4f 4952 d5fc d032 aa69 eca4 1eb8 c24b b3aa ca64 9269 ee80 d8a7 c9da 14b3 02b5
+a87a e11a af9a 830c 5240 c925 0008 7260 ed87 f5c1 d462 ff28 6365 b297 b3a5 ce84 2398 27ac 5a33 c798 9369 680d 14a8 8d93
+1f89 f026 256c 8fdb 7db9 77cd b5ec f0dd 5793 7c61 e9ac efa0 09c8 41f2 3c5b 10cb a44c 67c5 2186 874a 65f8 73cf c28b e4ee
+8e7b 6c0e f2fb 15dc 073b 93d7 c86c 39f7 ce68 1ef7 9a5a 3190 ae70 d6eb 446b 11f0 5ef6 b24f c1b9 6cd0 0272 bf69 1edc 4667
+b43a 4bb9 b157 1d6b c002 4979 122a 8285 1285 9680 2984 902a 6748 3873 8b00 5537 8ba2 f6ee b7f6 1a67 1d91 da9c 3e02 a1c3
+65ba bd5b 0342 8ce0 bb65 8e4e 8e17 1326 da30 415d dc54 a037 4e58 2f5a 94e6 d05f 278d 2d8b b011 2d90 e0ed 32b3 f9b6 61a9
+eba8 8be6 3458 f507 7c04 d74e 5fc0 2519 8d93 3a81 6463 afc7 3f34 8998 cdbd 5eb9 5094 e459 bd86
+b3e4124a A> YAYX  crt84 · yay -Syu
+8f5a3cf9 A> SYNC    Synchronizing package databases...
+77b42b7e  core                 842.1 KiB  38.4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
+64160456  extra                842.1 KiB  38.4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
+9980dfea  multilib             842.1 KiB  38.4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
+f4e94abf A> UPGRADE Searching AUR for updates...
+2f421da7 A> UPGRADE Starting full system upgrade...
+4b30cc52 resolving dependencies...
+d218cf5a looking for conflicting packages...
+e2bde459
+68df0d57 A> PLAN    MANIFEST · 11 packages · 305.01 MiB download · net 3.95 MiB
+87e70338    ◇ Kernel & boot · 2
+7e19d529    │   intel-ucode      20260812-1    → 20261111-1        7.20 MiB
+a5ea7209    │   linux            7.3.7.arch1-1 → 7.3.8.arch1-1   140.21 MiB
+8ae533bf    ◇ Base system · 1
+c2cfc3b0    │   systemd          259.4-1       → 259.5-1           9.84 MiB
+f59c51e4    ◇ Graphics · 1
+9d31ee56    │   mesa             1:26.1.0-1    → 1:26.2.0-1       42.10 MiB
+2d5d41e6    ◇ Hyprland & desktop · 2
+c78a37ff    │ • hyprland         0.57.1-1      → 0.58.0-1         18.40 MiB
+37594dc6    │   kitty            0.51.1-1      → 0.51.2-1         15.90 MiB
+f9b33583    ◇ Libraries · 2
+3b9ba348    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0.31 MiB
+aa3ab27e    │   python-filelock  4.2.2-1       → 4.2.3-1           0.03 MiB
+15a26961    ◇ Applications & tools · 3
+f2de124e    │ • apparmor         4.1.8-2       → 5.0.2-2           2.10 MiB
+b05142f1    │   tmux             3.8-1         → 3.8_a-1           0.42 MiB
+3afc9feb    │   zig              0.17.0-1      → 0.17.1-2         68.50 MiB
+5fe637b5    ────────────────────────────────────────────────
+6c3c0f24    ▍ ⏻ Reboot recommended afterwards: new kernel (linux)
+ae04164e    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)
+7f7e58c7    ▍ • 2 major updates
+e2bde459
+4779427c :: Proceed with installation? [Y/n] y
+e03fe116 A> FETCH   Retrieving packages...
+ba4057d9    ✓ 8 packages · 304.2 MiB in 00:05 · Ø 60.8 MiB/s · peak 295.9 MiB/s
+d51b523b A> VERIFY  Checking packages …
+086c2e29    ✓ Keys   ✓ Integrity   ✓ Files   ✓ Conflicts   ✓ Disk space
+67c24d02 A> HOOKS   Running pre-transaction hooks...
+8648a99c    ◎ Performing snapper pre sna…  Snapshot #2431 root
+d35e5cf6    ◎ Waiting for limine-snapper…
+de6bd611    ✓ 2 pre hooks in 1 s
+a8783c13 A> INSTALL Processing package changes...
+b784ac6b A> WARN    warning: /etc/pacman.conf installed as /etc/pacman.conf.pacnew
+de4213f4 Optional dependencies for kitty
+d5bf406c     imagemagick: viewing images with icat [installed]
+9ad9eae7 A> HOOKS   Running post-transaction hooks...
+a22e6c72    ⏻ Arming ConditionNeedsUpdate
+bfef4022    ⏻ Reloading system manager c…
+91ab5f97    ⊞ Updating module dependenci…
+acb34847    ⊞ Install DKMS modules         hid-xpadneo, msi_ec → 7.3.8-arch1-1
+cdf997ef    ◈ Updating initramfs           linux 7.3.8-arch1-1 · ◉ sealed · 3 s
+8819a407    ⊙ Signing EFI binaries         ◉ sealed
+9d5a8215    ◎ Performing snapper post sn…  Snapshot #2432 root
+9da9ae02      ▀████▙▖    ▗▟███▛▀    ▗▟██████▖    ▝▜███▙▖     ▄████▀ ▀████▙▖   ▗▟████▀
+25edbd3b        ▀▜███▙▖▗▟███▛▘     ▗████▀████▖     ▝▜███▙▖ ▄████▀     ▀████▙▄▟███▛▘
+d2859c90          ▝▜██████▛▘      ▗████▘ ▝████▖      ▝▜██████▛▀         ▀██████▛▘
+947147f3            ▐████▌       ▗█████████████▖        ████▌          ▄▟███████▙▖
+554cad43            ▐████▌      ▗████▀▀▀▀▀▀▀████▄       ████▌        ▄████▛▘ ▝▜████▄
+6528006d            ▝▀▀▀▀▘      ▀▀▀▀▘       ▝▀▀▀▀▘      ▀▀▀▀▘       ▀▀▀▀▀▘     ▝▀▀▀▀▀
+c6a34512               ▝▀▀█    ▝▀▀▙    ▝▀▀█     ▜▖     ▝▀▀█    ▝▀▀▙    ▗▛▀▙
+257f7612                 ▟▘     ▗▄▛      ▟▘      ▜▖      ▟▘     ▗▄▛    ▝▙▄▛
+62bbfd61                ▐▌  ▗▖    █ ▗▖  ▐▌      ▗▛      ▐▌  ▗▖    █ ▗▖ ▐▌ █
+f13c2662                ▝▘  ▝▘ ▝▀▀▘ ▝▘  ▝▘      ▀       ▝▘  ▝▘ ▝▀▀▘ ▝▘  ▀▀▘
+e2bde459
+b0f03b12    ✓ 11 of 11 packages in 00:14 · 11 upgraded · 7 hooks · reboot recommended
+c8f9782e ╭─ REPORT · 1.7 GiB reclaimable ──────────────────────────────────────────────╮
+a865b593 │   PACKAGE               STATUS                          ACTION          AGE │
+f1c10f25 │   ───────────────────── ─────────────────────────────── ─────────────── ─── │
+44373135 │ ! /etc/pacman.conf      .pacnew pending                 sudo pacdiff        │
+ce221c71 │ ↓ rust, spdlog, chrpath unneeded, 439.0 MiB             yay -Yc         new │
+10b978c1 │ ↓ ~/.cache/yay          1.3 GiB of builds               yay -Sca        5 d │
+70da0358 │ ○ makemkv               flagged out of date             wait                │
+4c7767f3 │ · quickshell            local 0.3.2-1.1 > extra 0.3.2-1 resolves itself     │
+dde22cf0 │ · libretro-mrboom-git   flagged out of date             fine for -git       │
+c5317d33 │ ✓ antigravity-cli       flagged out of date             resolved        4 d │
+4af59545 ╰─ ! check  ↓ clean up  ○ wait  · info  ✓ resolved ───────────────────────────╯

@@ -43,6 +43,19 @@ const dim = rgb(122, 150, 166);
 const faint = rgb(74, 94, 108);
 const look: reel.Look = .{ .hot = theme.haze_blue, .glow = theme.haze_pale, .done = theme.haze_blue, .ink = ink, .dim = dim, .faint = faint, .bar = &thaw };
 
+/// While it is still arriving, whatever has arrived is hot.
+const hot_look: reel.Look = blk: {
+    var o = look;
+    o.bar = &char;
+    break :blk o;
+};
+
+fn char(x: Ctx, cells: usize, part: f64) Error![]const u8 {
+    var b: text.Buf = .empty;
+    try @import("bars.zig").scorch(&b, x.a, cells, part);
+    return b.items;
+}
+
 fn thaw(x: Ctx, cells: usize, part: f64) Error![]const u8 {
     var b: text.Buf = .empty;
     try @import("bars.zig").embers(&b, x.a, cells, part, 0);
@@ -138,21 +151,7 @@ pub fn transfers(s: *stages.Download, x: Ctx, run: *stages.Run, now: f64, final:
     try out.append(a, try both(x, try fmt(a, "{f}{d} %  {f}{s}  {f}{s}", .{ ink, v.pct, dim, got, theme.haze_pink, try x.rate(cur) }), try fmt(a, "{s}{f}{d}/{d} {s} · {s}{s}{s}", .{
         try sensor(x, run, now), dim, v.done, v.all, text.plural(v.all, x.t("package", "Paket"), x.t("packages", "Pakete")), x.t("", "noch "), v.eta, x.t(" left", ""),
     })));
-    // unfinished ones first, so that the list never stands still
-    var room = @min(6, x.rows -| (rows + 6));
-    const nw: usize = @min(34, span(x) -| 30);
-    for ([_]bool{ false, true }) |ready| for (v.items) |d| {
-        if ((d.pct >= 100) != ready or room == 0) continue;
-        room -= 1;
-        var bar: text.Buf = .empty;
-        try @import("bars.zig").scorch(&bar, a, span(x) - nw - 19, flt(d.pct) / 100);
-        try out.append(a, try fmt(a, "   {f}{s}  {f}{s}  {s} {f}{s}" ++ reset, .{
-            if (ready) faint else ink, try text.fitPad(a, d.name, nw),
-            faint,                     try text.padLeft(a, try x.size(d.xfer), 10),
-            bar.items,                 if (ready) x.k.tones.ok else dim,
-            if (ready) "  ✓" else try fmt(a, "{d:>3}", .{d.pct}),
-        }));
-    };
+    try reel.downloads(x, hot_look, v.items, @min(6, x.rows -| (rows + 6)), &out);
     return out;
 }
 

@@ -61,6 +61,7 @@ pub const Theme = enum {
     matrix,
     nachleuchten,
     thermoptik,
+    crt84,
     random,
 
     pub const all = [_]Theme{
@@ -71,6 +72,7 @@ pub const Theme = enum {
         .matrix,
         .nachleuchten,
         .thermoptik,
+        .crt84,
         .random,
     };
 
@@ -118,6 +120,7 @@ pub const Theme = enum {
             .boss_hp => Text.in(.{ .en = "Your packages, a fog gate and a boss with three bars", .de = "Deine Pakete, eine Nebelwand und ein Boss mit drei Balken" }, l),
             .matrix => Text.in(.{ .en = "Rain that knows something, and a white rabbit", .de = "Regen, der etwas weiß, und ein weißes Kaninchen" }, l),
             .thermoptik => Text.in(.{ .en = "Heat is the cloak: your system melts and sets again", .de = "Hitze ist die Tarnung: Dein System schmilzt und erstarrt neu" }, l),
+            .crt84 => Text.in(.{ .en = "An amber PC of 1984 writes your packages to a diskette", .de = "Ein Bernstein-PC von 1984 schreibt deine Pakete auf Diskette" }, l),
             .nachleuchten => Text.in(.{ .en = "A night ride: tail lights, a town and a tunnel", .de = "Nachtfahrt: Rücklichter, eine Stadt und ein Tunnel" }, l),
             .random => Text.in(.{ .en = "Pick a different theme every run", .de = "Bei jedem Lauf ein anderes Theme" }, l),
         };
@@ -161,6 +164,10 @@ pub const Config = struct {
     thermoptik_flare: bool = true,
     thermoptik_snap: bool = true,
     thermoptik_sensor: bool = true,
+    crt84_memory: bool = true,
+    crt84_sector: bool = true,
+    crt84_reboot: bool = true,
+    crt84_logo: bool = true,
 
     /// Every effect: whose it is, its name there and its key here.
     const effects = blk: {
@@ -201,7 +208,7 @@ pub const Config = struct {
 
     pub fn applyProfile(self: *Config, p: Profile) void {
         self.setFx(switch (p) {
-            .quiet => .{ .matrix = .{ .rabbit = false, .burst = false, .wave = false }, .nachleuchten = .{ .paint = false, .tunnel = false, .slide = false }, .boss_hp = .{ .gate = false, .phase = false, .felled = false, .death = false }, .railgun = .{ .rings = false }, .thermoptik = .{ .cold = false, .flare = false, .snap = false, .sensor = false } },
+            .quiet => .{ .matrix = .{ .rabbit = false, .burst = false, .wave = false }, .nachleuchten = .{ .paint = false, .tunnel = false, .slide = false }, .boss_hp = .{ .gate = false, .phase = false, .felled = false, .death = false }, .railgun = .{ .rings = false }, .thermoptik = .{ .cold = false, .flare = false, .snap = false, .sensor = false }, .crt84 = .{ .memory = false, .sector = false, .reboot = false } },
             .standard => .{},
             .cinema => .{ .matrix = .{ .bolts = true, .freeze = true, .rockets = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true }, .boss_hp = .{ .phantoms = true, .messages = true }, .railgun = .{ .mrsi = true, .mach = true } },
         });
@@ -343,6 +350,10 @@ pub const Config = struct {
         thermoptik_flare,
         thermoptik_snap,
         thermoptik_sensor,
+        crt84_memory,
+        crt84_sector,
+        crt84_reboot,
+        crt84_logo,
 
         fn of(name: []const u8) ?Key {
             if (std.mem.eql(u8, name, "cycles")) return .tube; // its name before 0.1.0
