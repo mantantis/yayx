@@ -39,7 +39,7 @@ pub const Grid = enum(u8) {
     chip_b,
     core,
 };
-pub const Icon = enum(u8) { hex_a, hex_b, sync_ok, eye_a, eye_b, eye_open, tail_a, tail_b, spark };
+pub const Icon = enum(u8) { spark };
 
 /// What gets in the way of the yak in `arcade`.
 pub const Bug = enum(u2) { segfault, race, leak, deadlock };
@@ -51,11 +51,6 @@ pub const Sprite = union(enum) {
     /// The same bug on its back.
     beaten: struct { who: Bug, b: bool, hot: bool },
     icon: Icon,
-    /// Kanji, dark on a colored panel or bright.
-    ink: u8,
-    lit: u8,
-    title_kanji: u8,
-    title_digit: u8,
 
     const count = 368;
 
@@ -66,10 +61,6 @@ pub const Sprite = union(enum) {
             .bug => |g| 32 + @as(usize, @backingInt(g.who)) * 2 + @intFromBool(g.b),
             .beaten => |g| 352 + @as(usize, @backingInt(g.who)) * 4 + @as(usize, @intFromBool(g.hot)) * 2 + @intFromBool(g.b),
             .icon => |i| 48 + @as(usize, @backingInt(i)),
-            .ink => |i| 96 + @as(usize, i),
-            .lit => |i| 160 + @as(usize, i),
-            .title_kanji => |i| 224 + @as(usize, i),
-            .title_digit => |i| 240 + @as(usize, i),
         };
     }
 
@@ -78,30 +69,8 @@ pub const Sprite = union(enum) {
     fn size(s: Sprite) Size {
         return switch (s) {
             .grid, .bug, .beaten => .{ .w = 16, .h = 16, .cols = 2, .rows = 1 },
-            .icon, .ink, .lit => .{ .w = 32, .h = 32, .cols = 2, .rows = 1 },
-            .title_kanji => .{ .w = 64, .h = 64, .cols = 4, .rows = 2 },
-            .title_digit => .{ .w = 32, .h = 64, .cols = 2, .rows = 2 },
+            .icon => .{ .w = 32, .h = 32, .cols = 2, .rows = 1 },
         };
-    }
-
-    /// A character of the small kanji set.
-    pub fn smallKanji(cp: u21) ?u8 {
-        return at("同期更新受信導入実行進検証清掃警告異常構築確認審可否次回予計画起動封印", cp);
-    }
-
-    pub fn titleKanji(cp: u21) ?u8 {
-        return at("第話更新導入除去探索終", cp);
-    }
-
-    fn at(set: []const u8, cp: u21) ?u8 {
-        var i: usize = 0;
-        var k: u8 = 0;
-        while (i < set.len) : (k += 1) {
-            const g = text.next(set[i..]);
-            if (g.cp == cp) return k;
-            i += g.len;
-        }
-        return null;
     }
 };
 
@@ -204,7 +173,6 @@ pub const Sheet = struct {
     // -- coloring ------------------------------------------------------------
 
     fn paint(s: *Sheet, sprite: Sprite, px: [][4]u8) Error!void {
-        const n = px.len;
         switch (sprite) {
             .grid => |g| try s.pixelArt(g, null, px),
             .bug => |g| try s.pixelArt(steps(g.who, g.b), null, px),
@@ -213,24 +181,12 @@ pub const Sheet = struct {
                 for (0..8) |y| for (0..16) |x| std.mem.swap([4]u8, &px[y * 16 + x], &px[(15 - y) * 16 + x]);
             },
             .icon => |i| copy(try s.unpack(.icons), @backingInt(i), px),
-            .ink => |i| letters(try s.unpack(.kanji), n * i, rgb(14, 8, 4), px),
-            .lit => |i| letters(try s.unpack(.kanji), n * i, theme.paper, px),
-            .title_kanji => |i| letters(try s.unpack(.kanji_big), n * i, theme.paper, px),
-            .title_digit => |i| letters(try s.unpack(.figures), n * i, theme.paper, px),
         }
     }
 
     fn copy(data: []const u8, i: usize, px: [][4]u8) void {
         const bytes = std.mem.sliceAsBytes(px);
         @memcpy(bytes, data[i * bytes.len ..][0..bytes.len]);
-    }
-
-    /// Two pixels per byte, 16 steps of coverage.
-    fn letters(data: []const u8, from: usize, c: Rgb, px: [][4]u8) void {
-        for (px, from..) |*o, i| {
-            const v = data[i / 2] >> @intCast(i % 2 * 4) & 15;
-            o.* = .{ c.r, c.g, c.b, v * 17 };
-        }
     }
 
     /// The two steps of a bug follow each other in `Grid`.
@@ -330,12 +286,6 @@ test "every sprite unpacks, once, under its own number" {
         try all.append(a, .{ .bug = .{ .who = who, .b = b } });
         for ([_]bool{ false, true }) |hot| try all.append(a, .{ .beaten = .{ .who = who, .b = b, .hot = hot } });
     };
-    for (0..35) |i| {
-        try all.append(a, .{ .ink = @intCast(i) });
-        try all.append(a, .{ .lit = @intCast(i) });
-    }
-    for (0..11) |i| try all.append(a, .{ .title_kanji = @intCast(i) });
-    for (0..10) |i| try all.append(a, .{ .title_digit = @intCast(i) });
     for (all.items) |sprite| {
         const z = sprite.size();
         const rows = try sheet.block(a, sprite);
@@ -349,6 +299,5 @@ test "every sprite unpacks, once, under its own number" {
         .text => std.enums.values(Grid).len * 256,
         .color => |t| t.w * t.h * t.n * 4,
         .light => |t| t.w * t.h * t.n,
-        .letters => |t| t.w * t.h * t.n / 2,
     }, (try sheet.unpack(k)).len);
 }

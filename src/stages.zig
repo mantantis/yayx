@@ -895,7 +895,7 @@ pub const Hooks = struct {
         if (h.image.len > 0) try bits.append(a, try x.hl(h.image, dim, val));
         if (h.seals > 0 or h.enrolled) {
             const files = if (h.seals > 1) try fmt(a, " · {d} {s}", .{ h.seals, x.t("files", "Dateien") }) else "";
-            try bits.append(a, try fmt(a, "{s}{f}◉{f} {s}{s}", .{ try word(x, .SEAL), x.k.tones.accent, dim, x.t("sealed", "versiegelt"), files }));
+            try bits.append(a, try fmt(a, "{f}◉{f} {s}{s}", .{ x.k.tones.accent, dim, x.t("sealed", "versiegelt"), files }));
         }
         return std.mem.join(a, " · ", bits.items);
     }
@@ -923,11 +923,6 @@ pub const Hooks = struct {
         });
     }
 
-    fn word(x: Ctx, w: lines.Word) Error![]const u8 {
-        const s = try classic.lettering(x, w, false, x.k.tones.accent);
-        return if (s.len > 0) fmt(x.a, "{s}" ++ reset ++ " ", .{s}) else "";
-    }
-
     fn scene(x: Ctx, h: *const Hook, now: f64) Error!?[]const u8 {
         const a = x.a;
         const c = x.k.tones;
@@ -938,8 +933,7 @@ pub const Hooks = struct {
         if (h.seals > 0 or h.enrolled or text.starts(h.desc, "sign") or text.has(h.desc, " sign")) {
             const phase: usize = if (h.seals > 0) @min(3, h.seals) else text.idx(now * 5) % 3;
             const what = if (h.sealed.len > 0) try fmt(a, "{s} {s}", .{ h.sealed, x.t("signed", "signiert") }) else x.t("checking signatures", "Signaturen werden geprüft");
-            return try fmt(a, "     {s}{f}{s}" ++ reset ++ " {f}Secure Boot" ++ reset ++ " {f}· {s}" ++ reset, .{
-                try word(x, .SEAL),
+            return try fmt(a, "     {f}{s}" ++ reset ++ " {f}Secure Boot" ++ reset ++ " {f}· {s}" ++ reset, .{
                 c.accent,
                 ([4][]const u8{ "◌", "◔", "◕", "●" })[phase],
                 c.ink,
@@ -951,8 +945,7 @@ pub const Hooks = struct {
             const frac: ?f64 = if (h.image_done) 1 else guess;
             const pct = if (h.image_done) x.t("done", "fertig") else if (frac) |f| try fmt(a, "~{d:>2} %", .{text.idx(f * 100)}) else "";
             const t = now - (if (h.image.len > 0) h.image_t0 else h.t0);
-            return try fmt(a, "     {s}{f}initramfs" ++ reset ++ " {f}· {s}" ++ reset ++ "  {s}  {f}{s} {s}" ++ reset, .{
-                try word(x, .BOOT),
+            return try fmt(a, "     {f}initramfs" ++ reset ++ " {f}· {s}" ++ reset ++ "  {s}  {f}{s} {s}" ++ reset, .{
                 c.ink,
                 c.dim,
                 if (h.image.len > 0) h.image else x.t("building", "wird gebaut"),

@@ -1,6 +1,6 @@
 == themes · 100x40, 0 wraps
-c54b c32a 13e6 562d aa3e 974a 2835 4cd1 e632 8583 3f49 3562 f2c5 fcdc 98fa 13b5 bad3 e602 a300 30b1 35d7 b9df a869 7f9f
-2d65 3bcf 06d4 9fc7 5efc 9668
+0e58 6ecd a03a 37ad f97a dad8 521e df5b 7a90 c2a0 b867 3d53 4797 bbcc f52a 498c c0d1 6092 dd3e 3c36 eb05 37fa c60c 012a
+acbc 607c 8434 8bef 5978 3be5
 af4e740e   F2 Auto · English                      yayx Setup Utility
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -12,11 +12,11 @@ cf09c4ac │  · arcade         [━━━━y ▪  ▪ ●▪  ▪  ▪  ▪●
 19c10627 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━━──────────   35%   │                               │
 907a7f8e │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆﾈｱﾛ────────────────────·  47%   │ ARKHE                         │
 98242e12 │  · nachleuchten    ────────────────━━━━━━───────────────   59%   │ Is saved.                     │
-884202fa │  · synchro        ▕⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠┃⠉⠑⠢⢄⣀⠔⠒⠊⠉⠒▏  70%   │                               │
-cba49b10 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▓▒░░░··   82%   │                               │
-362fa243 │  · random          ⣀⠤⠤⠤⠔⠒⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠑⠒⠒⠒⠢⠤⠤⠄⡀   94%   │                               │
+0e076f76 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━▒▒▒░░······   70%   │                               │
+c198e355 │  · random          ━━━━━━━━━━───────────────────────────   82%   │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+62ce902d │ │  ◎ Waiting for lim…                                            │                               │
 a1e55b0f │ │  ✓ 2 pre hooks in 1 s                                          │                               │
 2fe12862 │ │                                                                │                               │
 4a3a7dfa │ ◇  INSTALL  Processing package changes...                T+00:06 │                               │
@@ -43,7 +43,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade marked · 100x40, 0 wraps
-e5e8 ee48 df82 d7c7 858c f021 e121 fefa 332b 32ab 474f 077f
+62b8 25b0 6a89 a2b1 c813 8c45 623e 06eb e7b4 e5f0 f3aa dcaf
 af4e740e   F2 Auto · English                      yayx Setup Utility
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -55,11 +55,11 @@ fa9a591b │  · railgun         ⣀⠤⠤⠤⠔⠒⠒⠒⠊⠁⠁⠁⠁⠁⠁�
 538a0507 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━───────────   37%   │ +3200                         │
 2672c2a2 │  · matrix          ﾁﾃﾝﾖﾘﾅｾﾀﾚﾓﾕﾂｻｽﾗﾐﾒｿ───────────────────·  49%   │                               │
 3d63e015 │  · nachleuchten    ─────────────────━━━━━━──────────────   61%   │ Classic series                │
-5d84419b │  · synchro        ▕⠒⠉⠉⠢⢄⣀⡠⠔⠊⠉⠑⠤⣀⣀⠤⠒⠉⠉⠢⢄⣀⡠⠔⠉⠉⠑⠤┃⡠⠒⠊⠑⠒⠤⣀⡠⠤▏  73%   │ Enter or click selects it.    │
-c5109573 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▓▒░░░·   84%   │                               │
-bafd3930 │  · random         ▕⠒⠉⠉⠢⢄⣀⡠⠔⠊⠉⠑⠤⣀⣀⠤⠒⠉⠉⠢⢄⣀⡠⠔⠉⠉⠑⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀┃▏  96%   │                               │
+dba3100f │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━▓▒▒░░·····   73%   │ Enter or click selects it.    │
+497a350c │  · random         ⠤⠥⠤⠥⠤⠥⠤⠥⠤⠥⠤⠥⠤⠥⠤⠥⠤⠵⠥⠵⠥⠵⠵⠵⠵⠵⠵⠵⠵⠶⠦⠄⠄⠄⠄⠄⠄   84%    │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+9131d0ad │ ⚙ [INSTALL] Processing package changes...                        │                               │
 ed2bc233 │ ( 1/11) upgrading linux               [═════ +3200 ★ ═════] 100% │                               │
 dc2684ae │ ( 2/11) upgrading intel-ucode         [═════ +3200 ★ ═════] 100% │                               │
 c9bfb12c │ ( 3/11) upgrading systemd             [═════ +3200 ★ ═════] 100% │                               │
@@ -86,7 +86,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 100x40, 0 wraps
-fee7
+e387
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -98,11 +98,11 @@ afb77b6a │  · railgun         ⣀⠤⠤⠤⠔⠒⠒⠒⠊⠉⠉⠉⠉⠉⠉�
 8abd3ee7 │  · boss-hp         ━━━━━━━━━━━━━━━━━────────────────────   61%   │ +3200                         │
 62eef50a │  · matrix          ﾌﾊｶｴｲﾋﾉﾇｳｱﾜﾈﾆﾄﾝﾛﾙﾅﾃﾁﾚﾘﾖﾂﾀｾﾗ──────────·  73%   │                               │
 103dbacf │  · nachleuchten    ─────────────────────────━━━━━━──────   84%   │ Classic series                │
-e305a683 │  · synchro        ▕⣀⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢┃▏  96%   │                               │
-ba6506d0 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  100%   │ F10 saves the selection.      │
-59000a0a │  · random         ▕⣀⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀⣀⠤⠒⠉⠉⠒⢄⣀⡠⠔⠊⠉⠑⠢⣀▏ 100%   │                               │
+a4087da2 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▓   96%   │                               │
+348932f4 │  · random         ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%    │ F10 saves the selection.      │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+9131d0ad │ ⚙ [INSTALL] Processing package changes...                        │                               │
 ed2bc233 │ ( 1/11) upgrading linux               [═════ +3200 ★ ═════] 100% │                               │
 dc2684ae │ ( 2/11) upgrading intel-ucode         [═════ +3200 ★ ═════] 100% │                               │
 c9bfb12c │ ( 3/11) upgrading systemd             [═════ +3200 ★ ═════] 100% │                               │
@@ -129,7 +129,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == effects · 100x40, 0 wraps
-9dde 522d
+b161 745a
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 0eb641f8 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -143,12 +143,12 @@ e259ecbf │ Preview ───────────────────�
 cb762c17 │                                                                  │ a test card stands in.        │
 49732647 │ Off: a run begins with its head and ends with its report.        │                               │
 407198ed │                                                                  │ A question or a key ends it   │
-25d4b831 │                                                                  │ early. Kanji themes tell an   │
-b408597c │                                                                  │ episode instead. Queries,     │
-def35188 │                                                                  │ pipes and scripts stay        │
-993ff901 │                                                                  │ untouched.                    │
+85b4d8a7 │                                                                  │ early. Queries, pipes and     │
+6471c94b │                                                                  │ scripts stay untouched.       │
 8035fd83 │                                                                  │                               │
 9f3cc0ee │                                                                  │ Enter toggles it.             │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -172,7 +172,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == tube on · 100x40, 0 wraps
-9a3c 016d
+828d d943
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -186,12 +186,12 @@ e259ecbf │ Preview ───────────────────�
 cb762c17 │                                                                  │ a test card stands in.        │
 d89c1344 │ Needs kitty or Ghostty 1.4+ — elsewhere only the closing line.   │                               │
 407198ed │                                                                  │ A question or a key ends it   │
-25d4b831 │                                                                  │ early. Kanji themes tell an   │
-b408597c │                                                                  │ episode instead. Queries,     │
-def35188 │                                                                  │ pipes and scripts stay        │
-993ff901 │                                                                  │ untouched.                    │
+85b4d8a7 │                                                                  │ early. Queries, pipes and     │
+6471c94b │                                                                  │ scripts stay untouched.       │
 8035fd83 │                                                                  │                               │
 9f3cc0ee │                                                                  │ Enter toggles it.             │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -215,7 +215,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == tube off · 100x40, 0 wraps
-fa58
+584f
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -229,12 +229,12 @@ e259ecbf │ Preview ───────────────────�
 cb762c17 │                                                                  │ a test card stands in.        │
 49732647 │ Off: a run begins with its head and ends with its report.        │                               │
 407198ed │                                                                  │ A question or a key ends it   │
-25d4b831 │                                                                  │ early. Kanji themes tell an   │
-b408597c │                                                                  │ episode instead. Queries,     │
-def35188 │                                                                  │ pipes and scripts stay        │
-993ff901 │                                                                  │ untouched.                    │
+85b4d8a7 │                                                                  │ early. Queries, pipes and     │
+6471c94b │                                                                  │ scripts stay untouched.       │
 8035fd83 │                                                                  │                               │
 9f3cc0ee │                                                                  │ Enter toggles it.             │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -258,7 +258,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == matrix chosen · 100x40, 0 wraps
-b2f7 41a2 00cd 4a35
+9d11 fe6e 8661 7743
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -270,11 +270,11 @@ f6c5a4a1 │  · arcade         [══════════════ +200
 7771a083 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    9%   │                               │
 9da80b5d │▎ • matrix          ﾒﾝｹｺﾅﾎﾏﾚ─────────────────────────────·  21%   │ Classic series                │
 7834e26c │  · nachleuchten    ──────━━━━━━─────────────────────────   33%   │                               │
-168b572d │  · synchro        ▕⠉⠉⠒⠤⣀⣀⠤⠊⠉⠑⠢⢄⣀⡠⠔⠉⠉┃⠤⣀⠒⠢⠊⠑⠒⢄⣀⠔⠒⠊⠡⠒⢂⣀⡐⠤⠉▏  45%   │ F10 saves the selection.      │
-8ba5751b │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━▓▒▒░░···········   56%   │                               │
-204800a4 │  · random         [════════════════════════y  ▪  ▪  ▪  җ]  68%   │                               │
+e51137c8 │  · thermoptik      ━━━━━━━━━━━━━━━━━▓▒░░░···············   45%   │ F10 saves the selection.      │
+c0e7c3c2 │  · random          ━━━━━━━━━━━━━━━━━━━──────────────────   56%   │                               │
 8035fd83 │                                                                  │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+c03a0535 │    ▍ ⏻ Reboot recommended afterwards: new kernel (linux)         │                               │
 0d25b489 │    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)        │                               │
 c9beef32 │    ▍ • 2 major updates                                           │                               │
 8035fd83 │                                                                  │                               │
@@ -602,7 +602,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-3564 5e2a 5e2a 5e2a 5e2a 5e2a 5e2a 5e2a
+7220 075f 075f 075f 075f 075f 075f 075f
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -616,12 +616,12 @@ b2961da6 │ •── Rockets                   off                            
 c6077cbd │ •── Two pills                 off                                │ a test card stands in.        │
 6d62842c │▎•── Picture tube              off                                │                               │
 5ec33192 │     Costs              nothing: it only shows up when something  │ A question or a key ends it   │
-f37ea79b │     Applies to         Update · Install · Remove                 │ early. Kanji themes tell an   │
-b408597c │                                                                  │ episode instead. Queries,     │
-e4a59084 │ Preview ──────────────────────────────────────────────────────── │ pipes and scripts stay        │
-993ff901 │                                                                  │ untouched.                    │
-49732647 │ Off: a run begins with its head and ends with its report.        │                               │
+cd766188 │     Applies to         Update · Install · Remove                 │ early. Queries, pipes and     │
+6471c94b │                                                                  │ scripts stay untouched.       │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
 9f3cc0ee │                                                                  │ Enter toggles it.             │
+49732647 │ Off: a run begins with its head and ends with its report.        │                               │
+8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -645,7 +645,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == last effect switched · 100x40, 0 wraps
-9f93
+700c
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -659,12 +659,12 @@ b2961da6 │ •── Rockets                   off                            
 c6077cbd │ •── Two pills                 off                                │ a test card stands in.        │
 b2fc3a6d │▎──• Picture tube              on                                 │                               │
 5ec33192 │     Costs              nothing: it only shows up when something  │ A question or a key ends it   │
-f37ea79b │     Applies to         Update · Install · Remove                 │ early. Kanji themes tell an   │
-b408597c │                                                                  │ episode instead. Queries,     │
-e4a59084 │ Preview ──────────────────────────────────────────────────────── │ pipes and scripts stay        │
-993ff901 │                                                                  │ untouched.                    │
-d89c1344 │ Needs kitty or Ghostty 1.4+ — elsewhere only the closing line.   │                               │
+cd766188 │     Applies to         Update · Install · Remove                 │ early. Queries, pipes and     │
+6471c94b │                                                                  │ scripts stay untouched.       │
+69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
 9f3cc0ee │                                                                  │ Enter toggles it.             │
+d89c1344 │ Needs kitty or Ghostty 1.4+ — elsewhere only the closing line.   │                               │
+8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -688,7 +688,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade again · 100x40, 0 wraps
-881f
+32b2
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 0eb641f8 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -702,12 +702,12 @@ e259ecbf │ Preview ───────────────────�
 cb762c17 │                                                                  │ a test card stands in.        │
 d89c1344 │ Needs kitty or Ghostty 1.4+ — elsewhere only the closing line.   │                               │
 407198ed │                                                                  │ A question or a key ends it   │
-25d4b831 │                                                                  │ early. Kanji themes tell an   │
-b408597c │                                                                  │ episode instead. Queries,     │
-def35188 │                                                                  │ pipes and scripts stay        │
-993ff901 │                                                                  │ untouched.                    │
+85b4d8a7 │                                                                  │ early. Queries, pipes and     │
+6471c94b │                                                                  │ scripts stay untouched.       │
 8035fd83 │                                                                  │                               │
 9f3cc0ee │                                                                  │ Enter toggles it.             │
+8035fd83 │                                                                  │                               │
+8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
@@ -1402,7 +1402,7 @@ e2bde459
 9ec36604                             No reboot needed. The next yay runs with it.
 
 == saved · 100x40, 0 wraps
-98cc 3b55 6609 9aba 9aba 9aba
+98cc 3b55 d95c 86d2 86d2 86d2
 e2bde459
 e2bde459
 e2bde459
@@ -1420,7 +1420,7 @@ e2bde459
 e2bde459
 e2bde459
 e2bde459
-081dad04                   [════════════════════════ +400 ★ ════════════════════════] 100%
+c1f3754b                   [════════════════════════ +800 ★ ════════════════════════] 100%
 e2bde459
 bb3739be                                         Configuration saved
 1fa39bd0                                            arcade · none

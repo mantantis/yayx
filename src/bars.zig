@@ -35,11 +35,6 @@ pub fn noise(a: i64, b: i64, c: i64) f64 {
     return flt((h ^ (h >> 16)) & 0xFFFF) / 65535.0;
 }
 
-/// Swings between 0 and 1.
-fn wave(v: f64) f64 {
-    return 0.5 + 0.5 * @sin(v);
-}
-
 fn glyph(set: []const u8, k: i64) []const u8 {
     const from = text.offset(set, @intCast(@mod(k, @as(i64, @intCast(text.count(set))))));
     return set[from..][0..text.next(set[from..]).len];
@@ -109,7 +104,6 @@ pub fn bar(a: Allocator, k: *Kit, cells: usize, pct: usize, key: []const u8) Err
         .railgun => railgun(&p),
         .boss_hp => bossHp(&p),
         .matrix => matrix(&p),
-        .synchro => synchro(&p),
         .thermoptik => thermoptik(&p),
         .nachleuchten => nachleuchten(&p),
         .arcade, .random, .mohawk_ii => arcade(&p, key),
@@ -261,50 +255,6 @@ fn matrix(p: *Pen) Error![]const u8 {
     return p.close(if (done) green else rgb(22, 34, 30), if (done) "◉" else "·", rgb(206, 222, 214), green);
 }
 
-// -- synchro: two waves find each other ---------------------------------------
-
-const eva_orange = rgb(255, 112, 0);
-const eva_green = rgb(80, 255, 130);
-
-fn synchro(p: *Pen) Error![]const u8 {
-    const t = flt(p.t);
-    const px = p.sheet != null and p.w >= 10;
-    const done = p.pct >= 100;
-    const edge = if (done) eva_green else eva_orange;
-    try p.open(edge, "▕");
-    if (px) try p.show(.{ .icon = if (done) .sync_ok else if (@mod(@divFloor(p.t, 3), 2) == 0) .hex_a else .hex_b });
-    const n = if (px) p.w - 2 else p.w;
-    const fill = if (done) n else round(p.part() * flt(n));
-    const apart = 1 - p.part();
-    for (0..@intCast(n)) |u| {
-        const i: i64 = @intCast(u);
-        if (i == fill) {
-            try p.fat(paper, "┃" ++ reset);
-            continue;
-        }
-        const synced = i < fill;
-        var bits: u8 = 0;
-        for (0..2) |s| {
-            const x = 2 * i + @as(i64, @intCast(s));
-            const phase = flt(x) * 0.42 - t * 0.35;
-            var y = 1.5 + 1.5 * @sin(phase);
-            if (!synced) {
-                const rough = @sin(flt(x) * 1.37 + t * 0.9) * 0.6 + (noise(x, @divFloor(p.t, 2), 5) - 0.5) * 1.4;
-                y = 1.5 + 1.5 * @sin(phase + 1.8 * apart) + 2.2 * apart * rough;
-            }
-            bits |= draw.dots[@intCast(3 - @max(0, @min(3, round(y))))][s];
-        }
-        var c = lerp(eva_orange, rgb(92, 38, 0), @min(1.0, flt(i - fill) / flt(@max(1, n - fill)) * 0.9));
-        if (synced) {
-            const glow = wave(flt(i) * 0.45 - t * 0.5);
-            c = if (done and glow > 0.92) lerp(eva_green, paper, 0.6) else lerp(rgb(20, 110, 50), eva_green, 0.45 + 0.55 * glow);
-        }
-        try p.put(c, "");
-        try text.braille(p.a, &p.out, bits);
-    }
-    return p.close(edge, "▏", eva_orange, eva_green);
-}
-
 // -- thermoptik: hot where it is working, cold where it is done ---------------
 
 /// `t` lets the air shake. Zero stands still.
@@ -366,42 +316,16 @@ fn nachleuchten(p: *Pen) Error![]const u8 {
 
 // -- emblems -------------------------------------------------------------------
 
-/// The sign of a theme for heads and transitions.
+/// The cast of `arcade`, for its head.
 pub fn badge(a: Allocator, k: *Kit) Error![]const u8 {
-    const c = k.p;
-    if (k.sheet) |s| {
-        const list: []const Sprite = switch (k.theme) {
-            .matrix => &.{ .{ .grid = .chip_a }, .{ .grid = .core } },
-            .synchro => &.{ .{ .icon = .hex_a }, .{ .icon = .sync_ok } },
-            .nachleuchten => &.{ .{ .icon = .tail_a }, .{ .icon = .spark } },
-            .arcade => &.{
-                .{ .grid = .yak_wide },
-                .{ .bug = .{ .who = .segfault, .b = false } },
-                .{ .bug = .{ .who = .race, .b = false } },
-                .{ .bug = .{ .who = .leak, .b = false } },
-                .{ .bug = .{ .who = .deadlock, .b = false } },
-            },
-            .mohawk_ii, .railgun, .boss_hp, .thermoptik, .random => &.{},
-        };
-        var out: text.Buf = .empty;
-        for (list, 0..) |sprite, i| {
-            try out.appendSlice(a, try s.cell(a, sprite));
-            if (i == 0 and k.theme == .arcade) try out.append(a, ' ');
-        }
-        if (list.len > 0) return out.items;
-    }
-    return switch (k.theme) {
-        .railgun => text.fmt(a, bold ++ "{f}─┼─" ++ reset, .{theme.rail_amber}),
-        .boss_hp => text.fmt(a, bold ++ "{f}†" ++ reset, .{theme.boss_gold}),
-        .matrix => text.fmt(a, bold ++ "{f}⟦ｱ⟧" ++ reset, .{c.primary}),
-        .synchro => text.fmt(a, bold ++ "{f}◢◤{f}≈" ++ reset, .{ eva_orange, eva_green }),
-        .thermoptik => text.fmt(a, "{f}░{f}▒{f}█" ++ reset, .{ text.shade(theme.haze_pink, 0.7), theme.haze_pink, theme.haze_blue }),
-        .nachleuchten => text.fmt(a, bold ++ "{f}━▶" ++ reset, .{theme.night_red}),
-        .arcade => text.fmt(a, bold ++ "{f}Y" ++ reset ++ " {f}ж{f}ӝ{f}җ{f}ӂ" ++ reset, .{
-            c.gold, sprites.bugs[0][0], sprites.bugs[1][0], sprites.bugs[2][0], sprites.bugs[3][0],
-        }),
-        .mohawk_ii, .random => text.fmt(a, "{f}⠤{f}⠤{f}⠶" ++ reset ++ "{f}Λ" ++ reset, .{ k.roles.ramp(0.2), k.roles.ramp(0.6), k.roles.ramp(1), k.roles.text }),
-    };
+    const s = k.sheet orelse return text.fmt(a, bold ++ "{f}Y" ++ reset ++ " {f}ж{f}ӝ{f}җ{f}ӂ" ++ reset, .{
+        k.p.gold, sprites.bugs[0][0], sprites.bugs[1][0], sprites.bugs[2][0], sprites.bugs[3][0],
+    });
+    var out: text.Buf = .empty;
+    try out.appendSlice(a, try s.cell(a, .{ .grid = .yak_wide }));
+    try out.append(a, ' ');
+    for (std.enums.values(sprites.Bug)) |who| try out.appendSlice(a, try s.cell(a, .{ .bug = .{ .who = who, .b = false } }));
+    return out.items;
 }
 
 /// The picture a finished demo ends with.
@@ -409,7 +333,6 @@ pub fn trophy(a: Allocator, k: *Kit) Error![]const u8 {
     const s = k.sheet orelse return "✦";
     return s.cell(a, switch (k.theme) {
         .matrix => .{ .grid = .core },
-        .synchro => .{ .icon = .sync_ok },
         .nachleuchten => .{ .icon = .spark },
         .arcade, .railgun, .boss_hp, .thermoptik, .mohawk_ii, .random => .{ .grid = .star },
     });

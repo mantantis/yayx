@@ -60,7 +60,6 @@ pub const Theme = enum {
     boss_hp,
     matrix,
     nachleuchten,
-    synchro,
     thermoptik,
     random,
 
@@ -71,7 +70,6 @@ pub const Theme = enum {
         .boss_hp,
         .matrix,
         .nachleuchten,
-        .synchro,
         .thermoptik,
         .random,
     };
@@ -119,7 +117,6 @@ pub const Theme = enum {
             .railgun => Text.in(.{ .en = "1984 fire control computer: capacitor bank and ballistic firing table", .de = "Feuerleitrechner von 1984: Kondensatorbank und Schusstafel" }, l),
             .boss_hp => Text.in(.{ .en = "Your packages, a fog gate and a boss with three bars", .de = "Deine Pakete, eine Nebelwand und ein Boss mit drei Balken" }, l),
             .matrix => Text.in(.{ .en = "Rain that knows something, and a white rabbit", .de = "Regen, der etwas weiß, und ein weißes Kaninchen" }, l),
-            .synchro => Text.in(.{ .en = "Dual Braille oscilloscope waves", .de = "Doppel-Braille-Oszilloskop-Wellen" }, l),
             .thermoptik => Text.in(.{ .en = "Heat is the cloak: your system melts and sets again", .de = "Hitze ist die Tarnung: Dein System schmilzt und erstarrt neu" }, l),
             .nachleuchten => Text.in(.{ .en = "A night ride: tail lights, a town and a tunnel", .de = "Nachtfahrt: Rücklichter, eine Stadt und ein Tunnel" }, l),
             .random => Text.in(.{ .en = "Pick a different theme every run", .de = "Bei jedem Lauf ein anderes Theme" }, l),
@@ -136,7 +133,7 @@ pub const Config = struct {
     hook_stage: bool = true,
     report: bool = true,
     report_always_full: bool = false,
-    /// The tube before and after a run, or the episode of a kanji theme.
+    /// The tube before and after a run.
     tube: bool = false,
     // Effects of the films, named after the fields of `Fx`.
     matrix_rabbit: bool = true,
@@ -509,14 +506,14 @@ test "config roundtrip preserves all fields" {
 test "the environment wins over the file" {
     var env: std.process.Environ.Map = .init(testing.allocator);
     defer env.deinit();
-    var cfg: Config = .{ .theme = .synchro };
+    var cfg: Config = .{ .theme = .thermoptik };
     cfg.applyEnv(&env);
-    try testing.expect(cfg.eql(.{ .theme = .synchro }) and envTheme(&env) == null);
+    try testing.expect(cfg.eql(.{ .theme = .thermoptik }) and envTheme(&env) == null);
     try env.put("YAYX_THEME", "Railgun");
     try env.put("YAYX_TUBE", "1");
     cfg.applyEnv(&env);
     try testing.expectEqual(Theme.railgun, envTheme(&env).?);
-    try testing.expect(cfg.eql(.{ .theme = .synchro, .tube = true }));
+    try testing.expect(cfg.eql(.{ .theme = .thermoptik, .tube = true }));
 }
 
 test "config ignores unknown keys and comments" {
@@ -536,7 +533,7 @@ test "config ignores unknown keys and comments" {
 }
 
 test "a theme that is gone gives way to the default, and the rest stays" {
-    for ([_][]const u8{ "mohawk", "katana", "konsens" }) |gone| {
+    for ([_][]const u8{ "mohawk", "katana", "konsens", "synchro" }) |gone| {
         var b: [64]u8 = undefined;
         const cfg = Config.parse(try std.fmt.bufPrint(&b, "theme = {s}\nlanguage = de\nmanifest = off\n", .{gone}));
         try testing.expectEqual((Config{}).theme, cfg.theme);

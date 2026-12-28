@@ -12,7 +12,6 @@ const Io = std.Io;
 const posix = std.posix;
 const linux = std.os.linux;
 const config = @import("config.zig");
-const episode = @import("episode.zig");
 const demo = @import("demo.zig");
 const draw = @import("draw.zig");
 const facts = @import("facts.zig");
@@ -341,7 +340,6 @@ pub const Setup = struct {
     light: ?[2]f64 = null,
     /// Seconds since the previous frame.
     dt: f64 = 0,
-    next_episode: usize = 1,
     /// How often the tube was switched on.
     lit: usize = 0,
     stage: ?Stage = null,
@@ -812,7 +810,6 @@ pub fn run(app: runner.App, saved: Config, sys_lang: Lang, voice: ?Lang, gfx: ru
     s.voice = voice;
     s.c = ichor.load(app.gpa, app.io, app.env);
     s.p = .load(app.gpa, app.io, app.env);
-    s.next_episode = episode.count(app.gpa, app.io, app.env, false);
     s.dress();
     var pictures: ?*Pictures = if (gfx.pictures) try .open(app, &s, gfx) else null;
     defer if (pictures) |p| p.close(&s);

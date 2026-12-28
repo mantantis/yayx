@@ -92,13 +92,6 @@ fn corner(m: Image, w: usize, h: usize, i: usize, name: []const u8) [2]usize {
     return .{ i % across * w, i / across * h };
 }
 
-fn letters(a: Allocator, out: *Bytes, m: Image, x0: usize, y0: usize, w: usize, h: usize) !void {
-    for (y0..y0 + h) |y| for (0..w / 2) |i| {
-        const pair = [2]u16{ m.at(x0 + i * 2, y)[0], m.at(x0 + i * 2 + 1, y)[0] };
-        try out.append(a, @intCast((pair[0] + 8) / 17 | (pair[1] + 8) / 17 << 4));
-    };
-}
-
 pub fn main(init: std.process.Init) !void {
     const a = init.arena.allocator();
     const args = try init.minimal.args.toSlice(a);
@@ -118,10 +111,6 @@ pub fn main(init: std.process.Init) !void {
             .color, .light => |t| for (0..t.n) |i| {
                 const x, const y = corner(m, t.w, t.h, i, name);
                 for (y..y + t.h) |row| try out.appendSlice(a, m.px[(row * m.w + x) * m.n ..][0 .. t.w * m.n]);
-            },
-            .letters => |t| for (0..t.n) |i| {
-                const x, const y = corner(m, t.w, t.h, i, name);
-                try letters(a, &out, m, x, y, t.w, t.h);
             },
         }
     }

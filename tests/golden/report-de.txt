@@ -40,8 +40,8 @@ a59685e6 ╭─ REPORT · Stand 20.12. 18:30 ───────────�
 08c09d09 │ · libretro-m… als veralte… bei -git eg… heute │
 5f4b91e7 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info ───╯
 
-== --report, synchro · 50x10, 0 wraps
-ef9e1737 ╭─ REPORT 状況 · Stand 20.12. 18:30 ────────────╮
+== --report, arcade · 50x10, 0 wraps
+0b720c58 ╭─ REPORT · Stand 20.12. 18:30 ─────────────────╮
 9d1cc67e │   PACKAGE     STATUS       ACTION       AGE   │
 e7d574bc │   ─────────── ──────────── ──────────── ───── │
 9704d215 │ ! /etc/pacma… .pacnew war… sudo pacdiff heute │
@@ -64,8 +64,8 @@ d1bf6e2f │ ○ makemkv             als veraltet markiert           abwarten   
 e8057d68 │ · libretro-mrboom-git als veraltet markiert           bei -git egal heute │
 8661d604 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info ───────────────────────────────╯
 
-== --report, synchro · 78x10, 0 wraps
-0c1ef337 ╭─ REPORT 状況 · Stand 20.12. 18:30 · 439,0 MiB frei machbar ───────────────╮
+== --report, arcade · 78x10, 0 wraps
+c5b88bad ╭─ REPORT · Stand 20.12. 18:30 · 439,0 MiB frei machbar ────────────────────╮
 9c8a66f5 │   PACKAGE             STATUS                          ACTION        AGE   │
 8f74e8ac │   ─────────────────── ─────────────────────────────── ───────────── ───── │
 2eec8dce │ ! /etc/pacman.conf    .pacnew wartet                  sudo pacdiff  heute │
@@ -88,8 +88,8 @@ d1bf6e2f │ ○ makemkv             als veraltet markiert           abwarten   
 e8057d68 │ · libretro-mrboom-git als veraltet markiert           bei -git egal heute │
 8661d604 ╰─ ! prüfen  ↓ aufräumen  ○ abwarten  · Info ───────────────────────────────╯
 
-== --report, synchro · 140x10, 0 wraps
-0c1ef337 ╭─ REPORT 状況 · Stand 20.12. 18:30 · 439,0 MiB frei machbar ───────────────╮
+== --report, arcade · 140x10, 0 wraps
+c5b88bad ╭─ REPORT · Stand 20.12. 18:30 · 439,0 MiB frei machbar ────────────────────╮
 9c8a66f5 │   PACKAGE             STATUS                          ACTION        AGE   │
 8f74e8ac │   ─────────────────── ─────────────────────────────── ───────────── ───── │
 2eec8dce │ ! /etc/pacman.conf    .pacnew wartet                  sudo pacdiff  heute │

@@ -215,12 +215,8 @@ pub fn main(init: std.process.Init) !void {
             if (!yayx.pty.interactive()) std.process.exit(yayx.pty.execRaw(arena, yay, args));
             const how: yayx.pty.Options = .{ .lang = active_lang, .error_log = errorLog(arena, io, env) };
             yayx.pty.standBy(arena, yay, args, how) catch {};
-            const card = if (run_cfg.tube and yayx.theme.kanji(run_cfg.theme)) yayx.episode.cardFor(arena, args) catch null else null;
-            const stream = openStream(init, run_cfg, withBackground(base_gfx), active_lang, args, parsed, card) catch null;
+            const stream = openStream(init, run_cfg, withBackground(base_gfx), active_lang, args, parsed) catch null;
             const code = yayx.pty.run(arena, yay, args, .{ .stream = stream, .lang = how.lang, .error_log = how.error_log });
-            if (stream) |s| if (card != null and !s.broken) {
-                if (s.forecast(code, yayx.pty.clock())) |end| yayx.pty.toScreen(end) else |_| {}
-            };
             if (yayx.cli.changesSystem(args)) yayx.case.remember(arena, .{ .io = io, .env = env });
             if (stream) |s| runner.closeStream(s);
             if (code != 0) std.process.exit(code);
@@ -279,7 +275,7 @@ fn printLines(io: Io, a: std.mem.Allocator, list: []const []const u8) !void {
     for (list) |l| try writeStdout(io, try std.fmt.allocPrint(a, "{s}\n", .{if (tty) l else try yayx.text.plain(a, l)}));
 }
 
-fn openStream(init: std.process.Init, cfg: config_mod.Config, gfx: runner.Graphics, l: Lang, args: []const []const u8, parsed: yayx.cli.Parsed, card: ?yayx.episode.Card) !*yayx.stream.Stream {
+fn openStream(init: std.process.Init, cfg: config_mod.Config, gfx: runner.Graphics, l: Lang, args: []const []const u8, parsed: yayx.cli.Parsed) !*yayx.stream.Stream {
     const full = yayx.cli.changesSystem(args) and !parsed.still and parsed.banner;
     const s = try runner.newStream(appOf(init), cfg, gfx, l, full);
     errdefer runner.closeStream(s);
@@ -296,10 +292,7 @@ fn openStream(init: std.process.Init, cfg: config_mod.Config, gfx: runner.Graphi
         try cmd.appendSlice(init.arena.allocator(), a);
     }
     const shown = try yayx.text.plain(init.arena.allocator(), cmd.items);
-    yayx.pty.toScreen(if (card) |c|
-        try s.title(c, yayx.episode.count(init.gpa, init.io, init.environ_map, true), shown, false)
-    else
-        try s.opening(shown, full, runner.pulseRests(init.environ_map), yayx.pty.clock()));
+    yayx.pty.toScreen(try s.opening(shown, full, runner.pulseRests(init.environ_map), yayx.pty.clock()));
     return s;
 }
 

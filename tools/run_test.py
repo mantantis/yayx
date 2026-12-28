@@ -197,8 +197,8 @@ def saving_on_the_way(tty):
 
 def in_german():
     """A new language holds from this very call on."""
-    out = run(["--set-lang=de", "--theme=synchro", "-Syu"], YAY_CODE="1", YAYX_TUBE="1")[1]
-    check("a new language holds at once", "Sprache gespeichert" in out and "Die Folge endet" in out, out)
+    out = run(["--set-lang=de", "--theme=thermoptik", "-Syu"], YAY_CODE="1", YAYX_TUBE="1")[1]
+    check("a new language holds at once", "Sprache gespeichert" in out and "SIGNAL LOST" in out, out)
 
 
 def not_saved(tty):
@@ -237,7 +237,6 @@ def shape():
     failed = dict(YAY_CODE="1", YAYX_TUBE="1")
     check("tube from the environment", "SIGNAL LOST · exit 1" in head(**failed), head(**failed))
     check("no tube", "SIGNAL" not in head("--no-tube", **failed), head("--no-tube", **failed))
-    check("an episode instead", "EPISODE 01" in head("--theme=synchro", YAYX_TUBE="1") and "exit code 1" in head("--theme=synchro", **failed), head("--theme=synchro", **failed))
     check("the name it had before", "SIGNAL LOST" in run(["-Syu"], config="cycles = true\n", YAY_CODE="1")[1])
     raw = run(["-Syu"], bare=False, KITTY_WINDOW_ID="1", **failed)[1]
     check("both films come and go", raw.count("C=1,z=10,") == raw.count("a=d,d=I") == 2, (raw.count("C=1,z=10,"), raw.count("a=d,d=I")))
