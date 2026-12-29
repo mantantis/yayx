@@ -79,7 +79,7 @@ pub fn trouble(s: []const u8) ?Trouble {
     for ([_]Sign{
         // a locked database also fails to synchronize, so it comes first
         .{ .of = .locked, .words = &.{ "unable to lock database", "could not lock database", "Kann Datenbank nicht sperren", "Datenbank konnte nicht gesperrt werden" } },
-        .{ .of = .offline, .words = &.{ "failed to synchronize all databases", "Keine Datenbank konnte synchronisiert werden" } },
+        .{ .of = .offline, .words = &.{ "failed to synchronize all databases", "Keine Datenbank konnte synchronisiert werden", "failed to retrieve some files", "Konnte manche Dateien nicht übertragen", "Konnte einige Dateien nicht übertragen" } },
         .{ .of = .conflict, .words = &.{ "conflicting files", "In Konflikt stehende Dateien" } },
         .{ .of = .missing, .words = &.{ "target not found", "Ziel nicht gefunden", "no package found for targets", "No AUR package found for", "Kein AUR-Paket gefunden", "could not find or read package", "Konnte Paket nicht finden oder lesen" } },
     }) |sign| for (sign.words) |w| if (std.ascii.findIgnoreCasePos(s, 0, w) != null) return sign.of;
@@ -674,6 +674,17 @@ test "yes/no questions" {
     try testing.expect(yesNo("Proceed with installation? [Y/n]") != null);
     try testing.expect(yesNo("a[0] [J/n] ") != null);
     try testing.expect(yesNo("[J/n") == null);
+}
+
+test "reasons a run failed" {
+    try testing.expectEqual(Trouble.locked, trouble("error: failed to synchronize all databases (unable to lock database)").?);
+    try testing.expectEqual(Trouble.offline, trouble("error: failed to synchronize all databases (no servers configured for repository)").?);
+    try testing.expectEqual(Trouble.offline, trouble("error: failed to retrieve some files").?);
+    try testing.expectEqual(Trouble.offline, trouble("Fehler: Konnte manche Dateien nicht übertragen").?);
+    try testing.expectEqual(Trouble.offline, trouble("Fehler: Konnte einige Dateien nicht übertragen").?);
+    try testing.expectEqual(Trouble.conflict, trouble("error: failed to commit transaction (conflicting files)").?);
+    try testing.expectEqual(Trouble.missing, trouble("error: target not found: yak").?);
+    try testing.expect(trouble("all good") == null);
 }
 
 test "what makepkg says, in both languages" {
