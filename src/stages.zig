@@ -19,6 +19,7 @@ const boss = @import("boss.zig");
 const rails = @import("rails.zig");
 const thermo = @import("thermo.zig");
 const crt = @import("crt.zig");
+const makepkg = @import("makepkg.zig");
 const Ctx = draw.Ctx;
 const List = draw.List;
 const Rgb = text.Rgb;
@@ -65,6 +66,9 @@ pub const Run = struct {
     sys: ?*sysinfo.Sys = null,
     /// The hooks may stay in the picture of the installation.
     hooks: bool = false,
+    /// The AUR package in the works, and those whose sources have been checked.
+    job: ?makepkg.Job = null,
+    verified: std.StringHashMapUnmanaged(void) = .empty,
     den: ?*matrix.Den = null,
     town: ?night.Town = null,
     foe: ?boss.Foe = null,
@@ -94,6 +98,7 @@ pub const Stage = union(enum) {
     download: Download,
     forge: Forge,
     hooks: Hooks,
+    make: makepkg.Make,
 
     pub fn deinit(s: *Stage) void {
         switch (s.*) {

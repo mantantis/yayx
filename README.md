@@ -125,7 +125,7 @@ And `crt84` is an amber PC of 1984 that counts your real memory before it starts
 downloads go to a 5¼-inch diskette that turns as fast as your line is, every package
 gets sectors as large as it is, and the kernel belongs to track 0. The hooks verify it
 track by track, and then the machine starts from it. If the run fails, there is a sector
-it cannot read.
+it cannot read. AUR builds shrink to `LOAD`, `CHECK`, `UNPACK`, `BUILD` and `PACK`.
 In kitty and Ghostty they are drawn with real pixels (animations and the
 picture tube need Ghostty 1.4+); other terminals, and anything inside tmux, get blocks,
 Braille and text.

@@ -257,6 +257,193 @@ pub fn total(name: []const u8) ?Total {
     };
 }
 
+// -- makepkg ----------------------------------------------------------------
+
+/// What makepkg is about to do, with the part of the message that changes.
+pub const Step = struct {
+    what: What,
+    name: []const u8 = "",
+
+    pub const What = enum { making, retrieve, load, found, unsigned, check, unpack, version, run, pack, file, ready, made, quiet };
+};
+
+/// One `%` stands for the name. English, German.
+const steps = [_]struct { Step.What, []const u8, []const u8 }{
+    .{ .making, "==> Making package: %", "==> Erstelle Paket: %" },
+    .{ .retrieve, "==> Retrieving sources...", "==> Empfange Quellen..." },
+    .{ .load, "-> Downloading %...", "-> Lade % herunter..." },
+    .{ .load, "-> Cloning % repo...", "-> Klone das % Repo..." },
+    .{ .load, "-> Updating % repo...", "-> Aktualisiere das % Repo..." },
+    .{ .load, "-> Pulling %...", "-> Lade % herunter..." },
+    .{ .load, "-> Branching %...", "-> Verzweige %..." },
+    .{ .found, "-> Found %", "-> % gefunden" },
+    .{ .unsigned, "==> WARNING: Skipping verification of source file PGP signatures.", "==> WARNUNG: Überspringe Überprüfung der PGP-Signaturen der Quell-Dateien." },
+    .{ .check, "==> Validating %...", "==> Überprüfe %..." },
+    .{ .check, "==> Verifying source file signatures %...", "==> Überprüfe Signaturen %..." },
+    .{ .unpack, "-> Extracting %", "-> Entpacke %" },
+    .{ .unpack, "-> Creating working copy of % repo...", "-> Erstelle Arbeitskopie des % Repos..." },
+    .{ .version, "==> Updated version: %", "==> Aktualisierte Version: %" },
+    .{ .run, "==> Starting %()...", "==> Beginne %()..." },
+    .{ .pack, "==> Creating package \"%", "==> Erstelle Paket \"%" },
+    .{ .file, "-> Generating % file...", "-> Erstelle % Datei..." },
+    .{ .file, "-> Adding % file...", "-> Erstelle %-Datei..." },
+    .{ .file, "-> Adding % file...", "-> Füge % Datei hinzu..." },
+    .{ .ready, "==> Sources are ready.", "==> Quellen sind fertig." },
+    .{ .made, "==> Finished making: %", "==> Beendete Erstellung: %" },
+    .{ .quiet, "==> WARNING: Using existing % tree", "==> WARNUNG: Verwende bestehenden % Baum" },
+    .{ .quiet, "==> Checking runtime dependencies...", "==> Prüfe Laufzeit-Abhängigkeiten..." },
+    .{ .quiet, "==> Checking buildtime dependencies...", "==> Prüfe Buildtime-Abhängigkeiten..." },
+    .{ .quiet, "==> Removing existing % directory...", "==> Entferne existierendes % Verzeichnis..." },
+    .{ .quiet, "==> Extracting sources...", "==> Entpacke Quellen..." },
+    .{ .quiet, "==> Entering % environment...", "==> Betrete % Umgebung..." },
+    .{ .quiet, "==> Leaving % environment.", "==> Verlasse % Umgebung." },
+    .{ .quiet, "==> Tidying install...", "==> Säubere Installation..." },
+    .{ .quiet, "==> Checking for packaging issues...", "==> Prüfe auf Paketierungsprobleme..." },
+    .{ .quiet, "==> Cleaning up...", "==> Räume auf..." },
+    .{ .quiet, "-> Removing % files...", "-> Entferne % Dateien..." },
+    .{ .quiet, "-> Removing static library files...", "-> Entferne statische Bibliotheken..." },
+    .{ .quiet, "-> Removing doc files...", "-> Entferne Doku-Dateien..." },
+    .{ .quiet, "-> Removing empty directories...", "-> Entferne leere Verzeichnisse..." },
+    .{ .quiet, "-> Purging unwanted files...", "-> Bereinige ungewollte Dateien..." },
+    .{ .quiet, "-> Purging unreproducible ruby files...", "-> Purging unreproducible ruby files..." },
+    .{ .quiet, "-> Stripping unneeded symbols from %...", "-> Entferne unnötige Symbole aus %..." },
+    .{ .quiet, "-> Copying source files needed for debug symbols...", "-> Kopiere benötigte Quelldateien für Debug-Symbole..." },
+    .{ .quiet, "-> Compressing man and info pages...", "-> Komprimiere Man-Pages und Info-Seiten..." },
+    .{ .quiet, "-> Compressing package...", "-> Komprimiere Paket..." },
+};
+
+/// A message makepkg is known to print. Everything else belongs to the PKGBUILD or a compiler.
+pub fn step(line: []const u8) ?Step {
+    const t = text.trim(line);
+    if (!std.mem.startsWith(u8, t, "==>") and !std.mem.startsWith(u8, t, "->")) return null;
+    for (steps) |s| for ([_][]const u8{ s[1], s[2] }) |form| if (hole(t, form)) |name| return .{ .what = s[0], .name = name };
+    return null;
+}
+
+fn hole(s: []const u8, form: []const u8) ?[]const u8 {
+    const at = std.mem.indexOfScalar(u8, form, '%') orelse return if (std.mem.eql(u8, s, form)) "" else null;
+    const after = form[at + 1 ..];
+    if (s.len <= form.len - 1 or !std.mem.startsWith(u8, s, form[0..at]) or !std.mem.endsWith(u8, s, after)) return null;
+    return s[at .. s.len - after.len];
+}
+
+/// How far a source is, whoever fetches it. Without a size nobody knows how much is left.
+pub const Fetch = struct { pct: ?usize = null, size: f64 = 0, rate: f64 = 0 };
+
+/// The progress of aria2, curl and git.
+pub fn fetch(line: []const u8) ?Fetch {
+    const t = text.trim(line);
+    if (std.mem.startsWith(u8, t, "[#")) return aria(t);
+    return curl(t) orelse git(t);
+}
+
+/// "[#a53360 60MiB/110MiB(54%) CN:8 DL:79MiB ETA:1s]"
+fn aria(t: []const u8) ?Fetch {
+    var it = std.mem.tokenizeAny(u8, t, " []");
+    _ = it.next();
+    const sizes = it.next() orelse return null;
+    const slash = std.mem.indexOfScalar(u8, sizes, '/') orelse return null;
+    const end = std.mem.indexOfScalarPos(u8, sizes, slash, '(') orelse sizes.len;
+    var out: Fetch = .{ .size = glued(sizes[slash + 1 .. end]) orelse return null, .pct = percent(sizes[end..]) };
+    while (it.next()) |w| if (std.mem.startsWith(u8, w, "DL:")) {
+        out.rate = glued(w[3..]) orelse 0;
+    };
+    return out;
+}
+
+/// " 25 38.14M  25  9.53M   0      0  9.37M      0   00:04   00:01   00:03  9.37M"
+fn curl(t: []const u8) ?Fetch {
+    var words: [16][]const u8 = undefined;
+    var n: usize = 0;
+    var it = std.mem.tokenizeScalar(u8, t, ' ');
+    while (it.next()) |w| : (n += 1) {
+        if (n == words.len) return null;
+        words[n] = w;
+    }
+    if (n < 9 or n > 12) return null;
+    for (words[0..8]) |w| if (glued(w) == null) return null;
+    const pct = std.fmt.parseInt(usize, words[0], 10) catch return null;
+    const size = glued(words[1]).?;
+    if (pct > 100) return null;
+    return .{ .pct = if (size > 0) pct else null, .size = size, .rate = glued(words[n - 1]) orelse 0 };
+}
+
+/// "Receiving objects:  54% (123/456), 1.20 MiB | 3.10 MiB/s"
+fn git(t: []const u8) ?Fetch {
+    const at = std.mem.indexOf(u8, t, "% (") orelse return null;
+    const colon = std.mem.indexOf(u8, t[0..at], ": ") orelse return null;
+    var out: Fetch = .{ .pct = std.fmt.parseInt(usize, text.trim(t[colon + 1 .. at]), 10) catch return null };
+    if (out.pct.? > 100) return null;
+    if (std.mem.indexOf(u8, t, " | ")) |bar_| {
+        var it = std.mem.tokenizeAny(u8, t[bar_ + 3 ..], " /,");
+        out.rate = text.parseSize(it.next() orelse "", it.next() orelse "");
+    }
+    return out;
+}
+
+fn percent(s: []const u8) ?usize {
+    if (s.len < 3 or s[0] != '(') return null;
+    const end = std.mem.indexOfScalar(u8, s, '%') orelse return null;
+    return @min(100, std.fmt.parseInt(usize, s[1..end], 10) catch return null);
+}
+
+/// "110MiB", "38.14M", "512k" or plain bytes.
+fn glued(s: []const u8) ?f64 {
+    var n: usize = 0;
+    while (n < s.len and (digit(s[n]) or s[n] == '.')) n += 1;
+    const v = text.number(s[0..n]) orelse return null;
+    const unit = s[n..];
+    if (unit.len == 0 or std.mem.eql(u8, unit, "B")) return v;
+    if (unit.len != 1 and !std.mem.eql(u8, unit[1..], "iB")) return null;
+    return v * @as(f64, switch (unit[0]) {
+        'k', 'K' => 1 << 10,
+        'M' => 1 << 20,
+        'G' => 1 << 30,
+        'T' => 1 << 40,
+        else => return null,
+    });
+}
+
+/// What aria2, curl and git say around their progress when all goes well.
+pub fn fetchTalk(line: []const u8) bool {
+    const t = text.trim(line);
+    return t.len == 0 or std.mem.indexOf(u8, t, " [NOTICE] ") != null or std.mem.indexOf(u8, t, "|OK  |") != null or for ([_][]const u8{
+        "gid   |stat|",   "======+====+", "(OK):",    "Download Results:",
+        "Übertragungsergebnisse:",
+        "Status Legend:",
+        "Statuserläuterung:",
+        "% Total ",       "Dload ",       "remote: ", "Cloning into ",
+        "Klone nach ",    "Klone in ",
+    }) |p| {
+        if (std.mem.startsWith(u8, t, p)) break true;
+    } else false;
+}
+
+/// "a53360|OK  |    83MiB/s|/path": the average, from aria2's bill.
+pub fn fetched(line: []const u8) ?f64 {
+    const at = std.mem.indexOf(u8, line, "|OK  |") orelse return null;
+    const rest = line[at + 6 ..];
+    const end = std.mem.indexOf(u8, rest, "/s|") orelse return null;
+    return glued(text.trim(rest[0..end]));
+}
+
+pub const Verdict = enum { passed, skipped, failed };
+
+/// "    zen.desktop ... Passed"
+pub fn verdict(line: []const u8) ?struct { name: []const u8, is: Verdict } {
+    const t = text.trim(line);
+    const at = std.mem.lastIndexOf(u8, t, " ... ") orelse return null;
+    const w = t[at + 5 ..];
+    return .{ .name = t[0..at], .is = if (startsAny(w, &.{ "passed", "erfolg" })) .passed else if (startsAny(w, &.{ "skipped", "Übersprungen" })) .skipped else .failed };
+}
+
+/// An unfinished line that waits for somebody, sudo's or gpg's for example.
+pub fn asks(plain: []const u8) bool {
+    const t = text.trim(plain);
+    if (t.len == 0) return false;
+    return std.mem.indexOfScalar(u8, t, '?') != null or yesNo(t) != null or t[t.len - 1] == ':' or t[t.len - 1] == '>';
+}
+
 // -- package table ----------------------------------------------------------
 
 pub const Row = struct {
@@ -487,4 +674,49 @@ test "yes/no questions" {
     try testing.expect(yesNo("Proceed with installation? [Y/n]") != null);
     try testing.expect(yesNo("a[0] [J/n] ") != null);
     try testing.expect(yesNo("[J/n") == null);
+}
+
+test "what makepkg says, in both languages" {
+    const Case = struct { []const u8, Step.What, []const u8 };
+    for ([_]Case{
+        .{ "==> Making package: foo 1-1 (Tue)", .making, "foo 1-1 (Tue)" },
+        .{ "==> Erstelle Paket: foo 1-1 (Di)", .making, "foo 1-1 (Di)" },
+        .{ "==> Erstelle Paket \"foo\"...", .pack, "foo\"..." },
+        .{ "  -> Lade foo.tar.xz herunter...", .load, "foo.tar.xz" },
+        .{ "  -> Klone das foo git Repo...", .load, "foo git" },
+        .{ "  -> foo.sh gefunden", .found, "foo.sh" },
+        .{ "==> Überprüfe source_x86_64 Dateien mit sha256sums...", .check, "source_x86_64 Dateien mit sha256sums" },
+        .{ "  -> Extracting foo.deb with bsdtar", .unpack, "foo.deb with bsdtar" },
+        .{ "==> Beginne build()...", .run, "build" },
+        .{ "  -> Erstelle .PKGINFO Datei...", .file, ".PKGINFO" },
+        .{ "  -> Erstelle .MTREE-Datei...", .file, ".MTREE" },
+        .{ "  -> Komprimiere Paket... ", .quiet, "" },
+        .{ "==> WARNUNG: Verwende bestehenden $srcdir/ Baum", .quiet, "$srcdir/" },
+    }) |c| {
+        errdefer std.debug.print("{s}\n", .{c[0]});
+        const s = step(c[0]) orelse return error.TestUnexpectedResult;
+        try std.testing.expectEqual(c[1], s.what);
+        try std.testing.expectEqualStrings(c[2], s.name);
+    }
+    for ([_][]const u8{ "==> Applying my own patches...", "  -> foo", "Found foo", "==> Starting ()...", "==> WARNING: Failure while pulling foo", "" }) |other| try std.testing.expect(step(other) == null);
+}
+
+test "progress of whoever fetches a source" {
+    const Case = struct { []const u8, ?usize, f64, f64 };
+    const M = 1 << 20;
+    for ([_]Case{
+        .{ "[#a53360 60MiB/110MiB(54%) CN:8 DL:79MiB]", 54, 110 * M, 79 * M },
+        .{ "[#a53360 0B/0B CN:1 DL:0B]", null, 0, 0 },
+        .{ " 25 38.50M  25  9.53M   0      0  9.50M      0   00:04   00:01   00:03  9.50M", 25, 38.5 * M, 9.5 * M },
+        .{ "  0      0   0      0   0      0      0      0                              0", null, 0, 0 },
+        .{ "Receiving objects:  54% (123/456), 1.20 MiB | 3.50 MiB/s", 54, 0, 3.5 * M },
+    }) |c| {
+        errdefer std.debug.print("{s}\n", .{c[0]});
+        const f = fetch(c[0]) orelse return error.TestUnexpectedResult;
+        try std.testing.expectEqual(c[1], f.pct);
+        try std.testing.expectEqual(c[2], f.size);
+        try std.testing.expectEqual(c[3], f.rate);
+    }
+    for ([_][]const u8{ "[3/9] CC foo.o", "[#", "50% of nothing", "curl: (22) The requested URL returned error: 404", "1 2 3" }) |other| try std.testing.expect(fetch(other) == null);
+    try std.testing.expectEqual(83 * M, fetched("a53360|OK  |    83MiB/s|/home/you/foo.part").?);
 }

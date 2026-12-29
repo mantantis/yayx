@@ -1,0 +1,29 @@
+== makepkg · 60x40, 0 wraps
+9334 9334 9334 4f03 7654 0229 9b79 9edc 7053 4755 1b41 43d5 f017 4474 8fe2 8fe2 8fe2 ba80 466f 9555 b984 c648 2540 d163
+09c7 f5c8 422f eb4a 713e 683a af2e af2e af2e af2e af2e af2e 89e8 1115 aa76 2111 5484 0a45 4eea 4eea 4eea 4eea d8af d8af
+d8af 277f 7da8 3053 3053 1d05 3053 362a 362a e192 e192 e192 e192 e192 e192 2c87 0b5f 93d9 534f 21fd 7f36 9fe9 9fe9 9fe9
+f0e7 bf75 f92d 0f15 d62a 5226 4a43 7310 fc5e 42e9 6b80 5e93 bdd8 e904 e904 8c62 8c62 4ef9 c162 8be6 ca36 ca36 3f77 ca36
+8acf 8acf bb73 3394
+65cbafe8 A> AUR     arkhe-bin 2.1-1
+a2146bd9    LOAD    arkhe-2.1-x86_64.tar.…  ✓ 110.0 MiB · 83.0 MiB/s
+7f02efce    CHECK   2 sources · sha256 OK · PGP skipped
+aa00ef9b A> AUR     yak-shaver 0.9-3
+895e87f1    LOAD    yak-shaver-0.9.tar.gz  ✓ 38.1 MiB · 9.4 MiB/s
+7f02efce    CHECK   2 sources · sha256 OK · PGP skipped
+1f36c313 A> STAGE   (1/1) Parsing SRCINFO: yak-shaver
+65cbafe8 A> AUR     arkhe-bin 2.1-1
+bd7fe4ff    UNPACK  arkhe-2.1-x86_64.tar.zst
+fadb519c    PACK    .PKGINFO  .BUILDINFO  .MTREE
+d07233ef    ✓ built in 3 s
+aa00ef9b A> AUR     yak-shaver 0.9-3
+5b03fa15 checking for a razor... yes
+0d177a16 [9/9] Shaving yak_9.c
+78574033 yak.c:41:7: warning: still hairy
+125a6f1e    UNPACK  yak-shaver-0.9.tar.gz
+446e0178    BUILD   build()
+fadb519c    PACK    .PKGINFO  .BUILDINFO  .MTREE
+1eb3f603    ▲       WARNING: Library listed in 'depends' is not
+74cdaf07            required by any files: libwool.so
+6feeee6e    ✓ yak-shaver built in 5 s
+d08e334b loading packages...
+d4a5c624 ╰──● 00:13

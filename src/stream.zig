@@ -21,6 +21,7 @@ const theme = @import("theme.zig");
 const tube = @import("tube.zig");
 const classic = @import("classic.zig");
 const film = @import("film.zig");
+const makepkg = @import("makepkg.zig");
 const bars = @import("bars.zig");
 const Sheet = @import("sprites.zig").Sheet;
 const Lang = @import("lang.zig").Lang;
@@ -145,6 +146,7 @@ pub const Stream = struct {
     held_plan: []const u8 = "",
     held_notes: []const []const u8 = &.{},
     held_report: []const u8 = "",
+    held_part: []const u8 = "",
     notes: report_mod.Notes = .{},
     plan: ?Plan = null,
     stage: ?Stage = null,
@@ -261,6 +263,7 @@ pub const Stream = struct {
         s.held_plan = if (s.plan) |p| p.raw.items else "";
         s.held_notes = s.run.commit.items;
         s.held_report = s.notes.raw.items;
+        s.held_part = if (s.stage) |st| if (st == .make) st.make.part.items else "" else "";
         s.out.clearRetainingCapacity();
         _ = s.tmp.reset(.{ .retain_with_limit = 8 << 20 });
     }
@@ -532,6 +535,7 @@ pub const Stream = struct {
         if (s.storm) |storm| write(storm.held.items);
         write(s.held_plan);
         write(s.held_report);
+        write(s.held_part);
         write(s.pending.items);
         write(s.carry[0..s.carried]);
     }
@@ -619,6 +623,16 @@ pub const Stream = struct {
         const a = s.tmp.allocator();
         const seg = try a.dupe(u8, s.pending.items);
         const plain = try text.plain(a, seg);
+        if (s.stage) |*st| if (st.* == .make and !force) {
+            if (seg[seg.len - 1] == '\r') {
+                try s.route(seg[0 .. seg.len - 1], "\r");
+                return true;
+            }
+            if (lines.fetch(plain) != null or !lines.asks(plain)) { // a compiler takes its time, that is no question
+                try st.make.look(s.ctx(), &s.run, plain);
+                return false;
+            }
+        };
         if (s.plan != null or s.stage != null) {
             const hint = s.plan != null and (std.mem.indexOfScalar(u8, plain, '?') != null or lines.yesNo(plain) != null or std.mem.startsWith(u8, text.trim(plain), "::"));
             if (!force and !hint and s.now - s.pending_at < prompt_grace) return false;
@@ -709,6 +723,16 @@ pub const Stream = struct {
             _ = try s.stage.?.feed(s.ctx(), &s.run, seg, s.now);
             s.dirty = true;
             return;
+        };
+        if (seg.eol() and f.forge and makepkg.plays(s.kit.theme)) if (lines.step(t)) |step| {
+            const going = s.run.job != null and !s.hooking and std.mem.startsWith(u8, t, "==>");
+            if (step.what == .making or going) {
+                s.phase = .AUR;
+                s.hooking = false;
+                s.enter(.{ .make = if (step.what == .making) try .begin(&s.run, step.name, s.now) else .again(s.run.job.?) });
+                _ = try s.stage.?.feed(s.ctx(), &s.run, seg, s.now);
+                return;
+            }
         };
         try s.line(seg);
         try s.put(seg.delim);
@@ -1156,6 +1180,57 @@ test "makepkg in its own colors is an AUR build, after hooks as well" {
         try testing.expect(std.mem.indexOf(u8, plain, "==>") == null);
         try testing.expect(std.mem.indexOf(u8, plain, "B Making") == null);
         try testing.expect(std.mem.indexOf(u8, plain, "sources...B") == null);
+    }
+}
+
+test "a build shrinks to a few lines, and the compiler keeps every byte" {
+    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+    for ([_]Lang{ .en, .de }) |l| for ([_]usize{ 100, 44 }) |cols| for ([_]bool{ false, true }) |torn| {
+        var tape = try demo.making(a, l, cols);
+        if (torn) { // every byte on its own
+            var bytes: std.ArrayList(demo.Piece) = .empty;
+            for (tape) |p| for (0..p.bytes.len) |i| try bytes.append(a, .{ .bytes = p.bytes[i..][0..1], .pause = 0 });
+            tape = bytes.items;
+        }
+        const out = try play(tape, null, .{ .theme = .crt84, .lang = l, .cols = cols });
+        defer testing.allocator.free(out);
+        errdefer std.debug.print("{t} {d} torn {}:\n{s}\n", .{ l, cols, torn, out });
+        try expectShows(out, &.{ "LOAD ", "UNPACK ", "PACK ", ".MTREE", "BUILD   build()", "checking for a razor... yes", "[9/9] Shaving yak_9.c", "libwool.so" });
+        if (cols == 100) try expectShows(out, if (l == .en)
+            &.{ "✓ 110.0 MiB · 83.0 MiB/s", "✓ 38.1 MiB · 9.4 MiB/s", "2 sources · sha256 OK · PGP skipped", "✓ built in", "✓ yak-shaver built in" }
+        else
+            &.{ "✓ 110,0 MiB · 83,0 MiB/s", "2 Quellen · sha256 OK · PGP übersprungen", "✓ gebaut in", "✓ yak-shaver gebaut in" });
+        try testing.expect(std.mem.indexOf(u8, out, "yak.c:41:7: \x1b[01;35m\x1b[Kwarning: \x1b[m\x1b[Kstill hairy") != null);
+        const plain = try text.plain(a, out);
+        for ([_][]const u8{ "==>", "NOTICE", "% Total", "srcdir", "gid " }) |gone| try testing.expect(std.mem.indexOf(u8, plain, gone) == null);
+    };
+}
+
+test "a build that fails says everything, and one that asks gets its answer" {
+    const mark = "\x1b[1m\x1b[32m==>\x1b(B\x1b[m\x1b[1m ";
+    const off = "\x1b(B\x1b[m\r\n";
+    const start = mark ++ "Making package: bar 1-1 (2026)" ++ off;
+    const check = start ++ mark ++ "Validating source files with sha256sums..." ++ off ++ "    bar.sh ... FAILED\r\n==> ERROR: One or more files did not pass the validity check!\r\n -> error making: bar\r\n";
+    const build = start ++ mark ++ "Starting build()..." ++ off;
+    const twice = start ++ mark ++ "Retrieving sources..." ++ off ++ "  -> Found bar.sh\r\n" ++ mark ++ "Validating source files with sha256sums..." ++ off ++ "    bar.sh ... Passed\r\n";
+    const Case = struct { bytes: []const u8, shows: []const []const u8, not: []const u8 = "\x00" };
+    for ([_]Case{
+        .{ .bytes = check, .shows = &.{ "==> Making package: bar", "bar.sh ... FAILED", "CHECKSUM ERROR", "One or more files did not", "-> error making: bar" } },
+        .{ .bytes = build ++ "bar.c:1: error: no\r\n==> ERROR: A failure occurred in build().\r\n    Aborting...\r\n", .shows = &.{ "bar.c:1: error: no", "A failure occurred in build()", "    Aborting..." }, .not = "==> Making" },
+        .{ .bytes = twice ++ twice, .shows = &.{"1 source · sha256 OK"} },
+        .{ .bytes = build ++ "[sudo] password for you: ", .shows = &.{"[sudo] password for you: "} },
+        .{ .bytes = build ++ "Really? [Y/n] y\r\n" ++ mark ++ "Finished making: bar 1-1 (2026)" ++ off, .shows = &.{ "Really? [Y/n]", "✓ bar built in" } },
+        .{ .bytes = start ++ mark ++ "Retrieving sources..." ++ off ++ "  -> Downloading bar.zip...\r\ncurl: (22) The requested URL returned error: 404\r\n==> ERROR: Failure while downloading bar.zip\r\n", .shows = &.{ "curl: (22)", "bar.zip  ✗", "Failure while downloading" } },
+        .{ .bytes = start ++ mark ++ "Applying the patch of the author..." ++ off, .shows = &.{"Applying the patch of the author..."} },
+        .{ .bytes = start ++ " -> could not find all required packages:\r\n", .shows = &.{" -> could not find all required packages:"} },
+    }) |c| {
+        const out = try play(&.{.{ .bytes = c.bytes, .pause = 1 }}, null, .{ .theme = .crt84 });
+        defer testing.allocator.free(out);
+        errdefer std.debug.print("{s}\n", .{out});
+        try expectShows(out, c.shows);
+        try testing.expect(std.mem.indexOf(u8, out, c.not) == null);
     }
 }
 
