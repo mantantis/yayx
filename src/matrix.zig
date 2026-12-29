@@ -558,6 +558,9 @@ pub const Show = struct {
     clear: f64 = 0,
 };
 
+/// For what is said without a grid.
+pub const look: @import("reel.zig").Look = .{ .hot = green, .glow = pale, .done = green, .ink = ink, .dim = dim, .faint = faint };
+
 const still_seconds = 1.1;
 /// How far the list reaches when it has the left side.
 const list_cols = 44;

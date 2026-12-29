@@ -1,5 +1,5 @@
 == themes · 116x30, 0 wraps
-daa6 3d15 baa2 619a e099 d02a cf6c 327a 4602 0db5 a203 a95b 0f1d 7479 d31a 7aac ba95 4366 e021 d25b 3dce 2dd1 12be 793f
+daa6 3d15 baa2 619a e099 d02a cf6c 327a 4602 0db5 a203 a95b 0f1d 7479 d31a 13db 529d 21dc e021 d25b 3dce 2dd1 12be 793f
 0c36 cd06 9ef1 a981 3ae9 824c
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
@@ -198,7 +198,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == matrix chosen · 116x30, 0 wraps
-3bbf e485 0f12 20a8
+3bbf 4241 0f12 20a8
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮

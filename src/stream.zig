@@ -203,7 +203,7 @@ pub const Stream = struct {
             .t0 = o.now,
             .now = o.now,
         };
-        s.run = .{ .gpa = gpa, .keep = s.keep.allocator(), .sys = o.sys, .hooks = o.features.hooks };
+        s.run = .{ .t0 = o.now, .gpa = gpa, .keep = s.keep.allocator(), .sys = o.sys, .hooks = o.features.hooks };
         s.kit.fx = o.fx;
         if (o.sys) |sys| {
             s.kit.kernel = sys.kernel;
@@ -659,7 +659,7 @@ pub const Stream = struct {
             s.asking = true;
             return true;
         };
-        if (classic.column(s.kit.theme) != null and std.mem.startsWith(u8, t, ":: ")) if (lines.yesNo(t)) |end| if (text.trim(t[end..]).len == 0) {
+        if (s.kit.theme == .crt84 and std.mem.startsWith(u8, t, ":: ")) if (lines.yesNo(t)) |end| if (text.trim(t[end..]).len == 0) {
             try s.put(try classic.asked(s.ctx(), text.trim(t[2..end])));
             try s.put(t[end..]);
             s.asking = true;
@@ -733,12 +733,16 @@ pub const Stream = struct {
             s.dirty = true;
             return;
         };
-        if (seg.eol() and f.forge and makepkg.plays(s.kit.theme)) if (lines.step(t)) |step| {
+        if (seg.eol() and f.any()) if (lines.step(t)) |step| {
             const going = s.run.job != null and !s.hooking and std.mem.startsWith(u8, t, "==>");
             if (step.what == .making or going) {
-                s.phase = .AUR;
                 s.hooking = false;
                 s.enter(.{ .make = if (step.what == .making) try .begin(&s.run, step.name, s.now) else .again(s.run.job.?) });
+                if (s.m2()) {
+                    s.phase = .AUR;
+                    s.stage.?.make.air = !s.blank;
+                    s.blank = false;
+                }
                 _ = try s.stage.?.feed(s.ctx(), &s.run, seg, s.now);
                 return;
             }
@@ -770,9 +774,10 @@ pub const Stream = struct {
             if (lines.op(seg.plain)) |op| try s.run.count(op);
             return s.progress(seg.plain, b);
         }
-        const at = classic.column(s.kit.theme);
         // pacman ends " core is up to date" by erasing the rest of the line
-        if (!seg.eol()) return if (at != null and lines.isFresh(seg.plain)) s.aside(seg, 0) else s.put(seg.raw);
+        const fresh = lines.isFresh(seg.plain);
+        if (fresh) s.run.fresh += 1;
+        if (!seg.eol()) return if (fresh) s.margin(seg, text.trim(seg.plain)) else s.put(seg.raw);
         const t = text.trim(seg.plain);
         if (t.len == 0) {
             s.detail = false;
@@ -781,7 +786,6 @@ pub const Stream = struct {
             return s.put(try s.ctx().ridge());
         }
         if (lines.isNothing(t)) s.run.nothing = true;
-        if (lines.isFresh(seg.plain)) s.run.fresh += 1;
         if (lines.trouble(seg.plain)) |why| s.run.trouble = why;
         if (std.mem.startsWith(u8, t, "::")) {
             const body = text.trim(t[2..]);
@@ -841,8 +845,9 @@ pub const Stream = struct {
             "resolving dependencies",
             "looking for conflicting",
             "checking dependencies",
-        }) or hangs and (lines.isFresh(seg.plain) or lines.isNothing(t) or s.syncing and isName(seg.plain) or
-            text.startsAny(t, &.{ "pakete werden geladen", "loading packages" }));
+            "pakete werden geladen",
+            "loading packages",
+        }) or lines.isFresh(seg.plain) or lines.isNothing(t) or s.syncing and isName(seg.plain);
         if (!head and !(s.detail and std.mem.startsWith(u8, seg.plain, "    "))) {
             s.detail = false;
             return s.put(seg.raw);
@@ -1263,9 +1268,20 @@ test "one finale for everything, and only after the last build" {
     defer arena.deinit();
     const a = arena.allocator();
     const tape = try demo.making(a, .en, 100);
-    for ([_]bool{ true, false }) |reboot| {
-        var o = office;
-        o.fx.crt84.reboot = reboot; // without it the last picture comes at once
+    for ([_]Options{
+        office,
+        blk: { // without its restart the last picture comes at once
+            var o = office;
+            o.fx.crt84.reboot = false;
+            break :blk o;
+        },
+        bright,
+        boss_fight,
+        rail_shot,
+        meltdown,
+        night_ride,
+    }) |o| {
+        errdefer std.debug.print("{t}\n", .{o.theme});
         const s: *Stream = try .create(testing.allocator, null, o);
         defer s.destroy();
         var out: text.Buf = .empty;
@@ -1284,20 +1300,46 @@ test "one finale for everything, and only after the last build" {
         }
         try testing.expect(s.run.earlier != null);
         const end = try a.dupe(u8, try s.finish(now));
-        try testing.expectEqual(reboot, s.bow != null);
+        try testing.expectEqual(o.fx.crt84.reboot, s.bow != null);
         try testing.expect(s.run.earlier == null);
-        const last = if (reboot) (try s.encore(0, now + 60, false)).? else end;
-        try expectShows(last, &.{ "✓ 13 of 13 packages", "11 upgraded · 2 new · 8 hooks · reboot recommended" });
+        const last = if (s.bow != null) (try s.encore(0, now + 60, false)).? else end;
+        try expectShows(last, &.{
+            "✓ 13 of 13 packages",
+            "11 upgraded · 2 new",
+            "8 hooks",
+            switch (o.theme) {
+                .boss_hp, .railgun, .nachleuchten => "linux · new kernel", // and then there may be no room for more
+                else => "reboot recommended",
+            },
+        });
+        if (s.run.table) |t| { // and every shot is still that of its package
+            try testing.expectEqual(13, t.shots.items.len);
+            try testing.expect(t.shots.items[0].bytes > t.shots.items[1].bytes and t.shots.items[12].bytes == 0);
+        }
         // names in full, side notes below the words of the phases, and whose question it is
         try expectShows(out.items, &.{
             "snapper post snapshots for the following configurations",
-            "           core is up to date",
-            "           resolving dependencies...",
-            "A> Proceed with installation? [Y/n]",
+            if (o.theme == .crt84) "           core is up to date" else "         core is up to date",
+            if (o.theme == .crt84) "           resolving dependencies..." else "         resolving dependencies...",
+            if (o.theme == .crt84) "A> Proceed with installation? [Y/n]" else ":: Proceed with installation? [Y/n]",
         });
         // no ridge between them, and the names wait in the column already
         try testing.expect(std.mem.indexOf(u8, out.items, "\r\n           ") != null);
         try testing.expect(std.mem.indexOf(u8, out.items, "│" ++ reset ++ "\r\n") == null);
+    }
+}
+
+test "every theme shrinks a build, and none touches what a compiler says" {
+    const said = "    int yak = 1;\r\n      ^~~\r\n";
+    for (theme.Theme.all) |t| {
+        if (t == .random) continue;
+        // `arcade` leaves the installation to its bars
+        const out = try play(&.{.{ .bytes = "==> Making package: bar 1-1 (2026)\r\n==> Starting build()...\r\n" ++ said ++ "==> Finished making: bar 1-1 (2026)\r\n", .pause = 1 }}, null, .{ .theme = t, .features = .{ .forge = t != .arcade } });
+        defer testing.allocator.free(out);
+        errdefer std.debug.print("{t}:\n{s}\n", .{ t, out });
+        try expectShows(out, &.{ "bar 1-1", "BUILD ", "✓ bar built in" });
+        for ([_][]const u8{ "    int yak = 1;", "      ^~~" }) |l| try testing.expect(std.mem.indexOf(u8, out, l) != null);
+        try testing.expect(std.mem.indexOf(u8, out, "==>") == null);
     }
 }
 

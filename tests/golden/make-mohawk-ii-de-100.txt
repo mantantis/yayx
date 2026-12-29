@@ -1,0 +1,122 @@
+== makepkg · 100x40, 0 wraps
+8e2c 0876 0876 0876 5b78 d83a e392 a47a d6d2 31b7 0e6f a3d9 0561 3c0c c48c 0578 0578 0578 2e43 2d8c c38c c146 a586 5c40
+404a 2d79 744e 74ae b2ed 940b 5774 8600 707a 75d8 1d29 56cd 7c0c 704f bb4b 73bf 58e9 e441 5d1e 73a8 ec78 b8bf 9773 ffed
+b962 2446 287d 67c9 c891 aac7 7c97 6a2c 5357 bf13 12a7 59da 3d73 9a20 b575 64e3 2b5a c72c 8d48 8411 e07e 974e 5148 b86d
+3566 bd13 bd3f 52d9 dbc1 6688 b374 e3fb 6ec5 8907 7a60 5849 58d7 30a7 7507 8ab5 65b0 6479 3e26 fd8e d479 bb91 545a 6841
+c307 314a ecfe 1a13 7e73 e178 f59c 816d 7e70 8784 e73f 5935 b6ff 0726 f5e4 a126 83a5 f309 7057 464f 22ac 31da e4dd 760a
+7c29 eb69 7e72 6b47 ed26 9123 aaba fab7 abca 0cf0 4ed3 7f35 4ef8 166a 5f47 e219 37a3 1477 d5bc f689 0f8b 14f8 b9aa f657
+8900 bff2 872c 2c8e b03e 9cde 8b31 43ed bcfa d2b1 46ee 1d3e 85f5 8e9c bd43 03a7 f862 1830 2aff 0bca 3944 be4c 1e1a dde0
+3edb feaf 7ff8 6c8f 6186 33b9 c25d 6c4d 6176 1c40 444b 120b 67f8 280f 7bae 7bae 7bae 7bae 7bae 7bae 37f0 61ee b9aa e416
+eee8 213f cab2 cab2 cab2 cab2 c9a1 203c 697b ff57 1bbd e1d6 1371 bbdf ca8f 400e 400e fa01 fa01 fa01 fa01 fa01 fa01 fa01
+322a 7cef 658d 658d 235d 4a71 4a71 4a71 4a71 23fe b3d6 445b c243 a573 f1d5 52cc 6c0f f5bb eaec 1ab1 db35 1d0b 1d0b 4991
+4991 b868 b868 dd27 dd27 383b a672 b3e2 b3e2 3ab9 b322 ba1c 5533 de3d 2a48 8db8 8db8 becc becc c69c c69c 56d1 56d1 faa7
+faa7 24f0 24f0 1ca8 77b3
+a7139647 │
+c662564d ◇  SYNC     Paketdatenbanken werden synchronisiert …                                        T+00:00
+036e1a9f │           core ist aktuell
+68dc78a2 │           extra ist aktuell
+a7139647 │
+29ca9e2f ◇  AUR      arkhe-bin 2.1-1                                                                 T+00:00
+cdd2cc7e │  LOAD     arkhe-2.1-x86_64.tar.zst  ✓ 110,0 MiB · 83,0 MiB/s
+6cef6b18 │  CHECK    2 Quellen · sha256 OK · PGP übersprungen
+a7139647 │
+e9c28084 ◇  AUR      yak-shaver 0.9-3                                                                T+00:02
+1809468c │  LOAD     yak-shaver-0.9.tar.gz  ✓ 38,1 MiB · 9,4 MiB/s
+6cef6b18 │  CHECK    2 Quellen · sha256 OK · PGP übersprungen
+a7139647 │
+a1820397 ◇  STAGE    (1/1) SRCINFO geparst: yak-shaver                                               T+00:04
+f66463df │           Abhängigkeiten werden aufgelöst …
+0bca30e2 │           Nach in Konflikt stehenden Paketen wird gesucht …
+a7139647 │
+1799978e ◇  PLAN     11 Pakete · 305,01 MiB Download · netto 3,95 MiB                                T+00:05
+a7139647 │
+dcaacb08 │  Kernel & Boot
+6570f686 │    intel-ucode      20260812-1    → 20261111-1     ────                 7,20 MiB
+4339d8ec │    linux            7.3.7.arch1-1 → 7.3.8.arch1-1  ────────────────── 140,21 MiB
+a7139647 │
+c2b47824 │  Systembasis
+38d0511b │    systemd          259.4-1       → 259.5-1        ─────                9,84 MiB
+a7139647 │
+437c980a │  Grafik
+71564a0a │    mesa             1:26.1.0-1    → 1:26.2.0-1     ──────────          42,10 MiB
+a7139647 │
+10385ff0 │  Hyprland & Desktop
+07d87a2d │  ◆ hyprland         0.57.1-1      → 0.58.0-1       ──────╴             18,40 MiB
+8f2f6476 │    kitty            0.51.1-1      → 0.51.2-1       ──────              15,90 MiB
+a7139647 │
+b7051a1a │  Bibliotheken
+d63508aa │    libxkbcommon     1.13.2-1      → 1.13.3-1       ─                    0,31 MiB
+4187fe72 │    python-filelock  4.2.2-1       → 4.2.3-1        ╴                    0,03 MiB
+a7139647 │
+a282ad64 │  Anwendungen & Werkzeuge
+c637febb │  ◆ apparmor         4.1.8-2       → 5.0.2-2        ──                   2,10 MiB
+d0ae71b0 │    tmux             3.8-1         → 3.8_a-1        ─                    0,42 MiB
+2376e858 │    zig              0.17.0-1      → 0.17.1-2       ────────────╴       68,50 MiB
+a7139647 │
+f64b1c5b │  ⏻ Neustart danach      linux
+51b7b8e8 │  ↪ Neu anmelden danach  hyprland
+ccf3d8fb │  ◆ 2 große Sprünge      hyprland, apparmor
+a7139647 │
+b3dbfdb5 ◆  ASK      Installation fortsetzen? [J/n] j
+a7139647 │
+311f33e2 ◇  INSTALL  Paketänderungen werden verarbeitet …                                            T+00:06
+afd03bac ▲  WARN     Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
+e683d221 │           Optionale Abhängigkeiten für kitty
+40cc65c3 │             imagemagick: Bilder mit icat anzeigen [installiert]
+a7139647 │
+0aa03465 │             ⢠⡄               ⢀⠔⡇  ⢀⠔⡇    ⢀⠎ ⢀⠔⡇  ⢀⠔⡇
+5c0a639f │            ⣰⢽⠝⢄                ⡇    ⡇   ⢠⠃    ⡇    ⡇
+830f1147 │           ⣰⢝⢽⠕⠍⢆             ⢀⣀⣇⣀ ⢀⣀⣇⣀ ⡰⠁   ⢀⣀⣇⣀ ⢀⣀⣇⣀
+b6e5f484 │          ⠰⣵⢝⢵⠕⠅⠝⢆
+c42ffd7e │         ⣰⢝⢖⢝⢕⠅⠅⠅⠍⢆           ✓ 11 aktualisiert in 00:08
+42443149 │        ⣰⢕⢝⢕⢝⢕⡅⠅⠅⠅⠍⢆          ◆ hyprland         0.57.1-1 → 0.58.0-1
+345e5ad7 │       ⣜⠕⢕⠕⢕⡵⠁⠈⢇⠅⠅⠅⠍⢦         ◆ apparmor         4.1.8-2 → 5.0.2-2
+153726ad │      ⡜⢕⣕⣵⢷⠟    ⠣⡅⠅⠅⢕⡃
+e981b14f │    ⢀⣼⡷⢟⠝⢥⠋      ⠑⡅⠅⠁⠍⠣⡀
+eabfdb98 │   ⢀⠞⣅⠵⠓⠉⠁        ⠈⠉⠓⠥⣁⠵⡀
+d09bd470 │   ⠞⠉                  ⠉⠳
+a7139647 │
+6a7e4bac ◇  HOOKS    Post-transaction-Hooks werden gestartet …                                       T+00:15
+e0c978d0 │  ⏻ Arming ConditionNeedsUpdate
+403fc114 │  ⏻ Reloading system manager configuration
+fe5ed463 │  ⊞ Updating module dependencies
+404e0aea │  ⊞ Install DKMS modules                            hid-xpadneo, msi_ec → 7.3.8-arch1-1
+bdf49881 │  ◈ Updating initramfs                              linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
+f334c714 │  ⊙ Signing EFI binaries                            ◉ versiegelt
+30111233 │  ◎ Performing snapper post snapshots for the following configurations  Schnappschuss #2432 root
+4f9eb62e │  ✓ 7 Hooks in 6 s
+a7139647 │
+4d448018 ◇  AUR      arkhe-bin 2.1-1                                                                 T+00:20
+060f5040 │  UNPACK   arkhe-2.1-x86_64.tar.zst
+6266f47b │  PACK     .PKGINFO  .BUILDINFO  .MTREE
+4dde3675 │  ✓ gebaut in 3 s
+a7139647 │
+020b3da2 ◇  AUR      yak-shaver 0.9-3                                                                T+00:23
+5b03fa15 checking for a razor... yes
+0d177a16 [9/9] Shaving yak_9.c
+78574033 yak.c:41:7: warning: still hairy
+af8d1da8 │  UNPACK   yak-shaver-0.9.tar.gz
+28ab026f │  BUILD    build()
+6266f47b │  PACK     .PKGINFO  .BUILDINFO  .MTREE
+4adccda1 │  ▲        WARNUNG: Library listed in 'depends' is not required by any files: libwool.so
+e25cc86f │  ✓ yak-shaver gebaut in 5 s
+8abfa728 │           Pakete werden geladen …
+f66463df │           Abhängigkeiten werden aufgelöst …
+0bca30e2 │           Nach in Konflikt stehenden Paketen wird gesucht …
+a7139647 │
+b3dbfdb5 ◆  ASK      Installation fortsetzen? [J/n] j
+a7139647 │
+e0608396 ◇  INSTALL  Paketänderungen werden verarbeitet …                                            T+00:30
+a7139647 │
+57aa96df │       ⢀⠶⡀         ⠔⠉⠉⢢   ⢀⠎ ⠔⠉⠉⢢
+75d0f3c0 │      ⢀⢾⠕⠵⡀          ⡠⠊  ⢠⠃    ⡠⠊
+c03e54df │     ⢀⢖⢕⠅⠅⠵⡀       ⣠⣊⣀⣀ ⡰⠁   ⣠⣊⣀⣀
+245da3e0 │    ⢀⢞⢕⡵⠉⢇⠅⠵⡀
+f0e6070d │   ⢠⣷⢿⠟   ⠣⡅⠕⡄     ✓ 2 neu in 00:00
+7026e206 │  ⠠⠟⠉⠁     ⠈⠉⠻⠄
+a7139647 │
+26514ef6 ◇  HOOKS    Post-transaction-Hooks werden gestartet …                                       T+00:31
+e0c978d0 │  ⏻ Arming ConditionNeedsUpdate
+f4e95c7e │  ✓ 1 Hook in 0 s
+a7139647 │
+b52ecf9e ╰──● 00:32 · 13 Pakete

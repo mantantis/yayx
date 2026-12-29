@@ -65,7 +65,7 @@ const glowing = theme.night_glow;
 const ink = rgb(236, 224, 222);
 const dim = rgb(158, 132, 134);
 const faint = rgb(98, 76, 80);
-const look: reel.Look = .{ .hot = ruby, .glow = glowing, .done = theme.amber, .ink = ink, .dim = dim, .faint = faint, .bar = &trail };
+pub const look: reel.Look = .{ .hot = ruby, .glow = glowing, .done = theme.amber, .ink = ink, .dim = dim, .faint = faint, .bar = &trail };
 
 const span = reel.span;
 const both = reel.both;

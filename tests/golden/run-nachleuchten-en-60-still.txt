@@ -1,7 +1,7 @@
 == yay -Syu · 60x20, 19 wraps
 6676 2a6a b9a3 eefb 0c60 cb75 5a89 c7f1 ab97 28ff ee1a b75c b8c2 4b5e bad6 af50 b439 ec12 a316 030a b3ca c3a7 5c40 2a5c
 b9a6 7d85 0965 de45 1fdb 6e80 7a19 9816 6a93 f9a9 7d04 8918 2213 f1c0 89fe 616b 4599 28ff 413d 68f9 38d5 2624 65d9 d8af
-1eac b5a3 f31c 281c 4e21 b96c 27ed e256 b0e9 6d06 6814 e8d1 a54a 5e8d 67ae 737a 77fb 3d1f 2958 3347 5c05 d0c4 28cc 1c4e
+1eac b5a3 f31c 281c 4e21 b96c 27ed e256 b0e9 6d06 6814 e8d1 a54a 5e8d 67ae 737a 77fb 3d1f 2958 3347 5c05 d563 28cc 1c4e
 2d6a b4b2 7ac3 3fe4 c7b2 47af 8d84 b03e 35ee 37e1 69f4 f5e0 da89 6512 1ad1 8ffb 534a 0f8f bd01 e35b 16af 8319 5e10 1aab
 26e7 17e2 2d89 7ca1 ae7e 6515 22ca a807 4bfe 8ecf 5e0c e959 7ff0 a316 6c7c de7a 2b4a 5655 ede3 902f 67e2 9bf4 3908 8a7a
 229c d66a 3388 763e 7589 6092 6b9c c35c 8b41 d89f 677c ee42 6b45 5847 3d16 77da 9b65 b2f1 e4bc 27f4 c25a 114a 0ff2 b9d2
@@ -11,9 +11,9 @@ b9a6 7d85 0965 de45 1fdb 6e80 7a19 9816 6a93 f9a9 7d04 8918 2213 f1c0 89fe 616b 
 8c6c 8e17 4db2 4746 8eb0 104e 43b6 ae27 3bb6 da8b 2b3e 8ea8 4acf 2c3e 8e63 2107 eba3 5475 37f1 b5b7 e0e3 36c2 0de3 111b
 c1e2 ff36 e9c7 f0c4 e2ab d3c3 50cb bd12 6599 1ee5 2b79 a18a 92f4 faf2 57fa 4db9 2a8a 61ca f986 2f61 e3c5 8e8d 9279 7ac4
 1efb 42ff 6f3e 8793 ca01 9ea6 25b2 5030 ed0d 9527 4960 3d07 968f 3f8a 7e97 6fb1 2ce9 d5e5 e20b a426 b5d0 1153 a342 037a
-ae23 793a 7485 e983 0e73 dd77 3ae7 dea0 a07f 628d 7f07 0834 ab74 e7e0 08f8 d4cf a9eb 2572 0a4b c8f4 1017 940d 1fdc 478e
-1ccf 368c 6a09 84c4 751c b5fd f9f8 6229 e1ee 3feb 4d86 d1c2 09d4 288a 52c0 4d2a ba0d 5eb3 7990 3a73 e990 4948 48c7 8b7b
-9c37 c089 1af0 c1c9 3fff 8d55 9cab f108 6f79 c98a f38f ba4c f0dd 16dc 4e31 99d6 2933 f308
+ae23 793a 7485 e983 0e73 dd77 3ae7 dea0 a07f 628d 7f07 0834 ab74 e7e0 08f8 d4cf a9eb 2572 0a4b 2217 8ac9 036a 59d2 5310
+624b 0dd0 a399 3507 5b45 976f c011 0a22 41b8 4a76 eb5c 9101 b710 b391 4a84 0d9d b4dd c327 6a7c 24c0 e530 3fb4 e83e 6ab1
+349c df68 9292 0672 c6c5 4730 2c25 bb90 5ad8 b9de d945 ba4c f0dd 16dc 4e31 99d6 2933 f308
 7fb4e692 ━━╸YAYX  nachleuchten · yay -Syu
 a985668d ━━╸SYNC    Synchronizing package databases...
 b8db64df  core       842.1 KiB  38.4 MiB/s 00:00  ─────────━━━  100%
@@ -25,8 +25,8 @@ a544eda2 ━━╸UPGRADE Searching AUR for updates...
 605d40b7  -> Flagged Out Of Date AUR Packages: makemkv  libretro-mrbo
 eeda3935 om-git
 5c458100 ━━╸UPGRADE Starting full system upgrade...
-4b30cc52 resolving dependencies...
-d218cf5a looking for conflicting packages...
+2c98a0d0            resolving dependencies...
+6705b9aa            looking for conflicting packages...
 e2bde459
 89d0a2db Package (11)           Old Version    New Version    Net Cha
 c4cb67e8 nge  Download Size
@@ -91,7 +91,7 @@ d39aa2cd ( 5/11) upgrading hyprland        ────────────�
 2301bc5a ( 7/11) upgrading libxkbcommon    ────────────────━━━  100%
 b7b3f23c ( 8/11) upgrading python-filelo…  ────────────────━━━  100%
 2e4e00d7 ( 9/11) upgrading kitty           ────────────────━━━  100%
-de4213f4 Optional dependencies for kitty
+a2288d24            Optional dependencies for kitty
 d5bf406c     imagemagick: viewing images with icat [installed]
 24c1106f (10/11) upgrading zig             ────────────────━━━  100%
 fd7f7a70 (11/11) upgrading tmux            ────────────────━━━  100%

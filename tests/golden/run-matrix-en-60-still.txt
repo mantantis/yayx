@@ -1,7 +1,7 @@
 == yay -Syu · 60x20, 19 wraps
 14a6 bbf3 7205 ab23 47d3 eff3 384f 6049 f484 8a2c 893b c13f 71ad 6f48 1ca4 a9b6 3158 c477 959d 1e77 46a1 b98f e6bf 541f
 c605 c7e7 7d53 7ae8 3d64 bb2e 7cff 4331 bce0 69d0 729b 6b2e fa0b 67aa 516e 4ad1 a363 9d99 e364 9a78 ec67 3440 1703 c588
-be76 bda0 f9ac 9374 6073 c5be f34e 2278 fb59 6bf9 ff76 93b2 85f3 e2eb 04a2 ebf9 ad81 8e54 493e d13a cfaf d0ff 28cc 1c4e
+be76 bda0 f9ac 9374 6073 c5be f34e 2278 fb59 6bf9 ff76 93b2 85f3 e2eb 04a2 ebf9 ad81 8e54 493e d13a cfaf 76d4 28cc 1c4e
 2d6a c452 9211 59ff 2a32 e4ea 48eb 36ce a588 824d 47a1 e479 9efb 8aa3 55b8 a918 0ffc 6227 bb78 2451 4362 a904 11a3 b00d
 670b e5d8 e0d0 6fc9 0114 81a6 0236 0775 ecf0 95bd 1e85 14d8 8f5b 0248 bb36 af7a 02ec ed4e 257b 29e5 362a 5006 b988 0b5c
 b7de fd5f 4eea 98e2 15fc af62 8a67 ff48 d7dd 7cfb 50a1 a276 5d46 95a0 43b3 0413 d101 7f01 2f3b a54c d3f7 22ad 026b d615
@@ -11,9 +11,9 @@ bc0a 264b b6db d6bf be92 1a52 c3d9 0645 7424 8b53 22ac e119 d8ce c75b 30e8 89d8 
 41be 0665 d258 10da fe76 d6a4 8a07 ff5b 7aad 3350 5b4a d6b4 b52d 7f72 d7d9 ed91 2025 81e3 4612 ea2f 042d 5259 2ac9 ea63
 8660 ca26 b52e f505 7c15 5b88 ea7c 755d 8e0a a998 e28c cfc1 f54f a430 6a9b 35b7 1484 4c76 7540 ea00 6e9f ff6e e659 a8b1
 6deb 16ad 9f86 d494 d5e7 0f7e 4224 7b68 c06c 1204 ae0a a6db 4327 78ca 0d12 bd13 5b6e c08c 966d 5746 7bb2 cb1e a345 75cf
-813c 3c08 6ea5 d85d de3b a227 0d8b 4198 ddd6 98f1 c0b2 2794 9606 6dd2 2ab3 d6b3 f3eb 3ef4 135d 8e7a f5ac 8e59 02ec a1bf
-8950 2522 ed7a 2a92 0584 8ce0 2332 371e 5026 10e0 76aa 0a9e 15d7 1e45 be9f 8918 7899 2df7 dc05 660d 37de bf96 172e 1641
-cb29 ce4e a76f db6b 41c8 3e5b 7a9a 0a23 6ddb bf12 45d6 a431 93c5 c48e d57e 99d6 2933 f308
+813c 3c08 6ea5 d85d de3b a227 0d8b 4198 ddd6 98f1 c0b2 2794 9606 6dd2 2ab3 d6b3 f3eb 3ef4 135d eae5 96fd 02f3 20be 8c18
+059b 8102 d78d cb03 7443 8442 cc0b 8c7c b126 efa1 d03d 67b5 219f 32c9 325f 462b 6870 815e a47a 12b4 b4b9 65bf 13a0 0000
+81d1 7aa2 4569 8536 a4fe b9fa dc99 9fc9 5f2b 3c73 4233 a431 93c5 c48e d57e 99d6 2933 f308
 22c80566 YAYX  matrix · yay -Syu
 287ee739 ▍SYNC    Synchronizing package databases...
 563011bc  core       842.1 KiB  38.4 MiB/s 00:00  ────────────◉ 100%
@@ -25,8 +25,8 @@ ab2ef82d  -> quickshell: local (0.3.2-1.1) is newer than extra (0.3.2
 605d40b7  -> Flagged Out Of Date AUR Packages: makemkv  libretro-mrbo
 eeda3935 om-git
 35c511b6 ▍UPGRADE Starting full system upgrade...
-4b30cc52 resolving dependencies...
-d218cf5a looking for conflicting packages...
+e6818361          resolving dependencies...
+cd410edc          looking for conflicting packages...
 e2bde459
 89d0a2db Package (11)           Old Version    New Version    Net Cha
 c4cb67e8 nge  Download Size
@@ -91,7 +91,7 @@ a524a16d ( 4/11) upgrading mesa            ────────────�
 cedaabf7 ( 7/11) upgrading libxkbcommon    ───────────────────◉ 100%
 36a95737 ( 8/11) upgrading python-filelo…  ───────────────────◉ 100%
 aa79e2f8 ( 9/11) upgrading kitty           ───────────────────◉ 100%
-de4213f4 Optional dependencies for kitty
+b7e33350          Optional dependencies for kitty
 d5bf406c     imagemagick: viewing images with icat [installed]
 a8c941ce (10/11) upgrading zig             ───────────────────◉ 100%
 9b1ffb83 (11/11) upgrading tmux            ───────────────────◉ 100%

@@ -47,7 +47,7 @@ pub const Fx = struct {
 const ink = rgb(240, 214, 170);
 const dim = rgb(176, 128, 64);
 const faint = rgb(112, 80, 40);
-const look: reel.Look = .{ .hot = theme.crt_amber, .glow = theme.crt_glow, .done = theme.crt_amber, .loud = theme.crt_glow, .ink = ink, .dim = dim, .faint = faint, .bar = &blocks };
+pub const look: reel.Look = .{ .hot = theme.crt_amber, .glow = theme.crt_glow, .done = theme.crt_amber, .loud = theme.crt_glow, .ink = ink, .dim = dim, .faint = faint, .bar = &blocks };
 
 fn blocks(x: Ctx, cells: usize, part: f64) Error![]const u8 {
     var b: text.Buf = .empty;
@@ -497,13 +497,6 @@ pub fn forge(s: *stages.Forge, x: Ctx, run: *stages.Run, now: f64, bow: ?f64) Er
     const list = if (p.s.fine) 1 else room;
     for (0..list) |i| try out.append(a, if (i < items.len) try reel.packageLine(x, look, run, items[items.len - 1 - i], i) else "");
     return out;
-}
-
-/// All that remains of an installation when a build comes after it.
-pub fn brief(s: *stages.Forge, x: Ctx, now: f64) Error![]const u8 {
-    var counts: std.EnumArray(lines.Kind, usize) = .initFill(0);
-    for (s.items.values()) |it| counts.getPtr(it.kind).* += 1;
-    return reel.verdict(s, x, .{ .look = look, .done = s.n, .n = s.n, .torn = false, .counts = &counts, .now = now, .what = "" });
 }
 
 const Pair = struct { old: []const u8, new: []const u8 };

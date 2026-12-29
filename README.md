@@ -50,14 +50,14 @@ desktop in the making.
 ## On stage
 
 An upgrade has a plot: a plan, a delivery, some heavy work and a mess to clean up. yay
-tells it all in one voice. yayx gives every part a picture of its own, and the setup
-knows them by these names:
+tells it all in one voice. yayx gives every part a picture of its own:
 
 | | |
 |---|---|
 | **Manifest** | The plan, before you say yes. |
 | **Download graph** | All downloads as one curve instead of a dozen bars fighting for the last line. In `mohawk-ii` it is the mountain. |
 | **Mosaic** | One dot per package, lit once it is installed. In `mohawk-ii` the packages forge the Λ blade instead. |
+| **AUR builds** | `LOAD`, `CHECK`, `UNPACK`, `BUILD` and `PACK` instead of forty lines of makepkg. What a compiler says is left alone. |
 | **Hook stage** | The part after “done” that takes the longest: initramfs, DKMS modules, Secure Boot signatures, snapshots. |
 | **Report** | What is left for you, with the command for it. It has a memory: news is marked, what you settled is crossed out once, and if nothing changed it is a single line. |
 | **Picture tube** | The screen of 1984. It warms up over the first lines while yay is already at work, and goes dark at the end. A failed run tears the picture. Pure ceremony, off by default. |
@@ -125,7 +125,7 @@ And `crt84` is an amber PC of 1984 that counts your real memory before it starts
 downloads go to a 5¼-inch diskette that turns as fast as your line is, every package
 gets sectors as large as it is, and the kernel belongs to track 0. The hooks verify it
 track by track, and then the machine starts from it. If the run fails, there is a sector
-it cannot read. AUR builds shrink to `LOAD`, `CHECK`, `UNPACK`, `BUILD` and `PACK`.
+it cannot read.
 In kitty and Ghostty they are drawn with real pixels (animations and the
 picture tube need Ghostty 1.4+); other terminals, and anything inside tmux, get blocks,
 Braille and text.

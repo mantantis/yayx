@@ -13,7 +13,7 @@ db4a 76a0 079f a3fe 3e23 9560 1243 b24b 91a0 ac91 2d1c 49bb 3724 73ff fa04 be6e 
 18a7 a415 7958 964a 6d6c fe72 54ab 761a 5723 3c3a ecc5 75b4 2df3 c414 6a39 2f93 7430 0f09 a8d0 eb95 8cd9 5257 df14 a1a6
 93a7 bd6c 187e 7497 6cad 4b4b bf68 cc32 9aee 70b1 3e9b a832 e7f5 f1ac 2884 257e e946 de25 7d8d 746b a26f cd9d 7de5 6cb5
 1376 e04b aa02 8ee9 3946 5e13 4a86 9fd5 95ae 7d4e 7d4e 1671 1671 c59f c59f 82b6 82b6 661b 5977 55fd 6b5c 67e2 4807 adcd
-14c5 e4da e78c 3706 82f4 87a7 fa57 ea28 b661 88d9 ff61 4573 edfa 2a71 4f3c 4ca2 d46b 046a fcea
+14c5 e4da e78c 3706 82f4 87a7 fa57 ea28 b661 88d9 ff61 4573 edfa 2a71 4f3c 4ca2 d46b 80a3 a9fa
 4a732afe ╭─ Y жӝҗӂ Λ YAYX │ arcade │ unicode │ yay -Syu
 a173a7f7 ◈ [SYNC] Synchronizing package databases...
 7d72fd82  core                 842.1 KiB  38.4 MiB/s 00:00 [═══════ +200 ★ ═══════] 100%
@@ -76,7 +76,7 @@ cf55f8ed    ⊞ Install DKMS modules         hid-xpadneo, msi_ec → 7.3.8-arch1
 1a9cce4f    ⊙ Signing EFI binaries         ◉ sealed
 d8c5789f    ◎ Performing snapper post snapshots for the following …  Snapshot #2432 root
 71736df7    ✓ 7 hooks in 6 s
-615c8262 ⚡ [AUR] Making package: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)
+96c92ddf ⚡ [AUR] arkhe-cli-git 0.1.r42-1
 b7bb5115 ╭─ REPORT · 1.7 GiB reclaimable ──────────────────────────────────────────────╮
 6e2c1d3e │   PACKAGE               STATUS                          ACTION          AGE │
 f120feba │   ───────────────────── ─────────────────────────────── ─────────────── ─── │

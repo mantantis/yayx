@@ -1,0 +1,100 @@
+== makepkg · 100x40, 0 wraps
+8b7c f556 f556 f556 e033 7120 f6b8 c547 b3a7 7a39 98a7 ec9e a807 da20 cfb1 e634 e634 e634 d6ee 6baa 6378 2a6a fddc 1f0d
+9866 0c05 a6f3 2da2 13ab 319b 2092 87c2 55b3 0e8f 056a c6b5 6487 32c5 20e3 10ed 69e1 124f 1797 7531 d1e4 d04e 42a6 9d03
+182d 9f42 31a8 fc63 2429 147e 4237 c873 2cfd e11a 5144 2091 afb2 158a dfcb 5086 9fe5 fa92 43f1 acf3 4253 bc51 0c62 4078
+ad80 6d7f ba54 8b20 b6c6 6d9d 8542 cf6b ebde d0aa d9a1 9ba8 b19f bc16 9fe2 6dbf 5db5 a35f 05e2 75bc edd2 73e7 d725 d4ab
+7e86 91fa 27fb 083a b102 20e3 31e5 153e 68c6 6abf fd10 6c77 5185 f376 c1d2 418c 168b 8c53 0d12 ce3c 208c 7230 6916 53bf
+2f6b 6322 f885 d4e3 cb32 b83a 191c 4651 c96f 2ef9 782a 4e59 7b31 1d83 3eb6 dd90 7c00 b8d6 dfc1 8f0b 1679 a374 c09b 0985
+0413 1987 7173 fccd dbf9 6e65 46de dc64 414a 2ace c83a 69c7 e406 2b9e 54f8 acbd 7d46 294d dfe4 0d70 728b 0250 5388 b086
+7741 686e 6448 00b1 7802 f9ef 32f6 bfd7 9eec 5c23 d6de 81c7 6939 827d 6233 6233 6233 6233 6233 6233 328b cde7 4ac0 179f
+47ac 7b8a 81e7 81e7 81e7 81e7 883a 12c2 72c7 1365 7646 d161 0952 6de2 2eda 7e31 7e31 d5d8 d5d8 d5d8 d5d8 d5d8 d5d8 e206
+efd9 127f b040 1fee 53e6 fc20 fc20 fc20 07ac 1dd9 16ec b76a 1255 90d9 00f3 5381 d111 38b9 9ab2 a74c 6bbc 7d32 1fe5 9d80
+4033 adf6 4f05 f607 89d1 f6c7 6dd8 d06e a99f a99f 6765 b2be 444e fdaa 34e2 e660 f90b 5dcb acea 9b81 5e9c 78a1 ad7c b652
+96ff a11d a285 2192 de8c
+a0a879cf ━━╸SYNC    Paketdatenbanken werden synchronisiert …
+cb9a5f9e            core ist aktuell
+741c9bf0            extra ist aktuell
+0a601255 ━━╸AUR     arkhe-bin 2.1-1
+ead30ea2    LOAD    arkhe-2.1-x86_64.tar.zst  ✓ 110,0 MiB · 83,0 MiB/s
+8a85b4e3    CHECK   2 Quellen · sha256 OK · PGP übersprungen
+afb2b9f5 ━━╸AUR     yak-shaver 0.9-3
+bf9f6c1e    LOAD    yak-shaver-0.9.tar.gz  ✓ 38,1 MiB · 9,4 MiB/s
+8a85b4e3    CHECK   2 Quellen · sha256 OK · PGP übersprungen
+3d31bf4c ━━╸STAGE   (1/1) SRCINFO geparst: yak-shaver
+47896749            Abhängigkeiten werden aufgelöst …
+a0b61d8d            Nach in Konflikt stehenden Paketen wird gesucht …
+e2bde459
+e137c5db ━━╸PLAN    MANIFEST · 11 Pakete · 305,01 MiB Download · netto 3,95 MiB
+34914064    ◇ Kernel & Boot · 2
+fa8a6354    │   intel-ucode      20260812-1    → 20261111-1        7,20 MiB
+a7e46413    │   linux            7.3.7.arch1-1 → 7.3.8.arch1-1   140,21 MiB
+be09c618    ◇ Systembasis · 1
+c717f46b    │   systemd          259.4-1       → 259.5-1           9,84 MiB
+13ee7ffe    ◇ Grafik · 1
+af675642    │   mesa             1:26.1.0-1    → 1:26.2.0-1       42,10 MiB
+841719f2    ◇ Hyprland & Desktop · 2
+e9737057    │ • hyprland         0.57.1-1      → 0.58.0-1         18,40 MiB
+d2ca12fe    │   kitty            0.51.1-1      → 0.51.2-1         15,90 MiB
+b84b5664    ◇ Bibliotheken · 2
+b1e6b8a0    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0,31 MiB
+21cf6daf    │   python-filelock  4.2.2-1       → 4.2.3-1           0,03 MiB
+72e4ae0d    ◇ Anwendungen & Werkzeuge · 3
+9b092dad    │ • apparmor         4.1.8-2       → 5.0.2-2           2,10 MiB
+6370d1bb    │   tmux             3.8-1         → 3.8_a-1           0,42 MiB
+b9210c0c    │   zig              0.17.0-1      → 0.17.1-2         68,50 MiB
+b5a75bfd    ────────────────────────────────────────────────
+b3e7b3ec    ▍ ⏻ Danach Neustart empfohlen: neuer Kernel (linux)
+33744dd9    ▍ ↪ Danach neu anmelden: Hyprland-Stack (hyprland)
+d27a07aa    ▍ • 2 große Versionssprünge
+e2bde459
+7dee7afd :: Installation fortsetzen? [J/n] j
+6c9943c0 ━━╸INSTALL Paketänderungen werden verarbeitet …
+c75e777b ━━╸WARN    Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
+3d8f3575            Optionale Abhängigkeiten für kitty
+2fbeb322              imagemagick: Bilder mit icat anzeigen [installiert]
+fe15cfb4 ━━╸HOOKS   Post-transaction-Hooks werden gestartet …
+8b641dfc    ⏻ Arming ConditionNeedsUpdate
+738036b4    ⏻ Reloading system manager configuration
+f1df047d    ⊞ Updating module dependencies
+d30ab69e    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.3.8-arch1-1
+7ed881e9    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
+d239fd32    ⊙ Signing EFI binaries                  ◉ versiegelt
+07f5ddab    ◎ Performing snapper post snapshots for the following configurations  Schnappschuss #2432 root
+b439b82d    ✓ 11 von 11 Paketen in 00:14 · 11 aktualisiert · 7 Hooks · Neustart empfohlen
+0a601255 ━━╸AUR     arkhe-bin 2.1-1
+90572bc4    UNPACK  arkhe-2.1-x86_64.tar.zst
+e692df0b    PACK    .PKGINFO  .BUILDINFO  .MTREE
+a95db2b3    ✓ gebaut in 3 s
+afb2b9f5 ━━╸AUR     yak-shaver 0.9-3
+5b03fa15 checking for a razor... yes
+0d177a16 [9/9] Shaving yak_9.c
+78574033 yak.c:41:7: warning: still hairy
+94a6dd07    UNPACK  yak-shaver-0.9.tar.gz
+dfba1aa5    BUILD   build()
+e692df0b    PACK    .PKGINFO  .BUILDINFO  .MTREE
+657967e0    ▲       WARNUNG: Library listed in 'depends' is not required by any files: libwool.so
+91af1715    ✓ yak-shaver gebaut in 5 s
+67874874            Pakete werden geladen …
+47896749            Abhängigkeiten werden aufgelöst …
+a0b61d8d            Nach in Konflikt stehenden Paketen wird gesucht …
+e2bde459
+7dee7afd :: Installation fortsetzen? [J/n] j
+6c9943c0 ━━╸INSTALL Paketänderungen werden verarbeitet …
+fe15cfb4 ━━╸HOOKS   Post-transaction-Hooks werden gestartet …
+8b641dfc    ⏻ Arming ConditionNeedsUpdate
+73dc4130       ▗▗▄▄▄▄▄▄▖▖    ▄▗▄▄▄▖▖     ▗▄▄▄▄▄▄
+ae7a11e9       ▝▀▀▀▀▀▜▟▘▘   ▐▝▘▀▀▀▝▚▖   ▗▗▀▀▀▀▝▀▖▖                            ▗▖
+322930b7            ▗▟▘▘      ▗▄▄▄▗▞▌   ▐▝▄▄▄▄▄▄▘▌           ▀▀▖▗▖▌           ▐
+bbcd3c57           ▗▗▘▘       ▝▝▀▀▀▄▄   ▗▗▞▀▀▀▀▗▖▖       ▗▖▖▖ ▗▘ ▘▘▄▄▄ ▄▄▝▌   ▖▖
+dd667388          ▗▗▘▘      ▄▄▖   ▐▐▌   ▐▐▌▖  ▗▐▌▌  ▗▖█   ▌▖ ▐▖▀▐▝▘▀▘▌▖▝▘▐▘▘ ▝▌▌▖
+8896a5fa       ▝▜▗▟▘▘▄   ▐▌▌▀▝▘▄▄▄▝▘▘▟▐▌█▀▀▄▄▄▟▀▀▗▄█▐▄▄   ▝▜▖▐▌▖▌▖▌▝▘▚▄  ▐█▌█▗▘▛ █         ▗█▄▗▄
+f78b9959        ▐▝ ▝▘▘▘▘▄▄███████▐▌▄▄▄ █ ▗▄▖██▀▜█▛▀█▝▖▀█  ▄▖▀ ▖▖▌▌▖▗▄▄▛  ▖▌▌▟▐▖▖▐▐▌ ▐▌█▄▄▄ ▐▐▐▐▐▘██▗█
+8b5848ce    ▄▄▄██▌ ▙▄▐█▀ ▘▖▌  ▐█▌█▖▝▖▖▖  ▐▀▘█  ▐▝▝██▐▌▀▌▜▝▘▘▌█▝▀█▐▄▛▌▌▘█ ▘▘▀▐▗▌▘▌▐▗▗▖█▛▀▄▄▖▝▝▘▄▝ ▝▖  ▄▄███
+1e8cc097    ▀▀▘█▝▝▄▛▘▘▘█▐▌▐▌▌ ▗▗▄▌  ▝▘█▌ ▝▘▘▘▝▝ ▝ ▐█ ▘▘▘▐▐▀▀▘█▘▝▘▘▘▙▘▄▘▟▗▌▌ ▗▞▀▝▘▄▞▝▘▐▌ ▐▀▌▗▗▗▀▘▐▀▌█ ▗▀██▖█
+fa1073ef    ▀▀  ▝▝ █▀▀▀▀▘▗▄▄▄▄▄██████▘███████████▟███▘█▙▄▄▘▘▙▄▌█▘▄▄▄▄▄▄▄▖▛▚▛██▀▘▗▀▀▀▄▖ ▀▀▀ ▝▝▝▝▝ ▀   ▝
+17a93717    ▀▀  ▝▝  ▘▘▘▘ ▀▀▀███▝▀▀▀▀▀▀▀▀▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▞▀▀▀▀▘▀▀▀▙▄▄▄▖▐▀▀▀▀▀▛▀▙▄▄▄▄▟▝▝▝▝     ▝
+199331ea                           █▀████▀██████████▝▀▀██▀▀▀█▀▀▀▀▀▀▀▀▀▀▗▝▘▜▀▀▘▖█▜▀▀▀▀▜▀▀▀▀▀▀▀▀▙▄▄▄▄▄▄
+9d50bffb                                          █████▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▘▄▖▘ ▀▀▀▀█▐▀▀▝▘▄▖▘         ▀▀▀▀▀
+6a461566                                                                    ▄▄▄  ▄▄
+f360606c                                 ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄█▄▟████▀█▄██▀▀▀▀▀▀▀▀▀▀▀▀▀
+3a5f6465    ✓ 13 von 13 Paketen in 00:15 · linux · neuer Kernel · 11 aktualisiert · 2 neu · 8 Hooks

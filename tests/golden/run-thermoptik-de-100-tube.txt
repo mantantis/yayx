@@ -1,8 +1,8 @@
 == yay -Syu · 100x40, 0 wraps
-a1cc 708d 3cd1 e886 77ed 592b b045 02f2 8722 0bc6 ac4c 3776 d44a 1101 1e94 c54b f675 8a3a be75 5fb3 be08 50ba fbbc e0ca
-749f cb53 cced 0a2c 7ef7 ff83 9c88 34ba 4607 b980 a2dc 9cfb 8d35 fc0e 35cb d220 7964 6379 a914 6a29 f6a6 5388 65c9 d24a
-5b97 0738 fb88 d4b4 9527 b352 6746 a76b 0dca 8e3d 6f4f 3235 f0e1 7244 3808 90fc bea3 bea3 2ef2 2870 56c6 0b41 075c d4fe
-834f f572 f144 1d4b 0d07 0a9e b705 fa7c 14ff 6418 190b b2aa 7983 f815 3dc0 4e6e 1fc9 8592 1f29 d25e fd7c a7c7 bf40 ac1f
+a1cc 708d 6770 e42f baeb 43aa b84f 0deb 17fb 72e1 115a b04c a0d2 3a1e a78c aede d302 192d 2d14 cfb5 268d 64bc 560b 2710
+bb9e 3003 27d6 2414 6351 38e5 50d0 d7cc 4cf2 5b5b ce75 3b20 e608 e929 0b0b 72ca eee3 ad84 50c1 8970 b636 25a6 5288 0ce7
+364e ae47 5018 24f0 f1de 0102 ad25 930f 344e d281 05a3 27f5 ecfe 56f4 f305 77f9 4032 4032 9008 f094 ce6d 3248 36cf 3943
+9d05 f572 f144 1d4b 0d07 0a9e b705 fa7c 14ff 6418 190b b2aa 7983 f815 3dc0 4e6e 1fc9 8592 1f29 d25e fd7c a7c7 bf40 ac1f
 62c5 cf85 94fa c4b2 d8cc 5544 ae1e de02 953a c12b 434a e6a6 f445 4e2e fa8c a4e0 20ac 3ee0 a8f9 cd0f b75d c68a 45af ff9c
 9720 a827 376e b4fa cb2f de30 9586 8bf3 87fc 22cb b9c6 ddd7 8486 60f5 a3ff edb7 6328 3a3f 9ed3 bf8b 6724 aab7 d0f6 ee3e
 49e6 2e5f 7928 7dd1 2e06 3e1a 4a97 0dbc 33ce 097f 3fc0 9214 9791 dc9e e1b7 3a71 24bd 2788 da48 11a8 8bc6 cf5a 94b3 6695
@@ -11,18 +11,18 @@ c0ff 0fee 925d 53c6 8a2e e17f 6a18 1b52 f441 8ffe 7798 7fd4 ab46 61bf 57e6 2733 
 52c8 069e 6618 a827 1e17 6d72 026d 7ef5 1c5a ab6f 13e8 fcbf 9907 6161 8b0f 82ba e656 6f4d 93dc ab94 9627 c59e 6b20 19e0
 b3a5 e179 76f8 6454 d61e 3910 bc17 3adb fba9 c499 bbd2 5b67 a82e 1e78 b6f5 80bc 840b 0d21 d690 efe9 d52a 2e1a f3a8 d0c6
 2936 57d5 cf39 33fc c679 2e6b bf3c e829 1f25 b969 f016 4e1b 2c18 ae1d 4dd8 f790 a7ca 2c8c 13a4 70f5 d3ce ec3d 4e96 f6e6
-f4ec dec3 c041 83e6 056e 6fb5 e952 c80a 991c 223c 6d81 6037 7d1d 8226 54d0 d330 187d 4920 fe5b 5e66 189a 1701 b2b3 6455
-3c7e 75ba 8033 3b85 7c5e 6e28 b0a3 619c bbd3 dd5c e72c 160c c83a fb1f cedb 8fe0 ebc1 0c86 f083 7c0e c1a1 4d6c 98b8 9d2c
-a50b f342 38ec ee9b c828 538f b5e2 9f07 5b07 e0f4 f8c8 785c 2fcb 2808 d7be 4276 da0c e459 65d7
+f4ec dec3 c041 83e6 056e 6fb5 e952 c80a 991c 223c 6d81 6037 7d1d 8226 54d0 d330 187d 4920 fe5b 531a da4f 088e f803 d59d
+6cd2 0807 41f4 a644 9e00 3717 96a0 caa7 f6d6 b245 8f95 9472 d34a 44f9 5998 034f 83ab 4c3a 6b39 f2e5 3d68 86a7 2c20 d376
+7e30 3e11 4cdf 6daa a707 a24d 6766 33c6 8f61 3190 2d0f 95ab 6282 945e 7417 eb25 75f5 e459 1eda
 2a50cade ░▒█ YAYX  thermoptik · yay -Syu
 c6935c89 ░▒█ SYNC    Paketdatenbanken werden synchronisiert …
-339c34a2  core                 842,1 KiB  38,4 MiB/s 00:00  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  100%
-8daa2fe5  extra                842,1 KiB  38,4 MiB/s 00:00  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  100%
-a0e1091d  multilib             842,1 KiB  38,4 MiB/s 00:00  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  100%
+e2453040             core                 842,1 KiB  38,4 MiB/s 00:00  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  100%
+fac217a7             extra                842,1 KiB  38,4 MiB/s 00:00  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  100%
+1d57d6a1             multilib             842,1 KiB  38,4 MiB/s 00:00  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  100%
 81f54e01 ░▒█ UPGRADE Durchsuche AUR nach Updates...
 03b97ae7 ░▒█ UPGRADE Vollständige Systemaktualisierung wird gestartet …
-81c699a4 Abhängigkeiten werden aufgelöst …
-48c77e64 Nach in Konflikt stehenden Paketen wird gesucht …
+8ac8cad3             Abhängigkeiten werden aufgelöst …
+bf33366f             Nach in Konflikt stehenden Paketen wird gesucht …
 e2bde459
 fcdf20b3 ░▒█ PLAN    MANIFEST · 11 Pakete · 305,01 MiB Download · netto 3,95 MiB
 826b21c2    ◇ Kernel & Boot · 2
@@ -58,8 +58,8 @@ a6ef5504    ◎ Waiting for limine-snapper-sync to finish
 3cb70c39    ✓ 2 Pre-Hooks in 1 s
 5daeee60 ░▒█ INSTALL Paketänderungen werden verarbeitet …
 ef1cd074 ░▒█ WARN    Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
-bc57c4ef Optionale Abhängigkeiten für kitty
-fb3f3b71     imagemagick: Bilder mit icat anzeigen [installiert]
+29cae1c2             Optionale Abhängigkeiten für kitty
+aa4d545b               imagemagick: Bilder mit icat anzeigen [installiert]
 ebae3918 ░▒█ HOOKS   Post-transaction-Hooks werden gestartet …
 01cd7c4f    ⏻ Arming ConditionNeedsUpdate
 5c2a3fb8    ⏻ Reloading system manager configuration

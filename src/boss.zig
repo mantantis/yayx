@@ -35,7 +35,7 @@ const glow = rgb(255, 226, 170);
 const ink = rgb(232, 224, 210);
 const dim = rgb(152, 140, 122);
 const faint = rgb(92, 82, 70);
-const look: reel.Look = .{ .hot = gold, .glow = glow, .done = rgb(232, 104, 44), .ink = ink, .dim = dim, .faint = faint, .bar = &charge };
+pub const look: reel.Look = .{ .hot = gold, .glow = glow, .done = rgb(232, 104, 44), .ink = ink, .dim = dim, .faint = faint, .bar = &charge };
 
 /// What the theme does on top of its picture. The first four are there from the start.
 pub const Fx = struct {

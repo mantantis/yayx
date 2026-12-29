@@ -125,9 +125,16 @@ pub fn finale(x: Ctx, s: *const stages.Forge, run: *const stages.Run) f64 {
     };
 }
 
-/// One line instead of the last picture, null for whoever always shows it.
+/// One line instead of the last picture, null for whoever has no finale to save.
 pub fn brief(s: *stages.Forge, x: Ctx, now: f64) Error!?[]const u8 {
-    return if (x.k.theme == .crt84) try crt.brief(s, x, now) else null;
+    return try @import("reel.zig").brief(s, x, switch (which(x.k.theme) orelse return null) {
+        .matrix => matrix.look,
+        .night => night.look,
+        .boss => boss.look,
+        .rails => rails.look,
+        .thermo => thermo.look,
+        .crt => crt.look,
+    }, now);
 }
 
 /// Until then a finale does not let itself be cut short.

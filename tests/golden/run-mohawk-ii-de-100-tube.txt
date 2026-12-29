@@ -13,7 +13,7 @@ c5ca 00ab 9a01 666a 7315 90ef b22c 8f9e 255f 81e3 e2b7 8130 fcef 0236 b281 5ffc 
 a590 b676 b967 4af4 f09c 74cb 5d9c 26c2 1c4b 3df7 54a7 22f3 453b 4f03 4847 93d8 9587 1405 6175 7793 93bc cdc2 c7a1 ef8b
 be9f 6eef b6c0 de70 211d 2b42 abc4 68e5 3bb4 fa48 35c0 d3a1 48b3 6804 19b6 3590 1ac9 0e99 3fb7 e099 ccfa b63b e843 e64c
 d93f c263 daa0 8f9f a307 8eae f039 79c5 8f77 142e 142e d26f d26f f62b f62b 50d4 50d4 0831 31dd 4697 841c 58a8 52ea 692f
-e14e cd44 2099 5617 c3b8 bf13 aef7 0e66 7ec4 8be7 636a 0394 a614 31df dec9 717e ec55 6bf1 f7ad
+e14e cd44 2099 5617 c3b8 bf13 aef7 0e66 7ec4 8be7 636a 0394 a614 31df dec9 717e ec55 bb2a 8ad3
 e2bde459
 5c72c8c5 Λ  yay -Syu                                     arch · Atlas 14 HX AI · 7.3.7-arch1-1 · 1700 Pakete
 9eef1ebe │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  30 Tage · zuletzt gestern, 5 Pakete
@@ -104,7 +104,7 @@ f334c714 │  ⊙ Signing EFI binaries                            ◉ versiegelt
 30111233 │  ◎ Performing snapper post snapshots for the following configurations  Schnappschuss #2432 root
 4f9eb62e │  ✓ 7 Hooks in 6 s
 a7139647 │
-bb0d0627 ◇  AUR      Erstelle Paket: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)                   T+00:30
+ccae53c5 ◇  AUR      arkhe-cli-git 0.1.r42-1                                                         T+00:30
 a7139647 │
 2d5fc52d ╰──● 00:30 · 11 Pakete · 305,01 MiB · Neustart: linux ─────────────────────────────────────────────
 e2bde459
