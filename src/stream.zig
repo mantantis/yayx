@@ -1142,6 +1142,23 @@ test "what a hook prints is no AUR build" {
     }
 }
 
+test "makepkg in its own colors is an AUR build, after hooks as well" {
+    const off = "\x1b(B\x1b[m";
+    const head = "\x1b[1m\x1b[32m==>" ++ off ++ "\x1b[1m ";
+    for ([_]theme.Theme{ .mohawk_ii, .crt84, .arcade }) |t| {
+        const out = try play(&.{.{ .bytes = ":: Running post-transaction hooks...\r\n(1/1) Arming ConditionNeedsUpdate\r\n" ++
+            head ++ "Making package: bar 1-1 (2026)" ++ off ++ "\r\n" ++ head ++ "Retrieving sources..." ++ off ++ "\r\n", .pause = 0 }}, null, .{ .theme = t, .features = .{ .manifest = false, .download = false, .forge = false, .hooks = false } });
+        defer testing.allocator.free(out);
+        var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+        defer arena.deinit();
+        const plain = try text.plain(arena.allocator(), out);
+        errdefer std.debug.print("{t}:\n{s}\n", .{ t, plain });
+        try testing.expect(std.mem.indexOf(u8, plain, "==>") == null);
+        try testing.expect(std.mem.indexOf(u8, plain, "B Making") == null);
+        try testing.expect(std.mem.indexOf(u8, plain, "sources...B") == null);
+    }
+}
+
 test "unknown lines keep every byte" {
     const odd = "gcc -O2 -o x x.c\r\n+pkgrel=2\r\n\x1b[1mbold\x1b[0m \xff\xfe broken\r\n    indented\r\n";
     const out = try play(&.{.{ .bytes = odd, .pause = 0 }}, null, .{});

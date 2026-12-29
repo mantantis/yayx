@@ -24,6 +24,9 @@ All notable changes to yayx are documented here. The format follows
 - Theme `railgun` is drawn anew, as a 1984 fire control computer on amber phosphor: downloads charge a bank of capacitors over an oscilloscope, every package arcs onto its real size in KiB/MiB on a logarithmic firing table with live package telemetry beside it, and every hook draws a range ring. What remains at the end is the diagram of that run.
 - Theme `thermoptik` is drawn anew: heat is the cloak. Your system stands there cold, downloads melt it line by line like a raster effect of 1984, a line of light looks for it while pacman checks, and every installed package lets the new one set from its feet to its top. It has the picture tube now instead of an episode, and no kanji.
 
+### Fixed
+- makepkg's lines no longer carry a stray "B", and those of a build after the hooks are drawn like the others again. The color reset of makepkg, `ESC ( B`, was not recognized.
+
 ### Removed
 - Themes `mohawk`, `katana`, `konsens` and `synchro`, and with the last one the episodes and the kanji. A config that still names one of them gets `mohawk-ii`.
 

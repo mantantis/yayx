@@ -97,6 +97,12 @@ pub fn escLen(s: []const u8) usize {
             }
             return s.len;
         },
+        // `ESC ( B` is part of what tput sgr0 sends, and with it of every line of makepkg
+        ' '...'/' => {
+            var i: usize = 2;
+            while (i < s.len) : (i += 1) if (s[i] < ' ' or s[i] > '/') return i + 1;
+            return s.len;
+        },
         else => return 2,
     }
 }
@@ -413,6 +419,15 @@ test "plain drops escape injection" {
     var arena: std.heap.ArenaAllocator = .init(testing.allocator);
     defer arena.deinit();
     try testing.expectEqualStrings("evil name", try plain(arena.allocator(), "ev\x1b]52;c;aGk=\x07il\x07 \x1b[2Jna\u{9b}me"));
+}
+
+test "plain drops the character set tput sgr0 chooses" {
+    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer arena.deinit();
+    const line = "\x1b[1m\x1b[32m==>\x1b(B\x1b[m\x1b[1m Retrieving sources...\x1b(B\x1b[m";
+    try testing.expectEqualStrings("==> Retrieving sources...", try plain(arena.allocator(), line));
+    try testing.expectEqual(@as(usize, 25), width(line));
+    try testing.expectEqualStrings("", try plain(arena.allocator(), "\x1b(")); // torn off
 }
 
 test "highlights numbers with their unit" {
