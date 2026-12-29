@@ -28,6 +28,7 @@ All notable changes to yayx are documented here. The format follows
 - What pacman says in passing stands below the words of the phases, in every theme but `arcade`, and `crt84` asks its questions behind `A>`.
 
 ### Fixed
+- When a mirror fails to deliver package files (`failed to retrieve some files`), the failure screen names the silent mirrors instead of a generic error.
 - When every database is up to date and there is nothing to do, the line for that shows up with a real pacman too, not only in the demo.
 - Names of hooks are no longer cut off while there is room for them in the line, in every theme.
 - makepkg's lines no longer carry a stray "B", and those of a build after the hooks are drawn like the others again. The color reset of makepkg, `ESC ( B`, was not recognized.
