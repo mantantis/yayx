@@ -41,7 +41,7 @@ pub const Fx = struct {
 const ink = rgb(246, 226, 188);
 const dim = rgb(178, 146, 94);
 const faint = rgb(112, 90, 56);
-const look: reel.Look = .{ .hot = theme.rail_amber, .glow = theme.rail_glow, .done = theme.rail_amber, .ink = ink, .dim = dim, .faint = faint, .bar = &flight };
+pub const look: reel.Look = .{ .hot = theme.rail_amber, .glow = theme.rail_glow, .done = theme.rail_amber, .ink = ink, .dim = dim, .faint = faint, .bar = &flight };
 
 /// The same line the bars are made of.
 fn flight(x: Ctx, cells: usize, part: f64) Error![]const u8 {

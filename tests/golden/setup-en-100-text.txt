@@ -1,5 +1,5 @@
 == themes · 100x40, 0 wraps
-cfab 38b6 38f4 0228 e6bf 60e1 425f e64f 22ab f248 4107 6c0b a9dd d9cf ad4e edc7 a88c a4c3 bc3c 8836 586b 3238 c8ee 7a12
+cfab 38b6 38f4 0228 e6bf 60e1 425f e64f 22ab f248 4107 6c0b a9dd d9cf ad4e 704b e6ce cb55 bc3c 8836 586b 3238 c8ee 7a12
 789d 18e0 05e5 ae64 e4ba 3f62
 af4e740e   F2 Auto · English                      yayx Setup Utility
 a65aa954    Themes   Effects   Features   Info   Save & Exit
@@ -258,7 +258,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == matrix chosen · 100x40, 0 wraps
-6acf 8151 7a8b 3470
+6acf 38fa 7a8b 3470
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -301,7 +301,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == effects of matrix · 100x40, 0 wraps
-657e 0af6 735f 7782
+657e 0af6 b599 a3b3
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -323,8 +323,8 @@ c9beef32 │    ▍ • 2 major updates                                         
 8035fd83 │                                                                  │                               │
 7b70c526 │ ▍INSTALL Processing package changes...                           │                               │
 c9459e29 │ ▍WARN    warning: /etc/pacman.conf installed as /etc/pacman.conf │                               │
-5cf9065e │ Optional dependencies for kitty                                  │                               │
-2770f30f │     imagemagick: viewing images with icat [installed]            │                               │
+8aca0324 │          Optional dependencies for kitty                         │                               │
+ee57d5b5 │            imagemagick: viewing images with icat [installed]     │                               │
 08c6a7b9 │           ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ           │                               │
 5553c10f │                   ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ         │                               │
 537ef19d │                 ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ         │                               │
@@ -430,7 +430,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-96ee e6e0 2a1a 23ed 3219 972d 2816 a868
+96ee e6e0 242e 2225 9a4e 4edb 2816 a868
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮

@@ -100,7 +100,13 @@ pub fn alert(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
 
 /// Where the words of a phase begin. The themes that say so have pacman's side notes there too.
 pub fn column(t: theme.Theme) ?usize {
-    return if (t == .crt84) 11 else null;
+    return switch (t) {
+        .matrix => 9,
+        .boss_hp => 10,
+        .nachleuchten, .crt84 => 11,
+        .railgun, .thermoptik => 12,
+        .arcade, .mohawk_ii, .random => null,
+    };
 }
 
 /// A question that came with a line end, so the answer is already on its way.

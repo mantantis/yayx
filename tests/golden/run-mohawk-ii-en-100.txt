@@ -13,7 +13,7 @@ ff51 ff30 8df0 0dc5 2868 3250 0b3f b4a9 60a6 ebed 390b 808c cf2b 9107 f031 490a 
 9422 de91 44c6 821d f527 2f88 9ac2 9ef3 7f7b ac90 4c80 7f14 90ca 5c8f f9e5 621b f164 8d9d 3a9e ef7d 8fb9 eb75 cc27 adf1
 96bc bcf7 7d66 fe17 9637 e203 497a af52 1c1f 947c 3992 5c29 e556 39ef 2540 956f d9c4 9db3 3696 915c 9048 ae24 a5e6 f91e
 f1f7 b40d 0ff9 40fd a7e6 0261 5992 506b afa7 140e 140e 2f3c 2f3c 7ea7 7ea7 b10b b10b 01ba 7745 9cdf 3b71 dfbf 983c eaf6
-f65d 3be9 84ce 9cab b0d4 f26d f6c6 8742 cf75 77a6 e4a4 b3b1 0153 74f7 d441 1b09 dd30 a741 c63b
+f65d 3be9 84ce 9cab b0d4 f26d f6c6 8742 cf75 77a6 e4a4 b3b1 0153 74f7 d441 1b09 dd30 1a65 5f6d
 e2bde459
 69f68e9a Λ  yay -Syu                                   arch · Atlas 14 HX AI · 7.3.7-arch1-1 · 1700 packages
 b8e91595 │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  30 days · last yesterday, 5 packages
@@ -104,7 +104,7 @@ b589d9c6 │  ⊙ Signing EFI binaries                            ◉ sealed
 5d1918b5 │  ◎ Performing snapper post snapshots for the following configurations  Snapshot #2432 root
 a4e6421a │  ✓ 7 hooks in 6 s
 a7139647 │
-132d7fc9 ◇  AUR      Making package: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)                   T+00:30
+ccae53c5 ◇  AUR      arkhe-cli-git 0.1.r42-1                                                         T+00:30
 a7139647 │
 76c14470 ╰──● 00:30 · 11 packages
 e2bde459

@@ -1,0 +1,89 @@
+== makepkg · 100x40, 0 wraps
+9ac3 c17e c17e c17e ac21 7faf e2a5 f4b5 6b9b 5fb6 e3f0 0952 55e0 098e 7be6 fead fead fead 1f95 c4ae 76d6 35ea e466 db6c
+b68c 5a18 c6b3 1339 952a b98f 13d2 6c0b a070 24d8 2a52 d76d a9ef 9b01 c60b f0fa 207c 5006 86bf ba93 4bf2 29c5 cc3d c688
+369f 7769 562f 00bb b0d1 3692 73ed 4ab5 0bba 1768 f6a9 7f89 1954 dae4 575f 6074 a56b df52 c7c9 bcac 7de7 323a 7c76 5ca5
+1a0a 06a9 4f8b 24c6 51ec b2b2 831f f968 8569 0a22 5588 4e36 f9fc 139e b17a 89e0 2101 5100 df5b 7456 6f77 7fa9 a922 2598
+b4c6 d02c 51bc 5ea8 9f39 6c9d da76 1f48 e2aa ce59 e0f8 61e3 2f24 1fcd 8dba eb41 9014 7b5c fc98 e415 229c bcdd cd8a 3217
+cc82 a601 4b2e ba94 4b3b b37d 4050 63c7 fa59 ed8c 0c9a de17 169a bf5e 6f97 67a3 e647 11f6 1a4d fdef 420c a21b a937 274e
+4e26 5329 53db 6561 b996 f335 b365 d5d3 e193 e14b 708f 786e 78e6 d063 cc2a fafa 239c 6467 fb78 be60 c3b8 ccb6 0d6a 92e5
+8891 92f9 92ed 53d8 2ba3 864d d765 ca1b ba07 7472 f67e 9fcd 8e63 93d1 06ce 06ce 06ce 06ce 06ce 06ce 5bdf b271 cdb8 c86e
+2d08 39ee 4953 4953 4953 4953 05f2 7086 88a7 e3fb f8d7 9bed f0c6 73c5 bec1 edca edca 3402 3402 3402 3402 3402 3402 3402
+e0d5 6741 8f56 8f56 d439 7aae 7aae 7aae 7aae a8d4 7c27 2741 a4d1 6f0f 5e35 1f42 d789 0cf2 da31 2015 ce61 e978 e978 61da
+61da 659d 659d 6ca0 6ca0 1ece cabf 6f11 6f11 ec6f e38d 4e28 d731 cced 43a6 5ceb 5ceb c6fe c6fe d707 d707 96db 96db 4582
+4582 0103 0103 991d 3dae
+151673c9 ◈ [SYNC] Paketdatenbanken werden synchronisiert …
+4c959aa7  core ist aktuell
+79c78ce7  extra ist aktuell
+d91d7881 ⚡ [AUR] arkhe-bin 2.1-1
+0a90564d    LOAD    arkhe-2.1-x86_64.tar.zst  ✓ 110,0 MiB · 83,0 MiB/s
+2e81277f    CHECK   2 Quellen · sha256 OK · PGP übersprungen
+b0226bb1 ⚡ [AUR] yak-shaver 0.9-3
+9402f263    LOAD    yak-shaver-0.9.tar.gz  ✓ 38,1 MiB · 9,4 MiB/s
+2e81277f    CHECK   2 Quellen · sha256 OK · PGP übersprungen
+1c1c7976 ◈ [STAGE] (1/1) SRCINFO geparst: yak-shaver
+81c699a4 Abhängigkeiten werden aufgelöst …
+48c77e64 Nach in Konflikt stehenden Paketen wird gesucht …
+e2bde459
+1199cde6 ◈ [PLAN] MANIFEST · 11 Pakete · 305,01 MiB Download · netto 3,95 MiB
+8ab27261    ◇ Kernel & Boot · 2
+34cfc6cf    │   intel-ucode      20260812-1    → 20261111-1        7,20 MiB
+d57faa8e    │   linux            7.3.7.arch1-1 → 7.3.8.arch1-1   140,21 MiB
+604a22a7    ◇ Systembasis · 1
+127f3564    │   systemd          259.4-1       → 259.5-1           9,84 MiB
+649a54d5    ◇ Grafik · 1
+65fc71db    │   mesa             1:26.1.0-1    → 1:26.2.0-1       42,10 MiB
+ffa76af7    ◇ Hyprland & Desktop · 2
+ae1d71bd    │ • hyprland         0.57.1-1      → 0.58.0-1         18,40 MiB
+edaa7c44    │   kitty            0.51.1-1      → 0.51.2-1         15,90 MiB
+9cfbfbcb    ◇ Bibliotheken · 2
+8bf4d66f    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0,31 MiB
+be5bc286    │   python-filelock  4.2.2-1       → 4.2.3-1           0,03 MiB
+71313ed6    ◇ Anwendungen & Werkzeuge · 3
+82932970    │ • apparmor         4.1.8-2       → 5.0.2-2           2,10 MiB
+98e8b551    │   tmux             3.8-1         → 3.8_a-1           0,42 MiB
+93a369ff    │   zig              0.17.0-1      → 0.17.1-2         68,50 MiB
+dc913bb5    ────────────────────────────────────────────────
+8d5199d5    ▍ ⏻ Danach Neustart empfohlen: neuer Kernel (linux)
+c7bc4120    ▍ ↪ Danach neu anmelden: Hyprland-Stack (hyprland)
+d27a07aa    ▍ • 2 große Versionssprünge
+e2bde459
+7dee7afd :: Installation fortsetzen? [J/n] j
+3eb3480f ⚙ [INSTALL] Paketänderungen werden verarbeitet …
+20a3d87c ▲ WARN Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
+bc57c4ef Optionale Abhängigkeiten für kitty
+fb3f3b71     imagemagick: Bilder mit icat anzeigen [installiert]
+8ef38193    • • • • ◆ ◆ • • • • •
+22ad8e81    ✓ 11 von 11 Paketen in 00:08 · 11 aktualisiert
+3887e886 🔒 [HOOKS] Post-transaction-Hooks werden gestartet …
+dba8740e    ⏻ Arming ConditionNeedsUpdate
+72906dd3    ⏻ Reloading system manager configuration
+f1df047d    ⊞ Updating module dependencies
+e711a6a5    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.3.8-arch1-1
+0af9d7cb    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
+729619ec    ⊙ Signing EFI binaries                  ◉ versiegelt
+596458ca    ◎ Performing snapper post snapshots for the following configurations  Schnappschuss #2432 root
+4bc215d0    ✓ 7 Hooks in 6 s
+d91d7881 ⚡ [AUR] arkhe-bin 2.1-1
+4ca4a837    UNPACK  arkhe-2.1-x86_64.tar.zst
+d5c088eb    PACK    .PKGINFO  .BUILDINFO  .MTREE
+69861698    ✓ gebaut in 3 s
+b0226bb1 ⚡ [AUR] yak-shaver 0.9-3
+5b03fa15 checking for a razor... yes
+0d177a16 [9/9] Shaving yak_9.c
+78574033 yak.c:41:7: warning: still hairy
+e5d1c6a1    UNPACK  yak-shaver-0.9.tar.gz
+2f59ee6a    BUILD   build()
+d5c088eb    PACK    .PKGINFO  .BUILDINFO  .MTREE
+657967e0    ▲       WARNUNG: Library listed in 'depends' is not required by any files: libwool.so
+a95d4023    ✓ yak-shaver gebaut in 5 s
+d52d5dff Pakete werden geladen …
+81c699a4 Abhängigkeiten werden aufgelöst …
+48c77e64 Nach in Konflikt stehenden Paketen wird gesucht …
+e2bde459
+7dee7afd :: Installation fortsetzen? [J/n] j
+3eb3480f ⚙ [INSTALL] Paketänderungen werden verarbeitet …
+34082625    • •
+119f919f    ✓ 2 von 2 Paketen in 00:00 · 2 neu
+3887e886 🔒 [HOOKS] Post-transaction-Hooks werden gestartet …
+dba8740e    ⏻ Arming ConditionNeedsUpdate
+b1d3ece1    ✓ 1 Hook in 0 s

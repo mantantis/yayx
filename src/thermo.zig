@@ -41,7 +41,7 @@ pub const Fx = struct {
 const ink = rgb(214, 230, 238);
 const dim = rgb(122, 150, 166);
 const faint = rgb(74, 94, 108);
-const look: reel.Look = .{ .hot = theme.haze_blue, .glow = theme.haze_pale, .done = theme.haze_blue, .ink = ink, .dim = dim, .faint = faint, .bar = &thaw };
+pub const look: reel.Look = .{ .hot = theme.haze_blue, .glow = theme.haze_pale, .done = theme.haze_blue, .ink = ink, .dim = dim, .faint = faint, .bar = &thaw };
 
 /// While it is still arriving, whatever has arrived is hot.
 const hot_look: reel.Look = blk: {

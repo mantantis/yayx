@@ -1,7 +1,7 @@
 == yay -Syu · 60x20, 19 wraps
 6adf 9bf5 59e1 f8a1 e09c 83c0 3967 50ea 6324 9c18 1036 3e1d 91d8 a44c 1e5b f108 ba7c 0b85 5a0c 561c a1eb f472 d40a 9e1d
 9d68 e277 2d8b 4c26 feae 28b1 5464 e7b8 ddc4 03e7 86d2 320a 18d0 0328 5c24 9996 78b6 deb7 177b 32be dcd7 a8a6 94bb 7de4
-1686 6cbb 5f8d fc2c fe8e 4a60 e3a1 ad1f 02a3 f012 d1d3 a091 c44a d0a6 2825 d023 5a66 7604 02d3 a87c bc9e d593 28cc 1c4e
+1686 6cbb 5f8d fc2c fe8e 4a60 e3a1 ad1f 02a3 f012 d1d3 a091 c44a d0a6 2825 d023 5a66 7604 02d3 a87c bc9e 1f58 28cc 1c4e
 2d6a 66d9 a29c 0b75 4621 da02 2552 a825 9df3 2bce 2c8d 234f 598e 21c9 952e 05c7 ef58 20e9 ba25 77a9 8831 2e92 779a a9a9
 dd6a c802 11b1 c3b9 5f2a 83dd 8ad2 c300 09c6 4959 f546 6eef 7f0e 739f 21c2 3b1f 7559 c322 00c6 6c14 9bcc 1f41 f4b8 0f26
 809e 7a70 3cf6 75c7 6f81 2298 1dfa a82e 9c5a d519 8c31 58ca 640f ce12 cdfb 3e54 cf09 b44d dbb6 e04e 8384 c1fd 3610 4e6f
@@ -11,9 +11,9 @@ ffb6 25e0 9a4c ec88 1e68 cf10 0924 44cb 18e6 6287 b07d 67b4 96e3 61e7 8658 1c78 
 ad4f 0aa1 1a68 5c89 8b8c c4ee 72c1 a492 57ec 513a 453f b251 10b3 af25 3fe8 9e11 91b7 e423 97f3 24b6 795f 5864 5d5a de67
 f80b fd7d 16c7 7cc8 e9eb b6c4 2ce2 3ea8 7362 2dda 5217 3e97 e8da 3b91 e266 6eac 63ce d635 71f1 c527 c4a5 5f09 ea60 626f
 bb59 6b26 b51e ee78 5f0a 96dc 7ff4 44d0 a071 f363 0b7d eef4 bbe6 34f2 7d8c b049 a8ba 1dc8 b920 f013 9be5 6498 7f20 a351
-886e 1d12 70d7 c4a1 ca8a 40c6 9d0f 19d8 9a3b 1500 693b c9e2 0390 e497 669c a8f4 0d74 c4ca 0d3f eb47 b872 559c 63bc 13bd
-905d e1af af63 7388 0525 2ea0 ed78 129c a1a8 74bd 83ea 6a2f 96fd f342 14bb 17ff 62c2 d71e 225e c870 2bf2 9a73 3b66 43f0
-8739 2163 9fa0 d3cd be5d 6996 bf38 f977 34c3 c58b 718d 32d1 37c1 f37e 2608 99d6 2933 f308
+886e 1d12 70d7 c4a1 ca8a 40c6 9d0f 19d8 9a3b 1500 693b c9e2 0390 e497 669c a8f4 0d74 c4ca 0d3f 14f2 23ba ef4c 8944 ba5e
+6091 282d 3cd2 7a53 312b fa16 ef26 56d0 8676 60ab e858 1022 ba37 9371 0925 8aee 4613 e8a9 519f a09f 3aa8 d46b d2b8 9630
+0b30 0440 4485 d61e 604d 2b5d fceb e9ee fa57 9d21 0faf 32d1 37c1 f37e 2608 99d6 2933 f308
 4d5cb896 ─┼─ YAYX  railgun · yay -Syu
 63ec5dfd ─┼─ SYNC    Synchronizing package databases...
 de1066c6  core       842.1 KiB  38.4 MiB/s 00:00  ⡠⠔⠊⠉⠉⠉⠉⠉⠉⠑⠢⢄  100%
@@ -25,8 +25,8 @@ bc993c08 ─┼─ UPGRADE Searching AUR for updates...
 605d40b7  -> Flagged Out Of Date AUR Packages: makemkv  libretro-mrbo
 eeda3935 om-git
 d41d376e ─┼─ UPGRADE Starting full system upgrade...
-4b30cc52 resolving dependencies...
-d218cf5a looking for conflicting packages...
+7cf3be69             resolving dependencies...
+09781f75             looking for conflicting packages...
 e2bde459
 89d0a2db Package (11)           Old Version    New Version    Net Cha
 c4cb67e8 nge  Download Size
@@ -91,7 +91,7 @@ eb35682f an.conf.pacnew
 776f48e2 ( 7/11) upgrading libxkbcommon    ⡠⠤⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠉⠉⠑⠒⠒⠤⢄  100%
 ec3b2056 ( 8/11) upgrading python-filelo…  ⡠⠤⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠉⠉⠑⠒⠒⠤⢄  100%
 0a7459bb ( 9/11) upgrading kitty           ⡠⠤⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠉⠉⠑⠒⠒⠤⢄  100%
-de4213f4 Optional dependencies for kitty
+a988c2ea             Optional dependencies for kitty
 d5bf406c     imagemagick: viewing images with icat [installed]
 f0e1ae53 (10/11) upgrading zig             ⡠⠤⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠉⠉⠑⠒⠒⠤⢄  100%
 3b3478cb (11/11) upgrading tmux            ⡠⠤⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠉⠉⠑⠒⠒⠤⢄  100%

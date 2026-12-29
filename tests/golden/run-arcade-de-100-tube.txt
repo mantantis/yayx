@@ -13,7 +13,7 @@ e132 3375 e06b cbe9 584e d51a 18c5 6c17 229f d402 2b88 6995 fa97 7a6f dc69 d4bf 
 e24f fd28 4841 9807 6db9 c50a 0b18 1f28 1f2c 572c 39b1 04ff 5827 07fb b597 a0fe 1e0d 9758 98b6 7b73 bade 39b4 efe1 17b7
 2f33 2faa d066 e598 1bd2 494c a33b 3ca5 b61f 4ecf 5fdb 706e 7a22 03a1 6bd4 988c 43b9 5f0b e93d ec92 29fe 60ba f0e1 1ebb
 a7c4 1b6a c261 8b2c 721a a738 1196 efd5 1efd d269 d269 7453 7453 64a1 64a1 b4b1 b4b1 57d7 b83f c338 8509 66d4 ffb6 582e
-10e4 06ba ed87 ecdb 5a38 083a 74df 2eec 7842 399c 47e3 d510 6493 de13 78c7 156c a6ef 6d33 c57e
+10e4 06ba ed87 ecdb 5a38 083a 74df 2eec 7842 399c 47e3 d510 6493 de13 78c7 156c a6ef be32 e985
 95e79a44 ╭─ ▒▒ ▒▒▒▒▒▒▒▒ Λ YAYX │ arcade │ 16px-KITTY │ yay -Syu
 151673c9 ◈ [SYNC] Paketdatenbanken werden synchronisiert …
 d55945a4  core                 842,1 KiB  38,4 MiB/s 00:00 [═══════════════════════════════ +200 ═▒▒] 100%
@@ -76,7 +76,7 @@ e711a6a5    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.
 729619ec    ⊙ Signing EFI binaries                  ◉ versiegelt
 596458ca    ◎ Performing snapper post snapshots for the following configurations  Schnappschuss #2432 root
 4bc215d0    ✓ 7 Hooks in 6 s
-c3bf04cc ⚡ [AUR] Erstelle Paket: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)
+96c92ddf ⚡ [AUR] arkhe-cli-git 0.1.r42-1
 fc3667f0 ╰──● 00:30 · 11 Pakete · 305,01 MiB · Neustart: linux ─────────────────────────────────────────────
 e2bde459
 282b0632 ╭─ REPORT · 1,7 GiB frei machbar ───────────────────────────────────────────╮

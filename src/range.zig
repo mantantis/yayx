@@ -164,6 +164,15 @@ pub const Table = struct {
         t.ways[(t.shots.items.len - 1) % kept] = w;
     }
 
+    /// What has been fired on another table comes after what is on this one.
+    pub fn follow(t: *Table, keep: Allocator, o: *const Table) Allocator.Error!void {
+        for (o.shots.items, 0..) |shot, nr| {
+            try t.shots.append(keep, shot);
+            if (o.way(nr)) |w| t.ways[(t.shots.items.len - 1) % kept] = w.*;
+        }
+        t.barrel = o.barrel;
+    }
+
     pub fn way(t: *const Table, nr: usize) ?*const Way {
         return if (nr >= t.shots.items.len or nr + kept < t.shots.items.len) null else &t.ways[nr % kept];
     }

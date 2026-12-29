@@ -22,12 +22,33 @@ const Rgb = text.Rgb;
 const reset = text.reset;
 const bold = "\x1b[1m";
 const fmt = text.fmt;
-const flt = text.flt;
 
-/// The themes that show a build this way.
-pub fn plays(t: theme.Theme) bool {
-    return t == .crt84;
-}
+/// The same block in every theme: its colors, its bar, and as far in as the words of its phases.
+const Style = struct {
+    hot: Rgb,
+    /// Whatever is going on right now.
+    glow: Rgb,
+    /// Where the name of a step stands, and where what is said about it.
+    lead: usize,
+    column: usize,
+
+    fn of(x: Ctx) Style {
+        const hot = x.k.tones.accent;
+        const column = classic.column(x.k.theme) orelse @as(usize, if (x.k.theme == .mohawk_ii) 12 else 11);
+        return .{
+            .hot = hot,
+            .glow = switch (x.k.theme) {
+                .crt84 => theme.crt_glow,
+                .railgun => theme.rail_glow,
+                .nachleuchten => theme.night_glow,
+                .thermoptik => theme.haze_pale,
+                else => text.lerp(hot, .white, 0.5),
+            },
+            .lead = if (x.k.theme == .mohawk_ii) 3 else column - 8,
+            .column = column,
+        };
+    }
+};
 
 /// The package in the works, for a build that goes on after a question.
 pub const Job = struct { name: []const u8, version: []const u8, t0: f64 };
@@ -39,6 +60,8 @@ pub const Make = struct {
     const log_max = 4096;
 
     job: Job,
+    /// When the whole run did.
+    began: f64 = 0,
     /// What is going on right now. Between two steps nothing is, and an unknown line ends the block.
     at: enum { idle, load, check, unpack, run, pack } = .idle,
     loads: std.ArrayList(Load) = .empty,
@@ -57,6 +80,8 @@ pub const Make = struct {
     wrong: bool = false,
     /// The head is already printed, because something had to go below it.
     headed: bool = false,
+    /// `mohawk-ii` leaves a line free in front of a phase.
+    air: bool = true,
     /// What was swallowed, in the original.
     log: List = .empty,
     /// A line in pieces, and one a CR has left standing.
@@ -70,7 +95,7 @@ pub const Make = struct {
         const whole = try k.dupe(u8, name[0 .. std.mem.indexOf(u8, name, " (") orelse name.len]);
         const sp = std.mem.indexOfScalar(u8, whole, ' ') orelse whole.len;
         run.job = .{ .name = whole[0..sp], .version = text.trim(whole[sp..]), .t0 = now };
-        return .{ .job = run.job.? };
+        return .{ .job = run.job.?, .began = run.t0 };
     }
 
     /// Goes on where a question or an unknown line has interrupted.
@@ -243,9 +268,11 @@ pub const Make = struct {
         s.glance.clearRetainingCapacity();
         if (!s.headed) {
             s.headed = true;
-            try run.note(try s.head(x));
+            for ((try s.head(x)).items) |l| try run.note(l);
         }
-        try run.commit.append(run.keep, try x.a.dupe(u8, raw));
+        // erases nothing, but tells the ridge that this indent is not one of ours
+        const own = if (x.k.theme == .mohawk_ii) "\x1b[K" else "";
+        try run.commit.append(run.keep, try std.mem.concat(x.a, u8, &.{ own, raw }));
     }
 
     fn confess(s: *Make, x: Ctx, run: *Run) Error!void {
@@ -272,30 +299,45 @@ pub const Make = struct {
         return out;
     }
 
-    fn head(s: *const Make, x: Ctx) Error![]const u8 {
-        return classic.phaseLine(x, .AUR, try fmt(x.a, "{s} {f}{s}", .{ s.job.name, x.k.tones.dim, s.job.version }));
+    fn head(s: *const Make, x: Ctx) Error!List {
+        const what = try fmt(x.a, "{s} {f}{s}", .{ s.job.name, x.k.tones.dim, s.job.version });
+        var out: List = .empty;
+        if (x.k.theme != .mohawk_ii) {
+            try out.append(x.a, try classic.phaseLine(x, .AUR, what));
+            return out;
+        }
+        if (s.air) try out.append(x.a, try x.ridge());
+        try out.append(x.a, try draw.phaseLine(x, .AUR, what, .{ .clock = try fmt(x.a, "T+{s}", .{try text.mmss(x.a, s.job.t0 - s.began)}), .width = x.width() }));
+        return out;
     }
-
-    const indent = 11;
 
     fn row(x: Ctx, live: bool, tag: []const u8, body: []const u8) Error![]const u8 {
-        const hue = if (live) theme.crt_glow else text.shade(theme.crt_amber, 0.72);
-        return fmt(x.a, "   " ++ bold ++ "{f}{s}" ++ reset ++ " {f}{s}" ++ reset, .{ hue, try text.pad(x.a, tag, indent - 4), x.k.tones.dim, body });
+        const o: Style = .of(x);
+        const hue = if (live) o.glow else text.shade(o.hot, 0.72);
+        return fmt(x.a, "{s}" ++ bold ++ "{f}{s}" ++ reset ++ "{f}{s}" ++ reset, .{ try text.spaces(x.a, o.lead), hue, try text.pad(x.a, tag, o.column - o.lead), x.k.tones.dim, body });
     }
 
-    /// The cursor of a machine that is busy.
+    /// Somebody is busy: a cursor, or a point of light.
     fn cursor(x: Ctx, now: f64) Error![]const u8 {
-        return if (@mod(now, 1) < 0.5) fmt(x.a, " {f}_", .{theme.crt_glow}) else " ";
+        const o: Style = .of(x);
+        if (x.k.theme != .crt84) return fmt(x.a, " {f}•", .{text.lerp(text.shade(o.hot, 0.35), o.glow, 0.5 + 0.5 * @sin(now * 7))});
+        return if (@mod(now, 1) < 0.5) fmt(x.a, " {f}_", .{o.glow}) else " ";
+    }
+
+    /// The bar of the theme, seven cells wider than asked for: it says how much, too.
+    fn gauge(x: Ctx, cells: usize, pct: usize, name: []const u8, now: f64) Error![]const u8 {
+        return if (x.k.theme == .mohawk_ii) draw.bar(x, cells, pct, text.idx(now * 12)) else bars.bar(x.a, x.k, cells, pct, name);
     }
 
     fn show(s: *Make, x: Ctx, run: *Run, now: f64, final: bool) Error!List {
         const a = x.a;
         const c = x.k.tones;
-        const room = @max(12, x.width() -| indent);
+        const o: Style = .of(x);
+        const room = @max(12, x.width() -| o.column);
         const wait = if (final) "" else try cursor(x, now);
         var out: List = .empty;
-        if (!s.headed) try out.append(a, try s.head(x));
-        try s.sources(x, &out, room, final);
+        if (!s.headed) try out.appendSlice(a, (try s.head(x)).items);
+        try s.sources(x, &out, room, now, final);
         // the second round looks at the same files once more
         if (s.sums.items.len > 0 and (s.at == .check and !final or s.loads.items.len > 0 or !run.verified.contains(s.job.name))) {
             const n = s.checked.count();
@@ -313,16 +355,16 @@ pub const Make = struct {
         if (s.unpacked.items.len > 0) try out.append(a, try row(x, s.at == .unpack and !final, "UNPACK", try fmt(a, "{s}{s}", .{ try listed(x, s.unpacked.items, " · ", room -| 2), if (s.at == .unpack) wait else "" })));
         try s.works(x, &out, room, now, final, wait);
         for (s.warned.items) |w| for (try text.wrap(a, w, room), 0..) |l, i|
-            try out.append(a, try fmt(a, "   {f}{s}{s}" ++ reset, .{ c.time, if (i == 0) "▲       " else "        ", l }));
+            try out.append(a, try fmt(a, "{s}{f}{s}{s}" ++ reset, .{ try text.spaces(a, o.lead), c.time, try text.pad(a, if (i == 0) "▲" else "", o.column - o.lead), l }));
         if (s.built) |secs| {
             const took = if (secs < 60) try fmt(a, "{d} s", .{text.idx(@max(1, @round(secs)))}) else try text.mmss(a, secs);
             const what = if (s.headed) try fmt(a, "{s} {s}", .{ s.job.name, x.t("built in", "gebaut in") }) else x.t("built in", "gebaut in");
-            try out.append(a, try fmt(a, "   {f}✓ {s}" ++ reset, .{ c.ok, try x.hl(try fmt(a, "{s} {s}", .{ what, took }), c.dim, c.val) }));
+            try out.append(a, try fmt(a, "{s}{f}✓ {s}" ++ reset, .{ try text.spaces(a, o.lead), c.ok, try x.hl(try fmt(a, "{s} {s}", .{ what, took }), c.dim, c.val) }));
         }
         return out;
     }
 
-    fn sources(s: *const Make, x: Ctx, out: *List, room: usize, final: bool) Error!void {
+    fn sources(s: *const Make, x: Ctx, out: *List, room: usize, now: f64, final: bool) Error!void {
         const a = x.a;
         const c = x.k.tones;
         const all = s.loads.items;
@@ -354,15 +396,10 @@ pub const Make = struct {
                 try out.append(a, try row(x, true, "LOAD", try fmt(a, "{f}{s}  {f}{s}", .{ c.ink, try text.fit(a, l.name, @max(8, room -| 14)), c.dim, rate })));
                 continue;
             };
-            const tail = try fmt(a, "  {f}{d:>3} %  {f}{s}", .{ c.val, pct, c.dim, try text.padLeft(a, rate, 11) });
-            const free = room -| text.width(tail) -| 2;
+            const free = room -| 21; // bar, percent and rate
             const cells: usize = std.math.clamp(free -| text.count(l.name), 8, 36); // the name goes first
             const n = @max(8, free -| cells);
-            var b: text.Buf = .empty;
-            try b.print(a, "{f}{s}  ", .{ c.ink, try text.fit(a, l.name, n) });
-            try bars.sectors(&b, a, cells, flt(pct) / 100);
-            try b.appendSlice(a, tail);
-            try out.append(a, try row(x, true, "LOAD", b.items));
+            try out.append(a, try row(x, true, "LOAD", try fmt(a, "{f}{s} {s}  {f}{s}", .{ c.ink, try text.fit(a, l.name, n), try gauge(x, cells, pct, l.name, now), c.dim, try text.padLeft(a, rate, 11) })));
         }
     }
 

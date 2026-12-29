@@ -70,7 +70,9 @@ pub const Run = struct {
     job: ?makepkg.Job = null,
     verified: std.StringHashMapUnmanaged(void) = .empty,
     /// What was installed before a build, for the one big picture at the end, and how long it took.
-    earlier: ?struct { forge: Forge, took: f64 } = null,
+    earlier: ?struct { forge: Forge, took: f64, table: ?*@import("range.zig").Table } = null,
+    /// When it began.
+    t0: f64 = 0,
     den: ?*matrix.Den = null,
     town: ?night.Town = null,
     foe: ?boss.Foe = null,
@@ -632,7 +634,8 @@ pub const Forge = struct {
             if (hooks.failed > 0) try out.appendSlice(x.a, said.items);
         }
         try s.join(run);
-        run.earlier = .{ .forge = s.*, .took = now - s.t0 };
+        run.earlier = .{ .forge = s.*, .took = now - s.t0, .table = run.table };
+        run.table = null;
         return out;
     }
 
@@ -647,6 +650,10 @@ pub const Forge = struct {
         s.n += e.forge.n;
         s.cur += e.forge.n;
         s.t0 -= e.took;
+        if (e.table) |all| {
+            if (run.table) |own| try all.follow(run.keep, own);
+            run.table = all;
+        }
         const was = e.forge.after orelse return;
         if (s.after) |*own| {
             var hooks = was.hooks;

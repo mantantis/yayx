@@ -1,6 +1,6 @@
 == makepkg · 60x40, 1 wraps
-2e71 b39b b39b b39b cf8c ab43 665b 1d4e 44a9 a93b 34c6 50fc 613f 62ba 86d5 e7c8 e7c8 e7c8 1726 f79a a1d3 90ca 0c91 96f2
-7b09 d3b7 0bc6 c74c aeaf 0f46 77e4 5edd 2126 609d 1fb1 2ea3 754c 687c 01e0 6876 5d0c b436 770c 126b 3cf0 818d d523 cdd7
+2e71 b39b b39b b39b cf8c ab43 7811 fb8d c303 823a 9d27 50fc 613f 62ba 86d5 e7c8 e7c8 e7c8 1726 f79a f3f9 d280 d77d 9f1d
+dafe 3c78 0bc6 c74c aeaf 0f46 77e4 5edd 2126 609d 1fb1 2ea3 754c 687c 01e0 6876 5d0c b436 770c 126b 3cf0 818d d523 cdd7
 9374 0a7c ad64 c0c8 2ec4 9cd6 dd57 6a06 9c98 8ae1 2c8d 9139 fcac 837c 19f1 cfc1 c6d7 a8f4 94f3 1418 7e47 b645 1582 0ca8
 ca2f 597f 67c2 8887 e4b6 acbe 6e58 a38a 7aa0 ec84 da63 620a 3b12 bb3f 97f8 9401 5207 f53d abbd 43d8 5b98 f0b2 2317 12b9
 0bf2 065d f86e 2ada 510d 2944 fa69 3f1d e913 8dab ee5f 80f0 1b79 c8a7 b9cc ade5 8b9b c980 cedd 7559 c37c c455 6abe 19b1
@@ -10,7 +10,7 @@ bcc1 7082 b098 d216 f9d6 f6f3 1a61 42ab f23d 756c e612 7ccd b3fd 02ec c43d 34d4 
 f182 d6fd 9384 9384 9384 9384 0426 d157 d157 e8ed 07fb ee5f ee5f 5d4e ee5f 2240 2240 e453 e453 e453 e453 e453 e453 7d4c
 c002 3de5 acac 0124 df85 d415 d415 d415 eb27 b656 6ee9 2234 78c3 4bf0 8743 1309 614b c55a 64cc e47e 1536 1b93 1b93 aa49
 aa49 b762 6fac 06eb 9709 9709 1914 9709 d785 d785 2934 fc82 438a d1fe f729 ddad 4a88 8778 efe2 384a 8e59 0acb 634a 5317
-8928 b88a 6112 66ef 5f06
+8928 b88a 6112 66ef 69e7
 8f5a3cf9 A> SYNC    Synchronizing package databases...
 449da55c            core is up to date
 686bc67f            extra is up to date
@@ -100,4 +100,3 @@ e2bde459
 e2bde459
 e2bde459
 972526d9    ✓ 13 of 13 packages in 00:15 · 11 upgraded · 2 new
-03f37168 ╰──● 00:34 · 13 packages

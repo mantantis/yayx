@@ -1,7 +1,7 @@
 == yay -Syu · 60x20, 19 wraps
 89b9 ffda 8aab e113 3686 d764 e8fa 5d33 7707 ac39 1cd3 5fb3 12d9 d0d8 baa8 6ce1 6fe6 3b4f 7ca7 7512 7994 86bb a405 e5a8
 a117 6582 79b0 9182 eb58 7f15 fb55 3aa3 5513 64f7 7b54 d04e b742 172e 2463 53e6 6825 5ef1 3b9c 7701 e837 d9cc 7750 4a21
-bced 6588 9fd6 952c 4c5f 9623 ecf1 ac35 9979 00a9 b492 f2fe ea40 a725 88f7 d139 816d d9bb 4d45 d5d2 50db 501b 28cc 1c4e
+bced 6588 9fd6 952c 4c5f 9623 ecf1 ac35 9979 00a9 b492 f2fe ea40 a725 88f7 d139 816d d9bb 4d45 d5d2 50db cfa0 28cc 1c4e
 2d6a cedb 63b1 67da 46a9 a772 e297 b613 ac52 0ed4 8540 fefa 936a 22dc ff69 f8f1 c0c9 9c07 bd77 6bd9 ee79 2f25 36ae cd92
 135e 6cf2 468e 5a7b dbe0 5bc6 e547 d201 bd8b 355f bca3 dedb 184f b6d4 6045 2ce1 0bc9 f00d d411 7be8 0928 86ad 34bf a19f
 449d 9129 2c2b 6a90 3e6f 3c99 608d ae0b b325 1562 0250 4575 06a6 3bac 147c 4723 6ec2 f8ae a571 f487 626f 0ce7 a68b 3aa1
@@ -11,9 +11,9 @@ d641 04d5 3453 ecdf f3b4 e592 7730 a650 f4a1 1c04 ad6f d12f af2e f77c f422 e98c 
 1879 02d2 1924 b345 0c91 2f9e 7c31 4131 42b4 8cd8 e7ed 2617 ca38 a0c2 3f9f c81d e0d1 a5e1 47ed c655 6dc7 712d fcba 0a1d
 b565 052a a1eb a229 694c 24a6 b890 6659 0ded 3778 7dbb 1600 d0af 1193 9211 3170 69b6 2948 51d9 e2f9 c23c 0888 4f2b b8aa
 2026 d589 08e8 7237 716b 39f7 60a7 bf43 9135 38fb 866f 5f23 ee18 0065 0f05 043a 4214 cd8a 86e9 98e3 a117 d94a 7c83 d03e
-4cd0 f670 2547 edff 5578 1bd5 7747 714d 2131 61c4 2f3b 0ab9 092f 8c37 a192 0e21 c7de 5b8c 44ca 5c07 8dc0 ee86 0747 8970
-d9d2 d2d8 dbfd 03a6 91a9 dddd 112f 6554 d495 4f54 06c9 0eed cf65 8cd6 e95a 700d 2272 b9f5 98ca 37b2 a690 edbc 2995 5c90
-ff81 2ce6 16cd 779b 823a 88e7 b438 0c05 6086 952e 5737 c6f9 3ad6 bb35 b69c 99d6 2933 f308
+4cd0 f670 2547 edff 5578 1bd5 7747 714d 2131 61c4 2f3b 0ab9 092f 8c37 a192 0e21 c7de 5b8c 44ca ab7f c999 5d25 c5f0 ae51
+350c 7290 a5ae 8e9c 32fd efd4 399c 19b0 e0b3 0284 2ce1 db02 b490 5684 9ae6 4b16 90cc 2aac 7bed 30dd 5d41 b46e ffcf 5da1
+e1ee 025d 77d7 dd82 6d9a a7fc c8fc 84ec 6eda b921 5789 c6f9 3ad6 bb35 b69c 99d6 2933 f308
 2a50cade ░▒█ YAYX  thermoptik · yay -Syu
 1e562f39 ░▒█ SYNC    Synchronizing package databases...
 6d0a89b0  core       842.1 KiB  38.4 MiB/s 00:00  ━━━━━━━━━━━━  100%
@@ -25,8 +25,8 @@ ab2ef82d  -> quickshell: local (0.3.2-1.1) is newer than extra (0.3.2
 605d40b7  -> Flagged Out Of Date AUR Packages: makemkv  libretro-mrbo
 eeda3935 om-git
 6155d4a0 ░▒█ UPGRADE Starting full system upgrade...
-4b30cc52 resolving dependencies...
-d218cf5a looking for conflicting packages...
+b315a225             resolving dependencies...
+cfbfa574             looking for conflicting packages...
 e2bde459
 89d0a2db Package (11)           Old Version    New Version    Net Cha
 c4cb67e8 nge  Download Size
@@ -91,7 +91,7 @@ b008e78e ( 5/11) upgrading hyprland        ━━━━━━━━━━━━�
 468a171e ( 7/11) upgrading libxkbcommon    ━━━━━━━━━━━━━━━━━━━  100%
 e19f682e ( 8/11) upgrading python-filelo…  ━━━━━━━━━━━━━━━━━━━  100%
 1305fe11 ( 9/11) upgrading kitty           ━━━━━━━━━━━━━━━━━━━  100%
-de4213f4 Optional dependencies for kitty
+48598e31             Optional dependencies for kitty
 d5bf406c     imagemagick: viewing images with icat [installed]
 f8a521fb (10/11) upgrading zig             ━━━━━━━━━━━━━━━━━━━  100%
 e3ea281d (11/11) upgrading tmux            ━━━━━━━━━━━━━━━━━━━  100%

@@ -1,7 +1,7 @@
 == yay -Syu · 80x24, 0 wraps
-1051 0254 5bc7 ac7a 9b2d 4cb9 1325 0c37 6ed2 871c eb62 34d8 621a fe7b 57d0 b9f4 7de2 3880 69af 3a3e eac3 3f4d 1b85 85d6
-2eee 7c59 2206 e683 5e9e 88a3 0f32 053d 4ac6 bbb2 dcd2 48c9 4b97 44bb fc64 a707 38a1 a2f4 80e6 ae02 6957 be8d 53d1 9fd3
-1ff6 9205 7347 7843 124d 91ca d75e 76f0 c3e1 fccc ca53 3d75 6944 76bd 735e 0767 7e57 7e57 a6ae 5eb3 7558 1933 8dfe 5567
+1051 0254 3543 c9c7 4ccd b17b 7543 6270 1680 2cc4 cb17 6de1 d497 9675 0767 4ab9 a89b 6f20 a0b5 3e5d be44 4738 1ffc 257f
+611f add2 2da4 791e 051a cf27 386d 3cd1 61cd 9fd6 41b1 85f1 7f31 acab c885 e816 d141 c787 1a07 eb64 d504 6833 a72f a216
+70ce 543d 49f9 d372 797e 5470 caea 6ac3 be5e 1812 6b85 7946 bab5 1d63 acb8 d913 6226 6226 8f76 e54b 5940 dc88 4094 4580
 8daf 7176 8a81 a74f b476 9ace aff9 cee5 975f abbb 3c61 4fab bf5d 0e6c 37d1 d7e8 24c3 859f 6e05 d893 a4f9 d2f4 f604 7579
 da44 fa1e 5c8b 1a27 a754 e630 8d87 a279 b959 df8f 6a0d afac ee48 b4b0 9ff5 fcd6 c865 5785 8f10 67fa 219c d633 52d6 4747
 ec9f 4998 6bf7 d7bf ff05 a522 a8a6 0f7a fd25 f3c4 68c0 8821 1c34 01d5 d8fe 2633 9261 7c9a 723c 9fda 36fc 5285 cd62 5615
@@ -11,18 +11,18 @@ aec0 be4c 6a05 7083 0970 8d83 be29 37bc 21e6 1a85 61f6 eff2 603a a1b1 21e0 c844 
 000a 3bad 6197 a823 373a eb81 48cd 6bf7 91e7 d240 3273 0e57 8e91 c787 f27e a5a9 c82a c45b 6909 cc8e 327b 10f5 881f 1a48
 ec8e 47ef 2e62 72fc eecd 3429 d86c b1e2 082c 279d 4ab1 40bf f61e 60d8 d898 cae7 684c 2660 ff08 a11a 3709 8413 0e89 8f2b
 027d 86cc 1e05 c615 2bdf 4633 b714 453b a792 f8d0 2944 7859 e0a4 e07d f83f c39d 91ff 848a 84ed 5780 6f75 90a5 54f1 a7fd
-48ca 03d0 cc77 650d a9cc 8b56 2206 f502 1128 9e0e 8400 3165 096c b52e 44bc a422 7d84 f6ad f2c0 779e 9034 8ac7 d059 a898
-2c7f 5989 be43 6675 9f13 addc ee74 88c2 441f fdec 0915 d00b afa2 17cf 6633 3551 f7fb 0c53 34ff e03a 3b27 3424 772a 82d2
-05a8 9d51 191f 1d29 57ad ba20 4567 7c13 ad4f cda8 8d29 9c87 e2b5 79d4 c6cc 18ee c138 e459 c96f
+48ca 03d0 cc77 650d a9cc 8b56 2206 f502 1128 9e0e 8400 3165 096c b52e 44bc a422 7d84 f6ad f2c0 75ce 0772 ab41 b756 549a
+9cbc 8d28 6b52 6627 3206 17bb 7bb3 6b26 4155 1d79 2cbf 8b6a c30a c01e 0f8c d1f3 bf0b 353b a7db 63be 1043 1136 3795 cd78
+132f 433b 1aaa 8e60 c545 ba20 4567 7c13 ad4f cda8 8d29 9c87 e2b5 79d4 c6cc 18ee c138 e459 c96f
 adffa524 † YAYX  boss-hp · yay -Syu
 5d6f8b3c † SYNC    Synchronizing package databases...
-96cca023  core                 842.1 KiB  38.4 MiB/s 00:00  ━━────────────────────† 100%
-e4854dac  extra                842.1 KiB  38.4 MiB/s 00:00  ━━────────────────────† 100%
-028ceb61  multilib             842.1 KiB  38.4 MiB/s 00:00  ━━────────────────────† 100%
+94b260b8           core                 842.1 KiB  38.4 MiB/s 00:00  ━────────────† 100%
+6d99c5b9           extra                842.1 KiB  38.4 MiB/s 00:00  ━────────────† 100%
+715d3e0d           multilib             842.1 KiB  38.4 MiB/s 00:00  ━────────────† 100%
 1a85b24c † UPGRADE Searching AUR for updates...
 ecdd5137 † UPGRADE Starting full system upgrade...
-4b30cc52 resolving dependencies...
-d218cf5a looking for conflicting packages...
+bc975477           resolving dependencies...
+bf6895c0           looking for conflicting packages...
 e2bde459
 4784c204 † PLAN    MANIFEST · 11 packages · 305.01 MiB download · net 3.95 MiB
 395a5623    ◇ Kernel & boot · 2
@@ -58,8 +58,8 @@ a6ef5504    ◎ Waiting for limine-snapper-sync to finish
 6fa1e88c    ✓ 2 pre hooks in 1 s
 812cedb1 † INSTALL Processing package changes...
 2f9ed49a † WARN    warning: /etc/pacman.conf installed as /etc/pacman.conf.pacnew
-de4213f4 Optional dependencies for kitty
-d5bf406c     imagemagick: viewing images with icat [installed]
+ddbeb396           Optional dependencies for kitty
+dd5922b1             imagemagick: viewing images with icat [installed]
 9e7c5468 † HOOKS   Running post-transaction hooks...
 d261b48c    ⏻ Arming ConditionNeedsUpdate
 5aec7236    ⏻ Reloading system manager configuration

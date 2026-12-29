@@ -30,7 +30,11 @@ pub const Look = struct {
     faint: Rgb,
     /// Major updates and whatever failed. Null: pink, as everywhere.
     loud: ?Rgb = null,
-    bar: *const fn (Ctx, usize, f64) Error![]const u8,
+    bar: *const fn (Ctx, usize, f64) Error![]const u8 = &none,
+
+    fn none(_: Ctx, _: usize, _: f64) Error![]const u8 {
+        return "";
+    }
 };
 
 /// Cells a picture may be wide, without its margin.
@@ -110,6 +114,13 @@ pub fn hookLine(x: Ctx, o: Look, h: *const stages.Hooks.Hook, now: f64, age: usi
         return both(x, try fmt(x.a, "{s}  {s}", .{ left, try o.bar(x, @min(30, span(x) -| (nw + 12)), part) }), if (el >= 1) try fmt(x.a, "{f}{s}", .{ o.dim, try text.mmss(x.a, el) }) else "");
     }
     return fmt(x.a, "   {s}  {f}{s}" ++ reset, .{ left, lerp(.black, o.dim, cool), try text.fit(x.a, said, span(x) -| (nw + 4)) });
+}
+
+/// All that remains of an installation when a build comes after it.
+pub fn brief(s: *stages.Forge, x: Ctx, o: Look, now: f64) Error![]const u8 {
+    var counts: std.EnumArray(lines.Kind, usize) = .initFill(0);
+    for (s.items.values()) |it| counts.getPtr(it.kind).* += 1;
+    return verdict(s, x, .{ .look = o, .done = s.n, .n = s.n, .torn = false, .counts = &counts, .now = now, .what = "" });
 }
 
 pub const Verdict = struct { look: Look, done: usize, n: usize, torn: bool, counts: *const std.EnumArray(lines.Kind, usize), now: f64, what: []const u8 };

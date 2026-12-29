@@ -1,6 +1,6 @@
 == makepkg · 100x40, 0 wraps
-4fde 1b9b 1b9b 1b9b 3dab c7a1 a144 583c 1b55 9310 0f84 80a9 ed0d 333b 0ea5 b91a b91a b91a 67fd c1f2 750c 6847 0f48 e5e6
-049d 75d5 c984 f076 7809 2a56 58eb 9099 6d64 4459 12db 23ab 3b78 4c63 ab42 3baf 05a0 abe7 8682 94be 7d38 1c1f 38df b3c1
+4fde 1b9b 1b9b 1b9b 3dab c7a1 c1da 0923 5630 187f b9d7 80a9 ed0d 333b 0ea5 b91a b91a b91a 67fd c1f2 0bac dc75 015b 15e6
+23c8 e1e5 c984 f076 7809 2a56 58eb 9099 6d64 4459 12db 23ab 3b78 4c63 ab42 3baf 05a0 abe7 8682 94be 7d38 1c1f 38df b3c1
 9af3 80e0 50c9 29fb b404 344c 7309 9ce4 3456 20e1 3154 d495 2f7c baf3 584d 95b7 a4d1 7ed7 ca30 dd48 8330 5cfb 5e4e b3c1
 d81f cc0a 3873 53a9 d18e d1e2 b45a e3a1 85cb 1be9 844d b919 d4e4 62e1 8f6a e61f 4a42 d0f9 f734 6906 a1d9 2f93 75d4 7852
 912f 01a3 b119 16dc 34e5 d1c7 08f9 cc81 5dca 41f6 a8a4 aef0 9362 e9c0 fde1 5aa6 24a2 0e9e acec f2a2 c338 72f2 6450 9e27
@@ -10,7 +10,7 @@ d81f cc0a 3873 53a9 d18e d1e2 b45a e3a1 85cb 1be9 844d b919 d4e4 62e1 8f6a e61f 
 1653 6ec6 3cfe 3cfe 3cfe 3cfe 207f 8dc5 8dc5 5f09 02b0 f205 f205 3419 f205 08ef 08ef 6f3a 6f3a 6f3a 6f3a 6f3a 6f3a aa07
 b9a4 06f4 dcab 1824 c224 a141 a141 a141 9fdb 54b1 4b48 c255 706e 96ac 8476 1d38 b362 25f8 6d57 2d82 f7a7 4ed2 4ed2 ca06
 ca06 2eb5 d6a6 63db 4b3a 4b3a 1e8c 4b3a 8f89 8f89 89a9 7914 05fc d218 3514 8e0e d948 cbb3 10a0 18d1 fadc e4e1 eb6b 31b0
-8a9d 20d7 d933 fa47 0560
+8a9d 20d7 d933 fa47 c253
 a4500ad3 A> SYNC    Paketdatenbanken werden synchronisiert …
 a94a9627            core ist aktuell
 4705a0ba            extra ist aktuell
@@ -98,4 +98,3 @@ ce90bd15                           ▟▘     ▗▄▛      ▟▘      ▜▖ 
 e2bde459
 e2bde459
 b0b61593    ✓ 13 von 13 Paketen in 00:15 · 11 aktualisiert · 2 neu · 8 Hooks · Neustart empfohlen
-b921f1d4 ╰──● 00:34 · 13 Pakete
