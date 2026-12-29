@@ -7,13 +7,13 @@ e2c1 45cd 6644 bdb5 2f71 0069 005b 8323 78a9 2e0c 3f8c 3ab4 dee6 d9d5 464b 615c 
 21c6 155c cfb6 cd0d 1f4a 75db e9e6 e3cb d594 09e0 4233 c20e 0cff b39d 2675 7b54 1f41 c8d3 ca93 8f0b 403a 3161 53be efa0
 ebea cc12 067a ed93 679a 6e77 a285 6f8b ce99 369d c4b3 dbdd 6ad8 6af6 b646 2852 f45e 5c79 0ed3 c4ef a495 ba03 28c8 834e
 33b9 907b 8f71 b284 91e4 525d 89d1 c4d8 4c8d 910f fbf3 f4e8 4287 5636 376e 25db 2805 3c09 34b4 3dcf 5935 04c5 e475 61e0
-16f4 98a8 1bfd de48 cb16 0b03 7b79 42c5 29df 751e 46de 19f1 71c5 13c7 7bd7 a075 936c e582 47ec fb6e 0fc1 161d 463f e343
-4ad7 e039 7dc0 2bf1 a686 6ee5 5ec8 c98b 2a64 8d2d 68ce 1a6e 807c 320b fc2c a3d8 82fd cbb1 a877 2788 11b3 ba04 986a 3f7d
-84b4 40ed 418e e93f 453f 45b4 71ca 40d6 ab85 8041 fc5a dd5f 97b2 2754 4758 d2f2 41e4 6759 e4af 50cc 146b fada 7987 7087
-9734 b785 5dac 0591 3ca9 22f1 01da 41ea 318a e3eb 0e08 0de1 5c07 5f27 fd4e 3cdf c81b 19a4 2507 afff 133f f5a2 ee37 bbbc
-e409 fa9e 8ee2 d724 f7d9 3c5f 12f2 982f 4f81 7ce5 3d3b 0947 7403 d34d 0a5b fb05 91d3 c6dc 72c6 a9fb a811 5a52 7a2d fae7
-adcc 045d 1eb2 1daf ff0a b704 5cc3 0588 377e 9ac2 b248 9391 f7e1 4c85 5b7c 117f 69ac 1055 c7fd 89e4 9073 48e2 910c 40f4
-0a14 151c 04b0 bcd1 f640 4a75 ceca 1c77 2226 efa5 f9a0 064e 6bf1 8b3f 1a74 f8a3 8ee7 e459 cf15
+16f4 98a8 1bfd de48 cb16 0b03 7b79 42c5 29df 751e 46de 1ab9 07f5 1c04 5f45 3185 60f6 c833 115c 245b afe4 82a5 da8b 36e0
+24de b03b de00 35c0 8b2a 2bb8 10dd 7f69 f9e6 6090 0756 295b f162 e796 ad2f e322 884a ceab 0f5e 342e 5ef0 e253 33e4 5e91
+0fee 6716 887e fd0b f0be 828b dc08 a0a0 d645 9b2c cad0 b0cb ae52 f543 2304 f017 d247 03cd 22b4 c55a 0292 6d81 486f 7528
+ab7b 1f04 10b1 461e 76d0 fdcd 8e07 62fa a94c 127c 0578 9674 f12b 2901 8ff6 af80 624f 8025 09a0 9e32 94bb d67a 031f 4b92
+e025 11a3 020b ed68 c898 99d6 fd62 9106 9299 b3f1 d796 b5c2 6dea 5884 c929 8693 52c1 442a 1719 8264 3058 23ed 6f71 cac1
+8a07 eab7 6d66 1326 a5cb 4f0d 1875 0694 d9df e457 b6a1 37a9 e4ce bd1c 3c0c 2bd4 5b51 3b9c 6799 8ac4 c1b1 ea0d 1b46 ade2
+72d1 5f6a cb6b 494b 3dc8 558c c854 bb93 48f8 e426 6968 0a92 6ef5 932c 4306 45b1 bf84 e459 ba16
 22c80566 YAYX  matrix · yay -Syu
 605521e5 ▍SYNC    Paketdatenbanken werden synchronisiert …
 7b4b75ae  core                 842,1 KiB  38,4 MiB/s 00:00  ────────────────────────────────────────◉ 100%
@@ -53,8 +53,8 @@ bab59fae ▍FETCH   Pakete werden empfangen …
 b706ad66 ▍VERIFY  Pakete werden geprüft …
 b0756b0a    Schlüssel ◉   Integrität ◉   Dateien ◉   Konflikte ◉   Speicherplatz ◉
 792a925d ▍HOOKS   Pre-transaction-Hooks werden gestartet …
-af0b201e    ◎ Performing snapper pre snapshots fo…  Schnappschuss #2431 root
-c9eb716a    ◎ Waiting for limine-snapper-sync to …
+4e37af65    ◎ Performing snapper pre snapshots for the following configurations  Schnappschuss #2431 root
+a6ef5504    ◎ Waiting for limine-snapper-sync to finish
 a4cfb8c2    ✓ 2 Pre-Hooks in 1 s
 0c295320 ▍INSTALL Paketänderungen werden verarbeitet …
 7fa30f8c ▍WARN    Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
@@ -62,12 +62,12 @@ bc57c4ef Optionale Abhängigkeiten für kitty
 fb3f3b71     imagemagick: Bilder mit icat anzeigen [installiert]
 1f4db95f ▍HOOKS   Post-transaction-Hooks werden gestartet …
 30396896    ⏻ Arming ConditionNeedsUpdate
-d5074ebe    ⏻ Reloading system manager configurat…
+2997b4e7    ⏻ Reloading system manager configuration
 f1df047d    ⊞ Updating module dependencies
 22537854    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.3.8-arch1-1
 f2136403    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
 a99347d6    ⊙ Signing EFI binaries                  ◉ versiegelt
-817df45b    ◎ Performing snapper post snapshots f…  Schnappschuss #2432 root
+5253b5d8    ◎ Performing snapper post snapshots for the following configurations  Schnappschuss #2432 root
 e2bde459
 e2bde459
 03a50b55                             ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ

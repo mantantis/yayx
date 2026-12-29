@@ -7,13 +7,13 @@ f839 fc27 2a9f c129 9fc3 8171 c914 40bb c9ed 2161 e678 73d0 3c01 81a7 f950 42c3 
 3463 a505 641b 3516 2cbf 0d53 6325 7b01 50ed 91bd 3dca 72fa 687d ed89 dfaa 8162 f286 5aa0 8fb3 8b46 ddc5 276a 7174 5979
 d982 aaff 1d4d 4be9 b1e1 4818 3e76 c362 c97c ecc4 c476 0e26 4233 1afa aed8 7791 83af be34 f03c ced6 deb5 7ec5 2700 0244
 dfa0 b6f7 1398 af32 3eed 9a4a e208 e964 7e8c d06c baf1 877b bac2 52ae c25b ba0f 9824 d7ce 8938 764e a537 7e14 00ec e932
-4cdc 92dc 9c67 d076 078a ea5d bb40 fe8e 7cff 9080 927c 3dd4 f4bb 03c6 285f 47b6 8103 16bb 4041 6610 eb57 94b4 f95e d268
-8b17 3e4b 3834 6050 efa6 61e4 3e8f 15f5 1b86 e37d 2dbe 7655 3b9e 9ca8 c085 f2f0 3bcf 469f 5964 2d1d 5be6 2ea4 d9ea b579
-fc1a fc7b 424e edd6 039c c975 2e29 eb9d 3741 6a9f 16c7 7fc7 961d e102 c716 e51d 5c28 a846 4fcf ff03 6522 b136 feb7 a005
-58dc dd25 b1e6 c69b 896f 93f1 132c a9eb 3c85 f76b 499b a8f8 e6a6 923e a949 c2f9 ec55 1157 9f6b f38b 99e9 79bb 7c1f 6e3a
-fe81 ff9b 737f 1b9f 0657 539f 6038 64f9 216f c095 ae52 4621 3203 a5fc 1f7a e1a0 490c d8ff 5c54 940c 7a40 8e5b fd4e 561c
-41db eddc ffca 9815 c940 2b30 9887 2eba 7f50 75a2 75a2 9f04 9f04 ba15 ba15 0ec3 0ec3 3a69 9904 6707 766e c5ba e854 3ee0
-eb10 fb03 5002 910c 0212 4c16 0b8c 0cbe 9757 13d9 a9b0 91c4 8917 554c 5783 b422 521f 2607 dc81
+4cdc 92dc 9c67 d076 078a ea5d bb40 fe8e 7cff 9080 927c 361b c4c9 b84c ace7 8a4d 0f60 e52f 8c6a fdb4 0b0a f956 35c5 77be
+aaa7 333d 566a 596e 4e03 fea4 b01a dc6b 0603 9a67 8472 fabc 0b65 be95 bb31 66cc 270a aa2f a383 67a9 9793 2447 66c7 f44b
+2daf c8b9 0f66 bb4b 8d83 f0bc 0ddb cd93 f615 1e26 3dc8 98be 45e3 7f9e ac77 d938 3fce 0769 17be 0aba 8418 7d93 7d08 72c4
+a371 cd95 7054 e97f 4580 6049 383e c566 1d32 6403 f1de d453 f48b 7b4b 25ba 716f 6290 1947 48a3 d98c 60a0 c98d ff9f ab79
+4033 1256 d632 8ff7 7f9f 8297 d2c2 0411 b485 96be a0fa 9335 ee33 efe8 4737 c44f 4e38 1e5f 3184 d8d1 e64d 6e22 4385 a2f5
+5e69 82d2 a9a5 f363 ece3 d2dc fac6 08b3 efd7 110f 110f 4c51 4c51 5002 5002 0270 0270 8e19 6461 3b9b fe1c 3981 134f c78f
+edd2 db4e 145f 4e63 dfd4 999d bbd4 1352 8907 94e3 e5a6 a1ee a861 47ad 32b3 7758 05ae 3c49 a176
 e2bde459
 9a57888b Λ  yay -Syu               arch · Atlas 14 HX AI · 7.3.7-arch1-1 · 1700 packages
 296a052a │  ⣀⣶⣀⣀⣀⣶⣀⣀⣀⣤⣀⣶⣀⣀⣀⣀⣀⣶⣀⣶⣀⣀⣀⣶⣀⣀⣶⣀⣿⣀  30 days · last yesterday, 5 packages
@@ -73,8 +73,8 @@ a7139647 │
 60a9dfe8 │  ✓ Keys   ✓ Integrity   ✓ Files   ✓ Conflicts   ✓ Disk space
 a7139647 │
 9472ca67 ◇  HOOKS    Running pre-transaction hooks...                            T+00:15
-d65eeb99 │  ◎ Performing snapper pre sna…  Snapshot #2431 root
-182725a4 │  ◎ Waiting for limine-snapper…
+018b9e8f │  ◎ Performing snapper pre snapshots for the following c…  Snapshot #2431 root
+3cdd6bea │  ◎ Waiting for limine-snapper-sync to finish
 173fccf1 │  ✓ 2 pre hooks in 1 s
 a7139647 │
 0ea7f139 ◇  INSTALL  Processing package changes...                               T+00:16
@@ -96,12 +96,12 @@ d09bd470 │   ⠞⠉                  ⠉⠳
 a7139647 │
 50d2b11a ◇  HOOKS    Running post-transaction hooks...                           T+00:24
 e0c978d0 │  ⏻ Arming ConditionNeedsUpdate
-b87315e8 │  ⏻ Reloading system manager c…
-7f37cc53 │  ⊞ Updating module dependenci…
+403fc114 │  ⏻ Reloading system manager configuration
+fe5ed463 │  ⊞ Updating module dependencies
 74f55c03 │  ⊞ Install DKMS modules         hid-xpadneo, msi_ec → 7.3.8-arch1-1
 e43ed891 │  ◈ Updating initramfs           linux 7.3.8-arch1-1 · ◉ sealed · 3 s
 42dca89e │  ⊙ Signing EFI binaries         ◉ sealed
-82994515 │  ◎ Performing snapper post sn…  Snapshot #2432 root
+ad7e1365 │  ◎ Performing snapper post snapshots for the following …  Snapshot #2432 root
 a4e6421a │  ✓ 7 hooks in 6 s
 a7139647 │
 12f33bac ◇  AUR      Making package: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)

@@ -7,13 +7,13 @@ d379 9c1c e1a0 3920 e0c5 bbe7 42f9 99e9 05f6 e7b2 ed61 4162 a05f 9ff8 adff 4a64 
 3c66 0565 1101 1b7e 36ab b5f4 ff96 b868 cf85 15af a330 b6c9 fefb 4298 2dd0 6764 f6d5 1f77 fca6 6806 808a e910 c189 67ed
 7440 c94b 3295 0553 1446 1b24 b2d7 44ec ae5e f2da 848b 9d96 911d f03d ee93 a327 4809 355f 6609 03c0 6e49 80d8 2af0 ecf5
 e439 b208 534d 36e5 81bc 2cf1 5630 893a 9d38 6b4c 3b47 2aad 9609 6636 056f 101c c199 78c5 0d84 f2d6 3551 cd54 2c5d 776e
-a300 405e 4245 8ca1 3ccf ec1c 133f b904 b414 6965 4d26 60ac 7e75 a735 9e04 38a4 378e a80c 7332 b294 49e9 a28f 9c44 9188
-de55 e003 5dc5 8b1e ff02 6ccb 22f2 779d e08b 35c9 5316 e4da 7d79 07b6 83c2 5be0 6079 2954 640d 178b 867b fe23 8a55 c1c9
-d418 434c 373e 7384 2d38 7364 ce71 444c dd8e 0dfc d553 7e5d 4238 ca6b 2002 17c0 542a 568e 1720 c21c 87f7 0e1d aa2d 1513
-8529 41f4 18b2 5ef7 b949 d484 0bd9 6221 6683 d087 fc00 8b1f 1087 8e52 bbf4 468c c55d 378c 32c4 8f4c 81b1 e6f3 eac0 f1d3
-54ef 6991 46b7 03bf dbfb 042e 7401 70ec e5dd 64b9 6a84 343b fa49 bd50 8acc ba0c 89c6 bb5b 8de2 bee7 f43b d977 0ed4 eecc
-5d5b c6e7 7852 792d 9aaa b490 adfb f78e 7cce cc02 cc02 8926 8926 63d3 63d3 aa3a aa3a 81bd 2113 4a99 5254 a408 4068 074f
-06b4 049f f986 8f0e 855c 1f9c 3343 353b 3af5 90a8 1b40 a366 83ba 7acf 9ed8 19eb 6f0a 123a 4649
+a300 405e 4245 8ca1 3ccf ec1c 133f b904 b414 6965 4d26 2068 67bf 8e00 7c2c a6a6 2566 2e24 18b8 8829 8587 6e68 0c7e bd21
+e132 3375 e06b cbe9 584e d51a 18c5 6c17 229f d402 2b88 6995 fa97 7a6f dc69 d4bf 0b01 a9a8 666a cf33 931a 27d3 7f8a b7e5
+5445 4984 dd3a 1938 6e8c 38c8 29b3 8941 d0e1 180f 901e 9278 c83d 25dd a74e ab48 72d6 5c80 1e50 dcf7 9729 ba7b ddee 3daa
+e24f fd28 4841 9807 6db9 c50a 0b18 1f28 1f2c 572c 39b1 04ff 5827 07fb b597 a0fe 1e0d 9758 98b6 7b73 bade 39b4 efe1 17b7
+2f33 2faa d066 e598 1bd2 494c a33b 3ca5 b61f 4ecf 5fdb 706e 7a22 03a1 6bd4 988c 43b9 5f0b e93d ec92 29fe 60ba f0e1 1ebb
+a7c4 1b6a c261 8b2c 721a a738 1196 efd5 1efd d269 d269 7453 7453 64a1 64a1 b4b1 b4b1 57d7 b83f c338 8509 66d4 ffb6 582e
+10e4 06ba ed87 ecdb 5a38 083a 74df 2eec 7842 399c 47e3 d510 6493 de13 78c7 156c a6ef 6d33 c57e
 95e79a44 ╭─ ▒▒ ▒▒▒▒▒▒▒▒ Λ YAYX │ arcade │ 16px-KITTY │ yay -Syu
 151673c9 ◈ [SYNC] Paketdatenbanken werden synchronisiert …
 d55945a4  core                 842,1 KiB  38,4 MiB/s 00:00 [═══════════════════════════════ +200 ═▒▒] 100%
@@ -58,8 +58,8 @@ c6e0c28c ( 3/11) Paket-Dateien werden geladen                   [═════
 9cf3f810 ( 4/11) Auf Dateikonflikte wird geprüft                [═══════════════════════════ +3200 ═▒▒] 100%
 517bda5a ( 5/11) Verfügbarer Festplattenspeicher wird ermittelt [═══════════════════════════ +3200 ═▒▒] 100%
 17e96afe 🔒 [HOOKS] Pre-transaction-Hooks werden gestartet …
-1d57d6bd    ◎ Performing snapper pre snapshots fo…  Schnappschuss #2431 root
-c9eb716a    ◎ Waiting for limine-snapper-sync to …
+79d7ee47    ◎ Performing snapper pre snapshots for the following configurations  Schnappschuss #2431 root
+a6ef5504    ◎ Waiting for limine-snapper-sync to finish
 93ea88d4    ✓ 2 Pre-Hooks in 1 s
 3eb3480f ⚙ [INSTALL] Paketänderungen werden verarbeitet …
 20a3d87c ▲ WARN Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
@@ -69,12 +69,12 @@ fb3f3b71     imagemagick: Bilder mit icat anzeigen [installiert]
 22ad8e81    ✓ 11 von 11 Paketen in 00:08 · 11 aktualisiert
 3887e886 🔒 [HOOKS] Post-transaction-Hooks werden gestartet …
 dba8740e    ⏻ Arming ConditionNeedsUpdate
-ae6d0b39    ⏻ Reloading system manager configurat…
+72906dd3    ⏻ Reloading system manager configuration
 f1df047d    ⊞ Updating module dependencies
 e711a6a5    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.3.8-arch1-1
 0af9d7cb    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
 729619ec    ⊙ Signing EFI binaries                  ◉ versiegelt
-77a12a07    ◎ Performing snapper post snapshots f…  Schnappschuss #2432 root
+596458ca    ◎ Performing snapper post snapshots for the following configurations  Schnappschuss #2432 root
 4bc215d0    ✓ 7 Hooks in 6 s
 c3bf04cc ⚡ [AUR] Erstelle Paket: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)
 fc3667f0 ╰──● 00:30 · 11 Pakete · 305,01 MiB · Neustart: linux ─────────────────────────────────────────────

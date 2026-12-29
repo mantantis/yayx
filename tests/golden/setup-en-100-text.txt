@@ -1,6 +1,6 @@
 == themes · 100x40, 0 wraps
-cfab 38b6 38f4 0228 e6bf afee 12cc fdb0 015f dfc5 58db fae0 6a2d 458e 8230 9b83 6aaa 70da bc3c 8836 586b 3238 c8ee ce67
-5139 9ee1 c1a4 d2d6 68bb b741
+cfab 38b6 38f4 0228 e6bf 60e1 425f e64f 22ab f248 4107 6c0b a9dd d9cf ad4e edc7 a88c a4c3 bc3c 8836 586b 3238 c8ee 7a12
+789d 18e0 05e5 ae64 e4ba 3f62
 af4e740e   F2 Auto · English                      yayx Setup Utility
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -32,18 +32,18 @@ bb05b843 │ │   ⢠⣷⢿⠟   ⠣⡅⠕⡄     ✓ 11 upgraded in 00:03     
 4fca442d │ │  ⠠⠟⠉⠁     ⠈⠉⠻⠄                                                 ├───────────────────────────────┤
 b68c6e85 │ │                                                                │ →←    Select tab              │
 41b561f9 │ ◇  HOOKS    Running post-transaction hooks...            T+00:09 │ ↑↓    Select entry            │
-3124f316 │ │  ⏻ Arming Conditio…                                            │ Enter Choose                  │
-8d74663b │ │  ⏻ Reloading syste…                                            │ Bksp  Undo entry              │
-d8f0ec7f │ │  ⊞ Updating module…                                            │ F2    Language                │
-c783638f │ │  ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │ F5    Full demo               │
+8487a16d │ │  ⏻ Arming ConditionNeedsUpdate                                 │ Enter Choose                  │
+cf400db6 │ │  ⏻ Reloading system manager configuration                      │ Bksp  Undo entry              │
+a4d23220 │ │  ⊞ Updating module dependencies                                │ F2    Language                │
+b22b5b43 │ │  ⊞ Install DKMS modules  hid-xpadneo, msi_ec → 7.3.8-arch1-1   │ F5    Full demo               │
 83d72c74 │ │  ─────────●────  4/7                                           │ F9    Defaults                │
-1bfc293a │ │  ◈ Updating initra…                                            │ F10   Save & Exit             │
+b68ddcda │ │  ◈ Updating initramfs                                          │ F10   Save & Exit             │
 5a5012b0 │ │    initramfs · linux 7.3.8-arch1-1  ─•───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00: │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade marked · 100x40, 0 wraps
-60a8 8a3a c042 2bf2 a841 bf82 f315 5c13 f36c ae1b 2337 cc92
+60a8 8a3a c042 2bf2 a841 38c6 393b deb7 c0d2 432b 19ad 3b0f
 af4e740e   F2 Auto · English                      yayx Setup Utility
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -75,18 +75,18 @@ ce0099b6 │ ( 5/11) upgrading hyprland            [═════ +3200 ★ �
 25e8820a │ (10/11) upgrading zig                 [═════ +3200 ★ ═════] 100% ├───────────────────────────────┤
 f0cf7498 │ (11/11) upgrading tmux                [═════ +3200 ★ ═════] 100% │ →←    Select tab              │
 79fc839f │ 🔒 [HOOKS] Running post-transaction hooks...                     │ ↑↓    Select entry            │
-dda5ab0c │    ⏻ Arming Conditio…                                            │ Enter Choose                  │
-7710f651 │    ⏻ Reloading syste…                                            │ Bksp  Undo entry              │
-d60d086b │    ⊞ Updating module…                                            │ F2    Language                │
-765445e8 │    ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │ F5    Full demo               │
+4cec5041 │    ⏻ Arming ConditionNeedsUpdate                                 │ Enter Choose                  │
+c14e03dd │    ⏻ Reloading system manager configuration                      │ Bksp  Undo entry              │
+ea4dbf44 │    ⊞ Updating module dependencies                                │ F2    Language                │
+946f5ea8 │    ⊞ Install DKMS modules  hid-xpadneo, msi_ec → 7.3.8-arch1-1   │ F5    Full demo               │
 e9b6b1e7 │    • • • • • · ·  4/7                                            │ F9    Defaults                │
-d1bffacd │    ◈ Updating initra…                                            │ F10   Save & Exit             │
+6bb82427 │    ◈ Updating initramfs                                          │ F10   Save & Exit             │
 8f2ae723 │      initramfs · building  •───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00:00          │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 100x40, 0 wraps
-eacd
+c355
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -118,12 +118,12 @@ ce0099b6 │ ( 5/11) upgrading hyprland            [═════ +3200 ★ �
 25e8820a │ (10/11) upgrading zig                 [═════ +3200 ★ ═════] 100% ├───────────────────────────────┤
 f0cf7498 │ (11/11) upgrading tmux                [═════ +3200 ★ ═════] 100% │ →←    Select tab              │
 79fc839f │ 🔒 [HOOKS] Running post-transaction hooks...                     │ ↑↓    Select entry            │
-dda5ab0c │    ⏻ Arming Conditio…                                            │ Enter Choose                  │
-f31e1c8b │    ⏻ Reloading syste…                                            │ Bksp  Undo entry              │
-d60d086b │    ⊞ Updating module…                                            │ F2    Language                │
-765445e8 │    ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │ F5    Full demo               │
+4cec5041 │    ⏻ Arming ConditionNeedsUpdate                                 │ Enter Choose                  │
+8ad15186 │    ⏻ Reloading system manager configuration                      │ Bksp  Undo entry              │
+ea4dbf44 │    ⊞ Updating module dependencies                                │ F2    Language                │
+946f5ea8 │    ⊞ Install DKMS modules  hid-xpadneo, msi_ec → 7.3.8-arch1-1   │ F5    Full demo               │
 ef1f9806 │    • • • • • · ·  4/7                                            │ F9    Defaults                │
-544667da │    ◈ Updating initra… · 1 s                                      │ F10   Save & Exit             │
+d684018d │    ◈ Updating initramfs · 1 s                                    │ F10   Save & Exit             │
 9bc9eee9 │      initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈┈┈┈┈┈───•──   00: │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
@@ -387,7 +387,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-4c1c 8943 5a5a 63a1 eefa b0b3 0389 8943
+1460 0b82 2085 03e8 4ca2 cc04 a245 0b82
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -401,8 +401,8 @@ f17bbfb4 │ •── Time stands still         off                            
 b969501c │ •── Two pills                 off                                │                               │
 4b16b141 │ •── Picture tube              off                                │                               │
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
-0f27db65 │    ⊙ Signing EFI bin…  ◉ sealed                                  │                               │
-a6d892f1 │    ◎ Performing snap…  Snapshot #2432 root                       │                               │
+3846ac71 │    ⊙ Signing EFI binaries  ◉ sealed                              │                               │
+68f738cd │    ◎ Performing snapper post snapshots for…  Snapshot #2432 root │                               │
 1d739558 │           ｺｴﾆｲﾈｲﾋﾕﾂﾖ        ﾈｿﾐｾﾙｳﾅﾖ            ﾎﾅﾇﾏﾋﾛ           │                               │
 afc6eb93 │                   ﾚﾍ                ｱﾁ        ｸﾘ      ﾓﾃ         │                               │
 9d737a23 │                 ﾍﾘ                  ﾐｲ        ﾖﾂ      ｵﾛ         │                               │
@@ -473,7 +473,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-3224 dff6 56ee dff6 dff6 5b64 dff6 ac49
+082f 77fe 92e3 77fe 77fe 19ed 77fe ed42
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -487,8 +487,8 @@ db62a48a   F2 Auto · English                      yayx Setup Utility           
 b969501c │ •── Two pills                 off                                │                               │
 4b16b141 │ •── Picture tube              off                                │                               │
 95f09982 │ Off. This is how it would look when on ───────────────────────── │                               │
-0f27db65 │    ⊙ Signing EFI bin…  ◉ sealed                                  │                               │
-a6d892f1 │    ◎ Performing snap…  Snapshot #2432 root                       │                               │
+3846ac71 │    ⊙ Signing EFI binaries  ◉ sealed                              │                               │
+68f738cd │    ◎ Performing snapper post snapshots for…  Snapshot #2432 root │                               │
 08c6a7b9 │           ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ           │                               │
 5553c10f │                   ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ         │                               │
 537ef19d │                 ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ         │                               │
@@ -516,7 +516,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-befe 4498 dd47 9dcf 3205 edae 4e41 3729
+5d05 5fd0 85af ef10 36ee a154 7035 9d70
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -530,8 +530,8 @@ e94ea93b │▎•── Rockets                   off                          
 b969501c │ •── Two pills                 off                                │                               │
 4b16b141 │ •── Picture tube              off                                │                               │
 95f09982 │ Off. This is how it would look when on ───────────────────────── │                               │
-0f27db65 │    ⊙ Signing EFI bin…  ◉ sealed                                  │                               │
-a6d892f1 │    ◎ Performing snap…  Snapshot #2432 root                       │                               │
+3846ac71 │    ⊙ Signing EFI binaries  ◉ sealed                              │                               │
+68f738cd │    ◎ Performing snapper post snapshots for…  Snapshot #2432 root │                               │
 08c6a7b9 │           ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ           │                               │
 5553c10f │                   ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ         │                               │
 537ef19d │                 ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ         │                               │
@@ -989,7 +989,7 @@ e6651060 ╰──────────────────────�
 c5500893                                 yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: hook_stage · 100x40, 0 wraps
-a521 41a6 9d89 d144
+d4ba 3c43 c710 e90d
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1009,12 +1009,12 @@ ae9a6596 │▎──• Hook stage                 on                          
 8035fd83 │                                                                  │                               │
 abce99b2 │ Preview ──────────────────────────────────────────────────────── │ Enter or click toggles it.    │
 81c7592a │ 🔒 [HOOKS] Running post-transaction hooks...                     │                               │
-4c72dcb6 │    ⏻ Arming Conditio…                                            │ One run without any of it:    │
-f98e585a │    ⏻ Reloading syste…                                            │ yayx --still                  │
-c410e8e3 │    ⊞ Updating module…                                            │                               │
-6add642f │    ⊞ Install DKMS mo…  hid-xpadneo, msi_ec → 7.3.8-arch1-1       │                               │
+6109489f │    ⏻ Arming ConditionNeedsUpdate                                 │ One run without any of it:    │
+2e7984c2 │    ⏻ Reloading system manager configuration                      │ yayx --still                  │
+8d355fb6 │    ⊞ Updating module dependencies                                │                               │
+2f2f47bb │    ⊞ Install DKMS modules  hid-xpadneo, msi_ec → 7.3.8-arch1-1   │                               │
 61641c89 │    • • • • • · ·  4/7                                            │                               │
-f3bf7626 │    ◈ Updating initra… · 2 s                                      │                               │
+b95e17d5 │    ◈ Updating initramfs · 2 s                                    │                               │
 ca8f25ce │      initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈───•───┈┈┈┈   00: │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │

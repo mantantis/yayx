@@ -98,8 +98,14 @@ pub fn alert(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
     return phaseLine(x, p, body);
 }
 
+/// Where the words of a phase begin. The themes that say so have pacman's side notes there too.
+pub fn column(t: theme.Theme) ?usize {
+    return if (t == .crt84) 11 else null;
+}
+
 /// A question that came with a line end, so the answer is already on its way.
 pub fn asked(x: Ctx, body: []const u8) Error![]const u8 {
+    if (x.k.theme == .crt84) return fmt(x.a, "{f}A>" ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset, .{ theme.crt_amber, theme.crt_glow, body });
     return fmt(x.a, bold ++ "{f}▸" ++ reset ++ " " ++ bold ++ "{f}{s}" ++ reset, .{ x.k.p.gold, x.k.p.white, body });
 }
 

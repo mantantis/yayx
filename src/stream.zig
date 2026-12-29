@@ -163,6 +163,8 @@ pub const Stream = struct {
     hooking: bool = false,
     /// The cursor stands behind a question, sudo's for example, and its line has no end yet.
     asking: bool = false,
+    /// Between "synchronizing" and the next phase: names of databases, and how far they are.
+    syncing: bool = false,
     guest: Guest = .{},
     /// In the middle of a line that is too long to wait for its end.
     endless: bool = false,
@@ -461,6 +463,7 @@ pub const Stream = struct {
             const said = try hooks.finish(x, &s.run, s.now);
             if (hooks.failed > 0) for (said.items) |l| try s.run.note(l);
         }
+        try f.join(&s.run);
         s.stage = null;
         const list = try film.forge(&f, x, &s.run, s.now, 0);
         try s.put("\x1b[?2026h");
@@ -656,6 +659,12 @@ pub const Stream = struct {
             s.asking = true;
             return true;
         };
+        if (classic.column(s.kit.theme) != null and std.mem.startsWith(u8, t, ":: ")) if (lines.yesNo(t)) |end| if (text.trim(t[end..]).len == 0) {
+            try s.put(try classic.asked(s.ctx(), text.trim(t[2..end])));
+            try s.put(t[end..]);
+            s.asking = true;
+            return true;
+        };
         if (s.pills and lines.yesNo(t) != null) {
             s.pills = false;
             try s.put(try @import("matrix.zig").pills(s.ctx()));
@@ -690,7 +699,7 @@ pub const Stream = struct {
                     s.dirty = true;
                     return s.run.note(try s.captured(seg));
                 },
-                .no => try s.endStage(),
+                .no => if (!lines.makesPackage(text.trim(seg.plain)) or !try s.shelve()) try s.endStage(),
             }
         }
         try s.normal(seg);
@@ -761,11 +770,13 @@ pub const Stream = struct {
             if (lines.op(seg.plain)) |op| try s.run.count(op);
             return s.progress(seg.plain, b);
         }
-        if (!seg.eol()) return s.put(seg.raw);
+        const at = classic.column(s.kit.theme);
+        // pacman ends " core is up to date" by erasing the rest of the line
+        if (!seg.eol()) return if (at != null and lines.isFresh(seg.plain)) s.aside(seg, 0) else s.put(seg.raw);
         const t = text.trim(seg.plain);
         if (t.len == 0) {
             s.detail = false;
-            if (s.phase == null or s.asking) return s.put(seg.raw); // the end of an answer is no blank line
+            if (s.phase == null or s.asking or !s.m2()) return s.put(seg.raw); // the end of an answer is no blank line
             s.blank = true;
             return s.put(try s.ctx().ridge());
         }
@@ -797,7 +808,10 @@ pub const Stream = struct {
 
     fn header(s: *Stream, p: lines.Phase, body: []const u8) Error!void {
         const x = s.ctx();
-        if (p != .WARN and p != .ERR) s.hooking = p == .HOOKS;
+        if (p != .WARN and p != .ERR) {
+            s.hooking = p == .HOOKS;
+            s.syncing = p == .SYNC;
+        }
         if (!s.m2()) return s.put(try classic.phaseLine(x, p, body));
         if (p == .WARN or p == .ERR) { // interjections do not interrupt the phase
             if (s.phase == null) s.phase = p;
@@ -816,7 +830,8 @@ pub const Stream = struct {
 
     /// Hangs pacman's own side notes on the ridge. Everything unknown stays as it is.
     fn margin(s: *Stream, seg: Seg, t: []const u8) Error!void {
-        if (s.phase == null) return s.put(seg.raw);
+        const hangs = !s.m2() and classic.column(s.kit.theme) != null;
+        if (!hangs and (s.phase == null or !s.m2())) return s.put(seg.raw);
         s.blank = false;
         const optional = text.startsAny(t, &.{ "optionale abhängigkeiten für", "optional dependencies for" });
         const head = optional or text.startsAny(t, &.{
@@ -826,17 +841,34 @@ pub const Stream = struct {
             "resolving dependencies",
             "looking for conflicting",
             "checking dependencies",
-        });
+        }) or hangs and (lines.isFresh(seg.plain) or lines.isNothing(t) or s.syncing and isName(seg.plain) or
+            text.startsAny(t, &.{ "pakete werden geladen", "loading packages" }));
         if (!head and !(s.detail and std.mem.startsWith(u8, seg.plain, "    "))) {
             s.detail = false;
             return s.put(seg.raw);
         }
         if (optional) s.detail = true;
+        if (hangs) return s.aside(seg, if (head) 0 else 2);
         const x = s.ctx();
         const out = try fmt(x.a, "{s}  {s}  {s}{f}{s}" ++ reset, .{
             try x.ridge(), try text.spaces(x.a, draw.pad), if (head) "" else "  ", if (head) x.c.text_dim else x.c.faint(), t,
         });
         try s.put(if (text.width(out) < x.cols) out else seg.raw);
+    }
+
+    /// " core": a database whose turn has not come yet.
+    fn isName(plain: []const u8) bool {
+        const t = std.mem.trimEnd(u8, plain, " ");
+        return t.len > 1 and t[0] == ' ' and std.mem.indexOfScalar(u8, t[1..], ' ') == null;
+    }
+
+    /// The same below the words of the phases, for the themes that have a column for them.
+    fn aside(s: *Stream, seg: Seg, deeper: usize) Error!void {
+        const x = s.ctx();
+        const t = text.trim(seg.plain);
+        const at = classic.column(s.kit.theme).? + deeper;
+        if (at + text.width(t) >= x.cols) return s.put(seg.raw);
+        try s.put(try fmt(x.a, "{s}{f}{s}" ++ reset, .{ try text.spaces(x.a, at), if (deeper == 0) x.k.tones.dim else x.k.tones.faint, t }));
     }
 
     /// A single progress bar in place, exactly as wide as pacman's.
@@ -845,8 +877,12 @@ pub const Stream = struct {
         s.run.moved = true;
         const before = plain[0..b.start];
         if (!s.m2()) {
+            // the bar pays for the way to the column, so that the line stays as wide as it was
+            const way = if (s.syncing) (classic.column(x.k.theme) orelse 1) - 1 else 0;
+            const cells = if (b.cells >= way + 10) b.cells - way else b.cells;
+            try s.put(try text.spaces(x.a, b.cells - cells));
             try s.put(try classic.barPrefix(x, before));
-            try s.put(try bars.bar(x.a, x.k, b.cells, b.pct, classic.itemKey(before)));
+            try s.put(try bars.bar(x.a, x.k, cells, b.pct, classic.itemKey(before)));
             return s.put(plain[b.end..]);
         }
         s.ticks += 1;
@@ -964,7 +1000,21 @@ pub const Stream = struct {
         var st = s.stage orelse return;
         s.stage = null;
         defer st.deinit();
-        const list = try st.finish(s.ctx(), &s.run, s.now);
+        try s.settle(try st.finish(s.ctx(), &s.run, s.now));
+    }
+
+    /// A build comes after an installation: false if that ends with its picture all the same.
+    fn shelve(s: *Stream) Error!bool {
+        var st = s.stage orelse return false;
+        if (st != .forge) return false;
+        const list = try st.forge.brief(s.ctx(), &s.run, s.now) orelse return false;
+        s.stage = null;
+        try s.settle(list);
+        return true;
+    }
+
+    /// The last picture of a stage, which stays.
+    fn settle(s: *Stream, list: draw.List) Error!void {
         try s.put("\x1b[?2026h");
         try s.above();
         try s.block(list.items);
@@ -1206,6 +1256,62 @@ test "a build shrinks to a few lines, and the compiler keeps every byte" {
         const plain = try text.plain(a, out);
         for ([_][]const u8{ "==>", "NOTICE", "% Total", "srcdir", "gid " }) |gone| try testing.expect(std.mem.indexOf(u8, plain, gone) == null);
     };
+}
+
+test "one finale for everything, and only after the last build" {
+    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+    const tape = try demo.making(a, .en, 100);
+    for ([_]bool{ true, false }) |reboot| {
+        var o = office;
+        o.fx.crt84.reboot = reboot; // without it the last picture comes at once
+        const s: *Stream = try .create(testing.allocator, null, o);
+        defer s.destroy();
+        var out: text.Buf = .empty;
+        var now: f64 = 0;
+        for (tape) |p| {
+            const building = s.run.earlier != null;
+            try out.appendSlice(a, try s.feed(p.bytes, now));
+            // the line stands there for good, and nothing as high as a picture with it
+            if (!building and s.run.earlier != null) {
+                const said = try text.plain(a, s.out.items);
+                try expectShows(said, &.{"✓ 11 of 11 packages"});
+                try testing.expect(std.mem.count(u8, said, "\r\n") < 6);
+            }
+            now += p.pause;
+            try out.appendSlice(a, try s.tick(now));
+        }
+        try testing.expect(s.run.earlier != null);
+        const end = try a.dupe(u8, try s.finish(now));
+        try testing.expectEqual(reboot, s.bow != null);
+        try testing.expect(s.run.earlier == null);
+        const last = if (reboot) (try s.encore(0, now + 60, false)).? else end;
+        try expectShows(last, &.{ "✓ 13 of 13 packages", "11 upgraded · 2 new · 8 hooks · reboot recommended" });
+        // names in full, side notes below the words of the phases, and whose question it is
+        try expectShows(out.items, &.{
+            "snapper post snapshots for the following configurations",
+            "           core is up to date",
+            "           resolving dependencies...",
+            "A> Proceed with installation? [Y/n]",
+        });
+        // no ridge between them, and the names wait in the column already
+        try testing.expect(std.mem.indexOf(u8, out.items, "\r\n           ") != null);
+        try testing.expect(std.mem.indexOf(u8, out.items, "│" ++ reset ++ "\r\n") == null);
+    }
+}
+
+test "an installation that breaks off after a build stands for itself" {
+    const done = ":: Processing package changes...\r\n(1/1) upgrading foo [####################] 100%\r\n";
+    const build = "==> Making package: bar 1-1 (2026)\r\n==> Finished making: bar 1-1 (2026)\r\n";
+    // no hooks in between, and yay goes on building all the same
+    const out = try play(&.{
+        .{ .bytes = done, .pause = 0.5 },
+        .{ .bytes = build, .pause = 0.5 },
+        .{ .bytes = ":: Processing package changes...\r\n(1/2) installing bar [####################] 100%\r\n(2/2) installing baz [##########----------]  50%\r", .pause = 0.5 },
+    }, null, office);
+    defer testing.allocator.free(out);
+    try expectShows(out, &.{ "✓ 1 of 1 package", "✓ built in", "✗ 1 of 2 packages" });
 }
 
 test "a build that fails says everything, and one that asks gets its answer" {

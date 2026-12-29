@@ -153,6 +153,10 @@ const Term = struct {
             'm' => if (!t.dye(v[0..n])) t.oddity(s),
             'A' => t.y -|= @max(1, v[0]),
             'B' => t.y = @min(t.rows - 1, t.y + @max(1, v[0])),
+            'E', 'F' => { // pacman, between the names of its databases
+                t.y = if (s[s.len - 1] == 'F') t.y -| @max(1, v[0]) else @min(t.rows - 1, t.y + @max(1, v[0]));
+                t.x = 0;
+            },
             'H' => {
                 t.y = @min(t.rows, @max(1, v[0])) - 1;
                 t.x = @min(t.cols, @max(1, v[1])) - 1;
@@ -438,7 +442,7 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
     try s.take("yay -Syu", &t);
 }
 
-/// AUR packages, from their sources to the last file.
+/// AUR packages, from their sources to the one finale after them.
 fn making(s: *Shots, l: Lang, cols: usize) !void {
     var now: f64 = 1000;
     const st: *yayx.stream.Stream = try .create(s.a, null, .{ .theme = .crt84, .lang = l, .cols = cols, .rows = 40, .now = now });
@@ -450,6 +454,7 @@ fn making(s: *Shots, l: Lang, cols: usize) !void {
         try s.next();
     }
     try s.see(&t, try st.finish(now));
+    while (try st.encore(0, now, false)) |bytes| : (now += 1.0 / 15.0) try s.see(&t, bytes);
     try s.see(&t, try st.close(0, now));
     try s.next();
     try s.take("makepkg", &t);

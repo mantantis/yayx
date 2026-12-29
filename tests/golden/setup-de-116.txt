@@ -1,6 +1,6 @@
 == themes · 116x30, 0 wraps
-daa6 3d15 baa2 619a e099 528c 47b8 45c5 385a 60c7 9041 8547 9799 6750 6004 bc6c 22ed cb17 e021 d25b 3dce 2dd1 12be 348e
-5c80 eb0b 65df 2db7 27f4 a649
+daa6 3d15 baa2 619a e099 d02a cf6c 327a 4602 0db5 a203 a95b 0f1d 7479 d31a 7aac ba95 4366 e021 d25b 3dce 2dd1 12be 793f
+0c36 cd06 9ef1 a981 3ae9 824c
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -22,9 +22,9 @@ e5ed3d2d │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒    ✓ 11 aktualisiert
 87285254 │ │  ▒▒▒▒▒▒▒▒▒▒▒▒▒                                                           ├─────────────────────────────────────┤
 a05a0e80 │ │                                                                          │ →←    Reiter wählen                 │
 929dfe57 │ ◇  HOOKS    Post-transaction-Hooks werden gestartet …              T+00:09 │ ↑↓    Eintrag wählen                │
-13551f0a │ │  ⏻ Arming ConditionNeeds…                                                │ Enter Auswählen                     │
-2a4b640f │ │  ⏻ Reloading system mana…                                                │ Rück  Eintrag zurücksetzen          │
-56df1ed6 │ │  ⊞ Updating module depen…                                                │ F2    Sprache                       │
+25afb31e │ │  ⏻ Arming ConditionNeedsUpdate                                           │ Enter Auswählen                     │
+36a8e12b │ │  ⏻ Reloading system manager configuration                                │ Rück  Eintrag zurücksetzen          │
+bc59d1d7 │ │  ⊞ Updating module dependencies                                          │ F2    Sprache                       │
 0274a323 │ │  ⊞ Install DKMS modules    hid-xpadneo, msi_ec → 7.3.8-arch1-1           │ F5    Volle Demo                    │
 2bdb816f │ │  ─────────●────  4/7                                                     │ F9    Standardwerte                 │
 2c69f6e6 │ │  ◈ Updating initramfs                                                    │ F10   Speichern & Beenden           │
@@ -33,7 +33,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade marked · 116x30, 0 wraps
-731a 1daf 236e 8645 a176 f7bc f492 36df 56fc 0323 5342 1bfe
+731a 1daf 236e 8645 a176 b76a 4d83 0491 8608 942a 2766 b40e
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -55,9 +55,9 @@ ef4159f2 │     imagemagick: Bilder mit icat anzeigen [installiert]            
 d4084b4a │ (10/11) Aktualisiert wird zig                      [══════ +3200 ═▒▒] 100% ├─────────────────────────────────────┤
 0f211e5a │ (11/11) Aktualisiert wird tmux                     [══════ +3200 ═▒▒] 100% │ →←    Reiter wählen                 │
 61113dca │ 🔒 [HOOKS] Post-transaction-Hooks werden gestartet …                       │ ↑↓    Eintrag wählen                │
-d69cc881 │    ⏻ Arming ConditionNeeds…                                                │ Enter Auswählen                     │
-d83e9ebb │    ⏻ Reloading system mana…                                                │ Rück  Eintrag zurücksetzen          │
-5058ec39 │    ⊞ Updating module depen…                                                │ F2    Sprache                       │
+f023e08a │    ⏻ Arming ConditionNeedsUpdate                                           │ Enter Auswählen                     │
+43a96f65 │    ⏻ Reloading system manager configuration                                │ Rück  Eintrag zurücksetzen          │
+b4420295 │    ⊞ Updating module dependencies                                          │ F2    Sprache                       │
 020e019b │    ⊞ Install DKMS modules    hid-xpadneo, msi_ec → 7.3.8-arch1-1           │ F5    Volle Demo                    │
 e7d9e847 │    • • • • • · ·  4/7                                                      │ F9    Standardwerte                 │
 4ffeb4a7 │    ◈ Updating initramfs                                                    │ F10   Speichern & Beenden           │
@@ -66,7 +66,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 116x30, 0 wraps
-ae72
+2a91
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -88,9 +88,9 @@ ef4159f2 │     imagemagick: Bilder mit icat anzeigen [installiert]            
 d4084b4a │ (10/11) Aktualisiert wird zig                      [══════ +3200 ═▒▒] 100% ├─────────────────────────────────────┤
 0f211e5a │ (11/11) Aktualisiert wird tmux                     [══════ +3200 ═▒▒] 100% │ →←    Reiter wählen                 │
 61113dca │ 🔒 [HOOKS] Post-transaction-Hooks werden gestartet …                       │ ↑↓    Eintrag wählen                │
-d69cc881 │    ⏻ Arming ConditionNeeds…                                                │ Enter Auswählen                     │
-7beb1584 │    ⏻ Reloading system mana…                                                │ Rück  Eintrag zurücksetzen          │
-5058ec39 │    ⊞ Updating module depen…                                                │ F2    Sprache                       │
+f023e08a │    ⏻ Arming ConditionNeedsUpdate                                           │ Enter Auswählen                     │
+5680c5d5 │    ⏻ Reloading system manager configuration                                │ Rück  Eintrag zurücksetzen          │
+b4420295 │    ⊞ Updating module dependencies                                          │ F2    Sprache                       │
 020e019b │    ⊞ Install DKMS modules    hid-xpadneo, msi_ec → 7.3.8-arch1-1           │ F5    Volle Demo                    │
 9109c2ef │    • • • • • · ·  4/7                                                      │ F9    Standardwerte                 │
 cee994e0 │    ◈ Updating initramfs     · 1 s                                          │ F10   Speichern & Beenden           │
@@ -759,7 +759,7 @@ c36b3e66 ╰──────────────────────�
 13f63d51                                         yayx 0.1.0 · © 2026 Mausmann · ARKHE
 
 == features: hook_stage · 116x30, 0 wraps
-dc95 31ba 4787 0fea
+7e46 93b9 0a40 4eba
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 619430cb    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 1a739137 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -779,9 +779,9 @@ dd74a252 │ ──• Installations-Mosaik       an                            
 e897681c │                                                                            │ Enter oder Klick schaltet um.       │
 121a254c │ Vorschau ───────────────────────────────────────────────────────────────── │                                     │
 4acaf2b3 │ 🔒 [HOOKS] Post-transaction-Hooks werden gestartet …                       ├─────────────────────────────────────┤
-dbd76464 │    ⏻ Arming ConditionNeeds…                                                │ →←    Reiter wählen                 │
-6910fb81 │    ⏻ Reloading system mana…                                                │ ↑↓    Eintrag wählen                │
-52af3670 │    ⊞ Updating module depen…                                                │ Enter Auswählen                     │
+f6a3d936 │    ⏻ Arming ConditionNeedsUpdate                                           │ →←    Reiter wählen                 │
+97ba1432 │    ⏻ Reloading system manager configuration                                │ ↑↓    Eintrag wählen                │
+4c50a1a4 │    ⊞ Updating module dependencies                                          │ Enter Auswählen                     │
 9bf2deb5 │    ⊞ Install DKMS modules    hid-xpadneo, msi_ec → 7.3.8-arch1-1           │ Rück  Eintrag zurücksetzen          │
 d74f6c4f │    • • • • • · ·  4/7                                                      │ F2    Sprache                       │
 e979738e │    ◈ Updating initramfs     · 2 s                                          │ F5    Volle Demo                    │

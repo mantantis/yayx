@@ -1,28 +1,28 @@
 == yay -Syu · 80x24, 0 wraps
-2bb6 5114 e4aa 5a09 fb99 a777 06be 2dae 80dd 5102 b19b 6831 0277 6abe 5650 0228 25cd 66e1 6920 0fc2 e784 915e cca6 ed5d
-092c 2e31 2d98 ed22 b1a3 f891 fb6a 71d2 280a 7ae5 66f7 21e5 42ed f1fd b1ce 0901 1a3c 30a1 5291 179e 8b31 3d56 3e65 51bc
-6285 6f8a 3eab 33e3 f78f 63b6 255e c0c6 1810 08e4 3888 3023 7cda b47a d71d e0d7 02e8 02e8 b273 1992 1469 ec68 acc4 a1ad
-7388 0986 e86e 506f e4ae 0b34 8fda fa22 9d6d 0912 b685 3264 d3b5 1d21 e965 682d 42ab 99d1 e95e bf9f fd3b 0e50 d9ee 46b4
-ca4e 03ec 55a5 e9b9 7aaa b25f 155a 36cf c336 b490 ca65 525f daff bd2e 5b17 84fc 302d 1def fd7a eb5a 137f f994 c6c5 c219
-be6c 50ac 5465 df18 4858 ec6a c2ef c044 af23 d97f 7b23 7399 493c 2ecd b37d 652f 84c7 dc68 0dfb 9cd6 8071 3d0b 73fe 4fe4
-5035 0b92 8d75 c538 ddc6 4581 1d64 b688 8493 58b2 5f56 a7a2 0b75 b2d7 90bd a3fe 4b82 a0fd 8cbb 9339 fde3 98e8 902f af9f
-8853 9828 d439 9cd4 a983 290a 97dd b2dc f91a 6c3b 625f 2408 a638 4ba5 00f1 d987 40df 3364 99d3 1153 d191 0594 a762 98fd
-7b74 4300 77dc 5f34 d857 6bcd 70f1 dd22 ce4f 4952 d5fc d032 aa69 eca4 1eb8 c24b b3aa ca64 9269 ee80 d8a7 c9da 14b3 02b5
-a87a e11a af9a 830c 5240 c925 0008 7260 ed87 f5c1 d462 ff28 6365 b297 b3a5 ce84 2398 27ac 5a33 c798 9369 680d 14a8 8d93
-1f89 f026 256c 8fdb 7db9 77cd b5ec f0dd 5793 7c61 e9ac efa0 09c8 41f2 3c5b 10cb a44c 67c5 2186 874a 65f8 73cf c28b e4ee
-8e7b 6c0e f2fb 15dc 073b 93d7 c86c 39f7 ce68 1ef7 9a5a 3190 ae70 d6eb 446b 11f0 5ef6 b24f c1b9 6cd0 0272 bf69 1edc 4667
-b43a 4bb9 b157 1d6b c002 4979 122a 8285 1285 9680 2984 902a 6748 3873 8b00 5537 8ba2 f6ee b7f6 1a67 1d91 da9c 3e02 a1c3
-65ba bd5b 0342 8ce0 bb65 8e4e 8e17 1326 da30 415d dc54 a037 4e58 2f5a 94e6 d05f 278d 2d8b b011 2d90 e0ed 32b3 f9b6 61a9
-eba8 8be6 3458 f507 7c04 d74e 5fc0 2519 8d93 3a81 6463 afc7 3f34 8998 cdbd 5eb9 5094 e459 bd86
+2bb6 5114 8017 770c 74c9 56c3 fcff dcf4 af62 add8 a63a a6c7 cf27 4d6e 1253 2f1e b39a a6ac 6fee cf45 58bf 1dd2 9ff2 be74
+3095 0cdc 64fd dcfd d240 4fb6 af57 d46d e30c 2611 9dd2 c4d8 3044 34ce 5fd3 5dd3 6e86 5f32 23f7 433d 08de 9468 8a55 007e
+a8c0 5db1 b931 0469 b70e 7695 1e83 879e 80c1 cfe8 0779 077e a625 7f45 061c 623e 1662 1662 a8a9 43e9 4f71 794f 5931 a8be
+3f51 e921 99fa 9d2b 823a af00 3608 cc04 9aef 048d 0707 b0ac ad90 37ef 0d3a 9d04 d037 9296 f2f0 0414 1fde 4edf c7fb 982f
+282b d0b9 5f88 4b43 528c e107 02a9 e7d1 e601 99b9 fc50 e8e6 954b c61c dbe4 2740 d69e 77ea 2148 5213 c77d 5891 554e f68c
+c537 93aa f919 e598 1bd7 ccb0 b2a2 9b83 f86c ad7f aa00 f294 eea8 4f9d c268 a27e 5b39 732b 17d9 3894 9e6e 09fe d185 722d
+12a1 ae64 a1a8 bb1d 7c63 20a0 186f f377 5262 93fa d466 4a59 48e3 d825 9943 1398 40c7 71d7 7a3e e5ab d0b5 5c2e 2f0c 807a
+9561 8153 447e f1be 60c4 db31 65fa 6a43 d5e3 8ed5 530a b080 080c 7fff 8648 6fd2 84d4 2a2e 7ebb 45ea c24f d543 26f0 4b9d
+35fb ccef 6261 fb08 6a18 c429 1db2 d8f6 32f6 2b79 2143 74d9 9b2a 6d72 d58c b7c7 0cbd 6571 43fa 1d2a 2392 6ef7 759e 7efb
+bd3b 21e2 e1bd 6473 e29f 6bb8 7122 5ffb 2ad8 9c69 14f8 10dc 2e26 9a51 3a27 f7e1 41ff 0b28 0bad 7189 b1e0 cdc7 c1b6 e844
+f2ca ca9d 1766 a3b0 f281 64e2 fffa fa81 7be5 53ea 7fab f56b 97d8 e279 92ac ece3 39c9 e382 86e6 2356 97fe 77db d27f 75b0
+ee65 bee4 5d58 5cb1 8511 20d3 c708 7dc1 6d52 3189 58df 39e6 c74d bbeb 4d5c c366 07d5 2a70 844d 7648 cc8e 5e40 904a e83a
+bd98 6af4 54e8 9d45 6b82 2dc2 9c5a fca9 7dbc d5c8 37d6 7602 f2b3 de7f 4afd 4042 3318 4b79 11ab 999b 667d 18ea 0f18 7419
+2e98 7a41 170d 8ed1 2b14 d373 97df c664 9e69 0be4 a8ee feef e3be 32f3 9066 56c8 87f6 5ad5 98b6 ac49 eff9 af7e 4e58 27cb
+d0d3 9020 1a89 10ae 3354 3d38 0fd6 0c80 ed51 6685 eecd 77e3 6714 659d 357c 33df 9acc e459 6639
 b3e4124a A> YAYX  crt84 · yay -Syu
 8f5a3cf9 A> SYNC    Synchronizing package databases...
-77b42b7e  core                 842.1 KiB  38.4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
-64160456  extra                842.1 KiB  38.4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
-9980dfea  multilib             842.1 KiB  38.4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
+31a6883b            core                 842.1 KiB  38.4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄  100%
+7c3bba3d            extra                842.1 KiB  38.4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄  100%
+23835b01            multilib             842.1 KiB  38.4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄  100%
 f4e94abf A> UPGRADE Searching AUR for updates...
 2f421da7 A> UPGRADE Starting full system upgrade...
-4b30cc52 resolving dependencies...
-d218cf5a looking for conflicting packages...
+b85a985e            resolving dependencies...
+defd29ec            looking for conflicting packages...
 e2bde459
 68df0d57 A> PLAN    MANIFEST · 11 packages · 305.01 MiB download · net 3.95 MiB
 87e70338    ◇ Kernel & boot · 2
@@ -47,27 +47,27 @@ b05142f1    │   tmux             3.8-1         → 3.8_a-1           0.42 MiB
 ae04164e    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)
 7f7e58c7    ▍ • 2 major updates
 e2bde459
-4779427c :: Proceed with installation? [Y/n] y
+1ae55f0e A> Proceed with installation? [Y/n] y
 e03fe116 A> FETCH   Retrieving packages...
 ba4057d9    ✓ 8 packages · 304.2 MiB in 00:05 · Ø 60.8 MiB/s · peak 295.9 MiB/s
 d51b523b A> VERIFY  Checking packages …
 086c2e29    ✓ Keys   ✓ Integrity   ✓ Files   ✓ Conflicts   ✓ Disk space
 67c24d02 A> HOOKS   Running pre-transaction hooks...
-8648a99c    ◎ Performing snapper pre sna…  Snapshot #2431 root
-d35e5cf6    ◎ Waiting for limine-snapper…
+2932b91c    ◎ Performing snapper pre snapshots for the following c…  Snapshot #2431 root
+a6ef5504    ◎ Waiting for limine-snapper-sync to finish
 de6bd611    ✓ 2 pre hooks in 1 s
 a8783c13 A> INSTALL Processing package changes...
 b784ac6b A> WARN    warning: /etc/pacman.conf installed as /etc/pacman.conf.pacnew
-de4213f4 Optional dependencies for kitty
-d5bf406c     imagemagick: viewing images with icat [installed]
+942f5bbb            Optional dependencies for kitty
+27e73477              imagemagick: viewing images with icat [installed]
 9ad9eae7 A> HOOKS   Running post-transaction hooks...
 a22e6c72    ⏻ Arming ConditionNeedsUpdate
-bfef4022    ⏻ Reloading system manager c…
-91ab5f97    ⊞ Updating module dependenci…
+1b832776    ⏻ Reloading system manager configuration
+f1df047d    ⊞ Updating module dependencies
 acb34847    ⊞ Install DKMS modules         hid-xpadneo, msi_ec → 7.3.8-arch1-1
 cdf997ef    ◈ Updating initramfs           linux 7.3.8-arch1-1 · ◉ sealed · 3 s
 8819a407    ⊙ Signing EFI binaries         ◉ sealed
-9d5a8215    ◎ Performing snapper post sn…  Snapshot #2432 root
+e632de1e    ◎ Performing snapper post snapshots for the following …  Snapshot #2432 root
 9da9ae02      ▀████▙▖    ▗▟███▛▀    ▗▟██████▖    ▝▜███▙▖     ▄████▀ ▀████▙▖   ▗▟████▀
 25edbd3b        ▀▜███▙▖▗▟███▛▘     ▗████▀████▖     ▝▜███▙▖ ▄████▀     ▀████▙▄▟███▛▘
 d2859c90          ▝▜██████▛▘      ▗████▘ ▝████▖      ▝▜██████▛▀         ▀██████▛▘

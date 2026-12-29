@@ -155,10 +155,17 @@ pub fn scene(a: Allocator, l: Lang, cols: usize, which: Scene, theme_: config.Th
     return .{ .pieces = t.out.items };
 }
 
-/// Two AUR packages the way yay has them made: sources first, then the build. In makepkg's own
-/// colors, with aria2 for one package and curl for the other.
+/// Two AUR packages the way yay has them made: sources first, then what the repositories have,
+/// then the builds, and at last their installation. In makepkg's own colors, with aria2 for one
+/// package and curl for the other.
 pub fn making(a: Allocator, l: Lang, cols: usize) Error![]const Piece {
     var t: Tape = .{ .a = a, .l = l, .cols = cols, .room = cols };
+    // as pacman does it: names first, then up to each line and down again
+    try t.say(0.2, ":: {s}\r\n core\r\n extra\r\n\x1b[2F {s}\x1b[K\x1b[1E {s}\x1b[K\x1b[1E", .{
+        t.t("Synchronizing package databases...", "Paketdatenbanken werden synchronisiert …"),
+        t.t("core is up to date", "core ist aktuell"),
+        t.t("extra is up to date", "extra ist aktuell"),
+    });
     for ([_]bool{ false, true }) |building| {
         for ([_][]const u8{ "arkhe-bin 2.1-1", "yak-shaver 0.9-3" }, 0..) |name, i| {
             const file = ([_][]const u8{ "arkhe-2.1-x86_64.tar.zst", "yak-shaver-0.9.tar.gz" })[i];
@@ -197,9 +204,21 @@ pub fn making(a: Allocator, l: Lang, cols: usize) Error![]const Piece {
             try t.message("==>", "Finished making: {s} (Tue Dec 29 15:15:44 2026)", "Beendete Erstellung: {s} (Di 29 Dez 2026 15:15:44 CET)", name);
             try t.message("==>", "Cleaning up...", "Räume auf...", null);
         }
-        if (!building) try t.say(0.1, ":: (1/1) {s}: yak-shaver\r\n", .{t.t("Parsing SRCINFO", "SRCINFO geparst")});
+        if (building) break;
+        try t.say(0.1, ":: (1/1) {s}: yak-shaver\r\n", .{t.t("Parsing SRCINFO", "SRCINFO geparst")});
+        try t.resolve();
+        try t.table();
+        try t.ask();
+        try t.changes();
+        try t.after();
     }
     try t.say(0, "{s}\r\n", .{t.t("loading packages...", "Pakete werden geladen …")});
+    try t.resolve();
+    try t.ask();
+    try t.say(0.1, ":: {s}\r\n", .{t.t("Processing package changes...", "Paketänderungen werden verarbeitet …")});
+    for ([_][]const u8{ "arkhe-bin", "yak-shaver" }, 1..) |name, i|
+        try t.run(try text.fmt(a, "({d}/2) {s} {s}", .{ i, t.t("installing", "Installiert wird"), name }), 20, 0.05);
+    try t.say(0.1, ":: {s}\r\n(1/1) {s}\r\n", .{ t.t("Running post-transaction hooks...", "Post-transaction-Hooks werden gestartet …"), hooks[0].name });
     return t.out.items;
 }
 
@@ -253,13 +272,9 @@ const Tape = struct {
         try p.say(0.15, ":: {s}\r\n", .{p.t("Searching AUR for updates...", "Durchsuche AUR nach Updates...")});
         try p.say(0.05, " -> {s}: makemkv  libretro-mrboom-git\r\n", .{p.t("Flagged Out Of Date AUR Packages", "Als nicht aktuell markierte AUR-Pakete")});
         try p.say(0.2, ":: {s}\r\n", .{p.t("Starting full system upgrade...", "Vollständige Systemaktualisierung wird gestartet …")});
-        try p.say(0.15, "{s}\r\n{s}\r\n\r\n", .{
-            p.t("resolving dependencies...", "Abhängigkeiten werden aufgelöst …"),
-            p.t("looking for conflicting packages...", "Nach in Konflikt stehenden Paketen wird gesucht …"),
-        });
+        try p.resolve();
         try p.table();
-        try p.say(1.1, ":: {s} ", .{p.question()});
-        try p.say(0.15, "{s}\r\n", .{p.t("y", "j")});
+        try p.ask();
         try p.fetch();
         const total = packages.len;
         for ([_][]const u8{
@@ -304,6 +319,18 @@ const Tape = struct {
 
     fn build(p: *Tape) Error!void {
         try p.say(0.3, "==> {s}: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)\r\n", .{p.t("Making package", "Erstelle Paket")});
+    }
+
+    fn resolve(p: *Tape) Error!void {
+        try p.say(0.15, "{s}\r\n{s}\r\n\r\n", .{
+            p.t("resolving dependencies...", "Abhängigkeiten werden aufgelöst …"),
+            p.t("looking for conflicting packages...", "Nach in Konflikt stehenden Paketen wird gesucht …"),
+        });
+    }
+
+    fn ask(p: *Tape) Error!void {
+        try p.say(1.1, ":: {s} ", .{p.question()});
+        try p.say(0.15, "{s}\r\n", .{p.t("y", "j")});
     }
 
     fn question(p: *const Tape) []const u8 {

@@ -7,13 +7,13 @@ cfc8 fd68 3d63 6013 7f8a bd45 67c1 cb60 ca17 afc3 438d fc1f bc8e 4d96 6004 6ea4 
 7cb6 e401 d852 6240 e014 de44 25cb d9a5 2c6d ab72 f52e e749 a0a1 5732 5f30 3082 57e5 35b8 7247 a3dc 88db 4070 36f9 3369
 bc05 f7bd a919 d0d1 8ad8 ce10 ed0d 6bb5 b71f a6df 8f9d e536 eff9 a251 49d7 7325 a7a8 62a9 2565 457c e179 12e0 7c50 174b
 61f5 c61a 156b 3389 d064 9e08 97c0 0ece d968 16a3 665c 4af2 ace6 b7ac 0bee adff 1640 1d0e 2cfb 0e7b 81d1 5015 6eec 5177
-023a 793c 7a99 6446 47b6 3a1c 83b6 5305 dc2d 549a 8cc8 a7e9 d7c4 5149 3066 6747 bf5e 5a4d 6b8b 9573 086d 69d5 5bd1 f8c3
-a3ea e5bf ef2f 36c7 ffb7 4a98 c700 65e0 885c 6b8f 86b2 64f0 669c 0f6f 5fa8 388d 8f41 e526 e508 d69f 683f f8ca ead0 0f30
-2f70 7655 ec25 fb68 81e3 6822 0a43 c6e9 4ee4 8450 ac72 2f24 82a7 e195 a811 bce2 5416 5863 f14d 9b0f 9016 5319 fdc8 e12e
-0dbd 1280 16c0 457c d696 a5e4 7748 d9c8 bcf5 8ad0 7631 22ac eac3 d48f 64ff 465c e66b 5a2a bca4 0513 afa4 60b0 1b15 4e2f
-bbfc db66 2039 dab1 4617 6f5a 0f12 686b 6c39 4a31 749d 8082 5c30 3241 bce0 653d bc37 46ec 2f7a d8c7 09ef 4ed8 50c6 4506
-3aaa 367a 8341 9fed 3732 fa08 d0d6 e2a3 5c4a e574 514c 0774 dfd5 15e8 102d 0bdc 6f73 bd3f 4155 c11e 9e38 99b5 ca84 0343
-52f4 0913 5267 4610 5e51 d0be 7fa0 1741 116d 0227 13a1 7f97 a3bd 4030 9213 764f afd0 e459 dedd
+023a 793c 7a99 6446 47b6 3a1c 83b6 5305 dc2d 549a 8cc8 1cc7 d5e4 3341 b750 d663 c765 dc77 1d94 7d24 091d eef4 3f5e 7aba
+fd1e b134 fa91 823d 513b 68a6 e871 be85 a0a7 a206 0877 d40c 6e97 882f bd13 464a e757 9c6c cb30 9906 3501 3277 ec81 2852
+c215 f434 3774 9d60 6bd9 a670 b4ac bf2e 433b debe d61d 0fc8 ee86 c2a5 8edf 1c0f fbf3 23c4 4b70 cc4e 6f09 328e 70e2 e5cb
+ee5a 3383 5ba3 43f6 6be5 3b49 590a d427 2341 2980 d6fd 0e10 9a80 c5c6 175b 5586 0bdd deb5 bc88 aa7a 80cb 5b29 73b6 389a
+91c4 d670 6b61 7768 c417 bdef db45 136d b56e 83bc e29c f65f 499b 5d59 eb74 2cf4 09fe e11f 9eb6 3981 1d73 78da 43d6 f0af
+54d2 6d52 25a9 2388 bd63 bfd2 99fe b97b 45c9 a7e4 be10 492e 63b4 cfaa 1ef9 b09f 34d1 664b 598e bbfa bdc4 399a 2e6b e30f
+80a9 1e36 974b 39c5 263d e709 4a45 a801 6ddc 45b3 e9d4 0f3d 937c d6a8 891a 2b23 ef09 e459 f735
 adffa524 † YAYX  boss-hp · yay -Syu
 0ec5defd † SYNC    Paketdatenbanken werden synchronisiert …
 c5a5139f  core                 842,1 KiB  38,4 MiB/s 00:00  ━━━─────────────────────────────────────† 100%
@@ -53,8 +53,8 @@ b8cae11f    ✓ 8 Pakete · 304,2 MiB in 00:05 · Ø 60,8 MiB/s · Spitze 295,9 
 fc1bdeb6 † VERIFY  Pakete werden geprüft …
 d42184a6    ✓ Schlüssel   ✓ Integrität   ✓ Dateien   ✓ Konflikte   ✓ Speicherplatz
 9b9f976b † HOOKS   Pre-transaction-Hooks werden gestartet …
-ce57cc88    ◎ Performing snapper pre snapshots fo…  Schnappschuss #2431 root
-c9eb716a    ◎ Waiting for limine-snapper-sync to …
+9a5c8d6e    ◎ Performing snapper pre snapshots for the following configurations  Schnappschuss #2431 root
+a6ef5504    ◎ Waiting for limine-snapper-sync to finish
 96ebb4f6    ✓ 2 Pre-Hooks in 1 s
 96be9ad7 † INSTALL Paketänderungen werden verarbeitet …
 ac21cd25 † WARN    Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
@@ -62,12 +62,12 @@ bc57c4ef Optionale Abhängigkeiten für kitty
 fb3f3b71     imagemagick: Bilder mit icat anzeigen [installiert]
 cf0c136c † HOOKS   Post-transaction-Hooks werden gestartet …
 d261b48c    ⏻ Arming ConditionNeedsUpdate
-cfd1fb99    ⏻ Reloading system manager configurat…
+5aec7236    ⏻ Reloading system manager configuration
 f1df047d    ⊞ Updating module dependencies
 7a9d3c58    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.3.8-arch1-1
 a923a216    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
 a4615bfe    ⊙ Signing EFI binaries                  ◉ versiegelt
-c11dbe76    ◎ Performing snapper post snapshots f…  Schnappschuss #2432 root
+b18b240d    ◎ Performing snapper post snapshots for the following configurations  Schnappschuss #2432 root
 57feacff    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 7f4716f6    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 52ff130c    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
