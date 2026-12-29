@@ -155,6 +155,73 @@ pub fn scene(a: Allocator, l: Lang, cols: usize, which: Scene, theme_: config.Th
     return .{ .pieces = t.out.items };
 }
 
+/// Two AUR packages the way yay has them made: sources first, then what the repositories have,
+/// then the builds, and at last their installation. In makepkg's own colors, with aria2 for one
+/// package and curl for the other.
+pub fn making(a: Allocator, l: Lang, cols: usize) Error![]const Piece {
+    var t: Tape = .{ .a = a, .l = l, .cols = cols, .room = cols };
+    // as pacman does it: names first, then up to each line and down again
+    try t.say(0.2, ":: {s}\r\n core\r\n extra\r\n\x1b[2F {s}\x1b[K\x1b[1E {s}\x1b[K\x1b[1E", .{
+        t.t("Synchronizing package databases...", "Paketdatenbanken werden synchronisiert …"),
+        t.t("core is up to date", "core ist aktuell"),
+        t.t("extra is up to date", "extra ist aktuell"),
+    });
+    for ([_]bool{ false, true }) |building| {
+        for ([_][]const u8{ "arkhe-bin 2.1-1", "yak-shaver 0.9-3" }, 0..) |name, i| {
+            const file = ([_][]const u8{ "arkhe-2.1-x86_64.tar.zst", "yak-shaver-0.9.tar.gz" })[i];
+            try t.message("==>", "Making package: {s} (Tue Dec 29 15:15:28 2026)", "Erstelle Paket: {s} (Di 29 Dez 2026 15:15:28 CET)", name);
+            if (building) try t.message("==>", "Checking runtime dependencies...", "Prüfe Laufzeit-Abhängigkeiten...", null);
+            try t.message("==>", "Retrieving sources...", "Empfange Quellen...", null);
+            try t.message("  ->", "Found {s}", "{s} gefunden", "launcher.desktop");
+            if (building) try t.message("  ->", "Found {s}", "{s} gefunden", file) else try t.source(file, i == 0);
+            try t.message("==> !", "Skipping verification of source file PGP signatures.", "Überspringe Überprüfung der PGP-Signaturen der Quell-Dateien.", null);
+            try t.message("==>", "Validating source files with sha256sums...", "Überprüfe source Dateien mit sha256sums...", null);
+            for ([_][]const u8{ "launcher.desktop", file }) |f| try t.say(0.1, "    {s} ... {s}\r\n", .{ f, t.t("Passed", "Erfolg") });
+            if (!building) continue;
+            try t.message("==>", "Extracting sources...", "Entpacke Quellen...", null);
+            try t.message("  ->", "Extracting {s} with bsdtar", "Entpacke {s} mit bsdtar", file);
+            try t.say(0.5, "", .{});
+            try t.message("==>", "Sources are ready.", "Quellen sind fertig.", null);
+            try t.message("==>", "Making package: {s} (Tue Dec 29 15:15:40 2026)", "Erstelle Paket: {s} (Di 29 Dez 2026 15:15:40 CET)", name);
+            try t.message("==> !", "Using existing $srcdir/ tree", "Verwende bestehenden $srcdir/ Baum", null);
+            if (i == 1) {
+                try t.message("==>", "Starting build()...", "Beginne build()...", null);
+                try t.say(0.6, "checking for a razor... ", .{});
+                try t.say(0.1, "yes\r\n", .{});
+                for (1..10) |n| try t.say(0.12, "[{d}/9] Shaving yak_{d}.c\r", .{ n, n });
+                try t.say(0.1, "\r\nyak.c:41:7: \x1b[01;35m\x1b[Kwarning: \x1b[m\x1b[Kstill hairy\r\n", .{});
+                try t.message("==> !", "Library listed in 'depends' is not required by any files: libwool.so", "Library listed in 'depends' is not required by any files: libwool.so", null);
+            }
+            try t.message("==>", "Entering fakeroot environment...", "Betrete fakeroot Umgebung...", null);
+            try t.message("==>", "Starting package()...", "Beginne package()...", null);
+            try t.message("==>", "Tidying install...", "Säubere Installation...", null);
+            try t.message("==>", "Creating package \"{s}\"...", "Erstelle Paket \"{s}\"...", name[0..std.mem.indexOfScalar(u8, name, ' ').?]);
+            for ([_][]const u8{ ".PKGINFO", ".BUILDINFO" }) |f| try t.message("  ->", "Generating {s} file...", "Erstelle {s} Datei...", f);
+            try t.message("  ->", "Generating .MTREE file...", "Erstelle .MTREE-Datei...", null);
+            try t.message("  ->", "Compressing package...", "Komprimiere Paket... ", null);
+            try t.say(0.8, "", .{});
+            try t.message("==>", "Leaving fakeroot environment.", "Verlasse fakeroot Umgebung.", null);
+            try t.message("==>", "Finished making: {s} (Tue Dec 29 15:15:44 2026)", "Beendete Erstellung: {s} (Di 29 Dez 2026 15:15:44 CET)", name);
+            try t.message("==>", "Cleaning up...", "Räume auf...", null);
+        }
+        if (building) break;
+        try t.say(0.1, ":: (1/1) {s}: yak-shaver\r\n", .{t.t("Parsing SRCINFO", "SRCINFO geparst")});
+        try t.resolve();
+        try t.table();
+        try t.ask();
+        try t.changes();
+        try t.after();
+    }
+    try t.say(0, "{s}\r\n", .{t.t("loading packages...", "Pakete werden geladen …")});
+    try t.resolve();
+    try t.ask();
+    try t.say(0.1, ":: {s}\r\n", .{t.t("Processing package changes...", "Paketänderungen werden verarbeitet …")});
+    for ([_][]const u8{ "arkhe-bin", "yak-shaver" }, 1..) |name, i|
+        try t.run(try text.fmt(a, "({d}/2) {s} {s}", .{ i, t.t("installing", "Installiert wird"), name }), 20, 0.05);
+    try t.say(0.1, ":: {s}\r\n(1/1) {s}\r\n", .{ t.t("Running post-transaction hooks...", "Post-transaction-Hooks werden gestartet …"), hooks[0].name });
+    return t.out.items;
+}
+
 const Tape = struct {
     a: Allocator,
     l: Lang,
@@ -205,13 +272,9 @@ const Tape = struct {
         try p.say(0.15, ":: {s}\r\n", .{p.t("Searching AUR for updates...", "Durchsuche AUR nach Updates...")});
         try p.say(0.05, " -> {s}: makemkv  libretro-mrboom-git\r\n", .{p.t("Flagged Out Of Date AUR Packages", "Als nicht aktuell markierte AUR-Pakete")});
         try p.say(0.2, ":: {s}\r\n", .{p.t("Starting full system upgrade...", "Vollständige Systemaktualisierung wird gestartet …")});
-        try p.say(0.15, "{s}\r\n{s}\r\n\r\n", .{
-            p.t("resolving dependencies...", "Abhängigkeiten werden aufgelöst …"),
-            p.t("looking for conflicting packages...", "Nach in Konflikt stehenden Paketen wird gesucht …"),
-        });
+        try p.resolve();
         try p.table();
-        try p.say(1.1, ":: {s} ", .{p.question()});
-        try p.say(0.15, "{s}\r\n", .{p.t("y", "j")});
+        try p.ask();
         try p.fetch();
         const total = packages.len;
         for ([_][]const u8{
@@ -231,8 +294,43 @@ const Tape = struct {
         try p.after();
     }
 
+    /// A message of makepkg. `!` is a warning.
+    fn message(p: *Tape, mark: []const u8, comptime en: []const u8, comptime de: []const u8, name: ?[]const u8) Error!void {
+        const off = "\x1b(B\x1b[m";
+        const warns = std.mem.endsWith(u8, mark, "!");
+        const said = std.mem.replaceOwned(u8, p.a, p.t(en, de), "{s}", name orelse "") catch return error.OutOfMemory;
+        try p.say(0.05, "\x1b[1m\x1b[3{d}m{s}{s}" ++ off ++ "\x1b[1m {s}" ++ off ++ "\r\n", .{
+            @as(u8, if (warns) 3 else if (mark[0] == ' ') 4 else 2), if (warns) mark[0..4] else mark, if (warns) p.t("WARNING:", "WARNUNG:") else "", said,
+        });
+    }
+
+    fn source(p: *Tape, file: []const u8, aria: bool) Error!void {
+        try p.message("  ->", "Downloading {s}...", "Lade {s} herunter...", file);
+        if (!aria) {
+            try p.say(0.1, "  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\r\n                                 Dload  Upload  Total   Spent   Left   Speed\r\n", .{});
+            for ([_]usize{ 0, 25, 50, 75, 100 }) |pct| try p.say(0.3, "\r{d:>3} 38.14M {d:>3} {d:.2}M   0      0  9.40M      0   00:04   00:01   00:03  9.40M", .{ pct, pct, 38.14 * flt(pct) / 100 });
+            return p.say(0.05, "\r\n", .{});
+        }
+        try p.say(0.1, "\r\n12/29 15:15:28 [\x1b[1;32mNOTICE\x1b[0m] Downloading 1 item(s)\r\n", .{});
+        for ([_]usize{ 11, 38, 54, 81 }) |pct| try p.say(0.3, "\r                    \r\x1b[35m[\x1b[0m#a53360 {d}MiB/110MiB\x1b[36m({d}%)\x1b[0m CN:8 DL:\x1b[32m79MiB\x1b[0m\x1b[35m]\x1b[0m", .{ pct * 11 / 10, pct });
+        try p.say(0.05, "\r                    \r12/29 15:15:30 [\x1b[1;32mNOTICE\x1b[0m] Download complete: /home/you/{s}.part\r\n\r\n{s}\r\ngid   |stat|avg speed  |path/URI\r\n======+====+===========+====\r\n" ++
+            "a53360|\x1b[1;32mOK\x1b[0m  |    83MiB/s|/home/you/{s}.part\r\n\r\n{s}\r\n(OK):download completed.\r\n", .{ file, p.t("Download Results:", "Übertragungsergebnisse:"), file, p.t("Status Legend:", "Statuserläuterung:") });
+    }
+
     fn build(p: *Tape) Error!void {
         try p.say(0.3, "==> {s}: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)\r\n", .{p.t("Making package", "Erstelle Paket")});
+    }
+
+    fn resolve(p: *Tape) Error!void {
+        try p.say(0.15, "{s}\r\n{s}\r\n\r\n", .{
+            p.t("resolving dependencies...", "Abhängigkeiten werden aufgelöst …"),
+            p.t("looking for conflicting packages...", "Nach in Konflikt stehenden Paketen wird gesucht …"),
+        });
+    }
+
+    fn ask(p: *Tape) Error!void {
+        try p.say(1.1, ":: {s} ", .{p.question()});
+        try p.say(0.15, "{s}\r\n", .{p.t("y", "j")});
     }
 
     fn question(p: *const Tape) []const u8 {

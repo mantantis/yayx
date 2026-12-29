@@ -499,6 +499,13 @@ pub fn forge(s: *stages.Forge, x: Ctx, run: *stages.Run, now: f64, bow: ?f64) Er
     return out;
 }
 
+/// All that remains of an installation when a build comes after it.
+pub fn brief(s: *stages.Forge, x: Ctx, now: f64) Error![]const u8 {
+    var counts: std.EnumArray(lines.Kind, usize) = .initFill(0);
+    for (s.items.values()) |it| counts.getPtr(it.kind).* += 1;
+    return reel.verdict(s, x, .{ .look = look, .done = s.n, .n = s.n, .torn = false, .counts = &counts, .now = now, .what = "" });
+}
+
 const Pair = struct { old: []const u8, new: []const u8 };
 
 fn versions(run: *const stages.Run, name: []const u8) Pair {

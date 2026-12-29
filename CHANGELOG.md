@@ -9,6 +9,7 @@ All notable changes to yayx are documented here. The format follows
 ### Added
 - Theme `crt84`: an amber PC of 1984. It counts your real memory, writes the downloads to a 5¼-inch diskette that turns as fast as your connection is, and lists every package under a name of eight characters, with sectors as large as it is. A new kernel takes over the screen when it gets track 0, the hooks verify the diskette, and then the machine starts from it. A failed run ends at a sector that cannot be read.
 - Effects for `crt84`: memory test, boot sector, restart and the name on the screen, all on by default. In the config they are `crt84_memory`, `crt84_sector`, `crt84_reboot` and `crt84_logo`.
+- AUR builds in `crt84`: instead of forty lines of makepkg per package there are `LOAD` with a real progress bar for aria2, curl and git, `CHECK`, `UNPACK`, `BUILD` and `PACK`. What a compiler prints still goes through untouched, warnings stay, and when sources or packaging fail, all the lines come back. If something was installed before a build, one line sums it up, and the restart at the very end counts everything together.
 - Tab "Effects" in the setup, in place of "Tube": what the chosen theme can do on top of its picture, each with a switch and a preview.
 - Effects for `matrix`: white rabbit, cloudburst and shock wave, on by default, and lightning, frozen time, rockets and two pills. Profile `cinema` has all of them, `quiet` none. In the config they are `matrix_rabbit`, `matrix_burst`, `matrix_wave`, `matrix_bolts`, `matrix_freeze`, `matrix_rockets` and `matrix_pills`.
 - Effects for `nachleuchten`: light painting, tunnel and late braking, on by default, and rain and oncoming traffic. In the config they are `nachleuchten_paint`, `nachleuchten_tunnel`, `nachleuchten_slide`, `nachleuchten_rain` and `nachleuchten_traffic`.
@@ -23,6 +24,12 @@ All notable changes to yayx are documented here. The format follows
 - Theme `boss-hp` is drawn anew, as a fight under an eclipse: the most important package gives the boss its name, downloads are spears, packages strikes, and the hooks wake its second form. What is left to do is its health. After a failed run it says "YOU DIED", with the reason below.
 - Theme `railgun` is drawn anew, as a 1984 fire control computer on amber phosphor: downloads charge a bank of capacitors over an oscilloscope, every package arcs onto its real size in KiB/MiB on a logarithmic firing table with live package telemetry beside it, and every hook draws a range ring. What remains at the end is the diagram of that run.
 - Theme `thermoptik` is drawn anew: heat is the cloak. Your system stands there cold, downloads melt it line by line like a raster effect of 1984, a line of light looks for it while pacman checks, and every installed package lets the new one set from its feet to its top. It has the picture tube now instead of an episode, and no kanji.
+
+- `crt84` asks its questions behind `A>`, and what pacman says in passing stands below the words of the phases.
+
+### Fixed
+- Names of hooks are no longer cut off while there is room for them in the line, in every theme.
+- makepkg's lines no longer carry a stray "B", and those of a build after the hooks are drawn like the others again. The color reset of makepkg, `ESC ( B`, was not recognized.
 
 ### Removed
 - Themes `mohawk`, `katana`, `konsens` and `synchro`, and with the last one the episodes and the kanji. A config that still names one of them gets `mohawk-ii`.

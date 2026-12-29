@@ -1,0 +1,103 @@
+== makepkg · 60x40, 1 wraps
+2e71 b39b b39b b39b cf8c ab43 665b 1d4e 44a9 a93b 34c6 50fc 613f 62ba 86d5 e7c8 e7c8 e7c8 1726 f79a a1d3 90ca 0c91 96f2
+7b09 d3b7 0bc6 c74c aeaf 0f46 77e4 5edd 2126 609d 1fb1 2ea3 754c 687c 01e0 6876 5d0c b436 770c 126b 3cf0 818d d523 cdd7
+9374 0a7c ad64 c0c8 2ec4 9cd6 dd57 6a06 9c98 8ae1 2c8d 9139 fcac 837c 19f1 cfc1 c6d7 a8f4 94f3 1418 7e47 b645 1582 0ca8
+ca2f 597f 67c2 8887 e4b6 acbe 6e58 a38a 7aa0 ec84 da63 620a 3b12 bb3f 97f8 9401 5207 f53d abbd 43d8 5b98 f0b2 2317 12b9
+0bf2 065d f86e 2ada 510d 2944 fa69 3f1d e913 8dab ee5f 80f0 1b79 c8a7 b9cc ade5 8b9b c980 cedd 7559 c37c c455 6abe 19b1
+ef78 c4ef cdae 76aa b485 e5b2 c5df 6dc2 6512 cf28 5baa 2687 3e90 ee04 5992 96c0 e3f7 e40b 46de ad87 0bb5 76c6 fc6b 05f5
+bcc1 7082 b098 d216 f9d6 f6f3 1a61 42ab f23d 756c e612 7ccd b3fd 02ec c43d 34d4 e533 4e1a a7f2 1715 f805 6609 6f8c 6412
+42f1 6a51 3460 185b 9235 24e4 1e6b b44b f47d 18e7 e76f c4b4 cbd0 bc79 dc45 dc45 dc45 dc45 dc45 dc45 197c d3e5 2327 b602
+f182 d6fd 9384 9384 9384 9384 0426 d157 d157 e8ed 07fb ee5f ee5f 5d4e ee5f 2240 2240 e453 e453 e453 e453 e453 e453 7d4c
+c002 3de5 acac 0124 df85 d415 d415 d415 eb27 b656 6ee9 2234 78c3 4bf0 8743 1309 614b c55a 64cc e47e 1536 1b93 1b93 aa49
+aa49 b762 6fac 06eb 9709 9709 1914 9709 d785 d785 2934 fc82 438a d1fe f729 ddad 4a88 8778 efe2 384a 8e59 0acb 634a 5317
+8928 b88a 6112 66ef 5f06
+8f5a3cf9 A> SYNC    Synchronizing package databases...
+449da55c            core is up to date
+686bc67f            extra is up to date
+65cbafe8 A> AUR     arkhe-bin 2.1-1
+a2146bd9    LOAD    arkhe-2.1-x86_64.tar.…  ✓ 110.0 MiB · 83.0 MiB/s
+7f02efce    CHECK   2 sources · sha256 OK · PGP skipped
+aa00ef9b A> AUR     yak-shaver 0.9-3
+895e87f1    LOAD    yak-shaver-0.9.tar.gz  ✓ 38.1 MiB · 9.4 MiB/s
+7f02efce    CHECK   2 sources · sha256 OK · PGP skipped
+1f36c313 A> STAGE   (1/1) Parsing SRCINFO: yak-shaver
+b85a985e            resolving dependencies...
+defd29ec            looking for conflicting packages...
+e2bde459
+8520700f A> PLAN    MANIFEST · 11 packages · 305.01 MiB download · n
+87e70338    ◇ Kernel & boot · 2
+938d144f    │   intel-ucode      20260812-1    → 20261111-1        7
+573b01fd    │   linux            7.3.7.arch1-1 → 7.3.8.arch1-1   140
+8ae533bf    ◇ Base system · 1
+926ff111    │   systemd          259.4-1       → 259.5-1           9
+f59c51e4    ◇ Graphics · 1
+6413d3b6    │   mesa             1:26.1.0-1    → 1:26.2.0-1       42
+2d5d41e6    ◇ Hyprland & desktop · 2
+6ae0d08b    │ • hyprland         0.57.1-1      → 0.58.0-1         18
+3cb25de9    │   kitty            0.51.1-1      → 0.51.2-1         15
+f9b33583    ◇ Libraries · 2
+5327d34a    │   libxkbcommon     1.13.2-1      → 1.13.3-1          0
+082af246    │   python-filelock  4.2.2-1       → 4.2.3-1           0
+15a26961    ◇ Applications & tools · 3
+d0a82267    │ • apparmor         4.1.8-2       → 5.0.2-2           2
+a9f617ec    │   tmux             3.8-1         → 3.8_a-1           0
+e0511e64    │   zig              0.17.0-1      → 0.17.1-2         68
+5fe637b5    ────────────────────────────────────────────────
+6c3c0f24    ▍ ⏻ Reboot recommended afterwards: new kernel (linux)
+ae04164e    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)
+7f7e58c7    ▍ • 2 major updates
+e2bde459
+1ae55f0e A> Proceed with installation? [Y/n] y
+a8783c13 A> INSTALL Processing package changes...
+dd62a68d A> WARN    warning: /etc/pacman.conf installed as /etc/pacma
+e632faec n.conf.pacnew
+942f5bbb            Optional dependencies for kitty
+d5bf406c     imagemagick: viewing images with icat [installed]
+9ad9eae7 A> HOOKS   Running post-transaction hooks...
+a22e6c72    ⏻ Arming ConditionNeedsUpdate
+1b832776    ⏻ Reloading system manager configuration
+f1df047d    ⊞ Updating module dependencies
+833a8142    ⊞ Install DKMS mod…  hid-xpadneo, msi_ec → 7.3.8-arch1-1
+7af23afc    ◈ Updating initra…  linux 7.3.8-arch1-1 · ◉ sealed · 3 s
+8785ebb6    ⊙ Signing EFI binaries  ◉ sealed
+99f4934b    ◎ Performing snapper post snapshot…  Snapshot #2432 root
+655bd4eb    ✓ 11 of 11 packages in 00:14 · 11 upgraded · 7 hooks
+65cbafe8 A> AUR     arkhe-bin 2.1-1
+bd7fe4ff    UNPACK  arkhe-2.1-x86_64.tar.zst
+fadb519c    PACK    .PKGINFO  .BUILDINFO  .MTREE
+d07233ef    ✓ built in 3 s
+aa00ef9b A> AUR     yak-shaver 0.9-3
+5b03fa15 checking for a razor... yes
+0d177a16 [9/9] Shaving yak_9.c
+78574033 yak.c:41:7: warning: still hairy
+125a6f1e    UNPACK  yak-shaver-0.9.tar.gz
+446e0178    BUILD   build()
+fadb519c    PACK    .PKGINFO  .BUILDINFO  .MTREE
+1eb3f603    ▲       WARNING: Library listed in 'depends' is not
+74cdaf07            required by any files: libwool.so
+6feeee6e    ✓ yak-shaver built in 5 s
+e6d2dfce            loading packages...
+b85a985e            resolving dependencies...
+defd29ec            looking for conflicting packages...
+e2bde459
+1ae55f0e A> Proceed with installation? [Y/n] y
+a8783c13 A> INSTALL Processing package changes...
+9ad9eae7 A> HOOKS   Running post-transaction hooks...
+a22e6c72    ⏻ Arming ConditionNeedsUpdate
+139ae269      ▀███▄   ▄██▛▘   ▟████▙   ▝▜██▙▖  ▗▟██▀ ▀███▄  ▄███▀
+63b442f0        ▀▜██▟██▛▘    ▟██▘▝██▙    ▝▀██▙███▀     ▀█████▛▀
+c2f4e3d9          ▐███▘     ▟████████▙      ███▛       ▄█████▙▄
+04c7a989          ▐███     ▟██▛    ▝███▖    ███▌     ▄███▀  ▀███▄
+e2bde459
+e2bde459
+e2bde459
+70514b69     ▗▄▄▄    ▗▄▄▖    ▗▄▄▄     ▄      ▗▄▄▄    ▗▄▄▖     ▄▄▖
+93421977       ▗▛       █      ▗▛     ▝▙       ▗▛       █    ▐▌ █
+2bd07143      ▗▛      ▝▀▙     ▗▛       ▟▘     ▗▛      ▝▀▙    ▗▛▀▙
+e3fc66b5      ▐▌  ▐▌ ▗▄▄▛ ▐▌  ▐▌      ▟▘      ▐▌  ▐▌ ▗▄▄▛ ▐▌ ▝▙▄▛
+e2bde459
+e2bde459
+e2bde459
+e2bde459
+972526d9    ✓ 13 of 13 packages in 00:15 · 11 upgraded · 2 new
+03f37168 ╰──● 00:34 · 13 packages

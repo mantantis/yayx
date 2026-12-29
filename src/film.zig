@@ -125,6 +125,11 @@ pub fn finale(x: Ctx, s: *const stages.Forge, run: *const stages.Run) f64 {
     };
 }
 
+/// One line instead of the last picture, null for whoever always shows it.
+pub fn brief(s: *stages.Forge, x: Ctx, now: f64) Error!?[]const u8 {
+    return if (x.k.theme == .crt84) try crt.brief(s, x, now) else null;
+}
+
 /// Until then a finale does not let itself be cut short.
 pub fn landing(x: Ctx) f64 {
     return if (x.k.theme == .matrix) matrix.landing(x.k.fx.matrix) else 0;

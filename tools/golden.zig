@@ -153,6 +153,10 @@ const Term = struct {
             'm' => if (!t.dye(v[0..n])) t.oddity(s),
             'A' => t.y -|= @max(1, v[0]),
             'B' => t.y = @min(t.rows - 1, t.y + @max(1, v[0])),
+            'E', 'F' => { // pacman, between the names of its databases
+                t.y = if (s[s.len - 1] == 'F') t.y -| @max(1, v[0]) else @min(t.rows - 1, t.y + @max(1, v[0]));
+                t.x = 0;
+            },
             'H' => {
                 t.y = @min(t.rows, @max(1, v[0])) - 1;
                 t.x = @min(t.cols, @max(1, v[1])) - 1;
@@ -373,7 +377,7 @@ const Run = struct {
     rabbit: bool = true,
 };
 
-const Job = union(enum) { run: Run, signal: Theme, race: bool, case: Lang, report: Lang, setup: struct { lang: Lang, cols: usize, rows: usize, pixels: bool = false } };
+const Job = union(enum) { run: Run, make: struct { lang: Lang, cols: usize }, signal: Theme, race: bool, case: Lang, report: Lang, setup: struct { lang: Lang, cols: usize, rows: usize, pixels: bool = false } };
 
 fn nameOf(a: Allocator, j: Job) ![]const u8 {
     return switch (j) {
@@ -382,6 +386,7 @@ fn nameOf(a: Allocator, j: Job) ![]const u8 {
             if (r.pixels) "" else "-text", if (!r.tube) "" else "-tube",       if (r.still) "-still" else "",
             if (r.all) "-effects" else "", if (r.rabbit) "" else "-no-rabbit",
         }),
+        .make => |m| text.fmt(a, "make-crt84-{t}-{d}", .{ m.lang, m.cols }),
         .signal => |t| text.fmt(a, "signal-{s}", .{t.keyName()}),
         .race => |pixels| if (pixels) "race" else "race-text",
         .case => |l| text.fmt(a, "case-{t}", .{l}),
@@ -435,6 +440,24 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
     while (st.film != null) : (now += 1.0 / 15.0) try s.see(&t, try st.tick(now));
     try s.next();
     try s.take("yay -Syu", &t);
+}
+
+/// AUR packages, from their sources to the one finale after them.
+fn making(s: *Shots, l: Lang, cols: usize) !void {
+    var now: f64 = 1000;
+    const st: *yayx.stream.Stream = try .create(s.a, null, .{ .theme = .crt84, .lang = l, .cols = cols, .rows = 40, .now = now });
+    var t: Term = try .init(s.a, cols, 40);
+    for (try yayx.demo.making(s.a, l, cols)) |p| {
+        if (p.bytes.len > 0) try s.see(&t, try st.feed(p.bytes, now));
+        const end = now + p.pause;
+        while (now < end) : (now += 1.0 / 15.0) try s.see(&t, try st.tick(now));
+        try s.next();
+    }
+    try s.see(&t, try st.finish(now));
+    while (try st.encore(0, now, false)) |bytes| : (now += 1.0 / 15.0) try s.see(&t, bytes);
+    try s.see(&t, try st.close(0, now));
+    try s.next();
+    try s.take("makepkg", &t);
 }
 
 /// The tube when a run did not go the usual way.
@@ -574,6 +597,7 @@ fn shoot(a: Allocator, io: Io, dir: []const u8, job: Job, name: []const u8) ![]c
     const w: World = try .init(a, io, dir, name);
     switch (job) {
         .run => |r| try upgrade(&s, &w, r),
+        .make => |m| try making(&s, m.lang, m.cols),
         .signal => |t| try signal(&s, &w, t),
         .race => |pixels| try race(&s, pixels),
         .case => |l| try caseStudy(&s, &w, l),
@@ -697,6 +721,8 @@ pub fn main(init: std.process.Init) !void {
         .{ .run = .{ .theme = .railgun, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .run = .{ .theme = .matrix, .cols = 120, .rabbit = false } },
         .{ .run = .{ .theme = .matrix, .lang = .en, .cols = 60, .rows = 20, .still = true } },
+        .{ .make = .{ .lang = .de, .cols = 100 } },
+        .{ .make = .{ .lang = .en, .cols = 60 } },
         .{ .signal = .mohawk_ii },
         .{ .signal = .arcade },
         .{ .race = true },

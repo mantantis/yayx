@@ -7,13 +7,13 @@ f2f0 9cd0 d4ad 39d0 a56a 7555 53bd da96 f6c3 063b dc52 0b1b 77d6 0211 f090 7227 
 c96f ed41 ced6 ad22 3b00 d55e 9276 9628 df44 c262 5015 ef3b c17c 7fd0 e45e d3ab 585b bc91 1071 4258 013c db8c 0491 d32d
 9b45 3aa9 f567 7824 0468 b19c e225 20c8 7765 fd5c fc8f f54e 4bb9 1b5e e19b ddde 1f58 152d 3731 4890 bf52 1a32 52a5 381a
 f920 3888 43a6 fc8a c4ce 68dd f909 acac 3c78 008d ced1 e0b1 564e f698 56c1 8cce af52 59ad 6d96 8f93 9906 ea3a 8f62 25fb
-5fa3 e3cc 5c68 9857 352d 6ddc 7987 4bcd a71b b7fd 3783 e16f 6089 6af8 8ce2 9cfa 874b e0c7 2626 5073 d735 e210 d6aa 5039
-876c 10a1 f82e 5f45 d434 3a49 9208 4c7b a8c0 976c 9f5b 3976 f74d 1d15 c627 fde6 587e 164c c128 c751 c316 db33 3ac4 24c6
-2fc1 1f82 1077 6d08 1b9c 0257 47a8 f577 c928 4082 666f 6178 79a3 afb2 0d7d 6269 3265 65dc d1e5 0549 6309 2462 6363 1dd4
-35a8 3e9a 97b7 82e5 fcb5 48a6 b4e9 eb92 f4ef 1ed3 90c8 bbd1 c841 ed77 090b 5cd7 e90c bc3c 6124 1f07 90a6 dace b1e9 58c5
-feba 9892 e817 042c b457 f508 1f23 65ad 77a3 312d 4003 97f6 f34c c966 d72f 5a07 4708 ea32 314c a4de 4b81 06bd 3de9 76fe
-c49d 235f 3b8d e00a d4bb 2c06 9551 6232 3ee8 ddbc ddbc 4d88 4d88 3990 3990 3ca6 3ca6 1e78 b5f1 e915 183b fddb de49 1c8e
-a8e1 f1a4 a3fe 86bd 11e2 4a7e af96 d4ad da0e caeb 2724 5c7c 570a b1f0 749f f822 d419 00c0 7230
+5fa3 e3cc 5c68 9857 352d 6ddc 7987 4bcd a71b b7fd 3783 2217 4c23 af25 225d c665 56f9 47e9 c661 68df 0611 eb69 e016 6b93
+c5ca 00ab 9a01 666a 7315 90ef b22c 8f9e 255f 81e3 e2b7 8130 fcef 0236 b281 5ffc 1673 be9c 8b2d 6de2 27d3 aa5e 68cb 1cf3
+23ef 62c7 3693 0539 bed0 c613 d5e7 cb26 ca0f 21a8 5084 32f7 61e6 c185 825c 6857 d218 0eb0 18a1 99ac c502 d6a4 1913 6c9e
+a590 b676 b967 4af4 f09c 74cb 5d9c 26c2 1c4b 3df7 54a7 22f3 453b 4f03 4847 93d8 9587 1405 6175 7793 93bc cdc2 c7a1 ef8b
+be9f 6eef b6c0 de70 211d 2b42 abc4 68e5 3bb4 fa48 35c0 d3a1 48b3 6804 19b6 3590 1ac9 0e99 3fb7 e099 ccfa b63b e843 e64c
+d93f c263 daa0 8f9f a307 8eae f039 79c5 8f77 142e 142e d26f d26f f62b f62b 50d4 50d4 0831 31dd 4697 841c 58a8 52ea 692f
+e14e cd44 2099 5617 c3b8 bf13 aef7 0e66 7ec4 8be7 636a 0394 a614 31df dec9 717e ec55 6bf1 f7ad
 e2bde459
 5c72c8c5 Λ  yay -Syu                                     arch · Atlas 14 HX AI · 7.3.7-arch1-1 · 1700 Pakete
 9eef1ebe │  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  30 Tage · zuletzt gestern, 5 Pakete
@@ -73,7 +73,7 @@ a7139647 │
 239b3faf │  ✓ Schlüssel   ✓ Integrität   ✓ Dateien   ✓ Konflikte   ✓ Speicherplatz
 a7139647 │
 484a9072 ◇  HOOKS    Pre-transaction-Hooks werden gestartet …                                        T+00:15
-5de1106d │  ◎ Performing snapper pre snapshots for the foll…  Schnappschuss #2431 root
+6b50aef4 │  ◎ Performing snapper pre snapshots for the following configurations  Schnappschuss #2431 root
 3cdd6bea │  ◎ Waiting for limine-snapper-sync to finish
 15d3015f │  ✓ 2 Pre-Hooks in 1 s
 a7139647 │
@@ -101,7 +101,7 @@ fe5ed463 │  ⊞ Updating module dependencies
 404e0aea │  ⊞ Install DKMS modules                            hid-xpadneo, msi_ec → 7.3.8-arch1-1
 bdf49881 │  ◈ Updating initramfs                              linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
 f334c714 │  ⊙ Signing EFI binaries                            ◉ versiegelt
-f5ab3d25 │  ◎ Performing snapper post snapshots for the fol…  Schnappschuss #2432 root
+30111233 │  ◎ Performing snapper post snapshots for the following configurations  Schnappschuss #2432 root
 4f9eb62e │  ✓ 7 Hooks in 6 s
 a7139647 │
 bb0d0627 ◇  AUR      Erstelle Paket: arkhe-cli-git 0.1.r42-1 (2026-12-10 23:41:07)                   T+00:30

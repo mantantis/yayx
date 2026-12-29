@@ -98,15 +98,17 @@ pub fn hookLine(x: Ctx, o: Look, h: *const stages.Hooks.Hook, now: f64, age: usi
     const busy = h.t1 == null;
     const cool = 1 - 0.17 * flt(age);
     const hot = if (h.failed) o.loud orelse x.k.p.pink else if (busy) o.glow else o.done;
-    const nw: usize = @min(44, span(x) / 2);
-    const left = try fmt(x.a, "{f}{s} {f}{s}", .{ lerp(.black, hot, cool), if (h.failed) "✗" else if (busy) "◌" else "●", lerp(.black, o.ink, cool), try text.fitPad(x.a, std.mem.trimEnd(u8, h.desc, ". …"), nw) });
+    const desc = std.mem.trimEnd(u8, h.desc, ". …");
+    const said = if (busy) "" else try text.plain(x.a, try stages.Hooks.detail(x, h));
+    // a longer name takes what the rest of the line leaves
+    const nw = @max(@min(44, span(x) / 2), @min(text.count(desc), span(x) -| @max(4 + text.width(said), if (busy) @as(usize, 28) else 0)));
+    const left = try fmt(x.a, "{f}{s} {f}{s}", .{ lerp(.black, hot, cool), if (h.failed) "✗" else if (busy) "◌" else "●", lerp(.black, o.ink, cool), try text.fitPad(x.a, desc, nw) });
     const el = now - h.t0;
     if (busy) {
         // nobody knows how long: the light runs to and fro
         const part = if (h.usual) |u| @min(0.97, el / @max(0.1, u)) else 0.5 - 0.5 * @cos(el * 2.4);
         return both(x, try fmt(x.a, "{s}  {s}", .{ left, try o.bar(x, @min(30, span(x) -| (nw + 12)), part) }), if (el >= 1) try fmt(x.a, "{f}{s}", .{ o.dim, try text.mmss(x.a, el) }) else "");
     }
-    const said = try text.plain(x.a, try stages.Hooks.detail(x, h));
     return fmt(x.a, "   {s}  {f}{s}" ++ reset, .{ left, lerp(.black, o.dim, cool), try text.fit(x.a, said, span(x) -| (nw + 4)) });
 }
 

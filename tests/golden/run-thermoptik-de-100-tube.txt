@@ -7,13 +7,13 @@ a1cc 708d 3cd1 e886 77ed 592b b045 02f2 8722 0bc6 ac4c 3776 d44a 1101 1e94 c54b 
 9720 a827 376e b4fa cb2f de30 9586 8bf3 87fc 22cb b9c6 ddd7 8486 60f5 a3ff edb7 6328 3a3f 9ed3 bf8b 6724 aab7 d0f6 ee3e
 49e6 2e5f 7928 7dd1 2e06 3e1a 4a97 0dbc 33ce 097f 3fc0 9214 9791 dc9e e1b7 3a71 24bd 2788 da48 11a8 8bc6 cf5a 94b3 6695
 c0ff 0fee 925d 53c6 8a2e e17f 6a18 1b52 f441 8ffe 7798 7fd4 ab46 61bf 57e6 2733 5d2f 85c1 14a0 4966 93de 5554 aaf4 304f
-463d b47e 663b afed eda4 4bd9 f301 d472 9cf8 ae69 b1cd dffc d98a 6c5f e0bc ae2c 2ab8 1aa9 2436 fbb0 5e6b f27b 2a12 beef
-dff7 4871 c010 77c4 95f8 b068 8d68 2369 67a0 4c5d d3e1 aa0c 3ada 9c23 1abd 98a0 742c 9029 f198 5d2d 45bf ef67 48d9 1603
-aefa 9ac7 4f1c 747f 6780 804f 689e 6694 ac60 74d5 88ec 6f5e 23be bf2e b9db 611a 9098 7800 497a 494b 6cc6 ab5b 32e3 0e6b
-6b31 035b 31bb c53a 0040 4598 0c1b 0ee7 07a3 ffbe a3cf 0fef aeb1 3087 85c9 1d13 f187 dc3f e5b6 4aba 5619 4adf e1a6 d97e
-8e2b d7d6 d796 1fb9 56c3 28ec 4276 e066 82d5 ac64 c31a 5771 d246 9621 fba4 5b86 b753 3d87 8a6b a812 560f 0ab0 84d0 44fb
-27f0 6c7f 393f b863 f312 d5f9 d08c dd1d ae03 f49e 3c35 fb55 34e3 d989 d01f 66af 13c2 fd8e 3e72 4f52 e5af 66e6 b90c c25d
-273b a122 7baf cd5c bf37 0eb9 0d74 2a90 be62 f876 fbbd fc97 423a 3f15 d94f 7282 6104 e459 21ac
+463d b47e 663b afed eda4 4bd9 f301 d472 9cf8 ae69 b1cd f643 96cc abfa c1f5 7103 a106 5268 4868 6d5a fd74 30e1 b095 0744
+52c8 069e 6618 a827 1e17 6d72 026d 7ef5 1c5a ab6f 13e8 fcbf 9907 6161 8b0f 82ba e656 6f4d 93dc ab94 9627 c59e 6b20 19e0
+b3a5 e179 76f8 6454 d61e 3910 bc17 3adb fba9 c499 bbd2 5b67 a82e 1e78 b6f5 80bc 840b 0d21 d690 efe9 d52a 2e1a f3a8 d0c6
+2936 57d5 cf39 33fc c679 2e6b bf3c e829 1f25 b969 f016 4e1b 2c18 ae1d 4dd8 f790 a7ca 2c8c 13a4 70f5 d3ce ec3d 4e96 f6e6
+f4ec dec3 c041 83e6 056e 6fb5 e952 c80a 991c 223c 6d81 6037 7d1d 8226 54d0 d330 187d 4920 fe5b 5e66 189a 1701 b2b3 6455
+3c7e 75ba 8033 3b85 7c5e 6e28 b0a3 619c bbd3 dd5c e72c 160c c83a fb1f cedb 8fe0 ebc1 0c86 f083 7c0e c1a1 4d6c 98b8 9d2c
+a50b f342 38ec ee9b c828 538f b5e2 9f07 5b07 e0f4 f8c8 785c 2fcb 2808 d7be 4276 da0c e459 65d7
 2a50cade ░▒█ YAYX  thermoptik · yay -Syu
 c6935c89 ░▒█ SYNC    Paketdatenbanken werden synchronisiert …
 339c34a2  core                 842,1 KiB  38,4 MiB/s 00:00  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  100%
@@ -53,8 +53,8 @@ e2bde459
 8dbea9f4 ░▒█ VERIFY  Pakete werden geprüft …
 d42184a6    ✓ Schlüssel   ✓ Integrität   ✓ Dateien   ✓ Konflikte   ✓ Speicherplatz
 7a7969f2 ░▒█ HOOKS   Pre-transaction-Hooks werden gestartet …
-6af9ba12    ◎ Performing snapper pre snapshots fo…  Schnappschuss #2431 root
-c9eb716a    ◎ Waiting for limine-snapper-sync to …
+4ceaf6b4    ◎ Performing snapper pre snapshots for the following configurations  Schnappschuss #2431 root
+a6ef5504    ◎ Waiting for limine-snapper-sync to finish
 3cb70c39    ✓ 2 Pre-Hooks in 1 s
 5daeee60 ░▒█ INSTALL Paketänderungen werden verarbeitet …
 ef1cd074 ░▒█ WARN    Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
@@ -62,12 +62,12 @@ bc57c4ef Optionale Abhängigkeiten für kitty
 fb3f3b71     imagemagick: Bilder mit icat anzeigen [installiert]
 ebae3918 ░▒█ HOOKS   Post-transaction-Hooks werden gestartet …
 01cd7c4f    ⏻ Arming ConditionNeedsUpdate
-2eaa40d7    ⏻ Reloading system manager configurat…
+5c2a3fb8    ⏻ Reloading system manager configuration
 f1df047d    ⊞ Updating module dependencies
 7ff02cd9    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.3.8-arch1-1
 7c216d5f    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
 a6184b51    ⊙ Signing EFI binaries                  ◉ versiegelt
-71c86820    ◎ Performing snapper post snapshots f…  Schnappschuss #2432 root
+d2d7a0f7    ◎ Performing snapper post snapshots for the following configurations  Schnappschuss #2432 root
 45d9ffcc    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 b8522cd7    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 9e24d600    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒

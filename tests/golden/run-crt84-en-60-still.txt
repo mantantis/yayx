@@ -1,19 +1,19 @@
 == yay -Syu · 60x20, 19 wraps
 b56e 452f 9313 9650 c77f 32ec e69f bdf8 3e90 b122 9c94 43b5 5f25 5586 68d1 7612 847c 2d70 35a8 ebec 9beb df03 4dba 9e52
 2c69 14cf 74bc a53b bf96 238c 1a37 c32b 2b8d 6ba9 a70c d95e 31ae 1a8b 2084 498d 3a8a 4260 9c41 f69e 9142 09a4 9753 0176
-bff4 9d7b a068 78df 5849 e940 a799 26bf 7fb7 0722 8777 4cca 5b89 676c 9fee 1f01 8fb0 973a 2f6c 92a7 0bde f2f8 28cc 1c4e
-2d6a a654 8452 ae9a 5106 5e90 b920 dee4 9a33 44de 7e7e d3a6 bebb d01c c60d 23d1 efaf 484d bde1 fdb7 d55a cb65 026b 06e1
-357a d7a5 9d6b e11d 1cf4 be6b fcc2 28c9 b889 c3a3 21ef 75a7 9fcf 0671 2c1a 047b 0a15 ed19 c38e 9757 84ac 6e41 62bb 2ea2
-4c1c 4904 f436 82f5 109a c6e3 d5ab 4fd4 b741 919a b71c 1809 f068 61b0 ed98 234d a826 6360 4d1a ed65 0469 eee1 09b3 1991
-7271 131b a63f 1cb2 8d44 b31c 44e3 5042 2cdc c853 cdb5 53d4 b0a3 247f 4733 db9c 0369 40f8 4d5f e5c1 989e e529 dcd8 6116
-c631 c7d5 d9ef 77df d703 0add 971f 0976 04e4 9506 f40c 820d d323 2222 73b8 fc06 f51b 31bb a7ec 9f88 5f02 ca52 2145 76b6
-b8cf 3a17 72cd 8246 159f 24f7 d0f7 81b0 dfa9 39a1 b7fb 6237 99bc ea04 87b4 7cd8 a715 c868 ba29 e568 8b4c 234b 1f31 4009
+bff4 9d7b a068 78df 5849 e940 a799 26bf 7fb7 0722 8777 4cca 5b89 676c 9fee 1f01 8fb0 973a 2f6c 92a7 0bde ab93 28cc b8ad
+5fd1 48b7 d958 5dd1 a9b0 9f5c 5db4 afe8 e490 91c0 1ca8 11d6 315d a834 2adf 2964 6e49 c4f9 e89a 5c9c d63a fbd5 b056 5589
+82f4 7639 65f6 64cc 80d5 9daa bb9c 1198 72b3 df42 2494 56a2 4dc3 026f cb6f bf6a efde 1795 d14a e2a7 f16f f271 1a71 5d40
+1e43 0e25 baeb c650 6c03 f717 bbd9 87c5 b7fd a1c1 6f3f 606e 7c14 3847 e67f 63cd 1946 ab34 cfd4 1b6f 8918 0c68 ee0a 6287
+840d cf39 9d74 c109 2173 218a 54f6 e3d2 ffea a0c0 ab84 bbc8 f90a bee0 f486 8920 09a4 a40f e778 5ff6 6bfa 1d8d a09c 1e30
+55fd 7724 10d9 6b51 3a68 99a4 ea3b 5441 f832 15e5 3e2f 9876 c68b f400 d889 abbb cceb 7a42 1fff e5f3 808e fedc 42ef 4fba
+8725 bfde b394 cbba ffd4 5b57 929e 3c89 323a b89e 1b89 11ee 99bc ea04 87b4 7cd8 a715 c868 ba29 e568 8b4c 234b 1f31 4009
 093c 77e3 ae61 8cf2 445e 8693 852d 5060 2fc0 5f63 dfca b358 efbc 695e d616 0dd7 a197 e543 756c 1985 80a1 e45d 60a4 2083
 0d69 1d89 c585 4c3f 69b0 5ad0 07cb 5b83 db00 5d9c d921 08e7 52c0 194e 13e0 fd1f 2129 01e2 8c9d 698f dc34 5802 a62d 85ad
 038b 826b 6cd3 2b0a a342 05db 85c7 e923 ac9e f4d6 ac82 9f8d f114 dfab b76a ec75 c8c9 daac cab7 6715 0420 907f 18da 7c9d
-ac5c f9f3 0cf5 712e 7148 e0ce 513f 1513 b9e9 6d9a 7a23 8734 84e5 5b04 bb0c 847d 53f6 e99f 721c d5b7 6741 230a 98ab 0e45
-c08d 0edd 06c2 4655 c2e4 f1ca 7f8b 9b5f 4c2c 19d8 ac83 d58b 3085 21f5 9861 fd8f a3ff bd8e f15e 5969 5aa3 e88a 981b e144
-33c9 a6cb 0ebc a55c 496f c87a 1f53 619d 870e fa0d 2764 ccc7 361c 2b9d 2f77 99d6 2933 f308
+ac5c f9f3 0cf5 712e 7148 e0ce 513f 1513 b9e9 6d9a 7a23 8734 84e5 5b04 bb0c 847d 53f6 e99f 721c 3030 35d0 8372 4d65 1ab2
+f604 2b5a 69d9 9779 320e d651 4823 00ac ddc9 eee4 eed5 7419 9f7f 1d9e 0ee3 b89b 51b8 4c0f e79c 3ced dd89 682b 1c31 ccea
+44c7 6155 e221 c13f a059 324e 481b 0e86 9b8d 19e6 7bee ccc7 361c 2b9d 2f77 99d6 2933 f308
 b3e4124a A> YAYX  crt84 · yay -Syu
 8f5a3cf9 A> SYNC    Synchronizing package databases...
 536473bb  core       842.1 KiB  38.4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄  100%
@@ -25,8 +25,8 @@ f4e94abf A> UPGRADE Searching AUR for updates...
 605d40b7  -> Flagged Out Of Date AUR Packages: makemkv  libretro-mrbo
 eeda3935 om-git
 2f421da7 A> UPGRADE Starting full system upgrade...
-4b30cc52 resolving dependencies...
-d218cf5a looking for conflicting packages...
+b85a985e            resolving dependencies...
+defd29ec            looking for conflicting packages...
 e2bde459
 89d0a2db Package (11)           Old Version    New Version    Net Cha
 c4cb67e8 nge  Download Size
@@ -58,7 +58,7 @@ e2bde459
 5a78814c Total Installed Size:                  1210.52 MiB
 2a948fbe Net Upgrade Size:                         3.95 MiB
 e2bde459
-4779427c :: Proceed with installation? [Y/n] y
+1ae55f0e A> Proceed with installation? [Y/n] y
 e03fe116 A> FETCH   Retrieving packages...
 67056dc2  linux-7.3…  140.2 MiB   0.0 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄  100%
 7840355c  zig-0.17.…   68.5 MiB   0.0 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄  100%
@@ -91,7 +91,7 @@ a0cf3849 ( 4/11) upgrading mesa            ▄▄▄▄▄▄▄▄▄▄▄▄�
 d2770fc7 ( 7/11) upgrading libxkbcommon    ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
 5ae350e4 ( 8/11) upgrading python-filelo…  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
 a4dd29a7 ( 9/11) upgrading kitty           ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
-de4213f4 Optional dependencies for kitty
+942f5bbb            Optional dependencies for kitty
 d5bf406c     imagemagick: viewing images with icat [installed]
 403c6188 (10/11) upgrading zig             ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
 7fbf3634 (11/11) upgrading tmux            ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%

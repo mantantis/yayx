@@ -1,28 +1,28 @@
 == yay -Syu · 120x40, 0 wraps
-4d2c 9c66 32d5 a9b4 c489 12f7 83e0 e0cc 526a fc86 2447 e9fe ddab 8ceb 782b 7f5d 356d 8958 5620 4c94 0a91 a757 95f2 daed
-86aa 3f38 585d 8cd3 1850 8feb 6e76 cf85 292f 9e69 de82 969c 9e5d 1e9d ba59 0f76 f0cd d5f9 6df0 ade6 6aed 94e0 5289 fd2a
-b6c8 2953 b765 ab5f 7cd2 eff2 ee6c d1e1 c54a 0d5a 6bbf 7721 708e 908d 2630 1749 9d4a 9d4a 67f4 2cc3 7fd0 3898 6b47 9277
-a16f ac51 dae6 b1fd ba02 ca96 28a7 f815 e034 5084 4908 6a50 27e5 b4be 278e 1927 a0cd 5863 15ae 4518 62eb dd75 baaf 7074
-7eae 9a67 2cef 904a f5bc b1d6 6356 b40b baed ec1b 08b6 99ac 7c37 ac06 83fb d99b bdf5 0c78 a91b 3963 e253 3652 3cad 701f
-ab37 72d1 e20f 361a dad5 6e93 00ad 0949 a29e c7a6 0cf3 0835 3aca a210 8d0b b102 47dd 6468 5782 2124 5f60 a847 2dbe 7f32
-d598 77cc a3e5 4ed7 2efe bcf1 69fa 686a 7506 ccdf 3fd2 ef95 b843 1e41 8374 5503 79f3 ca58 b786 93da a9a0 e00e df2f dc3a
-cc36 0d00 6943 d5ab 9066 62f6 5a97 e58d 2aea aa10 8d89 a26f 11b2 5124 ae3c e6bd 2aca 173e a8c3 400d fd80 8962 1554 def6
-a393 9f13 d38f 005b 2336 65eb 8c7e df09 ef03 97e5 7739 ce92 e5d6 6433 4be2 158f 8754 2977 13fa d68a 3768 67ee 5fde aa74
-57c7 5032 5be2 bcb2 7384 96b1 d38e 549e 3698 a49d ec90 4fce 95f7 4b16 5fa0 e507 ca89 214e e916 a559 0ca9 7a84 81b5 dbb2
-2a46 ab57 6993 e262 9d36 77c3 de56 c6f0 2252 966d 7df9 2635 d83f dc5e 5c74 046f 47bf e662 dc6f a5a0 058f d5f8 debd 4eb0
-f379 9e78 88e4 2ea6 b78e 17e9 8141 9527 508b c006 9e93 47ba bc34 8a96 01ea 0aa6 a5f3 3b42 0972 59d3 a326 0d08 129b 3047
-9649 1db3 0896 307a 84ec 385e f24b 3cbc 1c78 0561 b6a1 52b9 19eb 1e1d 1063 f54b cbc1 1950 4970 3429 96a8 c389 94ff a7c3
-d33d 2556 74a4 fff2 d092 731a c919 88f1 bd07 fa66 55ce aff5 cdcf b859 fe60 cbd5 5c8c 0ff0 bca4 a22f 1ac5 00fa 4ff2 c684
-5229 5442 309d d54c da37 5f56 547a 1e28 5c64 c579 0fdb 61c0 d11d 417f 6bb6 d19c 0dda e459 c354
+4d2c 9c66 45a3 31ce 3a20 bbe5 6d94 c238 7bb6 d2b0 9c5c 686d b7d9 50a8 fec8 a70e 9743 43e1 92ff 67c4 d335 850c d9ee 67ee
+c91e 8dc3 c12c 9ffd b1af 98cd b6cf ba73 dc10 b7e5 5846 41b8 37a1 35ed 6443 1054 1e0b 975e 7440 3a22 0eec 437c 4534 3f6f
+e0be 19a4 b607 ae35 5d0b 54ae a598 c4a8 ef5f b77a 66da ba28 2768 c6d8 f365 6486 fcac fcac 1eb0 5d94 f354 eea7 a22f 8829
+1692 cef6 7854 f12e e7f4 2569 0e73 d7be d845 d497 fff9 e6dd cb92 03c2 5ded d688 7658 9585 1919 2cac c410 d5a9 bd9b 7eae
+c9b7 e3ab 824c 97f4 ba7a ec3a f8ab 6a94 abc9 3bce e81e ac02 cf7f 0e20 88f6 0b07 ad5b 7415 9d12 bb44 5af4 8763 0569 f329
+1113 c81c 975b d226 ed3b 2a98 92e1 7297 dd4b 487d 1b78 14d5 df60 a180 35b2 1685 c816 c668 13f9 264e 23b0 4463 eff3 234c
+0f80 945d 7db1 10e0 a96b 81fb 917b 280e 739d 5ec1 dacd eb3e e621 1bd0 877e c256 2041 a112 9def dfd2 677a 5a2a bd59 f16f
+5ec0 1d3a 8e67 4825 48e2 277a c0a0 6728 119d 77e0 cb58 23b6 799e 6335 95d0 fb4a 0489 04c3 c702 71f6 5e43 7876 004e 9a51
+d009 4de6 70a4 ec1a 68ff 58c1 7ba0 3343 bd65 cc38 5cad 3247 5f48 2f47 e7ee c14c e604 f32e 48ae 1b52 cbe6 fa6c 7cdf cbc4
+f476 66f9 4c80 e266 d5ab d11e 742d f889 8ee1 ba40 d3f6 6d10 bcfe 0b02 30c2 8976 8d25 cb5f 353f 7646 6473 f04c a2f5 a0b8
+7884 a758 6865 d49e 9cc7 cd84 edf1 f5d0 b82b 9956 d11d ec30 2585 ba44 d103 f452 bfbe d7f8 35a4 6018 4a1c 245f 8772 3af4
+22b6 8861 cbd2 fca3 dc86 d242 3626 ba98 1b58 1635 729e 7cfe 54ab 33f5 8ff4 a00f 67fd 4f43 75f9 6d5f ad7b dd84 e63b b8d4
+9cea f136 41d7 3ccb b596 1bf8 e685 ae73 167a 7536 e3d1 b1bf 52ed c401 f631 4fd1 0fb8 14c6 7983 a83d b9e1 93c4 5713 7be5
+0d40 f843 1a6e b76b b0c2 e98d fe13 1842 3c5c c20f bf64 57ae 19c0 eb65 1b9b b01a 57f7 1455 f370 b8eb 80e8 ec05 6924 30a3
+6dc6 067d e2b9 e1ed ed5c a0dc 297f 8c77 41b1 2774 97fe d802 4cbe bc1c 3492 4187 ea2a e459 6186
 b3e4124a A> YAYX  crt84 · yay -Syu
 a4500ad3 A> SYNC    Paketdatenbanken werden synchronisiert …
-72d68183  core                 842,1 KiB  38,4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
-a914a8b0  extra                842,1 KiB  38,4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
-9c8bf3c3  multilib             842,1 KiB  38,4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
+1fe47c6a            core                 842,1 KiB  38,4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
+620df385            extra                842,1 KiB  38,4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
+ed7c80f5            multilib             842,1 KiB  38,4 MiB/s 00:00  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%
 3017e1be A> UPGRADE Durchsuche AUR nach Updates...
 f133be7a A> UPGRADE Vollständige Systemaktualisierung wird gestartet …
-81c699a4 Abhängigkeiten werden aufgelöst …
-48c77e64 Nach in Konflikt stehenden Paketen wird gesucht …
+58fbc305            Abhängigkeiten werden aufgelöst …
+233eb6fc            Nach in Konflikt stehenden Paketen wird gesucht …
 e2bde459
 6a6cf0dd A> PLAN    MANIFEST · 11 Pakete · 305,01 MiB Download · netto 3,95 MiB
 e738f999    ◇ Kernel & Boot · 2
@@ -47,27 +47,27 @@ dfc8f702    ▍ ⏻ Danach Neustart empfohlen: neuer Kernel (linux)
 e7a738f3    ▍ ↪ Danach neu anmelden: Hyprland-Stack (hyprland)
 d27a07aa    ▍ • 2 große Versionssprünge
 e2bde459
-7dee7afd :: Installation fortsetzen? [J/n] j
+83b6dc65 A> Installation fortsetzen? [J/n] j
 49ef1c07 A> FETCH   Pakete werden empfangen …
 16fb3433    ✓ 8 Pakete · 304,2 MiB in 00:05 · Ø 60,8 MiB/s · Spitze 295,9 MiB/s
 8a3c6399 A> VERIFY  Pakete werden geprüft …
 d42184a6    ✓ Schlüssel   ✓ Integrität   ✓ Dateien   ✓ Konflikte   ✓ Speicherplatz
 106b9a69 A> HOOKS   Pre-transaction-Hooks werden gestartet …
-969a5cfd    ◎ Performing snapper pre snapshots fo…  Schnappschuss #2431 root
-c9eb716a    ◎ Waiting for limine-snapper-sync to …
+b2970ab1    ◎ Performing snapper pre snapshots for the following configurations  Schnappschuss #2431 root
+a6ef5504    ◎ Waiting for limine-snapper-sync to finish
 dd175e13    ✓ 2 Pre-Hooks in 1 s
 65115f69 A> INSTALL Paketänderungen werden verarbeitet …
 02cf670b A> WARN    Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
-bc57c4ef Optionale Abhängigkeiten für kitty
-fb3f3b71     imagemagick: Bilder mit icat anzeigen [installiert]
+a0811ac9            Optionale Abhängigkeiten für kitty
+af4bf7eb              imagemagick: Bilder mit icat anzeigen [installiert]
 7728571a A> HOOKS   Post-transaction-Hooks werden gestartet …
 a22e6c72    ⏻ Arming ConditionNeedsUpdate
-e9d7be23    ⏻ Reloading system manager configurat…
+1b832776    ⏻ Reloading system manager configuration
 f1df047d    ⊞ Updating module dependencies
 a9f897a5    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.3.8-arch1-1
 c7f0a9ed    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
 811e86d1    ⊙ Signing EFI binaries                  ◉ versiegelt
-cde82585    ◎ Performing snapper post snapshots f…  Schnappschuss #2432 root
+82c6c80f    ◎ Performing snapper post snapshots for the following configurations  Schnappschuss #2432 root
 3a2620d3    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 e7514486    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 e5777c8b    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒

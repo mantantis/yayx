@@ -19,6 +19,7 @@ const boss = @import("boss.zig");
 const rails = @import("rails.zig");
 const thermo = @import("thermo.zig");
 const crt = @import("crt.zig");
+const makepkg = @import("makepkg.zig");
 const Ctx = draw.Ctx;
 const List = draw.List;
 const Rgb = text.Rgb;
@@ -65,6 +66,11 @@ pub const Run = struct {
     sys: ?*sysinfo.Sys = null,
     /// The hooks may stay in the picture of the installation.
     hooks: bool = false,
+    /// The AUR package in the works, and those whose sources have been checked.
+    job: ?makepkg.Job = null,
+    verified: std.StringHashMapUnmanaged(void) = .empty,
+    /// What was installed before a build, for the one big picture at the end, and how long it took.
+    earlier: ?struct { forge: Forge, took: f64 } = null,
     den: ?*matrix.Den = null,
     town: ?night.Town = null,
     foe: ?boss.Foe = null,
@@ -94,6 +100,7 @@ pub const Stage = union(enum) {
     download: Download,
     forge: Forge,
     hooks: Hooks,
+    make: makepkg.Make,
 
     pub fn deinit(s: *Stage) void {
         switch (s.*) {
@@ -532,6 +539,7 @@ pub const Forge = struct {
         const t = text.trim(seg.plain);
         if (s.after) |*hooks| return hooks.feed(x, run, seg, now);
         if (t.len == 0) return .yes;
+        if (lines.makesPackage(t) and s.complete()) return .no; // no hooks, and yay goes on building
         if (lines.op(seg.plain)) |op| {
             if (op.i == 0 or op.i > op.n or op.n > max) return .no;
             try run.count(op);
@@ -604,12 +612,49 @@ pub const Forge = struct {
         if (s.items.count() == 0) return .empty;
         if (s.after != null or film.rows(x) != null) {
             const failed = if (s.after) |*hooks| try hooks.finish(x, run, now) else List.empty;
+            const lost = if (s.after) |hooks| hooks.failed else 0;
+            try s.join(run);
             var out = try film.forge(s, x, run, now, 1e3);
-            if (s.after) |hooks| if (hooks.failed > 0) try out.appendSlice(x.a, failed.items);
+            if (lost > 0) try out.appendSlice(x.a, failed.items);
             return out;
         }
         if (x.k.theme != .mohawk_ii) return classic.mosaic(s, x, run, now, true);
         return s.render(x, run, now, true);
+    }
+
+    /// Something is built after this, so one line has to do, and the big picture waits for the
+    /// end. Null for whoever has no such line: then `finish` is next.
+    pub fn brief(s: *Forge, x: Ctx, run: *Run, now: f64) Error!?List {
+        if (!s.complete() or film.rows(x) == null) return null;
+        var out = try single(x, try film.brief(s, x, now) orelse return null);
+        if (s.after) |*hooks| {
+            const said = try hooks.finish(x, run, now);
+            if (hooks.failed > 0) try out.appendSlice(x.a, said.items);
+        }
+        try s.join(run);
+        run.earlier = .{ .forge = s.*, .took = now - s.t0 };
+        return out;
+    }
+
+    /// Takes in what was installed before the builds. One that broke off stands for itself.
+    pub fn join(s: *Forge, run: *Run) Error!void {
+        const e = run.earlier orelse return;
+        if (!s.complete()) return;
+        run.earlier = null;
+        var items = e.forge.items;
+        for (s.items.keys(), s.items.values()) |k, it| try items.put(run.keep, e.forge.n + k, it);
+        s.items = items;
+        s.n += e.forge.n;
+        s.cur += e.forge.n;
+        s.t0 -= e.took;
+        const was = e.forge.after orelse return;
+        if (s.after) |*own| {
+            var hooks = was.hooks;
+            try hooks.appendSlice(run.keep, own.hooks.items);
+            own.hooks = hooks;
+            own.n += was.n;
+            own.failed += was.failed;
+        } else s.after = was;
     }
 
     fn render(s: *Forge, x: Ctx, run: *Run, now: f64, final: bool) Error!List {
@@ -918,13 +963,17 @@ pub const Hooks = struct {
         const secs = (h.t1 orelse now) - h.t0;
         const slow = if (secs < 5) x.k.tones.dim else text.shade(x.k.tones.time, if (secs < 15) 0.78 else 1.0); // long hooks stand out
         const det = if (final) try detail(x, h) else "";
+        const took = if (secs >= 1) try fmt(a, " {f}· {f}{d:.0} s" ++ reset, .{ x.k.tones.faint, slow, text.halfEven(secs, 1) }) else "";
+        const usual = @max(16, @min(@as(usize, if (x.k.theme == .mohawk_ii) 46 else 36), x.cols -| 53));
+        // a longer name takes what the rest of the line leaves
+        const free = x.cols -| (6 + text.width(took) + if (det.len > 0) text.width(det) + 2 else 0);
         return fmt(a, "   {f}{s}" ++ reset ++ " {f}{s}" ++ reset ++ "{s}{s}", .{
             col,
             h.icon,
             if (final) x.k.tones.ink else Rgb.white,
-            try text.fitPad(a, desc, @max(16, @min(@as(usize, if (x.k.theme == .mohawk_ii) 46 else 36), x.cols -| 53))),
+            try text.fitPad(a, desc, @max(usual, @min(text.count(desc), free))),
             if (det.len > 0) try fmt(a, "  {f}{s}" ++ reset, .{ x.k.tones.dim, det }) else "",
-            if (secs >= 1) try fmt(a, " {f}· {f}{d:.0} s" ++ reset, .{ x.k.tones.faint, slow, text.halfEven(secs, 1) }) else "",
+            took,
         });
     }
 
