@@ -6,6 +6,10 @@ All notable changes to yayx are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-29
+
+Six themes drawn anew, AUR builds as part of the picture in every theme, and real pixel graphics in Ghostty.
+
 ### Added
 - Theme `crt84`: an amber PC of 1984. It counts your real memory, writes the downloads to a 5¼-inch diskette that turns as fast as your connection is, and lists every package under a name of eight characters, with sectors as large as it is. A new kernel takes over the screen when it gets track 0, the hooks verify the diskette, and then the machine starts from it. A failed run ends at a sector that cannot be read.
 - Effects for `crt84`: memory test, boot sector, restart and the name on the screen, all on by default. In the config they are `crt84_memory`, `crt84_sector`, `crt84_reboot` and `crt84_logo`.

@@ -1,6 +1,6 @@
 .{
     .name = .yayx,
-    .version = "0.1.0",
+    .version = "0.2.0",
     .fingerprint = 0xde45aaac60c5f9a2,
     .minimum_zig_version = "0.17.1",
     .dependencies = .{},
