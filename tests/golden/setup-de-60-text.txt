@@ -1,6 +1,6 @@
 == themes · 60x18, 0 wraps
-c98d ea8c 72eb 673a b985 cfd0 4197 bb4b 08b7 29a0 4e72 0a1f 6777 ca52 067d 7254 143d 9114 8e71 cdda d55d 1051 283d 708f
-84d5 50bd 4dd3 93b9 842c 982b
+107b 10e6 ca6a 2a56 c76d 3846 fb22 d66e c74e d4fe e57d 6eaf 4b13 f97f b0c3 03c4 a40b 0bd7 bb95 e7aa 7d33 72be 962f c03a
+11a2 64e0 233f 3ac4 f8ce f35d
 7a21719b   F2 Auto · Deutsch  yayx Setup Utility
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -9,9 +9,9 @@ c98d ea8c 72eb 673a b985 cfd0 4197 bb4b 08b7 29a0 4e72 0a1f 6777 ca52 067d 7254 
 c0e0b029 │▎ • mohawk-ii      ⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄    0%    │
 d47f0db2 │  · arcade         [━━━y  ▪ ●▪  ▪  ▪ ●▪  ▪ ж▪  ▪ ]  11%   │
 d0a05089 │  · railgun         ⣀⠤⠤⠔⠒⠒⠊⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠂⠂⠂⠄⠄⡀   23%   │
-099344df │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━────────   35%   │
+5d3d0760 │  · umbra           ━━━━━━━━━━━━━━━━━━━━━────────   35%   │
 248b30b8 │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆ───────────────·  47%   │
-bf98bb91 │  · nachleuchten    ────────────━━━━━────────────   59%   │
+d0b77ad5 │  · nachleuchten    ────────────━━━━━────────────   59%   │
 bcff5356 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━▓▒░░░····   70% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
@@ -21,7 +21,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade marked · 60x18, 0 wraps
-6808 2cff 43a7 6c61 33cf a878 e817 9fd4 c209 4f11 deac 0fe8
+8216 f448 7ab7 a668 3298 3b7f 760c 85c9 ffdc 10bb bcf2 b518
 7a21719b   F2 Auto · Deutsch  yayx Setup Utility
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -30,9 +30,9 @@ f8ae4cd0 ╰──────────────────────�
 2890816e │  • mohawk-ii      ⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄    2%    │
 b6f641c6 │▎ · arcade         [━━━━y ▪ ●▪  ▪  ▪ ●▪  ▪ ж▪  ▪ ]  13%   │
 139a2435 │  · railgun         ⣀⠤⠤⠔⠒⠒⠊⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠂⠂⠂⠄⠄⡀   25%   │
-6f88f345 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━────────   37%   │
+3203e8d3 │  · umbra           ━━━━━━━━━━━━━━━━━━━━━────────   37%   │
 aa5eea39 │  · matrix          ﾁﾃﾝﾖﾘﾅｾﾀﾚﾓﾕﾂｻｽ───────────────·  49%   │
-dbb892f7 │  · nachleuchten    ─────────────━━━━━───────────   61%   │
+8a130fad │  · nachleuchten    ─────────────━━━━━───────────   61%   │
 ec4c3029 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━▒▒▒░░···   73% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
@@ -42,7 +42,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade chosen · 60x18, 0 wraps
-9159
+69b1
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -51,9 +51,9 @@ fb5a83d9 │ Update-Theme                                    [arcade] │
 63729386 │  · mohawk-ii      ⠵⠵⠵⠵⠵⠶⠦⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄   25%    │
 152b4dca │▎ • arcade         [══════════y ▪  ▪ ●▪  ▪  ▪  ▪ж]  37%   │
 d02d9b9f │  · railgun         ⣀⠤⠤⠔⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠁⠁⠁⠁⠁⠁⠁⠁⠁⠂⠂⠂⠄⠄⡀   49%   │
-ed60cdd3 │  · boss-hp         ━━━━━━━━━━━━━━───────────────   61%   │
+78d58004 │  · umbra           ━━━━━━━━━━━━━━───────────────   61%   │
 8d80e12e │  · matrix          ﾌﾊｶｴｲﾋﾉﾇｳｱﾜﾈﾆﾄﾝﾛﾙﾅﾃﾁﾚ────────·  73%   │
-36e0b211 │  · nachleuchten    ───────────────────━━━━━─────   84%   │
+5180fcea │  · nachleuchten    ───────────────────━━━━━─────   84%   │
 1687f670 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━▒   96% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
@@ -126,7 +126,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == matrix chosen · 60x18, 0 wraps
-0f8e c0c4 3e89 7995
+632b 6913 eac7 b668
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -135,9 +135,9 @@ adbe129b │ Update-Theme                                    [matrix] │
 722a9bbc │  · mohawk-ii      ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%    │
 5c3918f1 │  · arcade         [══════════ +200 ★ ═══════════] 100%   │
 450ba2c7 │  · railgun         ⣀⠤⠤⠔⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠑⠒⠒⠢⠤⠤⣀  100%   │
-c444d8e3 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    9%   │
+7566c565 │  · umbra           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    9%   │
 39cd1d3e │▎ • matrix          ﾒﾝｹｺﾅﾎ───────────────────────·  21%   │
-b9f5460d │  · nachleuchten    ─────━━━━━───────────────────   33%   │
+69846510 │  · nachleuchten    ─────━━━━━───────────────────   33%   │
 c459864c │  · thermoptik      ━━━━━━━━━━━━━▒▒▒░░···········   45% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
@@ -336,7 +336,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade again · 60x18, 0 wraps
-9bd3
+f709
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 4c3a2013 ╭──────────────────────────────────────────────────────────╮

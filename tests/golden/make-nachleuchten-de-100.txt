@@ -1,30 +1,30 @@
 == makepkg · 100x40, 0 wraps
-8b7c f556 f556 f556 e033 7120 f6b8 c547 b3a7 7a39 98a7 ec9e a807 da20 cfb1 e634 e634 e634 d6ee 6baa 6378 2a6a fddc 1f0d
-9866 0c05 a6f3 2da2 13ab 319b 2092 87c2 55b3 0e8f 056a c6b5 6487 32c5 20e3 10ed 69e1 124f 1797 7531 d1e4 d04e 42a6 9d03
-182d 9f42 31a8 fc63 2429 147e 4237 c873 2cfd e11a 5144 2091 afb2 158a dfcb 5086 9fe5 fa92 43f1 acf3 4253 bc51 0c62 4078
-ad80 6d7f ba54 8b20 b6c6 6d9d 8542 cf6b ebde d0aa d9a1 9ba8 b19f bc16 9fe2 6dbf 5db5 a35f 05e2 75bc edd2 73e7 d725 d4ab
-7e86 91fa 27fb 083a b102 20e3 31e5 153e 68c6 6abf fd10 6c77 5185 f376 c1d2 418c 168b 8c53 0d12 ce3c 208c 7230 6916 53bf
-2f6b 6322 f885 d4e3 cb32 b83a 191c 4651 c96f 2ef9 782a 4e59 7b31 1d83 3eb6 dd90 7c00 b8d6 dfc1 8f0b 1679 a374 c09b 0985
-0413 1987 7173 fccd dbf9 6e65 46de dc64 414a 2ace c83a 69c7 e406 2b9e 54f8 acbd 7d46 294d dfe4 0d70 728b 0250 5388 b086
-7741 686e 6448 00b1 7802 f9ef 32f6 bfd7 9eec 5c23 d6de 81c7 6939 827d 6233 6233 6233 6233 6233 6233 328b cde7 4ac0 179f
-47ac 7b8a 81e7 81e7 81e7 81e7 883a 12c2 72c7 1365 7646 d161 0952 6de2 2eda 7e31 7e31 d5d8 d5d8 d5d8 d5d8 d5d8 d5d8 e206
-efd9 127f b040 1fee 53e6 fc20 fc20 fc20 07ac 1dd9 16ec b76a 1255 90d9 00f3 5381 d111 38b9 9ab2 a74c 6bbc 7d32 1fe5 9d80
-4033 adf6 4f05 f607 89d1 f6c7 6dd8 d06e a99f a99f 6765 b2be 444e fdaa 34e2 e660 f90b 5dcb acea 9b81 5e9c 78a1 ad7c b652
-96ff a11d a285 2192 de8c
-a0a879cf ━━╸SYNC    Paketdatenbanken werden synchronisiert …
+cb0a 0f84 0f84 0f84 fba7 2336 4c6c a316 ea2d fcdf c1dd fb07 d6b7 6784 e5ae 868d 868d 868d bb9a 2203 6ebf b240 ebb3 d10b
+dd00 e301 0df6 0ff7 e1de f33b 0ac6 a38d 2ecb 2a2b ceca 44cb f533 bc5d b023 4cda 5723 4747 2c64 6dba ccdf ea6b e046 0024
+a434 98dd 62bd a2cd 4516 faed a076 e2a2 e7bd 8bcb cd32 0feb 3c01 0096 f9ec 72c6 1758 d7fc 045c ed5a af56 a811 fd15 5bb5
+5b99 6289 e0e3 500a 2d89 1e0e 32ca c447 7080 aa7c b15a 42c0 2e57 fc06 9287 7b54 88a5 3ef1 1853 e5ee fe28 52a0 cfe9 6b67
+f2a7 f1fe 9183 a68a b9ff 2c51 aae9 5d8a 9100 ef50 586d 4536 d903 2626 8d24 59db 08a3 3252 6e99 3d64 2047 ffa4 606f c61d
+d6a8 d2e5 0e92 daaf 064a 04c5 0c45 fd8f a835 99ed 8caa 543a 7e31 521e 30b7 a4c7 97f7 8fc8 9e30 a88f 4b51 5417 6c85 f82f
+5942 4331 daf5 86f5 6245 a712 d993 e01b d207 7c46 b38c 5c04 ed3e 8300 251d 1a52 1bf0 84e5 1b00 afed e62b 9965 7d0f e260
+aa23 877c 6d18 0f71 d68f b137 9f1e 9c19 b2e7 9ef3 8405 f1c8 e9fc 91f5 9b39 9b39 9b39 9b39 9b39 9b39 49e5 fb8f 044d 1fa3
+18d0 c42d 48c6 48c6 48c6 48c6 9728 8a4a c89c ff3b 0226 ba95 0f98 81aa 9ae1 2299 2299 4831 4831 4831 4831 4831 4831 9daf
+9682 a3b1 0535 6c48 6e0b 619f 619f 619f 49e8 72fc c868 a00d 64bb 7533 3264 d501 f44f f272 73f8 c31f 1f9d de26 3136 ebbe
+47fc b984 b2c7 92a2 57f2 6191 9a0f 0d02 cc18 cc18 4e02 da40 26a8 d2eb 3339 f778 40f0 d2ff 26c5 d8ba 79c6 a954 5456 96e9
+3cc2 635d 3adb 4b4b 3abf
+beddf857 ━━╸SYNC    Paketdatenbanken werden synchronisiert …
 cb9a5f9e            core ist aktuell
 741c9bf0            extra ist aktuell
-0a601255 ━━╸AUR     arkhe-bin 2.1-1
-ead30ea2    LOAD    arkhe-2.1-x86_64.tar.zst  ✓ 110,0 MiB · 83,0 MiB/s
-8a85b4e3    CHECK   2 Quellen · sha256 OK · PGP übersprungen
-afb2b9f5 ━━╸AUR     yak-shaver 0.9-3
-bf9f6c1e    LOAD    yak-shaver-0.9.tar.gz  ✓ 38,1 MiB · 9,4 MiB/s
-8a85b4e3    CHECK   2 Quellen · sha256 OK · PGP übersprungen
-3d31bf4c ━━╸STAGE   (1/1) SRCINFO geparst: yak-shaver
+45bf2eda ━━╸AUR     arkhe-bin 2.1-1
+71469a1b    LOAD    arkhe-2.1-x86_64.tar.zst  ✓ 110,0 MiB · 83,0 MiB/s
+c46ee117    CHECK   2 Quellen · sha256 OK · PGP übersprungen
+a7c17443 ━━╸AUR     yak-shaver 0.9-3
+67ab4092    LOAD    yak-shaver-0.9.tar.gz  ✓ 38,1 MiB · 9,4 MiB/s
+c46ee117    CHECK   2 Quellen · sha256 OK · PGP übersprungen
+a295d396 ━━╸STAGE   (1/1) SRCINFO geparst: yak-shaver
 47896749            Abhängigkeiten werden aufgelöst …
 a0b61d8d            Nach in Konflikt stehenden Paketen wird gesucht …
 e2bde459
-e137c5db ━━╸PLAN    MANIFEST · 11 Pakete · 305,01 MiB Download · netto 3,95 MiB
+98beead7 ━━╸PLAN    MANIFEST · 11 Pakete · 305,01 MiB Download · netto 3,95 MiB
 34914064    ◇ Kernel & Boot · 2
 fa8a6354    │   intel-ucode      20260812-1    → 20261111-1        7,20 MiB
 a7e46413    │   linux            7.3.7.arch1-1 → 7.3.8.arch1-1   140,21 MiB
@@ -48,30 +48,30 @@ b3e7b3ec    ▍ ⏻ Danach Neustart empfohlen: neuer Kernel (linux)
 d27a07aa    ▍ • 2 große Versionssprünge
 e2bde459
 7dee7afd :: Installation fortsetzen? [J/n] j
-6c9943c0 ━━╸INSTALL Paketänderungen werden verarbeitet …
+699751c7 ━━╸INSTALL Paketänderungen werden verarbeitet …
 c75e777b ━━╸WARN    Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
 3d8f3575            Optionale Abhängigkeiten für kitty
 2fbeb322              imagemagick: Bilder mit icat anzeigen [installiert]
-fe15cfb4 ━━╸HOOKS   Post-transaction-Hooks werden gestartet …
+a531b204 ━━╸HOOKS   Post-transaction-Hooks werden gestartet …
 8b641dfc    ⏻ Arming ConditionNeedsUpdate
 738036b4    ⏻ Reloading system manager configuration
 f1df047d    ⊞ Updating module dependencies
 d30ab69e    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.3.8-arch1-1
-7ed881e9    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
-d239fd32    ⊙ Signing EFI binaries                  ◉ versiegelt
+20def70d    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
+e9b53855    ⊙ Signing EFI binaries                  ◉ versiegelt
 07f5ddab    ◎ Performing snapper post snapshots for the following configurations  Schnappschuss #2432 root
 b439b82d    ✓ 11 von 11 Paketen in 00:14 · 11 aktualisiert · 7 Hooks · Neustart empfohlen
-0a601255 ━━╸AUR     arkhe-bin 2.1-1
-90572bc4    UNPACK  arkhe-2.1-x86_64.tar.zst
-e692df0b    PACK    .PKGINFO  .BUILDINFO  .MTREE
+45bf2eda ━━╸AUR     arkhe-bin 2.1-1
+c61e8696    UNPACK  arkhe-2.1-x86_64.tar.zst
+a2479574    PACK    .PKGINFO  .BUILDINFO  .MTREE
 a95db2b3    ✓ gebaut in 3 s
-afb2b9f5 ━━╸AUR     yak-shaver 0.9-3
+a7c17443 ━━╸AUR     yak-shaver 0.9-3
 5b03fa15 checking for a razor... yes
 0d177a16 [9/9] Shaving yak_9.c
 78574033 yak.c:41:7: warning: still hairy
-94a6dd07    UNPACK  yak-shaver-0.9.tar.gz
-dfba1aa5    BUILD   build()
-e692df0b    PACK    .PKGINFO  .BUILDINFO  .MTREE
+b20b577f    UNPACK  yak-shaver-0.9.tar.gz
+6668d4d1    BUILD   build()
+a2479574    PACK    .PKGINFO  .BUILDINFO  .MTREE
 657967e0    ▲       WARNUNG: Library listed in 'depends' is not required by any files: libwool.so
 91af1715    ✓ yak-shaver gebaut in 5 s
 67874874            Pakete werden geladen …
@@ -79,22 +79,23 @@ e692df0b    PACK    .PKGINFO  .BUILDINFO  .MTREE
 a0b61d8d            Nach in Konflikt stehenden Paketen wird gesucht …
 e2bde459
 7dee7afd :: Installation fortsetzen? [J/n] j
-6c9943c0 ━━╸INSTALL Paketänderungen werden verarbeitet …
-fe15cfb4 ━━╸HOOKS   Post-transaction-Hooks werden gestartet …
+699751c7 ━━╸INSTALL Paketänderungen werden verarbeitet …
+a531b204 ━━╸HOOKS   Post-transaction-Hooks werden gestartet …
 8b641dfc    ⏻ Arming ConditionNeedsUpdate
-73dc4130       ▗▗▄▄▄▄▄▄▖▖    ▄▗▄▄▄▖▖     ▗▄▄▄▄▄▄
-ae7a11e9       ▝▀▀▀▀▀▜▟▘▘   ▐▝▘▀▀▀▝▚▖   ▗▗▀▀▀▀▝▀▖▖                            ▗▖
-322930b7            ▗▟▘▘      ▗▄▄▄▗▞▌   ▐▝▄▄▄▄▄▄▘▌           ▀▀▖▗▖▌           ▐
-bbcd3c57           ▗▗▘▘       ▝▝▀▀▀▄▄   ▗▗▞▀▀▀▀▗▖▖       ▗▖▖▖ ▗▘ ▘▘▄▄▄ ▄▄▝▌   ▖▖
-dd667388          ▗▗▘▘      ▄▄▖   ▐▐▌   ▐▐▌▖  ▗▐▌▌  ▗▖█   ▌▖ ▐▖▀▐▝▘▀▘▌▖▝▘▐▘▘ ▝▌▌▖
-8896a5fa       ▝▜▗▟▘▘▄   ▐▌▌▀▝▘▄▄▄▝▘▘▟▐▌█▀▀▄▄▄▟▀▀▗▄█▐▄▄   ▝▜▖▐▌▖▌▖▌▝▘▚▄  ▐█▌█▗▘▛ █         ▗█▄▗▄
-f78b9959        ▐▝ ▝▘▘▘▘▄▄███████▐▌▄▄▄ █ ▗▄▖██▀▜█▛▀█▝▖▀█  ▄▖▀ ▖▖▌▌▖▗▄▄▛  ▖▌▌▟▐▖▖▐▐▌ ▐▌█▄▄▄ ▐▐▐▐▐▘██▗█
-8b5848ce    ▄▄▄██▌ ▙▄▐█▀ ▘▖▌  ▐█▌█▖▝▖▖▖  ▐▀▘█  ▐▝▝██▐▌▀▌▜▝▘▘▌█▝▀█▐▄▛▌▌▘█ ▘▘▀▐▗▌▘▌▐▗▗▖█▛▀▄▄▖▝▝▘▄▝ ▝▖  ▄▄███
-1e8cc097    ▀▀▘█▝▝▄▛▘▘▘█▐▌▐▌▌ ▗▗▄▌  ▝▘█▌ ▝▘▘▘▝▝ ▝ ▐█ ▘▘▘▐▐▀▀▘█▘▝▘▘▘▙▘▄▘▟▗▌▌ ▗▞▀▝▘▄▞▝▘▐▌ ▐▀▌▗▗▗▀▘▐▀▌█ ▗▀██▖█
-fa1073ef    ▀▀  ▝▝ █▀▀▀▀▘▗▄▄▄▄▄██████▘███████████▟███▘█▙▄▄▘▘▙▄▌█▘▄▄▄▄▄▄▄▖▛▚▛██▀▘▗▀▀▀▄▖ ▀▀▀ ▝▝▝▝▝ ▀   ▝
-17a93717    ▀▀  ▝▝  ▘▘▘▘ ▀▀▀███▝▀▀▀▀▀▀▀▀▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▞▀▀▀▀▘▀▀▀▙▄▄▄▖▐▀▀▀▀▀▛▀▙▄▄▄▄▟▝▝▝▝     ▝
-199331ea                           █▀████▀██████████▝▀▀██▀▀▀█▀▀▀▀▀▀▀▀▀▀▗▝▘▜▀▀▘▖█▜▀▀▀▀▜▀▀▀▀▀▀▀▀▙▄▄▄▄▄▄
-9d50bffb                                          █████▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▘▄▖▘ ▀▀▀▀█▐▀▀▝▘▄▖▘         ▀▀▀▀▀
-6a461566                                                                    ▄▄▄  ▄▄
-f360606c                                 ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄█▄▟████▀█▄██▀▀▀▀▀▀▀▀▀▀▀▀▀
-3a5f6465    ✓ 13 von 13 Paketen in 00:15 · linux · neuer Kernel · 11 aktualisiert · 2 neu · 8 Hooks
+0b1520b6                                                                                    ⢀⣀
+09a9df59                                                                                  ⣠⠊⠁ ⠙⢦⡀
+25090ab8                                                                                 ⡰⠁     ⠱⡀
+0f067c13                                                                      ⣠⢤⡀       ⣰⠁       ⢱⡀
+51f35719               ⢀⢀                                         ⢀⠤⢄        ⡜⠁ ⠙⡄     ⢠⠃         ⢣
+f486ffce       ⡰⠉⠱⡀   ⢠⠃ ⠱⡀                                      ⢠⠏ ⠈⢇      ⡸⠁   ⠸⡄    ⡎          ⠈⡆
+29458ab4      ⢰⠁  ⢣   ⠇   ⢣                                      ⡎   ⠘⡆    ⢠⠇     ⢣   ⡸            ⢸⡀
+546e3d9b      ⡇   ⠘⡄ ⢸    ⠘⡄       ⡀             ⢀    ⢀⡀        ⢰⠁    ⢱    ⡜      ⠘⡆ ⢀⠇             ⢇
+65c7a662     ⢰⠁    ⢣ ⡇     ⢣ ⢀⠛⡄⡌⠇⢰⠘ ⡌⠇⢰⢱ ⠏⡄⡘⢁⢠⠙ ⡆⢁⢠⠙ ⠇⢰ ⢀⢄⢰⢱⢠⢳ ⡎     ⠘⡆  ⢠⠇       ⢣ ⡸              ⠸⡀
+70ded1e6     ⡜     ⠸⢸      ⠸ ⣼ ⠇⠁⢸⡄ ⢇⠁⢸⡄ ⣼ ⢁⠇⠸⠘ ⣧ ⠸⡈ ⣧ ⠈⢸⣾⢸⡜⠘⣼ ⣧⠃      ⢧⣷⣾⣸        ⠸⣄⠇               ⢇   ⢀
+32c88942    ⣀⣇⣀⣀⣀⣀⣀⣀⣟⣀⣀⣀⣀⣀⣀⣀⣇⣇⣀⣸⣀⣀⣇⣀⣸⣀⣘⣇⣀⣏⣀⣸⣀⣀⣇⣀⣹⣀⣀⣇⣀⣽⣀⣀⣇⣟⣀⣇⣀⣇⣀⣿⣀⣀⣀⣀⣀⣀⣀⣸⣹⣏⣇⣀⣀⣀⣀⣀⣀⣀⣀⣀⣿⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣸⣠⣄⣄⣸
+3c319ef1        ⠁            ⠁            ⠁  ⠁         ⠁     ⠈      ⠁        ⠈      ⠁         ⠁
+e2bde459
+245d8fee                                                  Updating initramfs   arkhe-bin     yak-shaver
+dfdf0b12                                                     2,6 s · 9 %      3,2 s · 11 %  5,4 s · 19 %
+18dff752    28,7 s · Einspielen 9,1 s · Hooks 5,6 s · Bauen 13,3 s
+c1400369    ✓ 13 von 13 Paketen in 00:28 · linux · neuer Kernel · 11 aktualisiert · 2 neu · 8 Hooks

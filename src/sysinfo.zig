@@ -9,6 +9,7 @@ const std = @import("std");
 const Allocator = std.mem.Allocator;
 const Io = std.Io;
 const text = @import("text.zig");
+const lines = @import("lines.zig");
 
 pub const pacman_log = "/var/log/pacman.log";
 pub const days_shown = 30;
@@ -140,6 +141,42 @@ pub fn pulse(log: []const u8, now: i64) ?Pulse {
     return out;
 }
 
+/// What the log knows about one package.
+pub const Past = struct {
+    pub const Update = struct { at: f64, step: lines.Jump.Size };
+
+    /// Where the log begins.
+    from: f64 = 0,
+    updates: []const Update = &.{},
+
+    /// Days from one update to the next, null when there were too few to say.
+    pub fn rhythm(p: Past) ?f64 {
+        const n = p.updates.len;
+        if (n < 3) return null;
+        return (p.updates[n - 1].at - p.updates[0].at) / 86400 / text.flt(n - 1);
+    }
+};
+
+/// Every update of a package before `end`, oldest first.
+pub fn past(a: Allocator, log: []const u8, name: []const u8, end: f64) Allocator.Error!Past {
+    var out: Past = .{ .from = end };
+    var list: std.ArrayList(Past.Update) = .empty;
+    const mark = "] [ALPM] upgraded ";
+    var it = std.mem.splitScalar(u8, log, '\n');
+    while (it.next()) |line| {
+        if (out.from == end) out.from = @min(end, epochOf(line) orelse end);
+        const i = std.mem.indexOf(u8, line[0..@min(line.len, 48)], mark) orelse continue;
+        const rest = line[i + mark.len ..];
+        if (!std.mem.startsWith(u8, rest, name) or !std.mem.startsWith(u8, rest[name.len..], " (")) continue;
+        const both = std.mem.trimEnd(u8, rest[name.len + 2 ..], ") ");
+        const arrow = std.mem.indexOf(u8, both, " -> ") orelse continue;
+        const at_ = epochOf(line) orelse continue;
+        if (at_ < end) try list.append(a, .{ .at = at_, .step = lines.jump(both[0..arrow], both[arrow + 4 ..]).size });
+    }
+    out.updates = list.items;
+    return out;
+}
+
 /// "MemTotal:       32348692 kB" → 32348692
 fn total(meminfo: []const u8) u64 {
     var it = std.mem.tokenizeAny(u8, meminfo, " \n");
@@ -160,6 +197,8 @@ pub const Sys = struct {
     memory: u64 = 0,
     pulse: ?Pulse = null,
     hooks: ?std.StringHashMapUnmanaged(f64) = null,
+    /// The end of pacman's log, once somebody has asked for it.
+    log: ?[]const u8 = null,
     /// Where the processor says how hot it is, "" if it does not.
     probe: ?[]const u8 = null,
     warm: struct { at: f64 = -1, v: ?f64 = null } = .{},
@@ -192,6 +231,12 @@ pub const Sys = struct {
         const buf = s.keep.alloc(u8, n) catch return null;
         const got = f.readPositionalAll(s.io, buf, size - n) catch return null;
         return buf[0..got];
+    }
+
+    /// The updates of a package before `end`, as far back as the log goes.
+    pub fn pastOf(s: *Sys, name: []const u8, end: f64) Allocator.Error!Past {
+        if (s.log == null) s.log = s.tail(pacman_log, 6 << 20) orelse "";
+        return past(s.keep, s.log.?, name, end);
     }
 
     fn at(s: *Sys, path: []const u8) Allocator.Error![]const u8 {
@@ -341,6 +386,28 @@ test "update pulse from the log" {
     try testing.expectEqual(@as(u32, 2), p.packages);
     try testing.expectEqual(@as(u32, 2), p.days[28]);
     try testing.expectEqual(@as(u32, 1), p.days[0]);
+}
+
+test "what the log knows about a package" {
+    var arena: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer arena.deinit();
+    const log =
+        \\[2026-12-01T10:00:00+0100] [PACMAN] starting full system upgrade
+        \\[2026-12-02T10:00:00+0100] [ALPM] upgraded linux (7.2.9.arch1-1 -> 7.3.1.arch1-1)
+        \\[2026-12-02T10:00:00+0100] [ALPM] upgraded linux-headers (7.2.9.arch1-1 -> 7.3.1.arch1-1)
+        \\broken
+        \\[2026-12-06T10:00:00+0100] [ALPM] upgraded linux (7.3.1.arch1-1 -> 7.3.1.arch1-2)
+        \\[2026-12-12T10:00:00+0100] [ALPM] upgraded linux (7.3.1.arch1-2 -> 7.3.2.arch1-1)
+        \\[2026-12-13T10:00:00+0100] [ALPM] upgraded linux (7.3.2.arch1-1 -> 7.3.3.arch1-1)
+    ;
+    const end = epochOf("[2026-12-13T09:59:00+0100]").?;
+    const p = try past(arena.allocator(), log, "linux", end);
+    try testing.expectEqual(3, p.updates.len);
+    try testing.expectEqual(epochOf("[2026-12-01T10:00:00+0100]").?, p.from);
+    for ([_]lines.Jump.Size{ .minor, .rebuild, .patch }, p.updates) |want, u| try testing.expectEqual(want, u.step);
+    try testing.expectApproxEqAbs(5, p.rhythm().?, 1e-9);
+    const none = try past(arena.allocator(), "", "linux", end);
+    try testing.expect(none.updates.len == 0 and none.from == end and none.rhythm() == null);
 }
 
 test epochOf {

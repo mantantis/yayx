@@ -123,7 +123,7 @@ pub fn brief(s: *stages.Forge, x: Ctx, o: Look, now: f64) Error![]const u8 {
     return verdict(s, x, .{ .look = o, .done = s.n, .n = s.n, .torn = false, .counts = &counts, .now = now, .what = "" });
 }
 
-pub const Verdict = struct { look: Look, done: usize, n: usize, torn: bool, counts: *const std.EnumArray(lines.Kind, usize), now: f64, what: []const u8 };
+pub const Verdict = struct { look: Look, done: usize, n: usize, torn: bool, counts: *const std.EnumArray(lines.Kind, usize), now: f64, what: []const u8, reboot: bool = true };
 
 /// The line under the last picture. What finds no room in it is left out.
 pub fn verdict(s: *stages.Forge, x: Ctx, o: Verdict) Error![]const u8 {
@@ -143,7 +143,7 @@ pub fn verdict(s: *stages.Forge, x: Ctx, o: Verdict) Error![]const u8 {
     if (std.mem.indexOf(u8, o.what, " · ") != null) try more.append(a, try fmt(a, "{f}{s}", .{ o.look.glow, o.what })); // what stands in the sky
     for (std.enums.values(lines.Kind)) |k| if (o.counts.get(k) > 0) try more.append(a, try fmt(a, "{f}{d} {s}", .{ o.look.dim, o.counts.get(k), stages.Forge.label(x, k) }));
     if (s.after) |k| try more.append(a, try fmt(a, "{f}{d} {s}", .{ o.look.dim, k.hooks.items.len, text.plural(k.hooks.items.len, x.t("hook", "Hook"), x.t("hooks", "Hooks")) }));
-    if (!o.torn) for (s.items.values()) |it| if (it.kind != .remove and lines.isKernel(it.name)) {
+    if (!o.torn and o.reboot) for (s.items.values()) |it| if (it.kind != .remove and lines.isKernel(it.name)) {
         try more.append(a, try fmt(a, "{f}{s}", .{ o.look.loud orelse x.k.p.pink, x.t("reboot recommended", "Neustart empfohlen") }));
         break;
     };

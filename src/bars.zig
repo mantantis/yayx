@@ -102,7 +102,7 @@ pub fn bar(a: Allocator, k: *Kit, cells: usize, pct: usize, key: []const u8) Err
     };
     return switch (k.theme) {
         .railgun => railgun(&p),
-        .boss_hp => bossHp(&p),
+        .umbra => umbra(&p),
         .matrix => matrix(&p),
         .thermoptik => thermoptik(&p),
         .crt84 => crt84(&p),
@@ -226,13 +226,13 @@ fn railgun(p: *Pen) Error![]const u8 {
     return p.close(theme.rail_glow, " ", rgb(246, 226, 188), theme.rail_amber);
 }
 
-// -- boss-hp: health, until there is none -------------------------------------
+// -- umbra: what is left, until nothing is -----------------------------------
 
-fn bossHp(p: *Pen) Error![]const u8 {
+fn umbra(p: *Pen) Error![]const u8 {
     try p.raw(" ");
     const left = 1 - p.part();
-    try @import("boss.zig").health(&p.out, p.a, @intCast(p.w), left, if (p.pct == 0) 1 else left + 0.08);
-    return p.close(theme.boss_gold, if (p.pct >= 100) "†" else " ", rgb(232, 224, 210), theme.boss_gold);
+    try @import("umbra.zig").strip(&p.out, p.a, @intCast(p.w), left, if (p.pct == 0) 1 else left + 0.08);
+    return p.close(theme.umbra_gold, if (p.pct >= 100) "●" else " ", rgb(232, 224, 210), theme.umbra_gold);
 }
 
 // -- matrix: code until everything has arrived ---------------------------------
@@ -356,7 +356,7 @@ pub fn trophy(a: Allocator, k: *Kit) Error![]const u8 {
     return s.cell(a, switch (k.theme) {
         .matrix => .{ .grid = .core },
         .nachleuchten => .{ .icon = .spark },
-        .arcade, .railgun, .boss_hp, .thermoptik, .crt84, .mohawk_ii, .random => .{ .grid = .star },
+        .arcade, .railgun, .umbra, .thermoptik, .crt84, .mohawk_ii, .random => .{ .grid = .star },
     });
 }
 

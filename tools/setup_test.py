@@ -239,7 +239,7 @@ TABS = {"de": ("Themes", "Effekte", "Funktionen", "Info", "Speichern & Beenden")
 WORDS = {"de": ("Update-Theme", "Gilt für", "Manifest vor dem", "Diese Maschine", "Änderungen verwerfen"),
          "en": ("Update theme", "Applies to", "Pre-upgrade manifest", "This machine", "Discard changes")}
 
-FIRST_EFFECT = {("nachleuchten", "de"): "Lichtmalerei", ("nachleuchten", "en"): "Light painting", ("boss-hp", "de"): "Nebelwand", ("boss-hp", "en"): "Fog gate", ("thermoptik", "de"): "Kaltstart", ("crt84", "de"): "Speichertest"}
+FIRST_EFFECT = {("nachleuchten", "de"): "Übliche Dauer", ("nachleuchten", "en"): "Usual time", ("umbra", "de"): "Vorgeschichte", ("umbra", "en"): "Earlier updates", ("thermoptik", "de"): "Kaltstart", ("crt84", "de"): "Speichertest"}
 
 
 def sound(s):
@@ -287,7 +287,7 @@ def too_small(new):
 
 
 def saving(new):
-    s = new(config="theme = boss-hp\n")
+    s = new(config="theme = umbra\n")
     s.send("home", "down", "down", "enter")
     assert "ungespeichert" in s.text() and "[railgun]" in s.text(), s.text()
     s.send("f10")
@@ -307,7 +307,7 @@ def saving_stays(new):
 
 
 def discarding(new):
-    s = new(config="theme = boss-hp\n")
+    s = new(config="theme = umbra\n")
     s.send("up", "enter", "esc")
     s.wait(lambda: "verwerfen und beenden?" in s.text(), "asks")
     s.send("esc")
@@ -315,7 +315,7 @@ def discarding(new):
     s.send("q", "right", "enter")
     assert "verwerfen" not in s.text(), "no stays"
     s.send("q", "enter").ended()
-    assert s.saved() == "theme = boss-hp\n"
+    assert s.saved() == "theme = umbra\n"
 
 
 def not_writable(new):
@@ -329,16 +329,16 @@ def not_writable(new):
 
 
 def taking_back(new):
-    s = new(config="theme = boss-hp\nreport_always_full = true\n")
+    s = new(config="theme = umbra\nreport_always_full = true\n")
     s.send("home", "enter", "2", "enter", "3", "end", "enter")
     s.send("f10")
-    for line in ("boss-hp → mohawk-ii", "aus → an", "immer voll → nur bei Änderungen"):
+    for line in ("umbra → mohawk-ii", "aus → an", "immer voll → nur bei Änderungen"):
         assert line in s.text(), line + "\n" + s.text()
     sound(s)
     s.send("n", "back", "2", "back", "1")
     assert "ungespeichert" in s.text()
     s.send("back")
-    assert "ungespeichert" not in s.text() and "[boss-hp]" in s.text(), s.text()
+    assert "ungespeichert" not in s.text() and "[umbra]" in s.text(), s.text()
     s.send("q").ended()
 
 
@@ -411,15 +411,15 @@ def effects(new):
     s.wait(lambda: "[Eigene Auswahl]" in s.text(), "custom")
     s.send("f10", "enter").send("x").ended()
     assert "matrix_rockets = true" in s.saved() and "matrix_rabbit = false" in s.saved(), s.saved()
-    s = new(config="theme = boss-hp\n")
+    s = new(config="theme = umbra\n")
     s.click("Effekte")
-    for what in ("Nebelwand", "Zweite Form", "Boss gefallen", "YOU DIED", "Phantome", "Botschaften"):
+    for what in ("Vorgeschichte", "Diamantring", "Exit-Status"):
         assert what in s.text(), what + "\n" + s.text()
-    s.send("down", "down", "down")
+    s.send("down", "down")
     s.wait(lambda: "404 Not Found" in s.text(), "the end of a run that failed")
     sound(s)
     s.send("enter", "f10", "enter").send("x").ended()
-    assert "boss_hp_death = false" in s.saved() and "boss_hp_gate" not in s.saved(), s.saved()
+    assert "umbra_exit = false" in s.saved() and "umbra_history" not in s.saved(), s.saved()
     s = new(config="theme = matrix\nprofile = cinema\n")
     s.click("Effekte")
     s.read(1)
@@ -428,7 +428,7 @@ def effects(new):
 
 
 def defaults(new):
-    s = new(config="theme = boss-hp\nlanguage = en\nicons = off\ngreek_names = true\nreport_always_full = true\n")
+    s = new(config="theme = umbra\nlanguage = en\nicons = off\ngreek_names = true\nreport_always_full = true\n")
     s.send("f9", "enter")
     s.wait(lambda: "[mohawk-ii]" in s.text() and "Standardwerte geladen" in s.text(), "defaults")
     s.send("f10", "enter", "x").ended()
@@ -442,9 +442,9 @@ def mouse(new):
     s.click("railgun")
     assert "[railgun]" in s.text()
     s.click((5, 10), button=65).click((5, 10), button=2)
-    assert "[railgun]" in s.text() and "zu Speeren" in s.text(), s.text()
+    assert "[railgun]" in s.text() and "schwarze Sonne" in s.text(), s.text()
     s.click("F10   ")
-    s.click("boss-hp")  # behind the dialog
+    s.click("umbra")  # behind the dialog
     assert "[railgun]" in s.text()
     s.click("[ Nein ]").click("Esc").click("[ Ja ]").ended()
 
@@ -495,7 +495,7 @@ def killed(new):
 
 
 SIZES = ((116, 30), (100, 40), (89, 30), (60, 18), (200, 60))
-jobs = [every_page(c, r, l, t) for i, (c, r) in enumerate(SIZES) for l, t in (("de", ("mohawk-ii", "thermoptik", "nachleuchten", "crt84")[i % 4]), ("en", ("arcade", "boss-hp", "random")[i % 3]))]
+jobs = [every_page(c, r, l, t) for i, (c, r) in enumerate(SIZES) for l, t in (("de", ("mohawk-ii", "thermoptik", "nachleuchten", "crt84")[i % 4]), ("en", ("arcade", "umbra", "random")[i % 3]))]
 jobs += [too_small, saving, saving_stays, discarding, not_writable, language, language_of_the_call, features, tube, effects, defaults, mouse, taking_back, papers, full_demo, pictures, odd_input, killed]
 
 

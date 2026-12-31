@@ -159,7 +159,7 @@ def anywhere():
 def as_root(tty):
     if not NAMESPACES and "GITHUB_ACTIONS" not in os.environ:
         return print("skipped: root, needs user namespaces")
-    for args in (["-Syu"], [], ["--set-theme=boss-hp"], ["--setup"]):
+    for args in (["-Syu"], [], ["--set-theme=umbra"], ["--setup"]):
         code, out, calls, cfg, got = run(args, tty=tty, root=True)
         check(f"root, {args} tty={tty}", code == 1 and out.count("not as root") == 1 and not calls and not cfg and got is None, (code, out, calls, cfg))
     for a in ("--yayx-version", "--yayx-help"):
@@ -174,22 +174,22 @@ def slip(typed, meant):
 
 
 def saving():
-    code, out, calls, cfg, _ = run(["--set-theme=boss-hp", "--tube", "on", "--set-lang", "de"], config="hook_stage = false\n")
+    code, out, calls, cfg, _ = run(["--set-theme=umbra", "--tube", "on", "--set-lang", "de"], config="hook_stage = false\n")
     check("saving", code == 0 and not yays(calls), (code, calls))
-    for line in ("theme = boss-hp", "tube = true", "language = de", "hook_stage = false", "download_graph = true"):
+    for line in ("theme = umbra", "tube = true", "language = de", "hook_stage = false", "download_graph = true"):
         check("saved: " + line, line in cfg, cfg)
 
 
 def saving_on_the_way(tty):
     """A setting in front of a command is kept, and the command runs. What yayx says about it stays out of yay's output."""
     with tempfile.TemporaryFile() as aside:
-        code, out, calls, cfg, _ = run(["--tube", "on", "--set-theme=boss-hp", "-Syu"], tty=tty, stderr=aside, YAY_CODE="3")
+        code, out, calls, cfg, _ = run(["--tube", "on", "--set-theme=umbra", "-Syu"], tty=tty, stderr=aside, YAY_CODE="3")
         aside.seek(0)
         said = aside.read().decode()
     n = f"saving before a run tty={tty}"
     check(n + ": yay runs", code == 3 and yays(calls) == ["yay <-Syu>"], (code, calls, out))
-    check(n + ": kept", "tube = true" in cfg and "theme = boss-hp" in cfg, cfg)
-    check(n + ": says so aside", "theme saved: boss-hp" in said and "saved" not in out, (said, out))
+    check(n + ": kept", "tube = true" in cfg and "theme = umbra" in cfg, cfg)
+    check(n + ": says so aside", "theme saved: umbra" in said and "saved" not in out, (said, out))
     for args in (["--tube=on", "--no-banner"], ["--set-lang=de", "--"]):
         code, out, calls, *_ = run(args, tty=tty)
         check(f"{args} tty={tty}: no yay", code == 0 and not yays(calls), (code, calls))
@@ -225,8 +225,8 @@ def aside():
 def lasting():
     """What holds for one call is not kept."""
     env = dict(YAYX_THEME="arcade", YAYX_TUBE="1", YAYX_STILL="1")
-    *_, cfg, _ = run(["--set-lang", "de", "--theme", "railgun", "--no-banner"], config="theme = boss-hp\n", **env)
-    for line in ("language = de", "theme = boss-hp", "tube = false", "manifest = true"):
+    *_, cfg, _ = run(["--set-lang", "de", "--theme", "railgun", "--no-banner"], config="theme = umbra\n", **env)
+    for line in ("language = de", "theme = umbra", "tube = false", "manifest = true"):
         check("kept: " + line, line in cfg, cfg)
 
 
@@ -265,7 +265,7 @@ jobs += [(stays_off, ["--demo"], False)]
 jobs += [(stays_off, a, t) for v in values for a in ([v], [v, "nonsense"], [v + "="], [v + "=nonsense"]) for t in (True, False)]
 jobs += [(stays_off, [a + "=on"], True) for a in flags + actions]
 jobs += [(stays_off, [v, x], True) for v, x in (("--set-theme", "random"), ("--set-lang", "de"), ("--tube", "off"), ("--tube", "an"))]
-jobs += [(passes, [f, "-Qu"], ["-Qu"], t) for f in flags + ["--theme=boss-hp", "--lang=de", "--profile=kino"] for t in (True, False)]
+jobs += [(passes, [f, "-Qu"], ["-Qu"], t) for f in flags + ["--theme=umbra", "--lang=de", "--profile=kino"] for t in (True, False)]
 jobs += [(passes, a, a, t) for a in ([], ["-Qu", "--quiet"], ["-S", "x", "--answerclean=None", "--noconfirm"]) for t in (True, False)]
 jobs += [(passes, a, a, t) for a in (["-S", "--", "--setup"], ["--", "--raport"], ["-Rns", "--", "--tube"]) for t in (True, False)]
 jobs += [(f, t) for f in (saving_on_the_way, not_saved) for t in (True, False)]

@@ -1,30 +1,30 @@
 == yay -Syu · 60x20, 19 wraps
-6676 2a6a b9a3 eefb 0c60 cb75 5a89 c7f1 ab97 28ff ee1a b75c b8c2 4b5e bad6 af50 b439 ec12 a316 030a b3ca c3a7 5c40 2a5c
-b9a6 7d85 0965 de45 1fdb 6e80 7a19 9816 6a93 f9a9 7d04 8918 2213 f1c0 89fe 616b 4599 28ff 413d 68f9 38d5 2624 65d9 d8af
-1eac b5a3 f31c 281c 4e21 b96c 27ed e256 b0e9 6d06 6814 e8d1 a54a 5e8d 67ae 737a 77fb 3d1f 2958 3347 5c05 d563 28cc 1c4e
-2d6a b4b2 7ac3 3fe4 c7b2 47af 8d84 b03e 35ee 37e1 69f4 f5e0 da89 6512 1ad1 8ffb 534a 0f8f bd01 e35b 16af 8319 5e10 1aab
-26e7 17e2 2d89 7ca1 ae7e 6515 22ca a807 4bfe 8ecf 5e0c e959 7ff0 a316 6c7c de7a 2b4a 5655 ede3 902f 67e2 9bf4 3908 8a7a
-229c d66a 3388 763e 7589 6092 6b9c c35c 8b41 d89f 677c ee42 6b45 5847 3d16 77da 9b65 b2f1 e4bc 27f4 c25a 114a 0ff2 b9d2
-642c 7619 fd98 76dc 784e e391 0e5d e098 81e7 b973 5fd5 b4bc 8ce4 974f e228 863a b177 1bfb a74b 9236 f804 7c47 9519 2c9d
-03ac 08c8 087b 97ed b9dc 5a28 aeb3 abb0 ad99 cef9 34a3 4256 52f9 6c21 0354 f98c c960 6665 1bcc 27f5 2eed 167b 5725 3cf4
-0ac6 64fd 1bab 4479 7c5b 135d ad0f 1865 4df6 9ca7 463b 16c7 934e d9ea f99a 468f 464c ef0a b714 29c8 00ab e791 a846 505a
-8c6c 8e17 4db2 4746 8eb0 104e 43b6 ae27 3bb6 da8b 2b3e 8ea8 4acf 2c3e 8e63 2107 eba3 5475 37f1 b5b7 e0e3 36c2 0de3 111b
-c1e2 ff36 e9c7 f0c4 e2ab d3c3 50cb bd12 6599 1ee5 2b79 a18a 92f4 faf2 57fa 4db9 2a8a 61ca f986 2f61 e3c5 8e8d 9279 7ac4
-1efb 42ff 6f3e 8793 ca01 9ea6 25b2 5030 ed0d 9527 4960 3d07 968f 3f8a 7e97 6fb1 2ce9 d5e5 e20b a426 b5d0 1153 a342 037a
-ae23 793a 7485 e983 0e73 dd77 3ae7 dea0 a07f 628d 7f07 0834 ab74 e7e0 08f8 d4cf a9eb 2572 0a4b 2217 8ac9 036a 59d2 5310
-624b 0dd0 a399 3507 5b45 976f c011 0a22 41b8 4a76 eb5c 9101 b710 b391 4a84 0d9d b4dd c327 6a7c 24c0 e530 3fb4 e83e 6ab1
-349c df68 9292 0672 c6c5 4730 2c25 bb90 5ad8 b9de d945 ba4c f0dd 16dc 4e31 99d6 2933 f308
-7fb4e692 ━━╸YAYX  nachleuchten · yay -Syu
-a985668d ━━╸SYNC    Synchronizing package databases...
-b8db64df  core       842.1 KiB  38.4 MiB/s 00:00  ─────────━━━  100%
-f8b16c20  extra      842.1 KiB  38.4 MiB/s 00:00  ─────────━━━  100%
-9d84db25  multilib   842.1 KiB  38.4 MiB/s 00:00  ─────────━━━  100%
+c26c a85a 4071 eb3a a35b 93f1 e4f1 f6d9 df47 9487 4d0a 79c2 4d28 866a 127c 722e c07b bf31 194f 0aa1 b9b2 afd8 ef53 c662
+c6c9 1fcc 35cc 2253 e160 a434 d8fe 0ef5 54ac 0497 e7a0 d724 3105 8fb6 0701 20f7 2632 d5a0 6120 ca45 872d 9dbd 6733 7153
+c78c a391 c3e3 091a 7b5e 97ca 8a04 0d14 b651 824c a3f4 acdb 21de 461d 2a80 ed51 1b03 b08d ed0e cba5 9232 819d 28cc 1c4e
+2d6a e93c 1427 5fe2 be5e 2929 b2fa 6cef fc89 f711 471c c4cc ae6c 7703 cbd9 3538 0d67 91fd bd36 9d77 45b6 f799 5ab1 be4a
+6ec0 fcdf 1466 69a5 9f01 337e 04f4 cca9 2f74 b5f1 8cbc dd60 a9a8 152f 5f62 c7ce b77b 7086 4787 ce5a f93f f7ca ce04 b1d3
+126c deb3 0791 46bd af8f 0db9 9e0c c70b 7ff5 be2d 9e3a e019 5595 b658 4caa 8ea5 e20c d73b 1579 d5ac 2ce6 a980 6b83 a54f
+c10c 80a4 f1c0 6b48 dc85 e416 b9eb 9669 5516 c036 5c76 d546 ad46 8de2 9c28 3de7 dfae 1548 c7d6 a3f6 d474 48b3 baee 8946
+574e 628b 889a db29 a927 1c1c ba40 2139 7c2b 611e 6d33 cb28 f53b 6f60 dad2 5c71 2a77 d604 92b7 9b7e e981 f2cf 2fe3 fb2d
+66fb ffc5 340e 89fa 1a52 6953 3a2c cd48 528e 50b1 d2e5 ff86 b5d4 4a8d 7650 b5b4 2456 5061 74fe d6e2 aa48 8a0c 95f2 712d
+eda0 6ef3 a3a7 5500 4bad f992 0c55 6954 082a de48 63da c9dc 533e 560f b3dc 9df0 f199 e41b 8a5f e024 0964 12ef 3514 ef6b
+2980 4888 8cde 14bf 2096 c436 38e4 54ad b096 9be1 3cc8 c7e1 1a1c ac3f 152e 21ad 5840 2982 78ab 8cb8 cd5d 635c 32a3 c12d
+1595 f57f 588a 3cf4 55a7 4e3f e609 acc5 2351 111d 7eb2 1f2a 2b6e 589c 2606 e272 7e7c a172 1241 0725 f246 466b 662b feb8
+0792 9a97 943d 1d0f 4eaf 3f9e 6827 3f28 02f8 24f3 78cf c385 4036 d201 ce36 f602 4f5e 34da 7704 8d1a 1ce4 c775 5734 bcbf
+4f9e 9bb5 62d3 1e5a b379 8bf3 586c dfbd 3d31 30d3 7724 4d9d a351 06f0 3779 9a56 54b2 214d 9b40 3d9a 55d6 793f e865 b9a0
+29ce bb7a 9b4e d41b 762f eb3c 8d55 3b65 a2e2 74a0 c24b 38f2 847b b975 7560 99d6 2933 f308
+6947b8b8 ━━╸YAYX  nachleuchten · yay -Syu
+826b98cc ━━╸SYNC    Synchronizing package databases...
+984a077e  core       842.1 KiB  38.4 MiB/s 00:00  ─────────━━━  100%
+51b7f14b  extra      842.1 KiB  38.4 MiB/s 00:00  ─────────━━━  100%
+1bd7e3ac  multilib   842.1 KiB  38.4 MiB/s 00:00  ─────────━━━  100%
 ab2ef82d  -> quickshell: local (0.3.2-1.1) is newer than extra (0.3.2
 6c0eb99e -1)
-a544eda2 ━━╸UPGRADE Searching AUR for updates...
+7152a214 ━━╸UPGRADE Searching AUR for updates...
 605d40b7  -> Flagged Out Of Date AUR Packages: makemkv  libretro-mrbo
 eeda3935 om-git
-5c458100 ━━╸UPGRADE Starting full system upgrade...
+09bdb6e0 ━━╸UPGRADE Starting full system upgrade...
 2c98a0d0            resolving dependencies...
 6705b9aa            looking for conflicting packages...
 e2bde459
@@ -59,43 +59,43 @@ e2bde459
 2a948fbe Net Upgrade Size:                         3.95 MiB
 e2bde459
 4779427c :: Proceed with installation? [Y/n] y
-94454633 ━━╸FETCH   Retrieving packages...
-8873aa0e  linux-7.3…  140.2 MiB   0.0 MiB/s 00:00  ────────━━━  100%
-045a21b0  zig-0.17.…   68.5 MiB   0.0 MiB/s 00:00  ────────━━━  100%
-39064da5  mesa-1:26…   42.1 MiB   0.0 MiB/s 00:00  ────────━━━  100%
-b8b42fde  hyprland-…   18.4 MiB   0.0 MiB/s 00:00  ────────━━━  100%
-bcfe6d95  kitty-0.5…   15.9 MiB   0.0 MiB/s 00:00  ────────━━━  100%
-f20dd960  systemd-2…    9.8 MiB   0.0 MiB/s 00:00  ────────━━━  100%
-a4ce8b8f  intel-uco…    7.2 MiB   0.0 MiB/s 00:00  ────────━━━  100%
-931e3990  apparmor-…    2.1 MiB   0.0 MiB/s 00:00  ────────━━━  100%
-970300f6  Total (8/…  304.2 MiB   0.0 MiB/s 00:00  ────────━━━  100%
-8a3aaf8e ( 1/11) checking keys in keyring          ────────━━━  100%
-ce3d0ffb ( 2/11) checking package integrity        ────────━━━  100%
-5e3ac405 ( 3/11) loading package files             ────────━━━  100%
-1d508426 ( 4/11) checking for file conflicts       ────────━━━  100%
-3ef4e653 ( 5/11) checking available disk space     ────────━━━  100%
-2cc5461b ━━╸HOOKS   Running pre-transaction hooks...
+a1142dc0 ━━╸FETCH   Retrieving packages...
+2d9b094b  linux-7.3…  140.2 MiB   0.0 MiB/s 00:00  ────────━━━  100%
+d8480c90  zig-0.17.…   68.5 MiB   0.0 MiB/s 00:00  ────────━━━  100%
+7cf9a953  mesa-1:26…   42.1 MiB   0.0 MiB/s 00:00  ────────━━━  100%
+9dc44902  hyprland-…   18.4 MiB   0.0 MiB/s 00:00  ────────━━━  100%
+af3813ef  kitty-0.5…   15.9 MiB   0.0 MiB/s 00:00  ────────━━━  100%
+1e29030f  systemd-2…    9.8 MiB   0.0 MiB/s 00:00  ────────━━━  100%
+ee737fbc  intel-uco…    7.2 MiB   0.0 MiB/s 00:00  ────────━━━  100%
+face21d1  apparmor-…    2.1 MiB   0.0 MiB/s 00:00  ────────━━━  100%
+29f80036  Total (8/…  304.2 MiB   0.0 MiB/s 00:00  ────────━━━  100%
+de3dd0c8 ( 1/11) checking keys in keyring          ────────━━━  100%
+79f12a86 ( 2/11) checking package integrity        ────────━━━  100%
+060b330b ( 3/11) loading package files             ────────━━━  100%
+6bacd70c ( 4/11) checking for file conflicts       ────────━━━  100%
+5bbf44b6 ( 5/11) checking available disk space     ────────━━━  100%
+71ab5c42 ━━╸HOOKS   Running pre-transaction hooks...
 11aea6e0 (1/2) Performing snapper pre snapshots for the following con
 78ba8b8e figurations...
 0036f1fa ==> root: 2431
 c49b1699 (2/2) Waiting for limine-snapper-sync to finish...
-d12120f5 ━━╸INSTALL Processing package changes...
-11dc0b87 ( 1/11) upgrading linux           ────────────────━━━  100%
-ae9986cd ( 2/11) upgrading intel-ucode     ────────────────━━━  100%
-a238b610 ( 3/11) upgrading systemd         ────────────────━━━  100%
+c09fa806 ━━╸INSTALL Processing package changes...
+d363a8ee ( 1/11) upgrading linux           ────────────────━━━  100%
+516a35a2 ( 2/11) upgrading intel-ucode     ────────────────━━━  100%
+e94cbab3 ( 3/11) upgrading systemd         ────────────────━━━  100%
 3642d228 ━━╸WARN    warning: /etc/pacman.conf installed as /etc/pacma
 e632faec n.conf.pacnew
-f7f547ff ( 4/11) upgrading mesa            ────────────────━━━  100%
-d39aa2cd ( 5/11) upgrading hyprland        ────────────────━━━  100%
-90b7b0f0 ( 6/11) upgrading apparmor        ────────────────━━━  100%
-2301bc5a ( 7/11) upgrading libxkbcommon    ────────────────━━━  100%
-b7b3f23c ( 8/11) upgrading python-filelo…  ────────────────━━━  100%
-2e4e00d7 ( 9/11) upgrading kitty           ────────────────━━━  100%
+93494778 ( 4/11) upgrading mesa            ────────────────━━━  100%
+50960af7 ( 5/11) upgrading hyprland        ────────────────━━━  100%
+9b17722e ( 6/11) upgrading apparmor        ────────────────━━━  100%
+ffbc7edb ( 7/11) upgrading libxkbcommon    ────────────────━━━  100%
+2ba47b94 ( 8/11) upgrading python-filelo…  ────────────────━━━  100%
+453d62b1 ( 9/11) upgrading kitty           ────────────────━━━  100%
 a2288d24            Optional dependencies for kitty
 d5bf406c     imagemagick: viewing images with icat [installed]
-24c1106f (10/11) upgrading zig             ────────────────━━━  100%
-fd7f7a70 (11/11) upgrading tmux            ────────────────━━━  100%
-70fdb338 ━━╸HOOKS   Running post-transaction hooks...
+357891fc (10/11) upgrading zig             ────────────────━━━  100%
+e59148c4 (11/11) upgrading tmux            ────────────────━━━  100%
+dd40c603 ━━╸HOOKS   Running post-transaction hooks...
 223eb1f4 (1/7) Arming ConditionNeedsUpdate...
 8fdf3fbb (2/7) Reloading system manager configuration...
 e0e6a37c (3/7) Updating module dependencies...

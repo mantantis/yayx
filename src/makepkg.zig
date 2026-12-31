@@ -107,6 +107,7 @@ pub const Make = struct {
 
     pub fn feed(s: *Make, x: Ctx, run: *Run, seg: stages.Seg, now: f64) Error!stages.Take {
         const k = run.keep;
+        if (try @import("night.zig").filmOf(x, run)) |m| if (!m.doing(.build, s.job.name)) try m.begin(k, .{ .kind = .build, .name = s.job.name, .from = now });
         if (!seg.eol()) {
             if (std.mem.endsWith(u8, seg.delim, "K")) { // GCC erases to the end of the line after every color
                 try s.part.appendSlice(k, seg.raw);

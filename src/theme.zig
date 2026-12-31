@@ -104,10 +104,10 @@ pub const Palette = struct {
 /// The one color of `matrix` that no wallpaper changes.
 pub const matrix_green = rgb(72, 224, 150);
 /// And of `nachleuchten`.
-pub const night_red = rgb(235, 22, 44);
-/// Of `boss-hp`: its light, and what flows in its veins.
-pub const boss_gold = rgb(226, 184, 118);
-pub const boss_red = rgb(206, 32, 40);
+pub const night_red = rgb(255, 64, 84);
+/// Of `umbra`: its light, and what flows in its veins.
+pub const umbra_gold = rgb(226, 184, 118);
+pub const umbra_red = rgb(206, 32, 40);
 /// Where a line of light is being drawn right now.
 pub const night_glow = rgb(255, 150, 130);
 /// Of `railgun`: phosphor amber, and where the beam is fresh.
@@ -164,7 +164,7 @@ pub const Tones = struct {
         const second = switch (t) {
             .matrix => matrix_green,
             .nachleuchten => rgb(214, 128, 118),
-            .boss_hp => rgb(206, 176, 128),
+            .umbra => rgb(206, 176, 128),
             .railgun => rgb(214, 162, 84),
             .thermoptik => rgb(110, 176, 210),
             .crt84 => rgb(222, 158, 66),
@@ -177,7 +177,7 @@ pub const Tones = struct {
                 .thermoptik => haze_blue,
                 .crt84 => crt_amber,
                 .nachleuchten => night_red,
-                .boss_hp => boss_gold,
+                .umbra => umbra_gold,
                 .railgun => rail_amber,
                 .matrix => matrix_green,
                 else => p.accent,
