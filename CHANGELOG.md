@@ -6,6 +6,10 @@ All notable changes to yayx are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-31
+
+Less theater, more truth. `umbra` keeps a file on the big one of every run, `nachleuchten` calls out what kept you waiting, and the white rabbit finally runs. Follow it.
+
 ### Added
 - Effects for `nachleuchten`: usual time, a dashed line to where the hook at work comes down on other days, and what took longest, with name, seconds and share below its arc. Both are on by default. In the config they are `nachleuchten_usual` and `nachleuchten_names`.
 - Effects for `umbra`: earlier updates, diamond ring and exit status, all on by default. In the config they are `umbra_history`, `umbra_diamond` and `umbra_exit`.

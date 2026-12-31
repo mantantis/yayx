@@ -20,7 +20,7 @@ const text = @import("text.zig");
 const theme = @import("theme.zig");
 const Lang = lang.Lang;
 
-pub const version = "0.2.0";
+pub const version = "0.3.0";
 
 /// What the process was given. `arena` lives as long as whatever is built from it.
 pub const App = struct {

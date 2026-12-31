@@ -1,6 +1,6 @@
 == themes · 100x40, 0 wraps
-b4c3 c2d7 b4aa bb68 8d12 c8ba 91bc d555 22d8 3b3c 8b7b d0f9 638b f3d3 2bdb 2133 eb66 81df 4053 fed4 6dfe c4c6 08d9 f5b8
-d4dd 2da4 58d2 e6f4 3075 f620
+f1d5 906c 5dca 4597 9b6b 76c1 b083 cb12 5da8 f0d1 61a8 b5d1 2e76 57dd 5eaa f5ce 58bf 558f 90f8 a2d2 ca75 8db5 7ee0 0b0e
+2e85 9496 8f90 2565 5d0d f27b
 af4e740e   F2 Auto · English                      yayx Setup Utility
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -40,10 +40,10 @@ b22b5b43 │ │  ⊞ Install DKMS modules  hid-xpadneo, msi_ec → 7.3.8-arch1-
 b68ddcda │ │  ◈ Updating initramfs                                          │ F10   Save & Exit             │
 5a5012b0 │ │    initramfs · linux 7.3.8-arch1-1  ─•───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00: │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == arcade marked · 100x40, 0 wraps
-6c51 c8ad 5d4f 05a9 6f9d 1bd6 8415 b2b6 edaa 308e c905 5cf3
+7b74 352f 5ef6 c808 fe05 5bbd 74e1 62c5 9399 fbf5 3cd1 5b27
 af4e740e   F2 Auto · English                      yayx Setup Utility
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -83,10 +83,10 @@ e9b6b1e7 │    • • • • • · ·  4/7                                  
 6bb82427 │    ◈ Updating initramfs                                          │ F10   Save & Exit             │
 8f2ae723 │      initramfs · building  •───┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈   00:00          │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 100x40, 0 wraps
-b8b4
+03ef
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -126,10 +126,10 @@ ef1f9806 │    • • • • • · ·  4/7                                  
 d684018d │    ◈ Updating initramfs · 1 s                                    │ F10   Save & Exit             │
 9bc9eee9 │      initramfs · linux 7.3.8-arch1-1  ┈┈┈┈┈┈┈┈┈┈┈┈┈┈───•──   00: │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == effects · 100x40, 0 wraps
-3e08 0711
+e901 f34a
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 0eb641f8 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -169,10 +169,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == tube on · 100x40, 0 wraps
-6d1d 42f6
+34c9 6fb7
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -212,10 +212,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == tube off · 100x40, 0 wraps
-b9ab
+4bf8
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -255,10 +255,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == matrix chosen · 100x40, 0 wraps
-4750 afd8 9909 f84b
+297d 2a28 ca60 4059
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -298,10 +298,10 @@ f8a9c755 │    195.1 MiB of 304.8 MiB  196.4 MiB/s                           �
 0f27e098 │    kitty-0.51.2-…                         15.9 MiB  ✓            │ F10   Save & Exit             │
 415b7070 │    systemd-259.5…                          9.8 MiB  ✓            │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == effects of matrix · 100x40, 0 wraps
-6c93 5fbd 523a 3a19
+4832 84c9 e76d 946e
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -341,10 +341,10 @@ c98f446f │                                   ⣶⡄                           
 e8b09ef5 │    ───────────────────────────────────────────────────────────━  │ F10   Save & Exit             │
 36234589 │    ✓ 11 of 11 packages in 00:03 · 11 upgraded                    │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-9b2f aa59 4d66 40f7 b9ff e438 f7e9 b30e
+171e 454d 02b4 2a41 6b1c 451c 260d 7506
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -384,10 +384,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-23ba 61ca 014d f738 7090 1858 4f82 61ca
+cd52 c2b4 570f ffba ab6d c225 7d5d c2b4
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -427,10 +427,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-8380 53f7 e4ae a755 4d6f a09c d2f5 e87a
+6ad8 cce1 7ad2 a32e de6b 6de1 41b9 1521
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -470,10 +470,10 @@ e3c8fdff │         ﾓ  ﾊ ｾ       ﾄ      ｻ      ⠈⠁ ⠈⠃       �
 081e2f07 │    ──────────────────────────────────────────━─────────────────  │ F10   Save & Exit             │
 ee1311d8 │    8/11 packages                                                 │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-1d6b 6044 36b0 6044 6044 9faa 6044 b0e8
+9b7d 9465 d949 9465 9465 f6f3 9465 ed14
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -513,10 +513,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-ad2f 696f 77ea 9c23 3393 7fbe a019 4a03
+3710 491d a7af 47f4 2824 fe6a 627e 4c8f
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -556,10 +556,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-6341 e19a e19a e19a e19a e19a e19a e19a
+cfbb 2363 2363 2363 2363 2363 2363 2363
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -599,10 +599,10 @@ a2a439bf │                                                                  �
 5912a101 │    (██) y  down the hole     (██) n  all stays as it was         │ F10   Save & Exit             │
 1eff00b3 │ :: Proceed with installation? [Y/n]                              │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-170c 12b3 12b3 12b3 12b3 12b3 12b3 12b3
+4d51 67bb 67bb 67bb 67bb 67bb 67bb 67bb
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -642,10 +642,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == last effect switched · 100x40, 0 wraps
-1c5d
+2666
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -685,10 +685,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == arcade again · 100x40, 0 wraps
-3d71
+b63a
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 0eb641f8 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -728,10 +728,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == features · 100x40, 0 wraps
-8f72
+156a
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 63e0ec3a ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -771,10 +771,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == features: standard · 100x40, 0 wraps
-4ca7 71b9 f798 f798
+d56a cafb 1298 1298
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -814,10 +814,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == features: cinema · 100x40, 0 wraps
-f126 d67d d67d d67d
+3ab9 8aaf 8aaf 8aaf
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -857,10 +857,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == features: manifest · 100x40, 0 wraps
-53a7 d92f d92f d92f
+bc45 5fe8 5fe8 5fe8
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -900,10 +900,10 @@ c43c15d3 │    │   zig              0.17.0-1      → 0.17.1-2         68.50 
 3c4ddb78 │    ────────────────────────────────────────────────              │ F10   Save & Exit             │
 0277c33e │    ▍ ⏻ Reboot recommended afterwards: new kernel (linux)         │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == features: download_graph · 100x40, 0 wraps
-51ea 29f4 5c9b a84c
+8b8b c511 f10b 4f9a
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -943,10 +943,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 100x40, 0 wraps
-2132 5445 eeb9 5ef0
+bd3a e441 2556 4d24
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -986,10 +986,10 @@ dc452dbf │     imagemagick: viewing images with icat [installed]            �
 d98b12f0 │    • • • • ◆ ◆ • • • • •                                         │ F10   Save & Exit             │
 3bd3271f │    ✓ 11 of 11 packages in 00:03 · 11 upgraded                    │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == features: hook_stage · 100x40, 0 wraps
-5ac3 f76d f942 5fc2
+58ed 5e45 f97c 3f92
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1029,10 +1029,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == features: report · 100x40, 0 wraps
-f6b0 eef3 eef3 eef3
+5ce6 f1cb f1cb f1cb
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1072,10 +1072,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == features: table · 100x40, 0 wraps
-4f28 94ba 94ba 94ba
+56b7 8674 8674 8674
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1115,10 +1115,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == table always full · 100x40, 0 wraps
-f309
+4233
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1158,10 +1158,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == quiet · 100x40, 0 wraps
-b34a
+985a
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1201,10 +1201,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == info · 100x40, 0 wraps
-2310
+1e3b
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 20f28485    Themes   Effects   Features   Info   Save & Exit
 e0fed648 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1215,7 +1215,7 @@ d2104bcc │ This machine                                                     �
 7b572c17 │ Case study           nothing noted yet                           │ The line above shows the      │
 d611cd6b │ Fallback to yay      never needed                                │ updates of the last 30        │
 b4417ea4 │                                                                  │ days, today at the right.     │
-0ce60427 │ yayx                 0.2.0                                       │                               │
+8f11ecb7 │ yayx                 0.3.0                                       │                               │
 1410a32b │ yay                  unknown                                     │ Colors: mohawk-ii follows     │
 8b8ad230 │ Terminal             unknown                                     │ ICHOR, the color tokens of    │
 41022f58 │ Kitty graphics       off (Unicode mode)                          │ the ARKHE desktop, where      │
@@ -1244,10 +1244,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == save and exit · 100x40, 0 wraps
-a7bd
+f133
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 2315a921    Themes   Effects   Features   Info   Save & Exit
 30ad4f4d ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1287,10 +1287,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == question · 100x40, 0 wraps
-cfee
+be9c
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 2315a921    Themes   Effects   Features   Info   Save & Exit
 30ad4f4d ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1330,10 +1330,10 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == defaults? · 100x40, 0 wraps
-8cb4
+3588
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 2315a921    Themes   Effects   Features   Info   Save & Exit
 27d232a7 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -1373,7 +1373,7 @@ a2a439bf │                                                                  �
 5d2ad70a │                                                                  │ F10   Save & Exit             │
 5eb42325 │                                                                  │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
-2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
+07a16783                                 yayx 0.3.0 · © 2026 Mausmann · ARKHE
 
 == saved, half a second later · 100x40, 0 wraps
 7ecc 6b9e
