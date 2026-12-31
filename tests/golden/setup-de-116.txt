@@ -198,22 +198,22 @@ c36b3e66 ╰──────────────────────�
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == matrix chosen · 116x30, 0 wraps
-47ec 1931 9674 2eda
+2cea b302 bbbe 45f6
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
 bee4518b │ Update-Theme                                                      [matrix] │ Regen, so schnell wie die Leitung   │
 c5f86bbd │                                                                            │ liefert, Namen, die sich beim       │
 2a1efba0 │  · mohawk-ii      ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  100%    │ Laden entschlüsseln, und ein        │
-e7fedfb8 │  · arcade         [══════════════════════════════════════ +200 ═▒▒] 100%   │ weißes Kaninchen, das mit jedem     │
-e7b40d7e │  · railgun         ⣀⡠⠤⠤⠤⠔⠒⠒⠒⠒⠒⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠒⠒⠒⠒⠒⠢⠤⠤⠤⢄⣀  100%   │ Paket klarer wird                   │
-834ff348 │  · umbra           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    9%   │                                     │
-bdaac723 │▎ • matrix          ﾒﾝｹｺﾅﾎﾏﾚｶｷ─────────────────────────────────────·  21%   │ Klassische Reihe                    │
-6adfada9 │  · nachleuchten    ────────━━━━━━━━───────────────────────────────   33%   │                                     │
-6bd9535a │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━▓▒▒░░·····················   45%   │ F10 speichert die Auswahl.          │
-d5c4bb11 │  · crt84           ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄   56%   │                                     │
+2d9032a7 │  · arcade         [══════════════════════════════════════ +200 ═▒▒] 100%   │ kleines weißes Kaninchen aus        │
+644f440d │  · railgun         ⣀⡠⠤⠤⠤⠔⠒⠒⠒⠒⠒⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠒⠒⠒⠒⠒⠢⠤⠤⠤⢄⣀  100%   │ Code. Es läuft auf dem Balken       │
+e1742fc5 │  · umbra           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    9%   │ mit, mit den Paketen nach rechts,   │
+b86824cd │▎ • matrix          ﾒﾝｹｺﾅﾎﾏﾚｶｷ─────────────────────────────────────·  21%   │ mit den Hooks zurück und am Ende    │
+e6d5b5fa │  · nachleuchten    ────────━━━━━━━━───────────────────────────────   33%   │ in seinen Bau                       │
+fb5a21a9 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━▓▒▒░░·····················   45%   │                                     │
+49edf4fa │  · crt84           ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄   56%   │ Klassische Reihe                    │
 d83a5ea8 │  · Zufall         [═══━═══━═══━═══━═══━═══━═══━═══▒▒▪  ▪  ▪  ▪  ▒▒]  68%   │                                     │
-7324fefc │                                                                            │                                     │
+2646dfe7 │                                                                            │ F10 speichert die Auswahl.          │
 121a254c │ Vorschau ───────────────────────────────────────────────────────────────── │                                     │
 959854e0 │ ▍FETCH   Pakete werden empfangen …                                         │                                     │
 cc8768ba │    ｲｲﾂ  ｸ  ｱ      ｹ ﾗｶ       ﾏ  ｽ  ﾃ  ﾅ ﾓ ｿﾃ   ﾜﾂ   ｶﾙﾘﾜ  ﾏｴ ｷ   ﾇ  ﾌﾜ     │                                     │
@@ -231,33 +231,33 @@ c36b3e66 ╰──────────────────────�
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == effects of matrix · 116x30, 0 wraps
-52c8 ede9 d6bd da99
+8491 5859 b658 6e4f
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 74f20403 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
-541284aa │ Effekte                                                           [matrix] │ Es sitzt im Regen und wird mit      │
-b8192969 │▎──• Weißes Kaninchen          an                                           │ jedem Paket klarer. Mit             │
-cba27c78 │ ──• Wolkenbruch               an                                           │ Druckwelle oder Raketen springt     │
-8c679bbc │ ──• Druckwelle                an                                           │ es am Ende in seinen Bau, und sie   │
-f2188e86 │ •── Blitze                    aus                                          │ kommen dort heraus. Eine Taste      │
-7c19b475 │ •── Zeitstillstand            aus                                          │ kürzt das Finale ab, den Sprung     │
-8104be9c │ •── Raketen                   aus                                          │ nie. Ausgeschaltet gehört das       │
-ae505a8b │ •── Zwei Pillen               aus                                          │ Bild ganz dem Regen, der Liste      │
-35a767a6 │ •── Bildröhre                 aus                                          │ und dem Finale.                     │
-121a254c │ Vorschau ───────────────────────────────────────────────────────────────── │                                     │
-129606d4 │                ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ                │ Enter oder Klick schaltet um.       │
-1ab190bf │                        ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ              │                                     │
+f9853e5b │ Effekte                                                           [matrix] │ Es läuft dem Fortschritt nach:      │
+247549f7 │▎──• Weißes Kaninchen          an                                           │ mit den Paketen nach rechts, mit    │
+53666f62 │ ──• Wolkenbruch               an                                           │ den Hooks zurück. Dauert einer      │
+dae9d1d4 │ ──• Druckwelle                an                                           │ länger, setzt es sich hin und       │
+b5e753af │ •── Blitze                    aus                                          │ wartet. Mit Druckwelle oder         │
+9380e795 │ •── Zeitstillstand            aus                                          │ Raketen läuft es am Ende in         │
+535645ec │ •── Raketen                   aus                                          │ seinen Bau, und sie kommen dort     │
+8c5d9c37 │ •── Zwei Pillen               aus                                          │ heraus. Eine Taste kürzt das        │
+de9c7d9b │ •── Bildröhre                 aus                                          │ Finale ab, den Sprung nie.          │
+9a275ba0 │ Vorschau ───────────────────────────────────────────────────────────────── │ Ausgeschaltet gehört das Bild       │
+9ee81049 │                ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ                │ ganz dem Regen, der Liste und dem   │
+c937f513 │                        ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ              │ Finale.                             │
 51d2e8c2 │                      ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ              │                                     │
-fdae79fc │                    ｲｳ              ﾓﾌｾｲｿﾚ            ｻﾗｷﾐﾖｱ                │                                     │
+4020a8fc │                    ｲｳ              ﾓﾌｾｲｿﾚ            ｻﾗｷﾐﾖｱ                │ Enter oder Klick schaltet um.       │
 029a9c46 │                    ﾌｱ                    ﾚｵ        ﾋﾛ      ﾇﾃ              │                                     │
 a9b89746 │                  ﾅﾐ        ｶｷﾈｺ          ｳﾐ  ｹﾔﾅﾛ  ｸｸ      ﾒﾙ              ├─────────────────────────────────────┤
 bfeeb71a │                  ｵﾌ        ｷｴﾄﾐ  ｿｺﾐﾂｺｽﾍｶ    ﾜﾌﾎﾍ    ﾘｹﾚﾕｾﾉ                │ →←    Reiter wählen                 │
-37df9836 │                             linux · neuer Kernel                           │ ↑↓    Eintrag wählen                │
-131a2104 │                                                                            │ Enter Auswählen                     │
-e47c0dbb │                                     ｱｹ   ｷﾊ                                │ Rück  Eintrag zurücksetzen          │
-7bb3c814 │                            ﾌﾜｺｵｶﾎｱﾗｺﾒｶｹﾏﾎｹｼﾑｶﾎｿﾙﾘﾐ                         │ F2    Sprache                       │
-5d60e157 │                         ｽﾁﾚｱﾂｻｵﾂﾅｻﾊｷｸｺｽﾎｵｱｾﾉｴﾎｻﾆﾃｿﾄﾖｻ                      │ F5    Volle Demo                    │
-2831255c │                            ﾊｽﾄﾉﾍｳﾍﾀｹｼｺｾｶｺﾆﾛﾒｻﾋﾒﾇﾃｹ                         │ F9    Standardwerte                 │
+f59c8662 │                                                                            │ ↑↓    Eintrag wählen                │
+7577ef96 │                             linux · neuer Kernel                           │ Enter Auswählen                     │
+0dc5fc7c │                                                                            │ Rück  Eintrag zurücksetzen          │
+6b44b083 │                                       ▒▒▒                                  │ F2    Sprache                       │
+e1e96b0e │                                 ▒▒▒▒▒▒▒▒▒▒▒▒▒                              │ F5    Volle Demo                    │
+2569e50e │                                ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                             │ F9    Standardwerte                 │
 8e277770 │    ─────────────────────────────────────────────────────────────────────━  │ F10   Speichern & Beenden           │
 ebc2c339 │    ✓ 11 von 11 Paketen in 00:03 · 11 aktualisiert · Neustart empfohlen     │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
@@ -297,7 +297,7 @@ c36b3e66 ╰──────────────────────�
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 116x30, 0 wraps
-0f97 ee9b b059 1851 02b0 ede1 a297 ee9b
+6669 c5ff cf08 cd00 cff9 f081 319b c5ff
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 74f20403 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -318,19 +318,19 @@ aa47725a │                    ｼﾋ              ﾕﾀｸﾅﾗｽ          
 107e4c40 │                    ｶｾ                    ﾒﾁ        ﾖﾉ      ﾎﾏ              │                                     │
 6617d9c5 │                  ﾄﾜ        ﾏﾔｲｿ          ｸﾓ  ﾖｺﾇｻ  ﾌﾂ      ｹﾖ              ├─────────────────────────────────────┤
 76e72f63 │                  ﾊﾃ        ﾆｺﾆﾍ  ｹﾔﾉﾔｿｴﾐｾ    ﾗﾅﾙﾁ    ﾑﾜﾈﾑﾒｾ                │ →←    Reiter wählen                 │
-1930e6fc │                             linux ﾘﾐﾒﾚｾｸﾏﾏｷﾉﾜﾌﾚﾊ                           │ ↑↓    Eintrag wählen                │
-131a2104 │                                                                            │ Enter Auswählen                     │
+f59c8662 │                                                                            │ ↑↓    Eintrag wählen                │
+0d25e067 │                             linux ｱﾆｳｹｴﾔﾚﾍﾋﾐｾｵﾆﾉ                           │ Enter Auswählen                     │
 0dc5fc7c │                                                                            │ Rück  Eintrag zurücksetzen          │
-87afea19 │                            ﾌﾑﾔﾑﾂﾆｱﾆﾜﾜｾｸﾅﾉｷﾚﾂﾍｼﾉﾕﾁｴ                         │ F2    Sprache                       │
-79359c4c │                         ﾌﾁﾁﾊｵﾙﾍｳﾎｻｳﾀﾔﾙﾋｴﾂｺﾓﾗｴﾅﾘｴｴﾂｿﾘﾍ                      │ F5    Volle Demo                    │
-4424c4ff │                            ｷﾁﾉﾛﾀｾﾛﾐｾﾜﾒﾍﾆｳｱｽﾀｽﾛﾎﾚﾒｵ                         │ F9    Standardwerte                 │
+1f6cf48c │                                                                            │ F2    Sprache                       │
+53e4e1c3 │                                 ▒▒▒▒▒▒▒▒▒▒▒▒▒                              │ F5    Volle Demo                    │
+9216f8f3 │                                ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                             │ F9    Standardwerte                 │
 8e277770 │    ─────────────────────────────────────────────────────────────────────━  │ F10   Speichern & Beenden           │
 78da61e7 │    ✓ 11 von 11 Paketen · 11 aktualisiert · 7 Hooks · Neustart empfohlen    │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 116x30, 0 wraps
-c84d 9954 12c9 8b50 2cf1 45fb 4304 eb99
+98d8 7374 c205 97ed ba73 dc6a ef79 e481
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 74f20403 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -344,26 +344,26 @@ b1b89cc1 │ ──• Weißes Kaninchen          an                            
 2826a6fb │ •── Zwei Pillen               aus                                          │                                     │
 2b510207 │ •── Bildröhre                 aus                                          │                                     │
 b8a6b617 │ Aus. So sähe es eingeschaltet aus ──────────────────────────────────────── │                                     │
-b445568c │    ﾙ  ﾉ           ﾌ ﾃ          ﾈﾉ INSTALL  8/11 ﾃ      ｶ   ﾗ     ﾄ  ｺ      │                                     │
-81cdcb62 │    ﾖ            ﾎﾙｲ ﾕｿ          ｸ • linux ﾚ7.3.8.arch1-1   ｹ     ﾎ  ﾊ      │                                     │
-74fecce9 │    ｳ            ﾌｼﾇﾘｶﾖ       ﾌ  ﾋ • intel-ucode ﾚ20261111-1ｽ     ｲ  ﾙ      │                                     │
-2894fd68 │    ｶ             ｱｶｿｱｶﾏ━╲    ﾐ  ｻ •ﾕsystemdﾐ 259.5-1 ｺﾁﾘ   ｿ     ﾊ  ﾓ      │                                     │
-45bb2c9b │    ﾅ       ｲ      ｸﾛﾘｼ   ━╲  ｹ  ﾑ •ﾚmesaﾎ 1:26.2.0-1 ｶﾊｾ   ﾛ     ﾆ  ｵ      │                                     │
-60265431 │    ﾓ       ｱ      ｺﾅｵﾖﾚﾈ   ━╲ｵ  ﾆ ◆ﾕhyprland  0.58.0-1ﾎﾑ  ﾖﾘ ﾂ             ├─────────────────────────────────────┤
-720960c7 │    ﾛ       ｲ      ﾜﾗﾗｿﾓﾐﾂ    ━╲ ﾗ ◆ﾌapparmor  5.0.2-2ﾜﾙﾀ  ｲﾅ ｳ ﾃ           │ →←    Reiter wählen                 │
-25c5fa5e │    ｲ    ｻ  ﾚﾔｻﾊｵﾓﾐﾆﾎｱﾌﾃﾏｽ   ﾑ  ━━ •ｲlibxkbcommon  1.13.3-1ﾑ  ｵ ｲ           │ ↑↓    Eintrag wählen                │
-0e903cab │    ﾁ    ﾔ ﾁｾﾄﾂﾐﾕﾘﾛｻﾙﾑﾈﾏ     ｹ     •ｲpython-filelﾕｿﾗ   ﾀ   ﾁ  ﾜ ｶ           │ Enter Auswählen                     │
-57171d49 │    ﾚ    ｷﾚﾚｽﾙﾑﾒﾒｺﾙｺﾖﾊﾂﾓ     ｿ              ｺ   ﾊ          ｱ  ﾊ ﾂ      ｽ    │ Rück  Eintrag zurücksetzen          │
-a0f8037c │         ﾓﾚﾈｻﾖﾛｺｾﾓﾖﾙﾒｺﾆﾑ     ｻ                  ﾃ          ｼ  ﾓ ｴ      ﾅ    │ F2    Sprache                       │
-62dcabd4 │         ｵﾄﾎﾌｵﾁﾙﾏｿｽﾄﾍﾀﾈﾁﾖ    ﾏ                  ｼ          ﾅ  ﾆ ｳ      ｽ    │ F5    Volle Demo                    │
-074e77b1 │        ｿﾊ  ｹｱﾔｱﾏｺﾙﾆﾐｽﾊﾅﾀ    ｿ                             ﾜ  ﾜ        ﾃ    │ F9    Standardwerte                 │
+60f15513 │ ▍INSTALL Paketänderungen werden verarbeitet …                              │                                     │
+5bcb96ea │ ▍WARN    Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew insta │                                     │
+08a8b3bb │    INSTALL  8/11  ﾌｿﾃ ﾄ ﾖ      ﾈﾉ   ﾋ     ｺ            ｶ   ﾗ  ｹ  ﾄ  ｺ      │                                     │
+9e08fba9 │    • systemd  259.5-1 ﾙ ﾏ      ﾗｸ   ｿ   ﾌ ﾚｺ    ｾ      ﾛ   ｹ     ﾎ  ﾊ      │                                     │
+d879bca6 │    • mesa ﾀ1:26.2.0-1          ﾈﾋ   ｸ   ﾎ ﾇﾐ    ﾚ      ﾇ   ｽ     ｲ  ﾙ      │                                     │
+11a80d1c │    ◆ hyprland  0.58.0-1      ﾐ  ｻ   ｼ   ﾔ ﾂﾐ    ｸ    ｺﾁﾘ   ｿ     ﾊ  ﾓ      ├─────────────────────────────────────┤
+b011e3f2 │    ◆ apparmor  5.0.2-2       ｹ  ﾑ       ﾎ ﾖﾆ    ｵ    ｶﾊｾ   ﾛ     ﾆ  ｵ      │ →←    Reiter wählen                 │
+f1bd93d9 │    • libxkbcommon ﾏ1.13.3-1  ｵ  ﾆ  ﾕ    ﾀ ﾜﾗ    ﾏ    ｾﾎﾑ  ﾖﾘ ﾂ   ﾅ  ﾓ      │ ↑↓    Eintrag wählen                │
+c561921a │    • python-filelｽﾃｷ ｵ       ｼ  ﾗ  ﾌ  ━ ﾖ  ｾ   ｸﾕ    ﾜﾙﾀ  ｲﾅ ｳ             │ Enter Auswählen                     │
+98120aac │    ｲ    ｻ  ﾚ      ﾏ  ｷ          ｴ  ｲ   ╱ｸ ▒▒▒▒▒ﾌｸ    ﾇｱﾛ  ﾑﾗ ｵ ｲ           │ Rück  Eintrag zurücksetzen          │
+a259db4a │    ﾁ    ﾔ  ﾓ ｳ       ﾐ      ｹ      ｲ  ▒▒▒▒▒▒▒▒▒ｹ     ﾌﾀﾁ  ﾁｴ ﾜ ｶ           │ F2    Sprache                       │
+abbf961e │    ﾚ    ｷ  ｴ ｽ       ｷ      ｿ      ﾁ▒▒▒▒▒▒▒▒▒▒▒ﾊ      ﾁ   ｱ  ﾊ ﾂ           │ F5    Volle Demo                    │
+f6d383e1 │         ﾓ  ﾊ ｾ       ﾄ      ｻ                  ﾃ          ｼ  ﾓ ｴ      ﾅ    │ F9    Standardwerte                 │
 8e75f634 │    ─────────────────────────────────────────────────━────────────────────  │ F10   Speichern & Beenden           │
 d0ca4e70 │    8/11 Pakete                                                             │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 116x30, 0 wraps
-039c e593 54e4 e593 e593 4192 e593 5095
+cf0a 2b43 d2dd 2b43 2b43 0618 2b43 8a5a
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 74f20403 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -384,19 +384,19 @@ fdae79fc │                    ｲｳ              ﾓﾌｾｲｿﾚ          
 029a9c46 │                    ﾌｱ                    ﾚｵ        ﾋﾛ      ﾇﾃ              │                                     │
 a9b89746 │                  ﾅﾐ        ｶｷﾈｺ          ｳﾐ  ｹﾔﾅﾛ  ｸｸ      ﾒﾙ              ├─────────────────────────────────────┤
 bfeeb71a │                  ｵﾌ        ｷｴﾄﾐ  ｿｺﾐﾂｺｽﾍｶ    ﾜﾌﾎﾍ    ﾘｹﾚﾕｾﾉ                │ →←    Reiter wählen                 │
-37df9836 │                             linux · neuer Kernel                           │ ↑↓    Eintrag wählen                │
-131a2104 │                                                                            │ Enter Auswählen                     │
-e47c0dbb │                                     ｱｹ   ｷﾊ                                │ Rück  Eintrag zurücksetzen          │
-0edc3e36 │                            ﾌｱﾘﾚﾒｴｻｴﾇﾒｶｹﾚﾎｹｼｱﾘﾁｹﾑﾘﾜ                         │ F2    Sprache                       │
-b1137026 │                         ﾐｹﾈﾗｵﾃﾊﾕﾎｺﾐﾜﾕｺｽﾎｵｱｾﾍｴｳﾘﾚｱﾅﾈﾀﾍ                      │ F5    Volle Demo                    │
-6693534d │                            ｱﾆｱｷﾎｸﾀﾐｶﾘｼｿﾑﾎﾜｶﾘﾎﾈｴﾜﾄﾀ                         │ F9    Standardwerte                 │
+f59c8662 │                                                                            │ ↑↓    Eintrag wählen                │
+7577ef96 │                             linux · neuer Kernel                           │ Enter Auswählen                     │
+0dc5fc7c │                                                                            │ Rück  Eintrag zurücksetzen          │
+6b44b083 │                                       ▒▒▒                                  │ F2    Sprache                       │
+e1e96b0e │                                 ▒▒▒▒▒▒▒▒▒▒▒▒▒                              │ F5    Volle Demo                    │
+2569e50e │                                ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                             │ F9    Standardwerte                 │
 8e277770 │    ─────────────────────────────────────────────────────────────────────━  │ F10   Speichern & Beenden           │
 78da61e7 │    ✓ 11 von 11 Paketen · 11 aktualisiert · 7 Hooks · Neustart empfohlen    │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 116x30, 0 wraps
-e9af ee56 7b76 a572 1f2a f3a3 6f9f 1890
+f08c e6bb 9d7a fce6 3a88 44c6 223a 0fc7
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 74f20403 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -417,12 +417,12 @@ fdae79fc │                    ｲｳ              ﾓﾌｾｲｿﾚ          
 029a9c46 │                    ﾌｱ                    ﾚｵ        ﾋﾛ      ﾇﾃ              │                                     │
 a9b89746 │                  ﾅﾐ        ｶｷﾈｺ          ｳﾐ  ｹﾔﾅﾛ  ｸｸ      ﾒﾙ              ├─────────────────────────────────────┤
 bfeeb71a │                  ｵﾌ        ｷｴﾄﾐ  ｿｺﾐﾂｺｽﾍｶ    ﾜﾌﾎﾍ    ﾘｹﾚﾕｾﾉ                │ →←    Reiter wählen                 │
-37df9836 │                             linux · neuer Kernel                           │ ↑↓    Eintrag wählen                │
-131a2104 │                                                                            │ Enter Auswählen                     │
-e47c0dbb │                                     ｱｹ   ｷﾊ                                │ Rück  Eintrag zurücksetzen          │
-d23efb84 │                            ｷﾍﾄﾛﾕﾘﾐｹﾒﾒｶｹﾄﾎｹｼﾏｿﾖﾇﾖｽｵ                         │ F2    Sprache                       │
-05ef7bb2 │                         ﾘﾏﾏﾑﾃﾜﾜﾉｳﾒﾍﾋﾂｺｽﾎｵｱｾｹｼﾅｳｴﾎｿｹﾐﾖ                      │ F5    Volle Demo                    │
-d69054b7 │                            ﾍﾐｽﾌﾒﾒｿﾛﾑﾘﾔﾓﾚﾇｳｷｹｱｻｹｷｽｱ                         │ F9    Standardwerte                 │
+f59c8662 │                                                                            │ ↑↓    Eintrag wählen                │
+7577ef96 │                             linux · neuer Kernel                           │ Enter Auswählen                     │
+0dc5fc7c │                                                                            │ Rück  Eintrag zurücksetzen          │
+6b44b083 │                                       ▒▒▒                                  │ F2    Sprache                       │
+e1e96b0e │                                 ▒▒▒▒▒▒▒▒▒▒▒▒▒                              │ F5    Volle Demo                    │
+2569e50e │                                ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                             │ F9    Standardwerte                 │
 8e277770 │    ─────────────────────────────────────────────────────────────────────━  │ F10   Speichern & Beenden           │
 78da61e7 │    ✓ 11 von 11 Paketen · 11 aktualisiert · 7 Hooks · Neustart empfohlen    │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
@@ -528,7 +528,7 @@ c36b3e66 ╰──────────────────────�
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == arcade again · 116x30, 0 wraps
-e8a2
+08ec
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 a7d719b7 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -726,7 +726,7 @@ c36b3e66 ╰──────────────────────�
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 116x30, 0 wraps
-baba a0f5 4a70 0da9
+98c9 45c4 f5c8 334b
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 619430cb    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 1a739137 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -735,12 +735,12 @@ d80af736 │                                                                    
 27948bab │  · Still       nur Kopfzeilen und Balken                                   │ Verarbeiten auf und glüht nach.     │
 2231ecf8 │  · Standard    das Bild des Themes, ohne Bildröhre                         │ In mohawk-ii schmieden die Pakete   │
 902bb74a │  • Kino        alles an, mit Bildröhre                                     │ stattdessen die Λ-Klinge, in        │
-e96457b4 │                                                                            │ matrix holen sie ein weißes         │
-36afe941 │ Funktionen                                                                 │ Kaninchen aus dem Regen, in         │
-03aacc4f │ ──• Manifest vor dem „Ja“      an                                          │ nachleuchten sind sie Nadeln auf    │
-41721d61 │ ──• Download-Gesamtbild        an                                          │ der Zeitachse, in umbra ist jedes   │
-ccf8d1d6 │▎──• Installations-Mosaik       an                                          │ ein Stück des Rings, in railgun     │
-645cbf95 │ ──• Hook-Bühne                 an                                          │ ein Schuss in der Schusstafel, in   │
+2acda9a8 │                                                                            │ matrix läuft ihnen ein weißes       │
+64679ba9 │ Funktionen                                                                 │ Kaninchen nach, in nachleuchten     │
+941c025f │ ──• Manifest vor dem „Ja“      an                                          │ sind sie Nadeln auf der             │
+92c5ad96 │ ──• Download-Gesamtbild        an                                          │ Zeitachse, in umbra ist jedes ein   │
+c2dc2688 │▎──• Installations-Mosaik       an                                          │ Stück des Rings, in railgun ein     │
+b44e50ff │ ──• Hook-Bühne                 an                                          │ Schuss in der Schusstafel, in       │
 77debe47 │ ──• Lagebericht am Ende        an                                          │ thermoptik lassen sie ein           │
 6651fa28 │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │ geschmolzenes Bild erstarren, in    │
 c6578df7 │                                                                            │ crt84 fangen sie die Zeilen einer   │

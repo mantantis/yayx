@@ -1,16 +1,16 @@
 == makepkg · 100x40, 0 wraps
 5eea 53fa 53fa 53fa d2ff 4da2 7db4 918b 37c2 364e 1d8c 23e1 0a7a 3862 3c0b d510 d510 d510 e1e3 39f4 c6dc cd82 dc1e e795
-b212 d652 7b47 91b0 e22d e91b a4bb 947e aaa6 164d db9b bd71 2086 a240 8f94 b89d 24a8 9be2 6e61 a236 f5d6 8f5d cb9e 5d99
-0042 7083 7916 9f9d 779b 91d2 c7bd d754 28f3 31a0 96eb 8894 7459 634d 3b0c 586a ca1e 69dc 7670 3ed3 c2ef 8096 eff2 d44f
-9c06 1790 e0fa 8cc2 c216 20ad e8e8 84a3 a740 1916 7aec 0906 0bc5 88f6 77ce 7be1 3eba 4565 54e7 ae8d 76f5 1b11 120f 856b
-d72a e273 eda5 fbfc 4a78 5224 16b1 81f5 77f3 8b99 6a86 f091 0b5d 6c57 ca8d 9410 445c 7009 b536 90c9 69ca 800f 2089 807f
-d4c7 120c b91f ae7d aff5 793c cc58 22b7 ec39 d09a a3e9 0c14 36b7 cdba 1431 b56d 51a9 9a3d 30a1 a79f 6354 0f3c 28de b956
-58ff 366c c183 44d5 efcf ec54 6c20 22a7 675d b821 fb4a 6ad4 8ec2 ca24 5c6d 32a2 338e b399 aa72 3c85 0826 b9a0 f5b5 34ce
-6998 c3b0 4bc9 4045 3ea0 57e3 b312 f04e 1b1c 9e12 ff87 72ae fd42 787e 374e 374e 374e 374e 374e 374e 2eba e200 b41a 92cb
-33fd 3c73 8879 8879 8879 8879 25e2 2784 ab90 4160 3b75 1d2d b68c 847e fe41 de09 de09 5fef 5fef 5fef 5fef 5fef 5fef 8dac
-1c0f cd72 7d8b b955 ff9e 2c6c 2c6c 2c6c 2b5e ac91 82b6 537b b67e 4634 1007 9616 8ffc fd6a f6d7 de77 1065 c80a ef4e 1536
-ca31 5541 6fb4 4682 3b70 bdc9 a0b7 8a02 23b9 23b9 3c2a e739 9ad9 e424 3a97 f5de cfdd 15bf 80c9 c704 d600 56bb 45f0 e96f
-0dbf eb5d 314e ce2a d18e
+b212 d652 7b47 91b0 e22d e91b a4bb 947e aaa6 164d db9b 51a1 6d67 1cb4 7c60 ec28 3370 6a32 e460 1012 faa4 fa95 505e 7414
+9b33 fdf2 5438 15f8 42ca b74c 64d0 a63f 2593 8424 03f4 ab51 4ddf 2d3e 5fc7 d06a 4926 d6c9 9f93 7c26 4c54 3372 c712 85b7
+0148 ab2a c8af 8a01 5957 d088 2e7b 5f1a 6262 8e4b 4bd2 06f7 e96b 1447 efff 8fc1 a961 2a04 0389 a764 737c a227 5e87 cc05
+d85a 3403 3afd 39ae 6354 0334 14a5 e28f 0825 fe82 4964 dc29 1db3 39a2 af2a 4bfb 1ea3 27bf 1259 2658 61a4 ab54 f86a b5f5
+fd20 532c 8342 3523 5683 c341 64fe 91cb fbc9 d31c 90f1 b949 c4b3 e24f 2494 d574 6626 b3b8 477d 8039 fc11 fe96 fb65 18c6
+2d6b 5202 a863 2d1b ab10 6bce 65e0 5b75 17ed b809 3c60 fadd 5745 2f88 2763 9608 b08d 5a4d 608f 5ea6 1214 d77a 1a9c 15a7
+9a61 e145 a0fc 367c 020d b6fa c6e8 7968 2951 4739 3a1e f41b 1d41 4cf8 a8a1 a8a1 a8a1 a8a1 a8a1 a8a1 9afc 8d14 3955 564c
+0f98 19dd b526 b526 b526 b526 f3ae 9c4e eda4 6013 ed8b 0bd8 8269 e3ae 3491 7a0a 7a0a 279a 279a 279a 279a 279a 279a 7078
+e8de 6deb 890e 7349 242b 0ebd 0ebd 0ebd fea8 c430 8621 ab90 e7fa 7c4f ce0c b026 3bfd 7231 7f30 fef3 cd0c d4f4 ab98 f98b
+30b5 a34a e3e2 b907 cea2 0551 8593 7ff7 0ad8 0ad8 4d6c 60cd 7368 525f a311 d078 f82e 8aec 8e86 f17a 188c 083a 5090 5283
+2ccb 8498 d8c2 b769 005e
 605521e5 ▍SYNC    Paketdatenbanken werden synchronisiert …
 6111a583          core ist aktuell
 568bf5a6          extra ist aktuell
@@ -83,7 +83,6 @@ e2bde459
 1f4db95f ▍HOOKS   Post-transaction-Hooks werden gestartet …
 30396896    ⏻ Arming ConditionNeedsUpdate
 e2bde459
-e2bde459
 60595927                            ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ
 3430772f                                    ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ
 55e5ef66                                  ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ
@@ -94,14 +93,8 @@ b6d0f170                              ｵﾌ        ｷｴﾄﾐ  ｿｺﾐﾂ�
 e2bde459
 51f62964                                         linux · neuer Kernel
 e2bde459
-016adf2a                                                 ｱｹ   ｷﾊ
-d868c92d                                                 ﾒｶｹ ﾎｹｼ
-ec66e784                                                  ｺｽﾎｵｱｾ
-6db109c8                                     ｱｺﾕｷｻﾃﾘｹﾌﾆﾊｶﾔｿﾔｲﾇﾇｳｷｽﾋﾚｼﾂﾁﾉﾖﾀ
-af01b985                                ﾑﾌﾌｵﾊﾃﾕﾑﾀﾊｾﾄﾓｵﾎﾕﾘﾖﾈｲｿﾌｶｼﾌﾒﾎﾖﾍﾂﾎﾜｿﾖﾆﾀｻﾖﾊ
-9f8ccb1c                               ﾚﾍﾖﾊﾖｼﾂﾍﾊﾄｽｴﾌｻﾔﾈｽﾀﾄﾇｱｻｷｺｹﾔｵﾙﾋｴﾓﾇﾆｽﾃﾜｿﾛﾌﾄﾉ
-d3a3c4ca                                ﾏﾁﾔﾑｴﾍｾｻﾙｶﾒｱｺﾐｷﾔﾗｻﾕﾄｸﾌﾗﾊﾛｴｾﾚｹﾔﾇｼﾖﾀﾖﾗﾗﾗﾓ
-59ab4c96                                     ﾊﾗﾊｻｳﾂﾃﾐﾒﾑﾇｽﾗｻﾇｱﾈﾚｶﾀｺﾆﾃﾘｷﾜﾌﾖﾚ
-e2bde459
+570b87a2                                                    ⣶⡄
+c6db529c                                            ⢀⣠⣤⣤⠤⠶⠶⠶⣿⣷⡤⣤⣤⣄⡀
+2f16aad2                                            ⠘⠓⠶⠶⠶⠶⠶⠶⠿⠿⠷⠶⠶⠚⠃
 58438c4c    ──────────────────────────────────────────────────────────────────────────────────────────────━
 4b6e068e    ✓ 13 von 13 Paketen in 00:15 · 11 aktualisiert · 2 neu · 8 Hooks · Neustart empfohlen

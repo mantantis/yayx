@@ -297,9 +297,31 @@ pub const Pixels = struct {
     pub const Still = struct { w: usize, h: usize, px: []const u8 };
 
     pub fn film(p: *Pixels, a: Allocator, m: Still, cols: usize, rows: usize, final: bool) Error![]const []const u8 {
+        const s = try p.sprite(a, m, cols, rows, final);
+        return prefix(a, try place(a, s.id, cols, rows), s.head);
+    }
+
+    /// The same for a picture whose cells stand between others, each of them placed with `cellOf`.
+    /// `head` has to be on its way before they are.
+    pub const Sprite = struct {
+        id: u32,
+        head: []const u8,
+
+        pub fn color(s: Sprite) Rgb {
+            return .{ .r = @intCast(s.id >> 16), .g = @intCast(s.id >> 8 & 255), .b = @intCast(s.id & 255) };
+        }
+
+        /// Named in full up to column 15. From there on it has to follow the one before it.
+        pub fn cellOf(a: Allocator, col: usize, row: usize) Error![]const u8 {
+            return if (col < marks.len) std.mem.concat(a, u8, &.{ placeholder, marks[row], marks[col] }) else placeholder;
+        }
+
+        pub const named = marks.len;
+    };
+
+    pub fn sprite(p: *Pixels, a: Allocator, m: Still, cols: usize, rows: usize, final: bool) Error!Sprite {
         const t = try p.turn(a, &p.film_slot, 4, std.hash.Wyhash.hash(cols * 100 + rows, m.px), final);
-        const lines = try place(a, t.id, cols, rows);
-        if (!t.draw) return lines;
+        if (!t.draw) return .{ .id = t.id, .head = "" };
         var body: std.Io.Writer.Allocating = try .initCapacity(a, 64 * 1024);
         p.pack(&body.writer, m.px) catch return error.OutOfMemory;
         var head: Buf = .empty;
@@ -307,7 +329,7 @@ pub const Pixels = struct {
         const enc = std.base64.standard.Encoder;
         const s = enc.encode(try a.alloc(u8, enc.calcSize(body.written().len)), body.written());
         try parts(a, &head, s, try text.fmt(a, "a=T,f=32,o=z,s={d},v={d},i={d},U=1,c={d},r={d},", .{ m.w, m.h, t.id, cols, rows }), "");
-        return prefix(a, lines, head.items);
+        return .{ .id = t.id, .head = head.items };
     }
 
     fn pack(p: *Pixels, w: *std.Io.Writer, bytes: []const u8) std.Io.Writer.Error!void {

@@ -7,13 +7,13 @@ f74c c976 6b88 0589 23fc 0e76 8ca1 3afe 5441 99bc f6e4 755f 2491 e640 c64a 01a3 
 1b34 c646 1e39 8a64 313f 439d d3c8 3c40 8639 84c8 e7bf 3e14 9f40 6bfc d3c4 a763 d988 c525 0bf4 127e 8c8f 984b b73b 3a4f
 ddc7 ae35 7eea a68e cfff ea36 a072 1ed8 1db3 1b7b 38f5 66fc 7fb5 ebd0 2993 020a 2b59 5eaf 74b0 1f81 f697 f319 3de4 719e
 050c d183 9dc5 93c4 55c2 1efb 374d d97f 8582 ef90 6985 9964 b094 43dd a7a4 fd77 2273 8bd5 a409 d5b0 941b b4dd 62fa d7a1
-a6bb a274 c322 a55d 0b5c 55ce f4c5 b49c 79c5 d0e6 ffb5 4ec9 8b54 055c 36dd e128 01b7 d3ce df27 11ad b4fe dc5f d36f 05cc
-3c3a 7f48 d66f 8928 5b40 2cdd 1745 04b6 5ab6 1408 b17a f5a3 f7b2 22ae d6d0 06cb 9b64 c755 9005 fec0 c2d5 f0ea cc91 673f
-1514 9b21 caef 87aa 54a9 11f5 5091 b8d1 71f1 d512 9578 a79b bd2a 29f8 5efc bd63 480c d2fa 2606 96e1 9602 80b8 ad11 8a41
-65cf 76d8 dc9b f8f0 0408 764d d9ed e517 caed ca22 c903 ae0f 2caa f183 0409 90a2 23d6 131d ac48 e259 6405 4ab3 c323 a6a8
-d2aa 85e7 480b 8bf1 7486 a4d9 f746 8501 205f b81c 1af3 7e9d 5acc f806 8ba0 2d7a 178e 4e23 aaaf 81c8 0854 650b b13d 9aa4
-e634 98fc d6de 3ab2 1d80 086e 068f fcdb f649 8608 14cc f412 7557 2f8f b44d 85cf 3b48 d196 5df4 5180 c81d 4b65 0bf1 e90d
-45f6 22c5 f94e 15eb 6195 d2ae 034c d7d6 c387 5a81 be41 7ebf 8234 74f9 3702 7e0f d018 e459 9d90
+a6bb a274 c322 a55d 0b5c 55ce f4c5 b49c 79c5 d0e6 ffb5 4ec9 8b54 055c 41da 1540 398e 1d6d 6452 58eb 1dec 80d7 bffa a733
+a172 697b da25 85fe ad76 5fca 63fc 0a91 13dd c5f5 5006 8773 ac5a f7c7 4c3c 91e8 5dad 38a8 8279 6fcd 32ae a450 66e6 137c
+5d80 dd33 e474 ef31 e22a 6f00 62db ec75 4e39 f1f7 6fa3 0922 34c1 6ad2 0d90 4283 e136 0e92 3fa2 43a0 2fa3 c180 36f4 5f70
+cd63 95a4 7f58 e775 3a55 a0e1 d7da ee34 b5ee 5609 eddc a177 3259 67e3 43c2 dd79 7aaf b5bd a380 2d4d dc7d 57fe d9ba 5df8
+07af 72d9 d6b7 73fe d0cc 2554 276c 4709 4dc8 fe9f 4006 d799 21a7 4ec1 a2a8 c07e 8afd e400 91d1 9143 0dbf ffe1 636d 5ef4
+54a3 e2c8 13b8 d99e 4be3 1828 460c d8cb 0fe4 1c95 fe79 8f31 6d46 dcd3 0ca2 8e13 9920 3acd 8b91 543f e994 755d 781e bb20
+25f5 196d 581a 1cd8 ec17 ec5a 158f 02b0 c7f7 cc2b 71e8 3d81 19ca 5410 9388 5613 a9f0 e459 bce5
 22c80566 YAYX  matrix · yay -Syu
 605521e5 ▍SYNC    Paketdatenbanken werden synchronisiert …
 49bfbb6a          core                 842,1 KiB  38,4 MiB/s 00:00  ────────────────────────────────◉ 100%
@@ -70,7 +70,6 @@ f2136403    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉
 a99347d6    ⊙ Signing EFI binaries                  ◉ versiegelt
 5253b5d8    ◎ Performing snapper post snapshots for the following configurations  Schnappschuss #2432 root
 e2bde459
-e2bde459
 03a50b55                             ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ
 3b3997f9                                     ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ
 2bd7b420                                   ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ
@@ -81,15 +80,9 @@ f9be38a4                                 ｲｳ              ﾓﾌｾｲｿﾚ 
 e2bde459
 f09a81c4                                          linux · neuer Kernel
 e2bde459
-5c2ed0c4                                                  ｱｹ   ｷﾊ
-0ffd3f19                                                  ﾒｶｹ ﾎｹｼ
-3decf93e                                                   ｺｽﾎｵｱｾ
-09082012                                      ﾀﾕﾚﾇﾒｼｻﾆｶﾁﾉｹｲﾍﾔｲﾇﾇｳｽｺﾆｳﾀｻｸﾑﾎｻ
-99877b5c                                 ｿｹﾜｸﾚﾁﾀﾐｷﾚﾂｷｻﾔﾎｾﾜｷｵｲｿﾌｶｼﾌﾜﾗｳﾂｹﾁﾂﾎﾚﾖﾛﾃｷｾ
-d88c69d6                                ﾓﾓｱﾔｻﾅﾖﾖﾆｲﾉｶｺｹｻﾇﾌｳｴﾇｱｻｷｺｹﾔｾﾊｺｴﾙﾆﾏﾒﾌｷﾇﾋﾜｺﾔ
-66a74fad                                 ﾄﾑｲﾈﾔﾅｽﾅﾆﾍﾔﾓﾃﾆﾒﾆﾆｹﾛﾔｴｿﾗｲﾓﾈﾋﾚﾖﾓﾐｻｿﾇﾒﾛﾘｴﾖ
-fd4b14b9                                      ｹｺｽﾁｾﾇﾄﾜｲｹﾁｹｱﾘｸﾈﾛｾｶｱﾂﾆﾏﾛﾎｾﾔﾏﾑ
-e2bde459
+bd0d80a0                                                    ▒▒▒
+986cc33c                                              ▒▒▒▒▒▒▒▒▒▒▒▒▒
+2b2c0e02                                             ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 24127049    ───────────────────────────────────────────────────────────────────────────────────────────────━
 902c9391    ✓ 11 von 11 Paketen in 00:14 · 11 aktualisiert · 7 Hooks · Neustart empfohlen
 a9016df5 ╭─ REPORT · 1,7 GiB frei machbar ───────────────────────────────────────────╮
