@@ -8,13 +8,16 @@ All notable changes to yayx are documented here. The format follows
 
 ### Added
 - Effects for `nachleuchten`: usual time, a dashed line to where the hook at work comes down on other days, and what took longest, with name, seconds and share below its arc. Both are on by default. In the config they are `nachleuchten_usual` and `nachleuchten_names`.
+- Effects for `umbra`: earlier updates, diamond ring and exit status, all on by default. In the config they are `umbra_history`, `umbra_diamond` and `umbra_exit`.
 
 ### Changed
 - Theme `nachleuchten` is drawn anew and shows where the time went: the whole run on one axis of seconds, every download, check, hook and AUR build an arc of light that is wider and higher the longer it took, every package a needle as high as it is large. Waiting for your answer does not count. There is no opening any more, and the picture comes to rest within a second.
+- Theme `boss-hp` is now called `umbra`, is drawn anew and answers what the big one is and how much of it is left: a black sun with a file beside it. Every ray of the corona is an earlier update of that package from pacman's log, the ring is what is left to download, install and run, piece by piece. The file has versions, size, how often the package was here and how many days usually lie between, and at the end whether a reboot is due. There is no opening any more, and the picture comes to rest within a second. A failed run leaves a crack in the ring, with exit status, reason and the version that stays installed. The old name still works, in the config, in `YAYX_THEME` and with `--theme`, and the next save writes the new one.
 - The setup and `--themes` say what `railgun` and `nachleuchten` measure: both draw arcs, one for size, the other for time.
 
 ### Removed
 - The town, the tunnel and the motorcycle of `nachleuchten`, and with them `nachleuchten_paint`, `nachleuchten_tunnel`, `nachleuchten_slide`, `nachleuchten_rain` and `nachleuchten_traffic`. In an old config they are ignored.
+- The demon, the knight and the large words of `boss-hp`, and with them `boss_hp_gate`, `boss_hp_phase`, `boss_hp_felled`, `boss_hp_death`, `boss_hp_phantoms` and `boss_hp_messages`. In an old config they are ignored.
 
 ## [0.2.0] - 2026-12-29
 

@@ -57,9 +57,9 @@ pub fn phaseLine(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
             const hot = if (err) x.k.p.pink else if (p == .WARN) theme.amber else theme.night_red;
             return fmt(a, "{f}━{f}━{f}╸" ++ reset ++ bold ++ "{f}{s}" ++ reset ++ " {f}{s}" ++ reset, .{ shade(hot, 0.35), shade(hot, 0.7), lerp(hot, .white, 0.45), hot, try text.pad(a, tag, 7), x.k.tones.ink, body });
         },
-        .boss_hp => {
-            const hot = if (err) x.k.p.pink else if (p == .WARN) theme.amber else theme.boss_gold;
-            return fmt(a, "{f}† " ++ bold ++ "{s}" ++ reset ++ " {f}{s}" ++ reset, .{ hot, try text.pad(a, tag, 7), x.k.tones.ink, body });
+        .umbra => {
+            const hot = if (err) x.k.p.pink else if (p == .WARN) theme.amber else theme.umbra_gold;
+            return fmt(a, "{f}○ " ++ bold ++ "{s}" ++ reset ++ " {f}{s}" ++ reset, .{ hot, try text.pad(a, tag, 7), x.k.tones.ink, body });
         },
         .railgun => { // crosshair on amber phosphor
             const hot = if (err) x.k.p.pink else if (p == .WARN) theme.amber else theme.rail_amber;
@@ -102,7 +102,7 @@ pub fn alert(x: Ctx, p: Phase, body: []const u8) Error![]const u8 {
 pub fn column(t: theme.Theme) ?usize {
     return switch (t) {
         .matrix => 9,
-        .boss_hp => 10,
+        .umbra => 10,
         .nachleuchten, .crt84 => 11,
         .railgun, .thermoptik => 12,
         .arcade, .mohawk_ii, .random => null,
@@ -132,7 +132,7 @@ pub fn banner(x: Ctx, cmd: []const u8) Error![]const u8 {
     if (x.k.theme == .railgun) return fmt(x.a, "{f}─{f}┼{f}─ " ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}railgun · {s}" ++ reset ++ "\r\n", .{ shade(theme.rail_amber, 0.5), lerp(theme.rail_amber, .white, 0.45), shade(theme.rail_amber, 0.5), theme.rail_amber, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 23)) });
     if (x.k.theme == .thermoptik) return fmt(x.a, "{f}░{f}▒{f}█ " ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}thermoptik · {s}" ++ reset ++ "\r\n", .{ shade(theme.haze_pink, 0.6), theme.haze_pink, theme.haze_blue, theme.haze_blue, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 26)) });
     if (x.k.theme == .crt84) return fmt(x.a, "{f}A> " ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}crt84 · {s}" ++ reset ++ "\r\n", .{ shade(theme.crt_amber, 0.6), theme.crt_amber, theme.crt_glow, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 20)) });
-    if (x.k.theme == .boss_hp) return fmt(x.a, "{f}† " ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}boss-hp · {s}" ++ reset ++ "\r\n", .{ theme.boss_red, theme.boss_gold, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 21)) });
+    if (x.k.theme == .umbra) return fmt(x.a, "{f}○ " ++ bold ++ "{f}YAY{f}X" ++ reset ++ "  {f}umbra · {s}" ++ reset ++ "\r\n", .{ theme.umbra_red, theme.umbra_gold, c.pink, x.k.tones.dim, try text.fit(x.a, cmd, @max(10, x.cols -| 21)) });
     const shown = if (text.count(cmd) > 44) try fmt(x.a, "{s}...", .{cmd[0..text.offset(cmd, 41)]}) else cmd;
     const bar = try fmt(x.a, "{f}│" ++ reset, .{c.track});
     return fmt(x.a, "{f}╭─" ++ reset ++ " {s} " ++ bold ++ "{f}Λ YAYX" ++ reset ++ " {s} {f}{s}" ++ reset ++ " {s} {s} {s} \x1b[2m{f}{s}" ++ reset ++ "\r\n", .{

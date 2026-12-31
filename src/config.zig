@@ -57,7 +57,7 @@ pub const Theme = enum {
     mohawk_ii,
     arcade,
     railgun,
-    boss_hp,
+    umbra,
     matrix,
     nachleuchten,
     thermoptik,
@@ -68,7 +68,7 @@ pub const Theme = enum {
         .mohawk_ii,
         .arcade,
         .railgun,
-        .boss_hp,
+        .umbra,
         .matrix,
         .nachleuchten,
         .thermoptik,
@@ -79,7 +79,7 @@ pub const Theme = enum {
     pub fn keyName(self: Theme) []const u8 {
         return switch (self) {
             .mohawk_ii => "mohawk-ii",
-            .boss_hp => "boss-hp",
+            .umbra => "umbra",
             else => @tagName(self),
         };
     }
@@ -91,7 +91,8 @@ pub const Theme = enum {
 
     pub fn parse(raw: []const u8) ?Theme {
         if (std.ascii.eqlIgnoreCase(raw, "mohawk_ii")) return .mohawk_ii;
-        if (std.ascii.eqlIgnoreCase(raw, "boss-hp") or std.ascii.eqlIgnoreCase(raw, "boss_hp")) return .boss_hp;
+        // its name in 0.2.0 and before
+        if (std.ascii.eqlIgnoreCase(raw, "boss-hp") or std.ascii.eqlIgnoreCase(raw, "boss_hp")) return .umbra;
         inline for (all) |t| {
             if (std.ascii.eqlIgnoreCase(raw, t.keyName())) return t;
         }
@@ -117,7 +118,7 @@ pub const Theme = enum {
             .mohawk_ii => Text.in(.{ .en = "One run, one drawing: mountains of light, the Λ blade", .de = "Ein Lauf, eine Zeichnung: Lichtgebirge, Λ-Klinge" }, l),
             .arcade => Text.in(.{ .en = "A pixel yak, four bugs, coffee & a combo", .de = "Ein Pixel-Yak, vier Bugs, Kaffee & Combo" }, l),
             .railgun => Text.in(.{ .en = "How large? Every package a shot onto its size, as computed in 1984", .de = "Wie groß? Jedes Paket ein Schuss auf seine Größe, gerechnet wie 1984" }, l),
-            .boss_hp => Text.in(.{ .en = "Your packages, a fog gate and a boss with three bars", .de = "Deine Pakete, eine Nebelwand und ein Boss mit drei Balken" }, l),
+            .umbra => Text.in(.{ .en = "What is the big one, and how much of it is left?", .de = "Was ist der dicke Brocken, und wie viel davon ist noch übrig?" }, l),
             .matrix => Text.in(.{ .en = "Rain that knows something, and a white rabbit", .de = "Regen, der etwas weiß, und ein weißes Kaninchen" }, l),
             .thermoptik => Text.in(.{ .en = "Heat is the cloak: your system melts and sets again", .de = "Hitze ist die Tarnung: Dein System schmilzt und erstarrt neu" }, l),
             .crt84 => Text.in(.{ .en = "An amber PC of 1984 writes your packages to a diskette", .de = "Ein Bernstein-PC von 1984 schreibt deine Pakete auf Diskette" }, l),
@@ -148,12 +149,9 @@ pub const Config = struct {
     matrix_pills: bool = false,
     nachleuchten_usual: bool = true,
     nachleuchten_names: bool = true,
-    boss_hp_gate: bool = true,
-    boss_hp_phase: bool = true,
-    boss_hp_felled: bool = true,
-    boss_hp_death: bool = true,
-    boss_hp_phantoms: bool = false,
-    boss_hp_messages: bool = false,
+    umbra_history: bool = true,
+    umbra_diamond: bool = true,
+    umbra_exit: bool = true,
     railgun_rings: bool = true,
     railgun_mrsi: bool = false,
     railgun_mach: bool = false,
@@ -205,9 +203,9 @@ pub const Config = struct {
 
     pub fn applyProfile(self: *Config, p: Profile) void {
         self.setFx(switch (p) {
-            .quiet => .{ .matrix = .{ .rabbit = false, .burst = false, .wave = false }, .nachleuchten = .{ .usual = false, .names = false }, .boss_hp = .{ .gate = false, .phase = false, .felled = false, .death = false }, .railgun = .{ .rings = false }, .thermoptik = .{ .cold = false, .flare = false, .snap = false, .sensor = false }, .crt84 = .{ .memory = false, .sector = false, .reboot = false } },
+            .quiet => .{ .matrix = .{ .rabbit = false, .burst = false, .wave = false }, .nachleuchten = .{ .usual = false, .names = false }, .umbra = .{ .history = false, .diamond = false, .exit = false }, .railgun = .{ .rings = false }, .thermoptik = .{ .cold = false, .flare = false, .snap = false, .sensor = false }, .crt84 = .{ .memory = false, .sector = false, .reboot = false } },
             .standard => .{},
-            .cinema => .{ .matrix = .{ .bolts = true, .freeze = true, .rockets = true, .pills = true }, .boss_hp = .{ .phantoms = true, .messages = true }, .railgun = .{ .mrsi = true, .mach = true } },
+            .cinema => .{ .matrix = .{ .bolts = true, .freeze = true, .rockets = true, .pills = true }, .railgun = .{ .mrsi = true, .mach = true } },
         });
         switch (p) {
             .quiet => {
@@ -331,12 +329,9 @@ pub const Config = struct {
         matrix_pills,
         nachleuchten_usual,
         nachleuchten_names,
-        boss_hp_gate,
-        boss_hp_phase,
-        boss_hp_felled,
-        boss_hp_death,
-        boss_hp_phantoms,
-        boss_hp_messages,
+        umbra_history,
+        umbra_diamond,
+        umbra_exit,
         railgun_rings,
         railgun_mrsi,
         railgun_mach,
@@ -498,7 +493,7 @@ const testing = std.testing;
 test "config roundtrip preserves all fields" {
     var orig: Config = .{};
     orig.language = .de;
-    orig.theme = .boss_hp;
+    orig.theme = .umbra;
     orig.applyProfile(.cinema);
     orig.report_always_full = true;
 
@@ -544,6 +539,18 @@ test "a theme that is gone gives way to the default, and the rest stays" {
         try testing.expectEqual((Config{}).theme, cfg.theme);
         try testing.expectEqual(lang_mod.Setting.de, cfg.language);
         try testing.expect(!cfg.manifest);
+    }
+}
+
+test "a theme that got another name is still found by the old one" {
+    for ([_][]const u8{ "boss-hp", "boss_hp", "Boss-HP", "umbra" }) |name| {
+        var b: [96]u8 = undefined;
+        const cfg = Config.parse(try std.fmt.bufPrint(&b, "theme = {s}\nboss_hp_gate = false\ntube = true\n", .{name}));
+        try testing.expectEqual(Theme.umbra, cfg.theme);
+        try testing.expect(cfg.tube);
+        const text = try cfg.format(testing.allocator);
+        defer testing.allocator.free(text);
+        try testing.expect(std.mem.indexOf(u8, text, "theme = umbra\n") != null and std.mem.indexOf(u8, text, "boss") == null);
     }
 }
 

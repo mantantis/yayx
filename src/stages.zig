@@ -15,7 +15,7 @@ const classic = @import("classic.zig");
 const film = @import("film.zig");
 const matrix = @import("matrix.zig");
 const night = @import("night.zig");
-const boss = @import("boss.zig");
+const umbra = @import("umbra.zig");
 const rails = @import("rails.zig");
 const thermo = @import("thermo.zig");
 const crt = @import("crt.zig");
@@ -76,7 +76,8 @@ pub const Run = struct {
     den: ?*matrix.Den = null,
     /// What took how long, for `nachleuchten`.
     film: ?*@import("exposure.zig").Film = null,
-    foe: ?boss.Foe = null,
+    /// Whom it is about, for `umbra`.
+    dossier: ?*umbra.Dossier = null,
     table: ?*@import("range.zig").Table = null,
 
     pub fn note(r: *Run, line: []const u8) Error!void {
@@ -301,7 +302,7 @@ pub const Download = struct {
     got: bool = false,
     rain: matrix.Rain = .{},
     ride: night.Ride = .{},
-    fight: boss.Fight = .{},
+    wane: umbra.Wane = .{},
     shot: rails.Clock = .{},
     haze: thermo.Clock = .{},
     scan: crt.Clock = .{},
@@ -335,6 +336,8 @@ pub const Download = struct {
         eta: []const u8 = "--:--",
         done: usize = 0,
         all: usize = 0,
+        /// pacman itself said how much there is.
+        whole: bool = false,
     };
 
     pub fn view(s: *Download, a: Allocator) Error!View {
@@ -367,7 +370,7 @@ pub const Download = struct {
         if (total) |t| {
             const n = lines.total(t.name).?;
             const rate = if (t.pct < 100) t.rate else out.rate;
-            out = .{ .items = items, .xfer = t.xfer, .rate = rate, .pct = t.pct, .eta = t.eta, .done = n.done, .all = n.all };
+            out = .{ .items = items, .xfer = t.xfer, .rate = rate, .pct = t.pct, .eta = t.eta, .done = n.done, .all = n.all, .whole = true };
         }
         return out;
     }
@@ -534,7 +537,7 @@ pub const Forge = struct {
     /// In the films the hooks belong to the same picture.
     after: ?Hooks = null,
     show: matrix.Show = .{},
-    fight: boss.Fight = .{},
+    wane: umbra.Wane = .{},
     shot: rails.Clock = .{},
     haze: thermo.Clock = .{},
     scan: crt.Clock = .{},

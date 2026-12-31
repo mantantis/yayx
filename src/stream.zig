@@ -1038,8 +1038,7 @@ pub const Stream = struct {
     fn closing(s: *Stream, code: u8) Error!void {
         const lit = s.lit;
         const x = s.ctx();
-        const why = tube.alarm(s.run.trouble);
-        const grave = if (s.mortal and code != 0 and !s.called_off) try film.grave(x, try fmt(x.a, "{s} · {s}", .{ why.head, why.line })) else null;
+        const grave = if (s.mortal and code != 0 and !s.called_off) try film.grave(x, &s.run, code) else null;
         s.mortal = false;
         if (s.phase == null and !lit and grave == null) return;
         s.phase = null;
@@ -1276,7 +1275,7 @@ test "one finale for everything, and only after the last build" {
             break :blk o;
         },
         bright,
-        boss_fight,
+        eclipse,
         rail_shot,
         meltdown,
         open_shutter,
@@ -1308,7 +1307,8 @@ test "one finale for everything, and only after the last build" {
             "11 upgraded · 2 new",
             "8 hooks",
             switch (o.theme) {
-                .boss_hp, .railgun, .nachleuchten => "linux · new kernel", // and then there may be no room for more
+                .umbra => "Reboot   due",
+                .railgun, .nachleuchten => "linux · new kernel", // and then there may be no room for more
                 else => "reboot recommended",
             },
         });
@@ -1520,10 +1520,10 @@ test "rescue shows what was held back, once" {
     try testing.expect(std.mem.endsWith(u8, Sink.got.items, head ++ last));
 }
 
-const bright: Options = .{ .theme = .matrix, .cols = 120, .rows = 40, .features = .{ .manifest = true, .download = true, .forge = true, .hooks = true }, .fx = .{ .matrix = .{ .rockets = true, .bolts = true, .freeze = true, .pills = true }, .boss_hp = .{ .phantoms = true, .messages = true }, .railgun = .{ .mrsi = true, .mach = true } } };
-const boss_fight: Options = blk: {
+const bright: Options = .{ .theme = .matrix, .cols = 120, .rows = 40, .features = .{ .manifest = true, .download = true, .forge = true, .hooks = true }, .fx = .{ .matrix = .{ .rockets = true, .bolts = true, .freeze = true, .pills = true }, .railgun = .{ .mrsi = true, .mach = true } } };
+const eclipse: Options = blk: {
     var o = bright;
-    o.theme = .boss_hp;
+    o.theme = .umbra;
     break :blk o;
 };
 const rail_shot: Options = blk: {
@@ -1582,9 +1582,8 @@ test "whoever fails is told so, whoever says no is not" {
         .{ .said = "", .full = false, .dead = false },
         .{ .said = ":: Proceed with installation? [Y/n] n\r\n", .dead = false },
     }) |way| for ([_]bool{ false, true }) |lit| {
-        var o = boss_fight;
-        o.fx.boss_hp.death = way.on;
-        o.fx.boss_hp.gate = false;
+        var o = eclipse;
+        o.fx.umbra.exit = way.on;
         o.tube = lit;
         const s: *Stream = try .create(testing.allocator, null, o);
         defer s.destroy();
@@ -1622,8 +1621,8 @@ test "the finale comes after a good run, and nobody has to wait for it" {
     const Way = struct { o: Options = bright, code: u8 = 0, hurry: bool = false, bow: bool = true, pictures: usize = 1 };
     var no_fx = bright;
     no_fx.fx.matrix = .{ .rabbit = false, .burst = false, .wave = false };
-    var not_felled = boss_fight;
-    not_felled.fx.boss_hp.felled = false;
+    var no_diamond = eclipse;
+    no_diamond.fx.umbra.diamond = false;
     var no_mrsi = rail_shot;
     no_mrsi.fx.railgun.mrsi = false;
     var no_snap = meltdown;
@@ -1645,10 +1644,10 @@ test "the finale comes after a good run, and nobody has to wait for it" {
         .{ .o = open_shutter, .pictures = 15 },
         .{ .o = open_shutter, .code = 1 },
         .{ .o = open_shutter, .hurry = true },
-        .{ .o = boss_fight, .pictures = 80 },
-        .{ .o = boss_fight, .code = 1 },
-        .{ .o = boss_fight, .hurry = true },
-        .{ .o = not_felled, .bow = false },
+        .{ .o = eclipse, .pictures = 15 },
+        .{ .o = eclipse, .code = 1 },
+        .{ .o = eclipse, .hurry = true },
+        .{ .o = no_diamond, .bow = false },
         .{ .o = rail_shot, .pictures = 60 },
         .{ .o = rail_shot, .code = 1 },
         .{ .o = rail_shot, .hurry = true },
@@ -1738,7 +1737,7 @@ test "damaged input in any size of window" {
             .fx = if (round % 2 == 0) .{} else .{
                 .matrix = .{ .rabbit = round % 4 == 1, .bolts = true, .freeze = true, .rockets = true, .pills = true },
                 .nachleuchten = .{ .usual = round % 4 == 1, .names = round % 4 == 3 },
-                .boss_hp = .{ .phase = round % 4 == 1, .phantoms = true, .messages = true },
+                .umbra = .{ .history = round % 4 == 1 },
                 .railgun = .{ .rings = round % 4 == 1, .mrsi = true, .mach = true },
             },
             .features = .{ .manifest = on, .download = on, .forge = on, .hooks = on },

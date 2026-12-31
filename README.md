@@ -113,9 +113,11 @@ package adds to the Λ blade, and pink appears only where you should look twice.
   <img src="assets/mohawk-ii.webp" alt="mohawk-ii in the middle of an upgrade: the finished download mountain and the half-forged blade at package 8 of 11" width="880">
 </p>
 
-Seven more come along, and `random` draws lots. Two of them are films of their own:
-`matrix` is code rain with a white rabbit in it, and in `boss-hp` the kernel waits under
-an eclipse with three health bars. If the run fails, you know the words. `nachleuchten`
+Seven more come along, and `random` draws lots. `matrix` is a film of its own: code rain
+with a white rabbit in it. `umbra` keeps a file on the big one of every run: a black sun
+whose corona is the history of that package from your own `pacman.log`, one ray per update,
+and whose ring is what is left to do. It knows how many updates came before, whether a reboot is
+due and when the next one is likely to come. `nachleuchten`
 leaves the shutter open for the whole run and shows where the time went: downloads, checks
 and hooks are arcs of light on an axis of seconds, the longer, the higher. A dashed line
 marks where a hook usually comes down, from your own `pacman.log`, and at the end the
