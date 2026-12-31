@@ -1279,7 +1279,7 @@ test "one finale for everything, and only after the last build" {
         boss_fight,
         rail_shot,
         meltdown,
-        night_ride,
+        open_shutter,
     }) |o| {
         errdefer std.debug.print("{t}\n", .{o.theme});
         const s: *Stream = try .create(testing.allocator, null, o);
@@ -1520,7 +1520,7 @@ test "rescue shows what was held back, once" {
     try testing.expect(std.mem.endsWith(u8, Sink.got.items, head ++ last));
 }
 
-const bright: Options = .{ .theme = .matrix, .cols = 120, .rows = 40, .features = .{ .manifest = true, .download = true, .forge = true, .hooks = true }, .fx = .{ .matrix = .{ .rockets = true, .bolts = true, .freeze = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true }, .boss_hp = .{ .phantoms = true, .messages = true }, .railgun = .{ .mrsi = true, .mach = true } } };
+const bright: Options = .{ .theme = .matrix, .cols = 120, .rows = 40, .features = .{ .manifest = true, .download = true, .forge = true, .hooks = true }, .fx = .{ .matrix = .{ .rockets = true, .bolts = true, .freeze = true, .pills = true }, .boss_hp = .{ .phantoms = true, .messages = true }, .railgun = .{ .mrsi = true, .mach = true } } };
 const boss_fight: Options = blk: {
     var o = bright;
     o.theme = .boss_hp;
@@ -1541,7 +1541,7 @@ const office: Options = blk: {
     o.theme = .crt84;
     break :blk o;
 };
-const night_ride: Options = blk: {
+const open_shutter: Options = blk: {
     var o = bright;
     o.theme = .nachleuchten;
     break :blk o;
@@ -1622,8 +1622,6 @@ test "the finale comes after a good run, and nobody has to wait for it" {
     const Way = struct { o: Options = bright, code: u8 = 0, hurry: bool = false, bow: bool = true, pictures: usize = 1 };
     var no_fx = bright;
     no_fx.fx.matrix = .{ .rabbit = false, .burst = false, .wave = false };
-    var no_slide = night_ride;
-    no_slide.fx.nachleuchten.slide = false;
     var not_felled = boss_fight;
     not_felled.fx.boss_hp.felled = false;
     var no_mrsi = rail_shot;
@@ -1644,10 +1642,9 @@ test "the finale comes after a good run, and nobody has to wait for it" {
         .{ .code = 1 },
         .{ .hurry = true, .pictures = 20 },
         .{ .o = no_rabbit, .hurry = true },
-        .{ .o = night_ride, .pictures = 60 },
-        .{ .o = night_ride, .code = 1 },
-        .{ .o = night_ride, .hurry = true },
-        .{ .o = no_slide, .bow = false },
+        .{ .o = open_shutter, .pictures = 15 },
+        .{ .o = open_shutter, .code = 1 },
+        .{ .o = open_shutter, .hurry = true },
         .{ .o = boss_fight, .pictures = 80 },
         .{ .o = boss_fight, .code = 1 },
         .{ .o = boss_fight, .hurry = true },
@@ -1740,7 +1737,7 @@ test "damaged input in any size of window" {
             .rows = rnd.intRangeAtMost(usize, 4, 60),
             .fx = if (round % 2 == 0) .{} else .{
                 .matrix = .{ .rabbit = round % 4 == 1, .bolts = true, .freeze = true, .rockets = true, .pills = true },
-                .nachleuchten = .{ .tunnel = round % 4 == 1, .rain = true, .traffic = true },
+                .nachleuchten = .{ .usual = round % 4 == 1, .names = round % 4 == 3 },
                 .boss_hp = .{ .phase = round % 4 == 1, .phantoms = true, .messages = true },
                 .railgun = .{ .rings = round % 4 == 1, .mrsi = true, .mach = true },
             },

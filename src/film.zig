@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mausmann. Additional terms (GPLv3 section 7) apply, see NOTICE.md.
 
-//! `boss-hp`, `matrix` and `nachleuchten` make one film of a whole run: something
-//! before it, the downloads, installation and hooks in the same picture, and a
-//! finale. `railgun` draws in the same place, but tells no story, and `thermoptik` is
-//! one picture that melts and sets again. `crt84` is a computer that writes a diskette
+//! `boss-hp` and `matrix` make one film of a whole run: something before it, the
+//! downloads, installation and hooks in the same picture, and a finale. `railgun` and
+//! `nachleuchten` draw in the same place, but tell no story, and `thermoptik` is one
+//! picture that melts and sets again. `crt84` is a computer that writes a diskette
 //! and starts from it. This is what the rest of the program needs to know about any of them.
 
 const Theme = @import("config.zig").Theme;
@@ -58,9 +58,8 @@ pub fn opens(x: Ctx) f64 {
     const fx = x.k.fx;
     return switch (which(x.k.theme) orelse return 0) {
         .matrix => if (fx.matrix.burst and matrix.burstFits(x)) matrix.burst_seconds else 0,
-        .night => if (fx.nachleuchten.paint and night.paintFits(x)) night.paint_seconds else 0,
         .boss => if (fx.boss_hp.gate and boss.gateFits(x)) @import("arena.zig").gate_seconds else 0,
-        .rails => 0,
+        .night, .rails => 0,
         .crt => if (fx.crt84.memory and crt.memoryFits(x)) crt.memory_seconds else 0,
         .thermo => if (fx.thermoptik.cold and thermo.coldFits(x)) thermo.cold_seconds else 0,
     };
@@ -69,9 +68,8 @@ pub fn opens(x: Ctx) f64 {
 pub fn opening(x: Ctx, t: f64) Error!List {
     return switch (which(x.k.theme) orelse return .empty) {
         .matrix => matrix.burst(x, t),
-        .night => night.opening(x, t),
         .boss => boss.opening(x, t),
-        .rails => .empty,
+        .night, .rails => .empty,
         .crt => crt.opening(x, t),
         .thermo => thermo.opening(x, t),
     };
@@ -117,7 +115,7 @@ pub fn finale(x: Ctx, s: *const stages.Forge, run: *const stages.Run) f64 {
     const fx = x.k.fx;
     return switch (which(x.k.theme) orelse return 0) {
         .matrix => matrix.finale(fx.matrix),
-        .night => if (fx.nachleuchten.slide) night.slide_seconds else 0,
+        .night => night.settle_seconds,
         .boss => if (fx.boss_hp.felled) boss.felled_seconds else 0,
         .rails => rails.finale(x, s, run),
         .thermo => if (fx.thermoptik.snap) thermo.snap_seconds else 0,

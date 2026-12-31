@@ -116,12 +116,12 @@ pub const Theme = enum {
         return switch (self) {
             .mohawk_ii => Text.in(.{ .en = "One run, one drawing: mountains of light, the Λ blade", .de = "Ein Lauf, eine Zeichnung: Lichtgebirge, Λ-Klinge" }, l),
             .arcade => Text.in(.{ .en = "A pixel yak, four bugs, coffee & a combo", .de = "Ein Pixel-Yak, vier Bugs, Kaffee & Combo" }, l),
-            .railgun => Text.in(.{ .en = "1984 fire control computer: capacitor bank and ballistic firing table", .de = "Feuerleitrechner von 1984: Kondensatorbank und Schusstafel" }, l),
+            .railgun => Text.in(.{ .en = "How large? Every package a shot onto its size, as computed in 1984", .de = "Wie groß? Jedes Paket ein Schuss auf seine Größe, gerechnet wie 1984" }, l),
             .boss_hp => Text.in(.{ .en = "Your packages, a fog gate and a boss with three bars", .de = "Deine Pakete, eine Nebelwand und ein Boss mit drei Balken" }, l),
             .matrix => Text.in(.{ .en = "Rain that knows something, and a white rabbit", .de = "Regen, der etwas weiß, und ein weißes Kaninchen" }, l),
             .thermoptik => Text.in(.{ .en = "Heat is the cloak: your system melts and sets again", .de = "Hitze ist die Tarnung: Dein System schmilzt und erstarrt neu" }, l),
             .crt84 => Text.in(.{ .en = "An amber PC of 1984 writes your packages to a diskette", .de = "Ein Bernstein-PC von 1984 schreibt deine Pakete auf Diskette" }, l),
-            .nachleuchten => Text.in(.{ .en = "A night ride: tail lights, a town and a tunnel", .de = "Nachtfahrt: Rücklichter, eine Stadt und ein Tunnel" }, l),
+            .nachleuchten => Text.in(.{ .en = "How long? Every step an arc of light over the time it took", .de = "Wie lange? Jeder Schritt ein Lichtbogen über seine Dauer" }, l),
             .random => Text.in(.{ .en = "Pick a different theme every run", .de = "Bei jedem Lauf ein anderes Theme" }, l),
         };
     }
@@ -146,11 +146,8 @@ pub const Config = struct {
     matrix_freeze: bool = false,
     matrix_rockets: bool = false,
     matrix_pills: bool = false,
-    nachleuchten_paint: bool = true,
-    nachleuchten_tunnel: bool = true,
-    nachleuchten_slide: bool = true,
-    nachleuchten_rain: bool = false,
-    nachleuchten_traffic: bool = false,
+    nachleuchten_usual: bool = true,
+    nachleuchten_names: bool = true,
     boss_hp_gate: bool = true,
     boss_hp_phase: bool = true,
     boss_hp_felled: bool = true,
@@ -208,9 +205,9 @@ pub const Config = struct {
 
     pub fn applyProfile(self: *Config, p: Profile) void {
         self.setFx(switch (p) {
-            .quiet => .{ .matrix = .{ .rabbit = false, .burst = false, .wave = false }, .nachleuchten = .{ .paint = false, .tunnel = false, .slide = false }, .boss_hp = .{ .gate = false, .phase = false, .felled = false, .death = false }, .railgun = .{ .rings = false }, .thermoptik = .{ .cold = false, .flare = false, .snap = false, .sensor = false }, .crt84 = .{ .memory = false, .sector = false, .reboot = false } },
+            .quiet => .{ .matrix = .{ .rabbit = false, .burst = false, .wave = false }, .nachleuchten = .{ .usual = false, .names = false }, .boss_hp = .{ .gate = false, .phase = false, .felled = false, .death = false }, .railgun = .{ .rings = false }, .thermoptik = .{ .cold = false, .flare = false, .snap = false, .sensor = false }, .crt84 = .{ .memory = false, .sector = false, .reboot = false } },
             .standard => .{},
-            .cinema => .{ .matrix = .{ .bolts = true, .freeze = true, .rockets = true, .pills = true }, .nachleuchten = .{ .rain = true, .traffic = true }, .boss_hp = .{ .phantoms = true, .messages = true }, .railgun = .{ .mrsi = true, .mach = true } },
+            .cinema => .{ .matrix = .{ .bolts = true, .freeze = true, .rockets = true, .pills = true }, .boss_hp = .{ .phantoms = true, .messages = true }, .railgun = .{ .mrsi = true, .mach = true } },
         });
         switch (p) {
             .quiet => {
@@ -332,11 +329,8 @@ pub const Config = struct {
         matrix_freeze,
         matrix_rockets,
         matrix_pills,
-        nachleuchten_paint,
-        nachleuchten_tunnel,
-        nachleuchten_slide,
-        nachleuchten_rain,
-        nachleuchten_traffic,
+        nachleuchten_usual,
+        nachleuchten_names,
         boss_hp_gate,
         boss_hp_phase,
         boss_hp_felled,

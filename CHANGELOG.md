@@ -6,6 +6,16 @@ All notable changes to yayx are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Effects for `nachleuchten`: usual time, a dashed line to where the hook at work comes down on other days, and what took longest, with name, seconds and share below its arc. Both are on by default. In the config they are `nachleuchten_usual` and `nachleuchten_names`.
+
+### Changed
+- Theme `nachleuchten` is drawn anew and shows where the time went: the whole run on one axis of seconds, every download, check, hook and AUR build an arc of light that is wider and higher the longer it took, every package a needle as high as it is large. Waiting for your answer does not count. There is no opening any more, and the picture comes to rest within a second.
+- The setup and `--themes` say what `railgun` and `nachleuchten` measure: both draw arcs, one for size, the other for time.
+
+### Removed
+- The town, the tunnel and the motorcycle of `nachleuchten`, and with them `nachleuchten_paint`, `nachleuchten_tunnel`, `nachleuchten_slide`, `nachleuchten_rain` and `nachleuchten_traffic`. In an old config they are ignored.
+
 ## [0.2.0] - 2026-12-29
 
 Six themes drawn anew, AUR builds as part of the picture in every theme, and real pixel graphics in Ghostty.

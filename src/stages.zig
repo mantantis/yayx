@@ -74,7 +74,8 @@ pub const Run = struct {
     /// When it began.
     t0: f64 = 0,
     den: ?*matrix.Den = null,
-    town: ?night.Town = null,
+    /// What took how long, for `nachleuchten`.
+    film: ?*@import("exposure.zig").Film = null,
     foe: ?boss.Foe = null,
     table: ?*@import("range.zig").Table = null,
 
@@ -124,6 +125,7 @@ pub const Stage = union(enum) {
     }
 
     pub fn finish(s: *Stage, x: Ctx, run: *Run, now: f64) Error!List {
+        defer if (run.film) |m| m.rest(now);
         return switch (s.*) {
             inline else => |*v| v.finish(x, run, now),
         };
@@ -159,7 +161,7 @@ pub const Checks = struct {
     haze: thermo.Clock = .{},
     scan: crt.Clock = .{},
 
-    fn feed(s: *Checks, x: Ctx, run: *Run, seg: Seg, _: f64) Error!Take {
+    fn feed(s: *Checks, x: Ctx, run: *Run, seg: Seg, now: f64) Error!Take {
         if (text.trim(seg.plain).len == 0) return .yes;
         const op = lines.op(seg.plain) orelse return takeMessage(seg);
         if (op.kind != null) return .no;
@@ -170,6 +172,7 @@ pub const Checks = struct {
                 return .yes;
             }
         }
+        if (try night.filmOf(x, run)) |m| try m.begin(run.keep, .{ .kind = .check, .name = name, .from = now });
         if (s.n < s.names.len) {
             s.names[s.n] = name;
             s.pcts[s.n] = op.pct;
@@ -531,7 +534,6 @@ pub const Forge = struct {
     /// In the films the hooks belong to the same picture.
     after: ?Hooks = null,
     show: matrix.Show = .{},
-    ride: night.Ride = .{},
     fight: boss.Fight = .{},
     shot: rails.Clock = .{},
     haze: thermo.Clock = .{},
@@ -553,12 +555,15 @@ pub const Forge = struct {
             }
             s.cur = op.i;
             const e = try s.items.getOrPut(run.keep, op.i);
-            if (!e.found_existing) e.value_ptr.* = .{
-                .kind = op.kind orelse .upgrade,
-                .name = try run.keep.dupe(u8, op.name),
-                .label = try run.keep.dupe(u8, op.label),
-                .pct = 0,
-            };
+            if (!e.found_existing) {
+                e.value_ptr.* = .{
+                    .kind = op.kind orelse .upgrade,
+                    .name = try run.keep.dupe(u8, op.name),
+                    .label = try run.keep.dupe(u8, op.label),
+                    .pct = 0,
+                };
+                if (try night.filmOf(x, run)) |m| try m.begin(run.keep, .{ .kind = .package, .name = op.name, .from = now });
+            }
             e.value_ptr.pct = op.pct;
             if (op.pct >= 100 and e.value_ptr.t1 == null) e.value_ptr.t1 = now;
             return .yes;
@@ -628,6 +633,7 @@ pub const Forge = struct {
     /// end. Null for whoever has no such line: then `finish` is next.
     pub fn brief(s: *Forge, x: Ctx, run: *Run, now: f64) Error!?List {
         if (!s.complete() or film.rows(x) == null) return null;
+        if (run.film) |m| m.rest(now);
         var out = try single(x, try film.brief(s, x, now) orelse return null);
         if (s.after) |*hooks| {
             const said = try hooks.finish(x, run, now);
@@ -792,13 +798,9 @@ pub const Hooks = struct {
             try s.close(x, run, now);
             const desc = try run.keep.dupe(u8, c.rest);
             s.n = @min(10_000, @max(s.n, c.n));
-            try s.hooks.append(run.keep, .{
-                .i = c.i,
-                .desc = desc,
-                .icon = icon(desc),
-                .t0 = now,
-                .usual = if (run.sys) |sys| sys.hookSeconds(desc) else null,
-            });
+            const usual = if (run.sys) |sys| sys.hookSeconds(desc) else null;
+            try s.hooks.append(run.keep, .{ .i = c.i, .desc = desc, .icon = icon(desc), .t0 = now, .usual = usual });
+            if (try night.filmOf(x, run)) |m| try m.begin(run.keep, .{ .kind = .hook, .name = desc, .from = now, .usual = usual });
             return .yes;
         };
         if (s.hooks.items.len == 0) return .no;
@@ -929,6 +931,10 @@ pub const Hooks = struct {
         if (h.t1 != null) return;
         h.t1 = now;
         if (h.failed) s.failed += 1;
+        if (run.film) |m| {
+            if (h.failed) m.fail();
+            m.rest(now);
+        }
         var line: text.Buf = .empty;
         try text.clip(&line, x.a, try hookLine(x, h, now), x.cols -| 1);
         try run.note(line.items);

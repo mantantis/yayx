@@ -93,7 +93,7 @@ const profiled = [_]Field{ .manifest, .download_graph, .install_mosaic, .hook_st
 
 const matrix_effects = [_]Field{ .matrix_rabbit, .matrix_burst, .matrix_wave, .matrix_bolts, .matrix_freeze, .matrix_rockets, .matrix_pills };
 
-const night_effects = [_]Field{ .nachleuchten_paint, .nachleuchten_tunnel, .nachleuchten_slide, .nachleuchten_rain, .nachleuchten_traffic };
+const night_effects = [_]Field{ .nachleuchten_usual, .nachleuchten_names };
 
 const boss_effects = [_]Field{ .boss_hp_gate, .boss_hp_phase, .boss_hp_felled, .boss_hp_death, .boss_hp_phantoms, .boss_hp_messages };
 

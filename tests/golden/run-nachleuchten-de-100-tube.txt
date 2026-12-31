@@ -1,30 +1,30 @@
 == yay -Syu · 100x40, 0 wraps
-c088 b7ba 0607 c9e2 395f 3134 c1d6 ee91 da57 5cce 7a44 f75d f29e e045 1995 3220 3a7d 09b7 8208 6305 d20c 3ce6 68fd 6270
-1c6a 7e08 6b80 2522 4aec e634 9aa7 96d6 f354 d0a7 f3c9 20f7 7c50 48da 8e21 b1c8 de15 5bf4 d90c da63 341c 70e0 addd 398a
-5c21 b068 dcf1 d3a3 c433 063c 2c2c f6ae d252 3050 7936 6bcb 53ed dd4a 36ae 6e09 7146 7146 1f89 d36d 56be fbee 28a2 06db
-4975 0985 e5ae ac9e 1d8b a099 6d28 08e2 8923 6051 b791 7cd7 b087 cb94 76ed d52e 4daa 106d 41ec 25fb 0d33 7d5e fab4 bfb6
-9fc9 0136 cb34 4341 3eb2 9a6b 1c6a bf76 43b3 8b8c 8487 af65 af44 23d9 5780 faa9 8016 2f4d 9f7f f1b4 d084 6dc2 f1b0 adcb
-de59 f68b 750f 9769 82c3 4150 5369 9855 2641 1d77 ffb6 c5f5 ea02 d01b 26f2 7551 57c3 65f2 39e1 05c5 2c15 fbfe 4ebd 2b76
-c400 375e 41e1 6a1a 1b75 62e7 4e72 8fc2 3450 7410 0cfa 6280 cb38 ade6 2f6e fcd1 40c4 cd52 c142 c62d 9d71 d8c1 7b57 05a7
-4b1e 6e21 184b 7075 d9aa 39d5 c4db a286 008e 4e80 7d17 24aa f5c1 8ad4 68ba f088 6943 41bc f4bd cfed 2c4e cd53 f168 7e10
-7371 bb8a 7e8c 1d11 a8af cb78 c1bc b261 2455 332b 8350 293f b46f 6239 4545 099d 4e0b 15df d422 a49c e250 7291 b167 bafa
-272d b1be b6c2 2865 e9bb 3c72 698a 627f 482b 8ef2 e6ea c511 734e 638d 626c 4950 800c 02cb 8bf1 bfa8 e1c0 e8be 72a8 a903
-3efd 67a7 8654 4028 ccc3 249e a933 e541 88e4 5998 fbbe ffa3 4030 1f1a f881 8514 8b71 6849 0c07 413c c67c afdd fcfe 5042
-d4db 13af 291c 44bc 47a2 b689 1b0c b160 f874 a4d8 a68d e266 0ac5 58b5 5110 0c60 f03d b185 0848 0b00 16b7 6835 bd1a f2b1
-aff0 356a 3884 1ff0 ad7a 1780 407b c3b3 7254 b11f 0ed4 01ee 2a38 0347 c489 9442 dc49 cbd9 bae9 1f17 2eff ea07 1b69 233f
-3cc3 aed8 56d2 a261 03da 92ba fe3d e3bc 3db1 0ec5 be7c 9a56 b66e a023 c5ea 6155 ed86 0072 4d84 ae77 312f 1075 c486 9100
-d719 cc22 8af0 272c a12b 3710 dea5 c6f3 c0ca 884b 2e9b dc1c 34f6 a5ff 1f9b e025 9d0d e459 bd07
-7fb4e692 ━━╸YAYX  nachleuchten · yay -Syu
-a0a879cf ━━╸SYNC    Paketdatenbanken werden synchronisiert …
-7e8ac8d3            core                 842,1 KiB  38,4 MiB/s 00:00  ─────────────────────────━━━━━  100%
-56f62874            extra                842,1 KiB  38,4 MiB/s 00:00  ─────────────────────────━━━━━  100%
-d6581aa3            multilib             842,1 KiB  38,4 MiB/s 00:00  ─────────────────────────━━━━━  100%
-480aa9f2 ━━╸UPGRADE Durchsuche AUR nach Updates...
-509f4198 ━━╸UPGRADE Vollständige Systemaktualisierung wird gestartet …
+fd40 38e4 0ae6 10bb a6b8 7f42 9aa6 8e1c 497c 98cb 1b63 9eb5 75c6 8c4c f918 ff91 63ca 9184 104a ae94 bf7e acda b7d4 3b34
+815c a231 71ef ff08 6995 8bdd 6a4a 2487 e5be 7293 405f a121 8fc6 a3be e76b 11aa 9210 381f 33ec 044a 780e 0437 a77e fcba
+e0b3 4153 4a4d a203 f827 b7a7 485b 8de3 caf8 849f 2df2 4061 4ae3 07b8 98a8 6641 9512 9512 0dd2 ee07 8734 96bc bf12 75d2
+b945 3e2d fc5f 22e7 4b3f ad7b 6744 cc00 439d fffd bc76 a14b f566 b302 8e1f 4a46 57dd 658a 2548 c5b6 6794 d221 aea8 7b52
+3c36 8d3f 0a77 000e a2d1 4b60 cde5 defa 03d4 0d06 9d37 be52 cb5f a391 d733 0e3e 0815 6c18 438c 9cd3 9c91 a2bb 12f4 d17d
+e533 7d43 2bb6 4b5f eff6 0c3e 741e 846f 5224 d144 20d8 ff62 7573 1b77 53fd b56d dc53 2165 b9ef 9d01 641d d97f 7966 49a3
+84ce 361c f929 78ca dca6 5bdd 540c 70ef 697d ef7c bedc 997d c738 c85e 7415 77c5 827a bc0c 674b b0d9 24c3 e233 5f82 a342
+2df7 9cfd 7022 28d8 3c50 2e05 9839 54a2 cb03 3626 9ecc 306a b42c 8dcf 447c 47b5 21d0 6b93 80b7 9efd e7f5 852f 2c7d d314
+e23d 911b ba8b f6c8 7bc3 c67d a0ce b59c f252 71ac 3d41 bae8 c74b 1613 f610 e48d 393e c657 5f3c 79ca 16cf b649 0322 a899
+c17b d50d a74d bfc6 c682 65bf 37cb 8025 1a4c a8d0 0e56 2bd1 41f4 53fa 4eac e142 ab61 1861 5546 7de2 b1dd 0fd1 b9bd fae8
+c2d7 18ef e627 b318 bcb7 1ae2 f0e1 b216 e490 e7e4 dd1f 5b9b 633d 7d94 2def 7cbe af04 83f7 4cf5 bfee ba6e 537b a1a3 2bae
+df15 05c8 5cfc 2bd8 209c 6537 b757 6b9e c5cf b5cb 3f4f db89 02d8 006a af04 7a77 ec67 b5f7 f1ca 6446 6c14 850c daa7 8295
+8686 522f a924 9446 9eee 9cf2 6207 fde8 940b 7ca4 7fb1 6e5b ee83 9af2 9525 175b e84f 3c3c b8e2 50a1 66c1 0b63 fde6 3214
+3e9b 4d48 3f45 6743 167f 0d7e e8be 49d9 8196 8c6e 2b9e 555f ef69 bb8f 99f5 b9f4 be39 92ff 192f b15b 46c0 4ca5 30e2 74b9
+422c bb69 1934 46f9 8d99 5349 7c21 211e ee2a 85c2 014a 4c37 9e2f 03ec ee7f f453 9a25 e459 cc0c
+6947b8b8 ━━╸YAYX  nachleuchten · yay -Syu
+beddf857 ━━╸SYNC    Paketdatenbanken werden synchronisiert …
+b9f272ba            core                 842,1 KiB  38,4 MiB/s 00:00  ─────────────────────────━━━━━  100%
+29df9831            extra                842,1 KiB  38,4 MiB/s 00:00  ─────────────────────────━━━━━  100%
+18d689da            multilib             842,1 KiB  38,4 MiB/s 00:00  ─────────────────────────━━━━━  100%
+292e3751 ━━╸UPGRADE Durchsuche AUR nach Updates...
+97b001cf ━━╸UPGRADE Vollständige Systemaktualisierung wird gestartet …
 47896749            Abhängigkeiten werden aufgelöst …
 a0b61d8d            Nach in Konflikt stehenden Paketen wird gesucht …
 e2bde459
-e137c5db ━━╸PLAN    MANIFEST · 11 Pakete · 305,01 MiB Download · netto 3,95 MiB
+98beead7 ━━╸PLAN    MANIFEST · 11 Pakete · 305,01 MiB Download · netto 3,95 MiB
 34914064    ◇ Kernel & Boot · 2
 fa8a6354    │   intel-ucode      20260812-1    → 20261111-1        7,20 MiB
 a7e46413    │   linux            7.3.7.arch1-1 → 7.3.8.arch1-1   140,21 MiB
@@ -48,45 +48,46 @@ b3e7b3ec    ▍ ⏻ Danach Neustart empfohlen: neuer Kernel (linux)
 d27a07aa    ▍ • 2 große Versionssprünge
 e2bde459
 7dee7afd :: Installation fortsetzen? [J/n] j
-0646186f ━━╸FETCH   Pakete werden empfangen …
+937bcfde ━━╸FETCH   Pakete werden empfangen …
 cc84856c    ✓ 8 Pakete · 304,2 MiB in 00:05 · Ø 60,8 MiB/s · Spitze 295,9 MiB/s
-fbb625a5 ━━╸VERIFY  Pakete werden geprüft …
+1a0b4c3e ━━╸VERIFY  Pakete werden geprüft …
 d42184a6    ✓ Schlüssel   ✓ Integrität   ✓ Dateien   ✓ Konflikte   ✓ Speicherplatz
-a13cc5c1 ━━╸HOOKS   Pre-transaction-Hooks werden gestartet …
+f6bc0b22 ━━╸HOOKS   Pre-transaction-Hooks werden gestartet …
 ed33b2ab    ◎ Performing snapper pre snapshots for the following configurations  Schnappschuss #2431 root
 a6ef5504    ◎ Waiting for limine-snapper-sync to finish
 fe24e81d    ✓ 2 Pre-Hooks in 1 s
-6c9943c0 ━━╸INSTALL Paketänderungen werden verarbeitet …
+699751c7 ━━╸INSTALL Paketänderungen werden verarbeitet …
 c75e777b ━━╸WARN    Warnung: /etc/pacman.conf wurde als /etc/pacman.conf.pacnew installiert
 3d8f3575            Optionale Abhängigkeiten für kitty
 2fbeb322              imagemagick: Bilder mit icat anzeigen [installiert]
-fe15cfb4 ━━╸HOOKS   Post-transaction-Hooks werden gestartet …
+a531b204 ━━╸HOOKS   Post-transaction-Hooks werden gestartet …
 8b641dfc    ⏻ Arming ConditionNeedsUpdate
 738036b4    ⏻ Reloading system manager configuration
 f1df047d    ⊞ Updating module dependencies
 d30ab69e    ⊞ Install DKMS modules                  hid-xpadneo, msi_ec → 7.3.8-arch1-1
-7ed881e9    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
-d239fd32    ⊙ Signing EFI binaries                  ◉ versiegelt
+20def70d    ◈ Updating initramfs                    linux 7.3.8-arch1-1 · ◉ versiegelt · 3 s
+e9b53855    ⊙ Signing EFI binaries                  ◉ versiegelt
 07f5ddab    ◎ Performing snapper post snapshots for the following configurations  Schnappschuss #2432 root
-bf147d0e    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-6a0103fb    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-ca0c2b1f    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-66434393    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-7c227587    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-a356067a    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-213fd430    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-eef8fdb0    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-d1414651    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-1e4b8532    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-05ce249b    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-47dcce79    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-3d82aba0    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-e500acd6    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-3155392c    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-f73941f7    ✓ 11 von 11 Paketen in 00:14 · linux · neuer Kernel · 11 aktualisiert · 7 Hooks
-f4e1d143 ╰──● 00:36 · 11 Pakete · 305,01 MiB · Neustart: linux ─────────────────────────────────────────────
+a0f32b50    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+00a43dac    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+ba0861aa    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+47d00dad    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+158d14b2    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+50dad80d    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+40c0210a    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+ccd625bd    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+da2a1f16    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+109f2d52    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+8d412c26    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+29d95e06    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+58e62098    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+42a44d71           linux                                                                 Updating initramfs
+bfc4306a        4,8 s · 20 %                                                                2,6 s · 11 %
+ca9b4988    23,7 s · Laden 4,8 s · Prüfen 3,7 s · Einspielen 8,3 s · Hooks 6,4 s
+e065eb03    ✓ 11 von 11 Paketen in 00:23 · linux · neuer Kernel · 11 aktualisiert · 7 Hooks
+13acdf4d ╰──● 00:31 · 11 Pakete · 305,01 MiB · Neustart: linux ─────────────────────────────────────────────
 e2bde459
-67686c4a ╭─ REPORT · 1,7 GiB frei machbar ───────────────────────────────────────────╮
+7544120f ╭─ REPORT · 1,7 GiB frei machbar ───────────────────────────────────────────╮
 8e883aae │   PACKAGE               STATUS                          ACTION        AGE │
 3956e8f7 │   ───────────────────── ─────────────────────────────── ───────────── ─── │
 cae266b1 │ ! /etc/pacman.conf      .pacnew wartet                  sudo pacdiff      │

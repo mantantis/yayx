@@ -1,6 +1,6 @@
 == themes · 60x18, 0 wraps
-c98d ea8c 72eb 673a b985 cfd0 4197 bb4b 08b7 29a0 4e72 0a1f 6777 ca52 067d 7254 143d 9114 8e71 cdda d55d 1051 283d 708f
-84d5 50bd 4dd3 93b9 842c 982b
+4bd6 07e8 a203 3fc4 79db f72b 86c1 18a0 2f81 fd16 e90f aab7 b81f e83c 020d 4ac4 3d05 436d 9f42 3341 1ebe ddec b86b 099f
+14f3 0fd9 3488 cdc1 0029 7b26
 7a21719b   F2 Auto · Deutsch  yayx Setup Utility
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -11,7 +11,7 @@ d47f0db2 │  · arcade         [━━━y  ▪ ●▪  ▪  ▪ ●▪  ▪ ж
 d0a05089 │  · railgun         ⣀⠤⠤⠔⠒⠒⠊⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠂⠂⠂⠄⠄⡀   23%   │
 099344df │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━────────   35%   │
 248b30b8 │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆ───────────────·  47%   │
-bf98bb91 │  · nachleuchten    ────────────━━━━━────────────   59%   │
+d0b77ad5 │  · nachleuchten    ────────────━━━━━────────────   59%   │
 bcff5356 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━▓▒░░░····   70% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
@@ -21,7 +21,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade marked · 60x18, 0 wraps
-6808 2cff 43a7 6c61 33cf a878 e817 9fd4 c209 4f11 deac 0fe8
+e0a5 f6eb 163e 5804 9dba 3954 bd42 59a7 6e58 20cc 9998 3b22
 7a21719b   F2 Auto · Deutsch  yayx Setup Utility
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -32,7 +32,7 @@ b6f641c6 │▎ · arcade         [━━━━y ▪ ●▪  ▪  ▪ ●▪  �
 139a2435 │  · railgun         ⣀⠤⠤⠔⠒⠒⠊⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠂⠂⠂⠄⠄⡀   25%   │
 6f88f345 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━────────   37%   │
 aa5eea39 │  · matrix          ﾁﾃﾝﾖﾘﾅｾﾀﾚﾓﾕﾂｻｽ───────────────·  49%   │
-dbb892f7 │  · nachleuchten    ─────────────━━━━━───────────   61%   │
+8a130fad │  · nachleuchten    ─────────────━━━━━───────────   61%   │
 ec4c3029 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━▒▒▒░░···   73% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
@@ -42,7 +42,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade chosen · 60x18, 0 wraps
-9159
+c38c
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -53,7 +53,7 @@ fb5a83d9 │ Update-Theme                                    [arcade] │
 d02d9b9f │  · railgun         ⣀⠤⠤⠔⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠁⠁⠁⠁⠁⠁⠁⠁⠁⠂⠂⠂⠄⠄⡀   49%   │
 ed60cdd3 │  · boss-hp         ━━━━━━━━━━━━━━───────────────   61%   │
 8d80e12e │  · matrix          ﾌﾊｶｴｲﾋﾉﾇｳｱﾜﾈﾆﾄﾝﾛﾙﾅﾃﾁﾚ────────·  73%   │
-36e0b211 │  · nachleuchten    ───────────────────━━━━━─────   84%   │
+5180fcea │  · nachleuchten    ───────────────────━━━━━─────   84%   │
 1687f670 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━▒   96% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
@@ -126,7 +126,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == matrix chosen · 60x18, 0 wraps
-0f8e c0c4 3e89 7995
+4d99 70ef 76d4 408c
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 6e40d366    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 0df70519 ╭──────────────────────────────────────────────────────────╮
@@ -137,7 +137,7 @@ adbe129b │ Update-Theme                                    [matrix] │
 450ba2c7 │  · railgun         ⣀⠤⠤⠔⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠑⠒⠒⠢⠤⠤⣀  100%   │
 c444d8e3 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    9%   │
 39cd1d3e │▎ • matrix          ﾒﾝｹｺﾅﾎ───────────────────────·  21%   │
-b9f5460d │  · nachleuchten    ─────━━━━━───────────────────   33%   │
+69846510 │  · nachleuchten    ─────━━━━━───────────────────   33%   │
 c459864c │  · thermoptik      ━━━━━━━━━━━━━▒▒▒░░···········   45% ↓ │
 516ae768 │                                                          │
 a6829179 │ Vorschau ─────────────────────────────────────────────── │
@@ -336,7 +336,7 @@ f8ae4cd0 ╰──────────────────────�
 628b88b9       F5 Demo · F9 Standard · F10 Speichern · Esc Ende
 
 == arcade again · 60x18, 0 wraps
-9bd3
+5ca5
 d465e9cd   F2 Auto · Deutsch  yayx Setup Utility    • ungespeichert
 f7ffceed    Themes  Effekte  Funktionen  Info  Speichern & Beenden
 4c3a2013 ╭──────────────────────────────────────────────────────────╮

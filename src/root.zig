@@ -24,6 +24,7 @@ pub const classic = @import("classic.zig");
 pub const matrix = @import("matrix.zig");
 pub const light = @import("light.zig");
 pub const film = @import("film.zig");
+pub const exposure = @import("exposure.zig");
 pub const night = @import("night.zig");
 pub const reel = @import("reel.zig");
 pub const serif = @import("serif.zig");
@@ -66,6 +67,7 @@ test {
     _ = matrix;
     _ = light;
     _ = film;
+    _ = exposure;
     _ = night;
     _ = reel;
     _ = serif;

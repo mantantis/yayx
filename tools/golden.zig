@@ -410,7 +410,6 @@ fn upgrade(s: *Shots, w: *const World, r: Run) !void {
         .fx = .{
             .matrix = if (r.all) .{ .rabbit = r.rabbit, .bolts = true, .freeze = true, .rockets = true, .pills = true } else .{ .rabbit = r.rabbit },
             .boss_hp = if (r.all) .{ .phantoms = true, .messages = true } else .{},
-            .nachleuchten = if (r.all) .{ .rain = true, .traffic = true } else .{},
             .railgun = if (r.all) .{ .mrsi = true, .mach = true } else .{},
             .crt84 = .{ .logo = !r.all },
         },
@@ -711,7 +710,7 @@ pub fn main(init: std.process.Init) !void {
         .{ .run = .{ .theme = .mohawk_ii, .cols = 60, .rows = 20, .pixels = false, .still = true } },
         .{ .run = .{ .theme = .arcade, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .run = .{ .theme = .matrix, .cols = 120, .all = true } },
-        .{ .run = .{ .theme = .nachleuchten, .cols = 120, .all = true } },
+        .{ .run = .{ .theme = .nachleuchten, .cols = 120 } },
         .{ .run = .{ .theme = .nachleuchten, .lang = .en, .cols = 60, .rows = 20, .still = true } },
         .{ .run = .{ .theme = .boss_hp, .cols = 120, .all = true } },
         .{ .run = .{ .theme = .boss_hp, .lang = .en, .cols = 60, .rows = 20, .still = true } },

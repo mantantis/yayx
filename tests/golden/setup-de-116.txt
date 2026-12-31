@@ -1,6 +1,6 @@
 == themes · 116x30, 0 wraps
-a668 f666 60b2 e418 cea3 0d94 042a bd76 cd47 191e f9a7 28b3 46a6 29e4 cb18 c61a 58b8 a7e0 f279 7d62 0f80 2935 7887 6aa0
-75e3 a11f eb05 e995 7862 6d29
+f369 82f0 5b55 78a2 1c07 32ca 63ed 9840 09f8 e60d 8f15 0b2d 60b9 5daa 9e72 8084 65db 5676 65af 4b11 6251 f66f 3700 b280
+01e0 c31c 8af8 487c 4c5f c123
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -11,7 +11,7 @@ d2e287bb │▎ • mohawk-ii      ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 868c0982 │  · railgun         ⣀⡠⠤⠤⠤⠔⠒⠒⠒⠒⠒⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠂⠂⠂⠂⠂⠂⠄⠄⠄⠄⡀   23%   │                                     │
 c27ae02d │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━─────────────   35%   │ ARKHE                               │
 33507774 │  · matrix          ﾏﾌﾎｷｴｶﾌﾉﾋｴｱｳﾉﾆﾈｱﾛﾝﾆﾃﾅﾛ─────────────────────────·  47%   │ Ist gespeichert.                    │
-4ead5c1c │  · nachleuchten    ────────────────────━━━━━━━━───────────────────   59%   │                                     │
+8276f9db │  · nachleuchten    ────────────────────━━━━━━━━───────────────────   59%   │                                     │
 af490341 │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▓▒▒░░·········   70%   │                                     │
 decc89d3 │  · crt84           ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄   82%   │                                     │
 6de38125 │  · Zufall          ⣀⡠⠤⠤⠤⠔⠒⠒⠒⠒⠒⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠒⠒⠒⠒⠒⠢⠤⠤⠄⠄⡀   94%   │                                     │
@@ -33,7 +33,7 @@ c36b3e66 ╰──────────────────────�
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == arcade marked · 116x30, 0 wraps
-681b e2bf 015c 767d 212e 8c67 87d1 cba5 b113 a7d2 0259 4d3c
+4f53 59d3 5ea5 99fd 3d3a be16 3ccd c3c8 0377 6abf 692f 975f
 88241c30   F2 Auto · Deutsch                              yayx Setup Utility
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -44,7 +44,7 @@ cfaf1fa6 │ Update-Theme                                                   [moh
 1e7adc87 │  · railgun         ⣀⡠⠤⠤⠤⠔⠒⠒⠒⠒⠒⠉⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠂⠂⠂⠂⠂⠂⠄⠄⠄⠄⡀   25%   │ +200 bis +3200                      │
 69e9f411 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━──────────────   37%   │                                     │
 00e3f17b │  · matrix          ﾁﾃﾝﾖﾘﾅｾﾀﾚﾓﾕﾂｻｽﾗﾐﾒｿｸｺﾔﾍﾏ────────────────────────·  49%   │ Klassische Reihe                    │
-e43c9065 │  · nachleuchten    ─────────────────────━━━━━━━━──────────────────   61%   │ Enter oder Klick wählt es aus.      │
+d4e7b75b │  · nachleuchten    ─────────────────────━━━━━━━━──────────────────   61%   │ Enter oder Klick wählt es aus.      │
 ab9605fa │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▒▒▒░░········   73%   │                                     │
 8a25aaec │  · crt84           ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄   84%   │                                     │
 358d19d3 │  · Zufall          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▓▒   96%   │                                     │
@@ -66,7 +66,7 @@ c36b3e66 ╰──────────────────────�
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == arcade chosen · 116x30, 0 wraps
-1a68
+ede9
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -77,7 +77,7 @@ b922bb3b │  · mohawk-ii      ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 c31dcd74 │  · railgun         ⣀⡠⠤⠤⠤⠔⠒⠒⠒⠒⠒⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠁⠂⠂⠂⠂⠂⠂⠄⠄⠄⠄⡀   49%   │ +200 bis +3200                      │
 cb900ada │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━─────────────────────────   61%   │                                     │
 f9311599 │  · matrix          ﾌﾊｶｴｲﾋﾉﾇｳｱﾜﾈﾆﾄﾝﾛﾙﾅﾃﾁﾚﾘﾖﾂﾀｾﾗﾕﾓｿｽｻﾔﾒ─────────────·  73%   │ Klassische Reihe                    │
-a26b245c │  · nachleuchten    ───────────────────────────────━━━━━━━━────────   84%   │                                     │
+53788791 │  · nachleuchten    ───────────────────────────────━━━━━━━━────────   84%   │                                     │
 573b074d │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▓▒   96%   │ F10 speichert die Auswahl.          │
 a4c00462 │  · crt84           ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄  100%   │                                     │
 f1f69c5c │  · Zufall          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  100%   │                                     │
@@ -198,7 +198,7 @@ c36b3e66 ╰──────────────────────�
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == matrix chosen · 116x30, 0 wraps
-cb93 3625 6519 97f3
+af3c dd19 8b32 8931
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 27912d7b    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 20e35b7a ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -209,7 +209,7 @@ e7fedfb8 │  · arcade         [═══════════════�
 e7b40d7e │  · railgun         ⣀⡠⠤⠤⠤⠔⠒⠒⠒⠒⠒⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠒⠒⠒⠒⠒⠢⠤⠤⠤⢄⣀  100%   │ Paket klarer wird                   │
 2e260ea8 │  · boss-hp         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    9%   │                                     │
 bdaac723 │▎ • matrix          ﾒﾝｹｺﾅﾎﾏﾚｶｷ─────────────────────────────────────·  21%   │ Klassische Reihe                    │
-9322178d │  · nachleuchten    ────────━━━━━━━━───────────────────────────────   33%   │                                     │
+6adfada9 │  · nachleuchten    ────────━━━━━━━━───────────────────────────────   33%   │                                     │
 6bd9535a │  · thermoptik      ━━━━━━━━━━━━━━━━━━━━━▓▒▒░░·····················   45%   │ F10 speichert die Auswahl.          │
 d5c4bb11 │  · crt84           ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄   56%   │                                     │
 d83a5ea8 │  · Zufall         [═══━═══━═══━═══━═══━═══━═══━═══▒▒▪  ▪  ▪  ▪  ▒▒]  68%   │                                     │
@@ -528,7 +528,7 @@ c36b3e66 ╰──────────────────────�
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == arcade again · 116x30, 0 wraps
-d775
+1c24
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 867e3541    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 a7d719b7 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -726,7 +726,7 @@ c36b3e66 ╰──────────────────────�
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 116x30, 0 wraps
-1fdb b735 9ff8 8bcd
+727e 8239 58b9 089a
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 619430cb    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 1a739137 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -737,14 +737,14 @@ d80af736 │                                                                    
 902bb74a │  • Kino        alles an, mit Bildröhre                                     │ stattdessen die Λ-Klinge, in        │
 e96457b4 │                                                                            │ matrix holen sie ein weißes         │
 36afe941 │ Funktionen                                                                 │ Kaninchen aus dem Regen, in         │
-0455142e │ ──• Manifest vor dem „Ja“      an                                          │ nachleuchten machen sie die         │
-13e66b79 │ ──• Download-Gesamtbild        an                                          │ Fenster einer Stadt hell, in        │
-7384a4b7 │▎──• Installations-Mosaik       an                                          │ boss-hp ist jedes ein Hieb, in      │
-5ac694ec │ ──• Hook-Bühne                 an                                          │ railgun ein Schuss in der           │
-4b520fe4 │ ──• Lagebericht am Ende        an                                          │ Schusstafel, in thermoptik lassen   │
-f6ae446c │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │ sie ein geschmolzenes Bild          │
-08a091a0 │                                                                            │ erstarren, in crt84 fangen sie      │
-d6c2a4b6 │ Vorschau ───────────────────────────────────────────────────────────────── │ die Zeilen einer Bildröhre ein.     │
+03aacc4f │ ──• Manifest vor dem „Ja“      an                                          │ nachleuchten sind sie Nadeln auf    │
+4122337e │ ──• Download-Gesamtbild        an                                          │ der Zeitachse, in boss-hp ist       │
+974609b2 │▎──• Installations-Mosaik       an                                          │ jedes ein Hieb, in railgun ein      │
+b44e50ff │ ──• Hook-Bühne                 an                                          │ Schuss in der Schusstafel, in       │
+77debe47 │ ──• Lagebericht am Ende        an                                          │ thermoptik lassen sie ein           │
+6651fa28 │   ╰ Tafel                       • nur bei Änderungen  · immer voll         │ geschmolzenes Bild erstarren, in    │
+c6578df7 │                                                                            │ crt84 fangen sie die Zeilen einer   │
+be23f6bb │ Vorschau ───────────────────────────────────────────────────────────────── │ Bildröhre ein. Meldungen wie        │
 f6fcfe98 │    ▍ ⏻ Danach Neustart empfohlen: neuer Kernel (linux)                     ├─────────────────────────────────────┤
 cf3d1b13 │    ▍ ↪ Danach neu anmelden: Hyprland-Stack (hyprland)                      │ →←    Reiter wählen                 │
 72a35304 │    ▍ • 2 große Versionssprünge                                             │ ↑↓    Eintrag wählen                │
@@ -957,7 +957,7 @@ c36b3e66 ╰──────────────────────�
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == save and exit · 116x30, 0 wraps
-ad09
+de4f
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 a3efe9fb    Themes   Effekte   Funktionen   Info   Speichern & Beenden
 ca3af5f9 ╭────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────╮
@@ -979,18 +979,18 @@ bfe913f3 │ Lagebericht am Ende    an → aus                                  
 436f4e92 │ Weißes Kaninchen       an → aus                                            ├─────────────────────────────────────┤
 c0eae7d7 │ Wolkenbruch            an → aus                                            │ →←    Reiter wählen                 │
 ef014647 │ Druckwelle             an → aus                                            │ ↑↓    Eintrag wählen                │
-17b12821 │ Lichtmalerei           an → aus                                            │ Enter Auswählen                     │
-0f5355b9 │ Tunnel                 an → aus                                            │ Rück  Eintrag zurücksetzen          │
-4164ebc2 │ Spätbremser            an → aus                                            │ F2    Sprache                       │
-4992bd95 │ Nebelwand              an → aus                                            │ F5    Volle Demo                    │
-6a6fa986 │ Zweite Form            an → aus                                            │ F9    Standardwerte                 │
-ddd16c47 │ Boss gefallen          an → aus                                            │ F10   Speichern & Beenden           │
-33df1c9a │ YOU DIED               an → aus                                            │ Esc   Beenden                       │
+0da43cce │ Übliche Dauer          an → aus                                            │ Enter Auswählen                     │
+ffb01fed │ Zeitfresser            an → aus                                            │ Rück  Eintrag zurücksetzen          │
+3825fb78 │ Nebelwand              an → aus                                            │ F2    Sprache                       │
+6e3f6cd2 │ Zweite Form            an → aus                                            │ F5    Volle Demo                    │
+1828cb3b │ Boss gefallen          an → aus                                            │ F9    Standardwerte                 │
+4cf52313 │ YOU DIED               an → aus                                            │ F10   Speichern & Beenden           │
+f2e91d96 │ Entfernungsringe       an → aus                                            │ Esc   Beenden                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == question · 116x30, 0 wraps
-b4c2
+884c
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 ed050293    Themes   Effekte   Funk ╭─ Speichern & Beenden ──────────────────────────────────────╮
 9adbc997 ╭───────────────────────── │                                                            │ ─────────────────────────╮
@@ -1006,24 +1006,24 @@ d0c77ec9 │ Änderungen verwerfen und │  Manifest vor dem „Ja“  an → au
 a971ad32 │ Manifest vor dem „Ja“  a │  Weißes Kaninchen       an → aus                           │                          │
 56bcbcf7 │ Download-Gesamtbild    a │  Wolkenbruch            an → aus                           │                          │
 cd75426d │ Installations-Mosaik   a │  Druckwelle             an → aus                           │                          │
-613079ce │ Hook-Bühne             a │  Lichtmalerei           an → aus                           │                          │
-ec07c765 │ Lagebericht am Ende    a │  Tunnel                 an → aus                           │                          │
-214db619 │ Tafel im Lagebericht   n │  Spätbremser            an → aus                           │                          │
-402d38cb │ Weißes Kaninchen       a │  Nebelwand              an → aus                           │ ─────────────────────────┤
-8ecc6679 │ Wolkenbruch            a │  Zweite Form            an → aus                           │ r wählen                 │
-7a1314c3 │ Druckwelle             a │  Boss gefallen          an → aus                           │ ag wählen                │
-5832aa19 │ Lichtmalerei           a │  YOU DIED               an → aus                           │ hlen                     │
-21a23eb6 │ Tunnel                 a │  Entfernungsringe       an → aus                           │ ag zurücksetzen          │
-478413f3 │ Spätbremser            a │  Kaltstart              an → aus                           │ he                       │
-42eb0cd2 │ Nebelwand              a │  Hitzewelle             an → aus                           │  Demo                    │
-ee15cab3 │ Zweite Form            a │                                                            │ ardwerte                 │
-f86207e5 │ Boss gefallen          a │                     [ Ja ]    [ Nein ]                     │ hern & Beenden           │
-413ed556 │ YOU DIED               a ╰────────────────────────────────────────────────────────────╯ en                       │
+cf5e24ca │ Hook-Bühne             a │  Übliche Dauer          an → aus                           │                          │
+ac69754f │ Lagebericht am Ende    a │  Zeitfresser            an → aus                           │                          │
+b988dff7 │ Tafel im Lagebericht   n │  Nebelwand              an → aus                           │                          │
+a93555cb │ Weißes Kaninchen       a │  Zweite Form            an → aus                           │ ─────────────────────────┤
+f55da5c2 │ Wolkenbruch            a │  Boss gefallen          an → aus                           │ r wählen                 │
+4f53908f │ Druckwelle             a │  YOU DIED               an → aus                           │ ag wählen                │
+182e7122 │ Übliche Dauer          a │  Entfernungsringe       an → aus                           │ hlen                     │
+f6ddb802 │ Zeitfresser            a │  Kaltstart              an → aus                           │ ag zurücksetzen          │
+d28e47d1 │ Nebelwand              a │  Hitzewelle             an → aus                           │ he                       │
+27846aad │ Zweite Form            a │  Einrasten              an → aus                           │  Demo                    │
+a732219a │ Boss gefallen          a │                                                            │ ardwerte                 │
+f72d2938 │ YOU DIED               a │                     [ Ja ]    [ Nein ]                     │ hern & Beenden           │
+4b32702d │ Entfernungsringe       a ╰────────────────────────────────────────────────────────────╯ en                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == defaults? · 116x30, 0 wraps
-7811
+ad06
 24de1880   F2 Auto · Deutsch                              yayx Setup Utility                                • ungespeichert
 399f9537    Themes   Effekte   Funk ╭─ Standardwerte ────────────────────────────────────────────╮
 9adbc997 ╭───────────────────────── │                                                            │ ─────────────────────────╮
@@ -1039,19 +1039,19 @@ b086efa9 │ Update-Theme           m │  Tafel im Lagebericht   immer voll →
 d623e56b │ Manifest vor dem „Ja“  a │  Weißes Kaninchen       aus → an                           │                          │
 d4c39943 │ Download-Gesamtbild    a │  Wolkenbruch            aus → an                           │                          │
 1df7c485 │ Installations-Mosaik   a │  Druckwelle             aus → an                           │                          │
-192b5a55 │ Hook-Bühne             a │  Lichtmalerei           aus → an                           │                          │
-b178f59c │ Lagebericht am Ende    a │  Tunnel                 aus → an                           │                          │
-edb25213 │ Tafel im Lagebericht   n │  Spätbremser            aus → an                           │                          │
-49142c99 │ Weißes Kaninchen       a │  Nebelwand              aus → an                           │ ─────────────────────────┤
-edfd9dea │ Wolkenbruch            a │  Zweite Form            aus → an                           │ r wählen                 │
-602b985a │ Druckwelle             a │  Boss gefallen          aus → an                           │ ag wählen                │
-45985035 │ Lichtmalerei           a │  YOU DIED               aus → an                           │ hlen                     │
-f1c26221 │ Tunnel                 a │  Entfernungsringe       aus → an                           │ ag zurücksetzen          │
-640014ff │ Spätbremser            a │  Kaltstart              aus → an                           │ he                       │
-dc81b5c3 │ Nebelwand              a │  Hitzewelle             aus → an                           │  Demo                    │
-ee15cab3 │ Zweite Form            a │                                                            │ ardwerte                 │
-f86207e5 │ Boss gefallen          a │                     [ Ja ]    [ Nein ]                     │ hern & Beenden           │
-413ed556 │ YOU DIED               a ╰────────────────────────────────────────────────────────────╯ en                       │
+78f099da │ Hook-Bühne             a │  Übliche Dauer          aus → an                           │                          │
+eedabecd │ Lagebericht am Ende    a │  Zeitfresser            aus → an                           │                          │
+089f2721 │ Tafel im Lagebericht   n │  Nebelwand              aus → an                           │                          │
+d06864c1 │ Weißes Kaninchen       a │  Zweite Form            aus → an                           │ ─────────────────────────┤
+74a2638c │ Wolkenbruch            a │  Boss gefallen          aus → an                           │ r wählen                 │
+3a870a2a │ Druckwelle             a │  YOU DIED               aus → an                           │ ag wählen                │
+2d9849bf │ Übliche Dauer          a │  Entfernungsringe       aus → an                           │ hlen                     │
+0379785b │ Zeitfresser            a │  Kaltstart              aus → an                           │ ag zurücksetzen          │
+253d13a0 │ Nebelwand              a │  Hitzewelle             aus → an                           │ he                       │
+a3e3e3c3 │ Zweite Form            a │  Einrasten              aus → an                           │  Demo                    │
+a732219a │ Boss gefallen          a │                                                            │ ardwerte                 │
+f72d2938 │ YOU DIED               a │                     [ Ja ]    [ Nein ]                     │ hern & Beenden           │
+4b32702d │ Entfernungsringe       a ╰────────────────────────────────────────────────────────────╯ en                       │
 c36b3e66 ╰────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────╯
 19818e86                                         yayx 0.2.0 · © 2026 Mausmann · ARKHE
 

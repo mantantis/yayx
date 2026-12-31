@@ -239,7 +239,7 @@ TABS = {"de": ("Themes", "Effekte", "Funktionen", "Info", "Speichern & Beenden")
 WORDS = {"de": ("Update-Theme", "Gilt für", "Manifest vor dem", "Diese Maschine", "Änderungen verwerfen"),
          "en": ("Update theme", "Applies to", "Pre-upgrade manifest", "This machine", "Discard changes")}
 
-FIRST_EFFECT = {("nachleuchten", "de"): "Lichtmalerei", ("nachleuchten", "en"): "Light painting", ("boss-hp", "de"): "Nebelwand", ("boss-hp", "en"): "Fog gate", ("thermoptik", "de"): "Kaltstart", ("crt84", "de"): "Speichertest"}
+FIRST_EFFECT = {("nachleuchten", "de"): "Übliche Dauer", ("nachleuchten", "en"): "Usual time", ("boss-hp", "de"): "Nebelwand", ("boss-hp", "en"): "Fog gate", ("thermoptik", "de"): "Kaltstart", ("crt84", "de"): "Speichertest"}
 
 
 def sound(s):

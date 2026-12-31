@@ -412,12 +412,12 @@ fn aboutTheme(th: Theme) Text {
             .de = "Ein Lauf, eine Zeichnung: Downloads als Lichtgebirge, die Installation schmiedet die Λ-Klinge, Farben aus ICHOR",
         },
         .arcade => .{ .en = "Arcade: a pixel yak eats your packages. Segfault, Race, Leak and Deadlock get in its way until it finds the coffee. Combo +200 to +3200", .de = "Arcade: Ein Pixel-Yak frisst deine Pakete. Segfault, Race, Leak und Deadlock stehen im Weg, bis er den Kaffee findet. Combo +200 bis +3200" },
-        .railgun => .{ .en = "1984 fire control computer on amber phosphor: downloads charge a bank of capacitors over an oscilloscope, every package lands at its real size in KiB/MiB on a logarithmic firing table, every hook draws a range ring", .de = "Feuerleitrechner von 1984 auf bernsteinfarbenem Phosphor: Downloads laden eine Kondensatorbank über einem Oszilloskop, jedes Paket landet auf seiner echten Größe in KiB/MiB auf einer logarithmischen Schusstafel, jeder Hook zieht einen Entfernungsring" },
+        .railgun => .{ .en = "Shows how large everything is. A 1984 fire control computer on amber phosphor: every package is a shot that lands at its real size in KiB/MiB on a logarithmic scale. Downloads charge the capacitors, hooks draw range rings. It has arcs like nachleuchten, but there they measure time", .de = "Zeigt, wie groß alles ist. Ein Feuerleitrechner von 1984 auf bernsteinfarbenem Phosphor: Jedes Paket ist ein Schuss und landet auf seiner echten Größe in KiB/MiB, auf logarithmischer Skala. Downloads laden die Kondensatoren, Hooks ziehen Entfernungsringe. Bögen hat auch nachleuchten, dort messen sie die Zeit" },
         .boss_hp => .{ .en = "The most important package waits under an eclipse. Downloads become spears, packages strikes, hooks wake its second form. What is left to do is its health: three bars, then ash", .de = "Das wichtigste Paket wartet unter einer Finsternis. Downloads werden zu Speeren, Pakete zu Hieben, die Hooks wecken seine zweite Form. Was noch zu tun ist, ist sein Leben: drei Balken, dann Asche" },
         .matrix => .{ .en = "Rain as fast as the line delivers, names that decode while they arrive, and a white rabbit that every package makes clearer", .de = "Regen, so schnell wie die Leitung liefert, Namen, die sich beim Laden entschlüsseln, und ein weißes Kaninchen, das mit jedem Paket klarer wird" },
         .thermoptik => .{ .en = "Heat is the cloak: downloads melt your system until nothing can be made out, every installed package lets the new one set, line by line as in 1984. Whatever is still pink at the end went wrong", .de = "Hitze ist die Tarnung: Downloads schmelzen dein System, bis nichts mehr zu erkennen ist, jedes installierte Paket lässt das neue erstarren, Zeile für Zeile wie 1984. Was am Ende noch pink ist, ging schief" },
         .crt84 => .{ .en = "An amber PC of 1984: downloads are written to a diskette that turns as fast as your line is, every package gets sectors as large as it is, the hooks verify them, and then the machine starts from it. A sector that cannot be read went wrong", .de = "Ein Bernstein-PC von 1984: Downloads landen auf einer Diskette, die so schnell dreht, wie deine Leitung lädt, jedes Paket belegt Sektoren nach seiner Größe, die Hooks prüfen sie, und dann startet der Rechner davon. Ein unlesbarer Sektor ging schief" },
-        .nachleuchten => .{ .en = "A night ride on long exposure: every download is a tail light, the skyline is the speed of the line, every package lights its windows, the hooks are the lamps of a tunnel", .de = "Eine Nachtfahrt mit offener Blende: Jeder Download ist ein Rücklicht, die Skyline ist das Tempo der Leitung, jedes Paket macht seine Fenster hell, die Hooks sind die Lampen im Tunnel" },
+        .nachleuchten => .{ .en = "Shows where your time went. One long exposure of the whole run: every download, check and hook is an arc of light, the longer it takes, the wider and higher. A dashed line marks how long a hook usually takes, at the end the slowest are called by name. It has arcs like railgun, but there they measure size", .de = "Zeigt, wo deine Zeit geblieben ist. Eine Langzeitbelichtung des ganzen Laufs: Jeder Download, jede Prüfung und jeder Hook ist ein Lichtbogen, je länger es dauert, desto weiter und höher. Gestrichelt steht, wie lange ein Hook sonst braucht, am Ende werden die Zeitfresser beim Namen genannt. Bögen hat auch railgun, dort messen sie die Größe" },
         .random => .{ .en = "Every update rolls one of the themes: the lucky bag for the undecided", .de = "Jedes Update würfelt eines der Themes neu: die Wundertüte für Unentschlossene" },
     };
 }
@@ -450,7 +450,7 @@ fn effectsPage(s: *Setup, r: Area) Error!void {
     // each on its own, so that everybody sees what it adds
     var fx: film.Fx = .{
         .matrix = .{ .rabbit = s.pend.matrix_rabbit, .burst = false, .wave = false },
-        .nachleuchten = .{ .paint = false, .tunnel = s.pend.nachleuchten_tunnel, .slide = false },
+        .nachleuchten = .{ .usual = s.pend.nachleuchten_usual, .names = s.pend.nachleuchten_names },
         .boss_hp = .{ .gate = false, .phase = s.pend.boss_hp_phase, .felled = false, .death = false },
         .railgun = .{ .rings = false },
         .thermoptik = .{ .cold = false, .flare = s.pend.thermoptik_flare, .snap = false },
@@ -481,25 +481,13 @@ fn effectsPage(s: *Setup, r: Area) Error!void {
             fx.matrix.rockets = true;
             break :scene .finale;
         },
-        .nachleuchten_paint => scene: {
-            fx.nachleuchten.paint = true;
-            break :scene .begin;
+        .nachleuchten_usual => scene: {
+            fx.nachleuchten.usual = true;
+            break :scene .hooks;
         },
-        .nachleuchten_tunnel => scene: {
-            fx.nachleuchten.tunnel = true;
+        .nachleuchten_names => scene: {
+            fx.nachleuchten.names = true;
             break :scene .finale;
-        },
-        .nachleuchten_slide => scene: {
-            fx.nachleuchten.slide = true;
-            break :scene .finale;
-        },
-        .nachleuchten_rain => scene: {
-            fx.nachleuchten.rain = true;
-            break :scene .install;
-        },
-        .nachleuchten_traffic => scene: {
-            fx.nachleuchten.traffic = true;
-            break :scene .download;
         },
         .boss_hp_gate => scene: {
             fx.boss_hp.gate = true;
@@ -648,25 +636,13 @@ fn aboutEffect(f: setup.Field) Text {
             .en = "Two pills above the question whether to install. What yay asks and what it takes for an answer stay as they are.",
             .de = "Zwei Pillen über der Frage, ob installiert wird. Was yay fragt und was es als Antwort nimmt, bleibt gleich.",
         },
-        .nachleuchten_paint => .{
-            .en = "Before a run somebody writes the name into the dark with a tail light, and strikes the X last. yay works meanwhile; what it says waits for two and a half seconds. A question ends it at once.",
-            .de = "Vor einem Lauf schreibt jemand mit einem Rücklicht den Namen ins Dunkel, das X zuletzt. yay arbeitet derweil, seine Ausgabe wartet zweieinhalb Sekunden. Eine Rückfrage beendet es sofort.",
+        .nachleuchten_usual => .{
+            .en = "A dashed line shows where the hook at work usually comes down, from its last five runs in pacman's log. If its light flies past that, it takes longer today. Hooks of less than two seconds have none.",
+            .de = "Eine gestrichelte Linie zeigt, wo der laufende Hook üblicherweise landet, nach seinen letzten fünf Läufen in pacmans Protokoll. Fliegt sein Licht darüber hinaus, dauert er heute länger. Hooks unter zwei Sekunden haben keine.",
         },
-        .nachleuchten_tunnel => .{
-            .en = "The hooks have a tunnel of their own. Every one of them is a pair of lamps: white while it works, amber once it is done, pink if it failed. The way out comes closer with each. Off, the town stays in the picture.",
-            .de = "Die Hooks bekommen einen Tunnel. Jeder ist ein Lampenpaar: weiß, solange er arbeitet, bernsteinfarben, wenn er fertig ist, pink, wenn er scheitert. Mit jedem kommt die Ausfahrt näher. Ausgeschaltet bleibt die Stadt im Bild.",
-        },
-        .nachleuchten_slide => .{
-            .en = "When everything is done and yay is gone, somebody comes out of the tunnel and brakes late. The new kernel is written into the sky, or the first major update. Three and a half seconds, a key ends it.",
-            .de = "Ist alles fertig und yay beendet, kommt jemand aus dem Tunnel und bremst spät. Am Himmel steht der neue Kernel oder der erste große Sprung. Dreieinhalb Sekunden, eine Taste beendet es.",
-        },
-        .nachleuchten_rain => .{
-            .en = "It rains on the town, the faster the line, the flatter.",
-            .de = "Es regnet auf die Stadt, je schneller die Leitung, desto schräger.",
-        },
-        .nachleuchten_traffic => .{
-            .en = "Headlights come the other way and leave white lines on the film.",
-            .de = "Scheinwerfer kommen entgegen und ziehen weiße Linien auf den Film.",
+        .nachleuchten_names => .{
+            .en = "When everything is done, what took longest gets its name below its arc, with seconds and share. Of downloads that ran side by side only the longest counts.",
+            .de = "Ist alles fertig, stehen die größten Zeitfresser mit Namen, Sekunden und Anteil unter ihrem Bogen. Von Downloads, die nebeneinander liefen, zählt nur der längste.",
         },
         .boss_hp_gate => .{
             .en = "A wall of fog in a doorway before a run, with the name in it. Somebody small walks through. yay works meanwhile; what it says waits for two and a half seconds. A question ends it at once.",
@@ -759,8 +735,8 @@ const words = std.EnumArray(Item, Words).init(.{
         .de = "Statt einzelner Balken ein Gesamtbild: Durchsatz als feiner Verlauf, Gesamtfortschritt mit Restzeit, die laufenden Downloads als Haarlinien. Am Ende bleibt der Verlauf mit Bilanz stehen.",
     } },
     .install_mosaic = .{ .name = .{ .en = "Installation mosaic", .de = "Installations-Mosaik" }, .short = .{ .en = "Mosaic", .de = "Mosaik" }, .help = .{
-        .en = "Each package is a dot in the grid. It lights up while being processed and glows on. In mohawk-ii the packages forge the Λ blade instead, in matrix they draw a white rabbit out of the rain, in nachleuchten they light the windows of a town, in boss-hp each one is a strike, in railgun a shot on the firing table, in thermoptik they let a molten picture set, in crt84 they catch the lines of a picture tube. Messages such as .pacnew appear above as usual.",
-        .de = "Jedes Paket ist ein Punkt im Raster. Er leuchtet beim Verarbeiten auf und glüht nach. In mohawk-ii schmieden die Pakete stattdessen die Λ-Klinge, in matrix holen sie ein weißes Kaninchen aus dem Regen, in nachleuchten machen sie die Fenster einer Stadt hell, in boss-hp ist jedes ein Hieb, in railgun ein Schuss in der Schusstafel, in thermoptik lassen sie ein geschmolzenes Bild erstarren, in crt84 fangen sie die Zeilen einer Bildröhre ein. Meldungen wie .pacnew erscheinen wie gewohnt darüber.",
+        .en = "Each package is a dot in the grid. It lights up while being processed and glows on. In mohawk-ii the packages forge the Λ blade instead, in matrix they draw a white rabbit out of the rain, in nachleuchten they are needles on the axis of time, in boss-hp each one is a strike, in railgun a shot on the firing table, in thermoptik they let a molten picture set, in crt84 they catch the lines of a picture tube. Messages such as .pacnew appear above as usual.",
+        .de = "Jedes Paket ist ein Punkt im Raster. Er leuchtet beim Verarbeiten auf und glüht nach. In mohawk-ii schmieden die Pakete stattdessen die Λ-Klinge, in matrix holen sie ein weißes Kaninchen aus dem Regen, in nachleuchten sind sie Nadeln auf der Zeitachse, in boss-hp ist jedes ein Hieb, in railgun ein Schuss in der Schusstafel, in thermoptik lassen sie ein geschmolzenes Bild erstarren, in crt84 fangen sie die Zeilen einer Bildröhre ein. Meldungen wie .pacnew erscheinen wie gewohnt darüber.",
     } },
     .hook_stage = .{ .name = .{ .en = "Hook stage", .de = "Hook-Bühne" }, .short = .{ .en = "Hooks", .de = "Hooks" }, .help = .{
         .en = "Every hook with icon and status. Small scenes for the initramfs build (progress estimated from earlier runs in pacman.log), the Secure Boot seal, snapper snapshots and DKMS modules.",
@@ -790,11 +766,8 @@ fn fieldName(f: setup.Field) Text {
         .matrix_freeze => .{ .en = "Time stands still", .de = "Zeitstillstand" },
         .matrix_rockets => .{ .en = "Rockets", .de = "Raketen" },
         .matrix_pills => .{ .en = "Two pills", .de = "Zwei Pillen" },
-        .nachleuchten_paint => .{ .en = "Light painting", .de = "Lichtmalerei" },
-        .nachleuchten_tunnel => .{ .en = "Tunnel", .de = "Tunnel" },
-        .nachleuchten_slide => .{ .en = "Late braking", .de = "Spätbremser" },
-        .nachleuchten_rain => .{ .en = "Rain", .de = "Regen" },
-        .nachleuchten_traffic => .{ .en = "Oncoming traffic", .de = "Gegenverkehr" },
+        .nachleuchten_usual => .{ .en = "Usual time", .de = "Übliche Dauer" },
+        .nachleuchten_names => .{ .en = "What took longest", .de = "Zeitfresser" },
         .boss_hp_gate => .{ .en = "Fog gate", .de = "Nebelwand" },
         .boss_hp_phase => .{ .en = "Second form", .de = "Zweite Form" },
         .boss_hp_felled => .{ .en = "Boss felled", .de = "Boss gefallen" },

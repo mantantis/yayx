@@ -104,7 +104,7 @@ pub const Palette = struct {
 /// The one color of `matrix` that no wallpaper changes.
 pub const matrix_green = rgb(72, 224, 150);
 /// And of `nachleuchten`.
-pub const night_red = rgb(235, 22, 44);
+pub const night_red = rgb(255, 64, 84);
 /// Of `boss-hp`: its light, and what flows in its veins.
 pub const boss_gold = rgb(226, 184, 118);
 pub const boss_red = rgb(206, 32, 40);
