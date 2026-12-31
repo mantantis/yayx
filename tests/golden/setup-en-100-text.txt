@@ -258,23 +258,23 @@ e6651060 ╰──────────────────────�
 2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == matrix chosen · 100x40, 0 wraps
-9d27 bd19 26f4 7f61
+4750 afd8 9909 f84b
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 a65aa954    Themes   Effects   Features   Info   Save & Exit
 003d3894 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
 2ec6f92a │ Update theme                                            [matrix] │ Rain as fast as the line      │
 49b8ec27 │                                                                  │ delivers, names that decode   │
 5783f09c │  · mohawk-ii      ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤  100%    │ while they arrive, and a      │
-f6c5a4a1 │  · arcade         [══════════════ +200 ★ ═══════════════] 100%   │ white rabbit that every       │
-9c5f76e8 │  · railgun         ⣀⠤⠤⠤⠔⠒⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠑⠒⠒⠒⠢⠤⠤⠤⣀  100%   │ package makes clearer         │
-d11b358e │  · umbra           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    9%   │                               │
-9da80b5d │▎ • matrix          ﾒﾝｹｺﾅﾎﾏﾚ─────────────────────────────·  21%   │ Classic series                │
-bdc801ae │  · nachleuchten    ──────━━━━━━─────────────────────────   33%   │                               │
-e51137c8 │  · thermoptik      ━━━━━━━━━━━━━━━━━▓▒░░░···············   45%   │ F10 saves the selection.      │
+e0028eac │  · arcade         [══════════════ +200 ★ ═══════════════] 100%   │ small white rabbit made of    │
+6a933c33 │  · railgun         ⣀⠤⠤⠤⠔⠒⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠑⠒⠒⠒⠢⠤⠤⠤⣀  100%   │ code. It runs along the       │
+e023ffb4 │  · umbra           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    9%   │ bar, to the right with the    │
+ba942089 │▎ • matrix          ﾒﾝｹｺﾅﾎﾏﾚ─────────────────────────────·  21%   │ packages, back with the       │
+f1c6a072 │  · nachleuchten    ──────━━━━━━─────────────────────────   33%   │ hooks, and at the end down    │
+0b6ae2fc │  · thermoptik      ━━━━━━━━━━━━━━━━━▓▒░░░···············   45%   │ its hole                      │
 bf949035 │  · crt84           ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄   56%   │                               │
-204800a4 │  · random         [════════════════════════y  ▪  ▪  ▪  җ]  68%   │                               │
+44f854be │  · random         [════════════════════════y  ▪  ▪  ▪  җ]  68%   │ Classic series                │
 8035fd83 │                                                                  │                               │
-69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
+21a85ebc │ Preview ──────────────────────────────────────────────────────── │ F10 saves the selection.      │
 0d25b489 │    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)        │                               │
 c9beef32 │    ▍ • 2 major updates                                           │                               │
 8035fd83 │                                                                  │                               │
@@ -301,30 +301,30 @@ e6651060 ╰──────────────────────�
 2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == effects of matrix · 100x40, 0 wraps
-8fb0 0b78 409f 8a38
+6c93 5fbd 523a 3a19
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
-811ef700 │ Effects                                                 [matrix] │ It sits in the rain, and      │
-69ec7ac2 │▎──• White rabbit              on                                 │ every package makes it        │
-9cb81f94 │ ──• Cloudburst                on                                 │ clearer. With shock wave or   │
-a260c7aa │ ──• Shock wave                on                                 │ rockets it jumps into its     │
-a42e2b73 │ •── Lightning                 off                                │ hole at the end, and they     │
-854a5611 │ •── Time stands still         off                                │ come out of it. A key cuts    │
-da6ac8c3 │ •── Rockets                   off                                │ the finale short, but never   │
-f3fe63ad │ •── Two pills                 off                                │ the jump. Off, rain, list     │
-0635b2f3 │ •── Picture tube              off                                │ and finale have the picture   │
-818763ee │ Preview ──────────────────────────────────────────────────────── │ for themselves.               │
-2e6f2f7c │    │   zig              0.17.0-1      → 0.17.1-2         68.50 M │                               │
-2564a15d │    ────────────────────────────────────────────────              │ Enter or click toggles it.    │
-c03a0535 │    ▍ ⏻ Reboot recommended afterwards: new kernel (linux)         │                               │
-0d25b489 │    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)        │                               │
+4b7cc179 │ Effects                                                 [matrix] │ It follows the progress: to   │
+34232a89 │▎──• White rabbit              on                                 │ the right with the            │
+8bfa8dfd │ ──• Cloudburst                on                                 │ packages, back again with     │
+e64ce4a6 │ ──• Shock wave                on                                 │ the hooks. If one takes       │
+97b9bdc0 │ •── Lightning                 off                                │ longer, it sits down and      │
+3cc7950d │ •── Time stands still         off                                │ waits. With shock wave or     │
+f9f30e44 │ •── Rockets                   off                                │ rockets it runs to its hole   │
+28611dbf │ •── Two pills                 off                                │ at the end, and they come     │
+428a0ec9 │ •── Picture tube              off                                │ out of it. A key cuts the     │
+22abfa09 │ Preview ──────────────────────────────────────────────────────── │ finale short, but never the   │
+e50975a8 │    ────────────────────────────────────────────────              │ jump. Off, rain, list and     │
+7e3b2c49 │    ▍ ⏻ Reboot recommended afterwards: new kernel (linux)         │ finale have the picture for   │
+fdb0651a │    ▍ ↪ Log in again afterwards: Hyprland stack (hyprland)        │ themselves.                   │
 c9beef32 │    ▍ • 2 major updates                                           │                               │
-8035fd83 │                                                                  │                               │
+0fd01c3b │                                                                  │ Enter or click toggles it.    │
 7b70c526 │ ▍INSTALL Processing package changes...                           │                               │
 c9459e29 │ ▍WARN    warning: /etc/pacman.conf installed as /etc/pacman.conf │                               │
 8aca0324 │          Optional dependencies for kitty                         │                               │
 ee57d5b5 │            imagemagick: viewing images with icat [installed]     │                               │
+8035fd83 │                                                                  │                               │
 08c6a7b9 │           ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ           │                               │
 5553c10f │                   ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ         │                               │
 537ef19d │                 ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ         │                               │
@@ -332,12 +332,12 @@ ec1cd000 │               ｲｳ              ﾓﾌｾｲｿﾚ            ｻ
 87446599 │               ﾌｱ                    ﾚｵ        ﾋﾛ      ﾇﾃ         │                               │
 00ead4f9 │             ﾅﾐ        ｶｷﾈｺ          ｳﾐ  ｹﾔﾅﾛ  ｸｸ      ﾒﾙ         ├───────────────────────────────┤
 982643e9 │             ｵﾌ        ｷｴﾄﾐ  ｿｺﾐﾂｺｽﾍｶ    ﾜﾌﾎﾍ    ﾘｹﾚﾕｾﾉ           │ →←    Select tab              │
-65eb2672 │                         linux · new kernel                       │ ↑↓    Select entry            │
-a89149dc │                                                                  │ Enter Choose                  │
-31a4b3b3 │                                ｱｹ   ｷﾊ                           │ Bksp  Undo entry              │
-1b933fe4 │                       ﾌﾜｺｵｶﾎｱﾗｺﾒｶｹﾏﾎｹｼﾑｶﾎｿﾙﾘﾐ                    │ F2    Language                │
-c3e4bcbc │                    ｽﾁﾚｱﾂｻｵﾂﾅｻﾊｷｸｺｽﾎｵｱｾﾉｴﾎｻﾆﾃｿﾄﾖｻ                 │ F5    Full demo               │
-36e322cb │                       ﾊｽﾄﾉﾍｳﾍﾀｹｼｺｾｶｺﾆﾛﾒｻﾋﾒﾇﾃｹ                    │ F9    Defaults                │
+a92e33bb │                                                                  │ ↑↓    Select entry            │
+9c002d57 │                         linux · new kernel                       │ Enter Choose                  │
+b55c2e07 │                                                                  │ Bksp  Undo entry              │
+c98f446f │                                   ⣶⡄                             │ F2    Language                │
+89b13465 │                           ⢀⣠⣤⣤⠤⠶⠶⠶⣿⣷⡤⣤⣤⣄⡀                        │ F5    Full demo               │
+559e1a54 │                           ⠘⠓⠶⠶⠶⠶⠶⠶⠿⠿⠷⠶⠶⠚⠃                        │ F9    Defaults                │
 e8b09ef5 │    ───────────────────────────────────────────────────────────━  │ F10   Save & Exit             │
 36234589 │    ✓ 11 of 11 packages in 00:03 · 11 upgraded                    │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
@@ -387,7 +387,7 @@ e6651060 ╰──────────────────────�
 2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-0faa 457b 97c8 b23d 3e28 15d9 591b 457b
+23ba 61ca 014d f738 7090 1858 4f82 61ca
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -403,6 +403,7 @@ b969501c │ •── Two pills                 off                            
 69f0d3a1 │ Preview ──────────────────────────────────────────────────────── │                               │
 3846ac71 │    ⊙ Signing EFI binaries  ◉ sealed                              │                               │
 68f738cd │    ◎ Performing snapper post snapshots for…  Snapshot #2432 root │                               │
+8035fd83 │                                                                  │                               │
 1d739558 │           ｺｴﾆｲﾈｲﾋﾕﾂﾖ        ﾈｿﾐｾﾙｳﾅﾖ            ﾎﾅﾇﾏﾋﾛ           │                               │
 afc6eb93 │                   ﾚﾍ                ｱﾁ        ｸﾘ      ﾓﾃ         │                               │
 9d737a23 │                 ﾍﾘ                  ﾐｲ        ﾖﾂ      ｵﾛ         │                               │
@@ -410,15 +411,14 @@ afc6eb93 │                   ﾚﾍ                ｱﾁ        ｸﾘ      �
 a245ea06 │               ｶｾ                    ﾒﾁ        ﾖﾉ      ﾎﾏ         │                               │
 9564c613 │             ﾄﾜ        ﾏﾔｲｿ          ｸﾓ  ﾖｺﾇｻ  ﾌﾂ      ｹﾖ         │                               │
 aff68f73 │             ﾊﾃ        ﾆｺﾆﾍ  ｹﾔﾉﾔｿｴﾐｾ    ﾗﾅﾙﾁ    ﾑﾜﾈﾑﾒｾ           │                               │
-ace99ee9 │                         linuxﾁﾘﾐﾒﾚｾｸﾏﾏｷﾉﾜﾌ                       │                               │
+8035fd83 │                                                                  │                               │
+ae5467df │                         linuxﾘｱﾆｳｹｴﾔﾚﾍﾋﾐｾｵ                       │                               │
 8035fd83 │                                                                  │                               │
 8035fd83 │                                                                  │                               │
-71c9090e │                       ﾌﾑﾔﾑﾂﾆｱﾆﾜﾜｾｸﾅﾉｷﾚﾂﾍｼﾉﾕﾁｴ                    │                               │
-3e111f80 │                    ﾌﾁﾁﾊｵﾙﾍｳﾎｻｳﾀﾔﾙﾋｴﾂｺﾓﾗｴﾅﾘｴｴﾂｿﾘﾍ                 │                               │
-00c23b55 │                       ｷﾁﾉﾛﾀｾﾛﾐｾﾜﾒﾍﾆｳｱｽﾀｽﾛﾎﾚﾒｵ                    │                               │
-bfb51c67 │    ───────────────────────────────────────────────────────────━  ├───────────────────────────────┤
-2efc6088 │    ✓ 11 of 11 packages · 11 upgraded · 7 hooks                   │ →←    Select tab              │
-a92e33bb │                                                                  │ ↑↓    Select entry            │
+0fa316a4 │                           ⢀⣠⣤⣤⠤⠶⠶⠶⠶⠶⠤⣤⣤⣄⡀                        │                               │
+e1b87ccf │                           ⠘⠓⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠚⠃                        ├───────────────────────────────┤
+62d4a2ca │    ───────────────────────────────────────────────────────────━  │ →←    Select tab              │
+db6a0c5e │    ✓ 11 of 11 packages · 11 upgraded · 7 hooks                   │ ↑↓    Select entry            │
 a89149dc │                                                                  │ Enter Choose                  │
 b55c2e07 │                                                                  │ Bksp  Undo entry              │
 1e651090 │                                                                  │ F2    Language                │
@@ -430,7 +430,7 @@ e6651060 ╰──────────────────────�
 2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-7a60 9d16 5ab1 23ee 068f fce8 2961 8391
+8380 53f7 e4ae a755 4d6f a09c d2f5 e87a
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -444,6 +444,8 @@ f6311b02 │▎•── Lightning                 off                          
 b969501c │ •── Two pills                 off                                │                               │
 4b16b141 │ •── Picture tube              off                                │                               │
 95f09982 │ Off. This is how it would look when on ───────────────────────── │                               │
+2f3ae2a0 │    │   python-filelock  4.2.2-1       → 4.2.3-1           0.03 M │                               │
+7b08337c │    ◇ Applications & tools · 3                                    │                               │
 8d4cfa56 │    │ • apparmor         4.1.8-2       → 5.0.2-2           2.10 M │                               │
 8238100a │    │   tmux             3.8-1         → 3.8_a-1           0.42 M │                               │
 2e6f2f7c │    │   zig              0.17.0-1      → 0.17.1-2         68.50 M │                               │
@@ -454,26 +456,24 @@ c9beef32 │    ▍ • 2 major updates                                         
 8035fd83 │                                                                  │                               │
 7b70c526 │ ▍INSTALL Processing package changes...                           │                               │
 c9459e29 │ ▍WARN    warning: /etc/pacman.conf installed as /etc/pacman.conf │                               │
-60492bc8 │    ﾙ  ﾉ           ﾌ ﾃ          ﾈﾉ INSTALL  8/11 ﾃ      ｶ   ﾗ     │                               │
-f13d8e4f │    ﾖ            ﾎﾙｲ ﾕｿ          ｸ • linux ﾚ7.3.8.arch1-1   ｹ     │                               │
-e6869430 │    ｳ            ﾌｼﾇﾘｶﾖ       ﾌ  ﾋ • intel-ucode ﾚ20261111-1ｽ     │                               │
-2e3c3a7d │    ｶ             ｱｶｿｱｶﾏ━╲    ﾐ  ｻ •ﾕsystemdﾐ 259.5-1 ｺﾁﾘ   ｿ     │                               │
-2ed504d4 │    ﾅ       ｲ      ｸﾛﾘｼ   ━╲  ｹ  ﾑ •ﾚmesaﾎ 1:26.2.0-1 ｶﾊｾ   ﾛ     │                               │
-d7c653ed │    ﾓ       ｱ      ｺﾅｵﾖﾚﾈ   ━╲ｵ  ﾆ ◆ﾕhyprland  0.58.0-1ﾎﾑ  ﾖﾘ ﾂ   ├───────────────────────────────┤
-1d26129e │    ﾛ       ｲ      ﾜﾗﾗｿﾓﾐﾂ    ━╲ ﾗ ◆ﾌapparmor  5.0.2-2ﾜﾙﾀ  ｲﾅ ｳ   │ →←    Select tab              │
-51e8b845 │    ｲ    ｻ  ﾚﾔｻﾊｵﾓﾐﾆﾎｱﾌﾃﾏｽ   ﾑ  ━━ •ｲlibxkbcommon  1.13.3-1ﾑ  ｵ   │ ↑↓    Select entry            │
-e81d9547 │    ﾁ    ﾔ ﾁｾﾄﾂﾐﾕﾘﾛｻﾙﾑﾈﾏ     ｹ     •ｲpython-filelﾕｿﾗ   ﾀ   ﾁ  ﾜ   │ Enter Choose                  │
-a53f5318 │    ﾚ    ｷﾚﾚｽﾙﾑﾒﾒｺﾙｺﾖﾊﾂﾓ     ｿ              ｺ   ﾊ          ｱ  ﾊ   │ Bksp  Undo entry              │
-67de17c1 │         ﾓﾚﾈｻﾖﾛｺｾﾓﾖﾙﾒｺﾆﾑ     ｻ                  ﾃ          ｼ  ﾓ   │ F2    Language                │
-63f15207 │         ｵﾄﾎﾌｵﾁﾙﾏｿｽﾄﾍﾀﾈﾁﾖ    ﾏ                  ｼ          ﾅ  ﾆ   │ F5    Full demo               │
-d99c2b4a │        ｿﾊ  ｹｱﾔｱﾏｺﾙﾆﾐｽﾊﾅﾀ    ｿ                             ﾜ  ﾜ   │ F9    Defaults                │
+c3d694ec │    INSTALL  8/11  ﾌｿﾃ ﾄ ﾖ      ﾈﾉ   ﾋ     ｺ            ｶ   ﾗ  ｹ  │                               │
+511d2338 │    • systemd  259.5-1 ﾙ ﾏ      ﾗｸ   ｿ   ﾌ ﾚｺ    ｾ      ﾛ   ｹ     │                               │
+508d5217 │    • mesa ﾀ1:26.2.0-1          ﾈﾋ   ｸ   ﾎ ﾇﾐ    ﾚ      ﾇ   ｽ     │                               │
+9ac3994e │    ◆ hyprland  0.58.0-1      ﾐ  ｻ   ｼ   ﾔ ﾂﾐ    ｸ    ｺﾁﾘ   ｿ     ├───────────────────────────────┤
+31047167 │    ◆ apparmor  5.0.2-2       ｹ  ﾑ       ﾎ ﾖﾆ    ｵ    ｶﾊｾ   ﾛ     │ →←    Select tab              │
+16012ac7 │    • libxkbcommon ﾏ1.13.3-1  ｵ  ﾆ  ﾕ    ﾀ ﾜﾗ    ﾏ    ｾﾎﾑ  ﾖﾘ ﾂ   │ ↑↓    Select entry            │
+db508751 │    • python-filelｽﾃｷ ｵ       ｼ  ﾗ━ ﾌ    ﾖ  ｾ   ｸﾕ    ﾜﾙﾀ  ｲﾅ ｳ   │ Enter Choose                  │
+3134135d │    ｲ    ｻ  ﾚ      ﾏ  ｷ          ｴ ╱ｲ  ⢠⡀ｸ  ｿ   ﾌｸ    ﾇｱﾛ  ﾑﾗ ｵ   │ Bksp  Undo entry              │
+55f209f9 │    ﾁ    ﾔ  ﾓ ｳ       ﾐ      ｹ     ⣷⣶⣶⣤⣀⣻⣄  ｷ   ｹ     ﾌﾀﾁ  ﾁｴ ﾜ   │ F2    Language                │
+013cb0e9 │    ﾚ    ｷ  ｴ ｽ       ｷ      ｿ     ⠈⢿⡛⠛⢻⡏⠉  ｺ   ﾊ      ﾁ   ｱ  ﾊ   │ F5    Full demo               │
+e3c8fdff │         ﾓ  ﾊ ｾ       ﾄ      ｻ      ⠈⠁ ⠈⠃       ﾃ          ｼ  ﾓ   │ F9    Defaults                │
 081e2f07 │    ──────────────────────────────────────────━─────────────────  │ F10   Save & Exit             │
 ee1311d8 │    8/11 packages                                                 │ Esc   Quit                    │
 e6651060 ╰──────────────────────────────────────────────────────────────────┴───────────────────────────────╯
 2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-d445 ca15 51a1 ca15 ca15 7398 ca15 4051
+1d6b 6044 36b0 6044 6044 9faa 6044 b0e8
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -489,6 +489,7 @@ b969501c │ •── Two pills                 off                            
 95f09982 │ Off. This is how it would look when on ───────────────────────── │                               │
 3846ac71 │    ⊙ Signing EFI binaries  ◉ sealed                              │                               │
 68f738cd │    ◎ Performing snapper post snapshots for…  Snapshot #2432 root │                               │
+8035fd83 │                                                                  │                               │
 08c6a7b9 │           ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ           │                               │
 5553c10f │                   ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ         │                               │
 537ef19d │                 ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ         │                               │
@@ -496,15 +497,14 @@ ec1cd000 │               ｲｳ              ﾓﾌｾｲｿﾚ            ｻ
 87446599 │               ﾌｱ                    ﾚｵ        ﾋﾛ      ﾇﾃ         │                               │
 68da8f2e │             ﾅﾐ        ｶｷﾈｺ          ｳﾐ  ｹﾔﾅﾛ  ｸｸ      ﾒﾙ         │                               │
 819e0eba │             ｵﾌ        ｷｴﾄﾐ  ｿｺﾐﾂｺｽﾍｶ    ﾜﾌﾎﾍ    ﾘｹﾚﾕｾﾉ           │                               │
+8035fd83 │                                                                  │                               │
 a8774c60 │                         linux · new kernel                       │                               │
 8035fd83 │                                                                  │                               │
-5fdea65e │                                ｱｹ   ｷﾊ                           │                               │
-e91531fe │                       ﾌｱﾘﾚﾒｴｻｴﾇﾒｶｹﾚﾎｹｼｱﾘﾁｹﾑﾘﾜ                    │                               │
-c6b24c1f │                    ﾐｹﾈﾗｵﾃﾊﾕﾎｺﾐﾜﾕｺｽﾎｵｱｾﾍｴｳﾘﾚｱﾅﾈﾀﾍ                 │                               │
-650ff6c5 │                       ｱﾆｱｷﾎｸﾀﾐｶﾘｼｿﾑﾎﾜｶﾘﾎﾈｴﾜﾄﾀ                    │                               │
-bfb51c67 │    ───────────────────────────────────────────────────────────━  ├───────────────────────────────┤
-2efc6088 │    ✓ 11 of 11 packages · 11 upgraded · 7 hooks                   │ →←    Select tab              │
-a92e33bb │                                                                  │ ↑↓    Select entry            │
+3283ff58 │                                   ⣶⡄                             │                               │
+ee4d0a40 │                           ⢀⣠⣤⣤⠤⠶⠶⠶⣿⣷⡤⣤⣤⣄⡀                        │                               │
+2f55c453 │                           ⠘⠓⠶⠶⠶⠶⠶⠶⠿⠿⠷⠶⠶⠚⠃                        ├───────────────────────────────┤
+62d4a2ca │    ───────────────────────────────────────────────────────────━  │ →←    Select tab              │
+db6a0c5e │    ✓ 11 of 11 packages · 11 upgraded · 7 hooks                   │ ↑↓    Select entry            │
 a89149dc │                                                                  │ Enter Choose                  │
 b55c2e07 │                                                                  │ Bksp  Undo entry              │
 1e651090 │                                                                  │ F2    Language                │
@@ -516,7 +516,7 @@ e6651060 ╰──────────────────────�
 2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == next effect · 100x40, 0 wraps
-c415 6523 bf99 2e30 3507 0fcc 3801 c95c
+ad2f 696f 77ea 9c23 3393 7fbe a019 4a03
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 9cef8639 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -532,6 +532,7 @@ b969501c │ •── Two pills                 off                            
 95f09982 │ Off. This is how it would look when on ───────────────────────── │                               │
 3846ac71 │    ⊙ Signing EFI binaries  ◉ sealed                              │                               │
 68f738cd │    ◎ Performing snapper post snapshots for…  Snapshot #2432 root │                               │
+8035fd83 │                                                                  │                               │
 08c6a7b9 │           ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ           │                               │
 5553c10f │                   ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ         │                               │
 537ef19d │                 ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ         │                               │
@@ -539,15 +540,14 @@ ec1cd000 │               ｲｳ              ﾓﾌｾｲｿﾚ            ｻ
 87446599 │               ﾌｱ                    ﾚｵ        ﾋﾛ      ﾇﾃ         │                               │
 68da8f2e │             ﾅﾐ        ｶｷﾈｺ          ｳﾐ  ｹﾔﾅﾛ  ｸｸ      ﾒﾙ         │                               │
 819e0eba │             ｵﾌ        ｷｴﾄﾐ  ｿｺﾐﾂｺｽﾍｶ    ﾜﾌﾎﾍ    ﾘｹﾚﾕｾﾉ           │                               │
+8035fd83 │                                                                  │                               │
 a8774c60 │                         linux · new kernel                       │                               │
 8035fd83 │                                                                  │                               │
-5fdea65e │                                ｱｹ   ｷﾊ                           │                               │
-36f5d4ac │                       ｷﾍﾄﾛﾕﾘﾐｹﾒﾒｶｹﾄﾎｹｼﾏｿﾖﾇﾖｽｵ                    │                               │
-135a47b2 │                    ﾘﾏﾏﾑﾃﾜﾜﾉｳﾒﾍﾋﾂｺｽﾎｵｱｾｹｼﾅｳｴﾎｿｹﾐﾖ                 │                               │
-414b6b29 │                       ﾍﾐｽﾌﾒﾒｿﾛﾑﾘﾔﾓﾚﾇｳｷｹｱｻｹｷｽｱ                    │                               │
-bfb51c67 │    ───────────────────────────────────────────────────────────━  ├───────────────────────────────┤
-2efc6088 │    ✓ 11 of 11 packages · 11 upgraded · 7 hooks                   │ →←    Select tab              │
-a92e33bb │                                                                  │ ↑↓    Select entry            │
+3283ff58 │                                   ⣶⡄                             │                               │
+ee4d0a40 │                           ⢀⣠⣤⣤⠤⠶⠶⠶⣿⣷⡤⣤⣤⣄⡀                        │                               │
+2f55c453 │                           ⠘⠓⠶⠶⠶⠶⠶⠶⠿⠿⠷⠶⠶⠚⠃                        ├───────────────────────────────┤
+62d4a2ca │    ───────────────────────────────────────────────────────────━  │ →←    Select tab              │
+db6a0c5e │    ✓ 11 of 11 packages · 11 upgraded · 7 hooks                   │ ↑↓    Select entry            │
 a89149dc │                                                                  │ Enter Choose                  │
 b55c2e07 │                                                                  │ Bksp  Undo entry              │
 1e651090 │                                                                  │ F2    Language                │
@@ -688,7 +688,7 @@ e6651060 ╰──────────────────────�
 2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == arcade again · 100x40, 0 wraps
-3d55
+3d71
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 5a37fccf    Themes   Effects   Features   Info   Save & Exit
 0eb641f8 ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -946,7 +946,7 @@ e6651060 ╰──────────────────────�
 2394ce2a                                 yayx 0.2.0 · © 2026 Mausmann · ARKHE
 
 == features: install_mosaic · 100x40, 0 wraps
-8b76 7d2d a839 a5fe
+2132 5445 eeb9 5ef0
 db62a48a   F2 Auto · English                      yayx Setup Utility                              • unsaved
 b686e7ed    Themes   Effects   Features   Info   Save & Exit
 b7748c8c ╭──────────────────────────────────────────────────────────────────┬───────────────────────────────╮
@@ -955,13 +955,13 @@ db549b26 │ Profile                                                 [Cinema] �
 8524e103 │  · Quiet       headers and bars only                             │ while being processed and     │
 462ddf82 │  · Standard    the theme's own picture, without the tube         │ glows on. In mohawk-ii the    │
 db4d9cca │  • Cinema      everything on, with the picture tube              │ packages forge the Λ blade    │
-9e7acfcb │                                                                  │ instead, in matrix they       │
-721e8f0e │ Features                                                         │ draw a white rabbit out of    │
-c923fe16 │ ──• Pre-upgrade manifest       on                                │ the rain, in nachleuchten     │
-99788e35 │ ──• Download graph             on                                │ they are needles on the       │
-907d4bf2 │▎──• Installation mosaic        on                                │ axis of time, in umbra each   │
-25457e8a │ ──• Hook stage                 on                                │ one is a piece of the ring,   │
-4dfff5a1 │ ──• End-of-run report          on                                │ in railgun a shot on the      │
+177f1b25 │                                                                  │ instead, in matrix a white    │
+f79a5128 │ Features                                                         │ rabbit runs after them, in    │
+fe9cbb17 │ ──• Pre-upgrade manifest       on                                │ nachleuchten they are         │
+935bc2ce │ ──• Download graph             on                                │ needles on the axis of        │
+485251d1 │▎──• Installation mosaic        on                                │ time, in umbra each one is    │
+8850590d │ ──• Hook stage                 on                                │ a piece of the ring, in       │
+69c2f677 │ ──• End-of-run report          on                                │ railgun a shot on the         │
 54f4d87b │   ╰ Table                       • only on changes  · always full │ firing table, in thermoptik   │
 cb2858df │                                                                  │ they let a molten picture     │
 003734f7 │ Preview ──────────────────────────────────────────────────────── │ set, in crt84 they catch      │

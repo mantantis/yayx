@@ -7,13 +7,13 @@ afcb 9d11 6e47 f9fe 083f f4fb 2674 0c4d d18d e596 a9f2 1721 b088 a94f ca92 f080 
 882e 0b07 1df2 1956 a0a1 398a f3e5 1a61 472b 31e5 b179 9503 e05d 4cb5 d7e5 f164 02d3 163b 5768 d60a 156b 5572 2e68 c7db
 9556 666d d7e4 e2cd 699e 49ff 4d52 055e ca02 14f2 3f6d 0416 b376 a339 d331 606e 9409 393f 18b6 c875 9fb3 039b ac94 233f
 d929 a1f4 bb3f 82c1 6f74 98d4 b831 10aa e5bd f50a 8fe7 c5a4 7c19 c487 4671 38dd db7d a17d 9244 695e cbac cd33 015e cd40
-2b10 3ef4 8f4d e466 145a 3238 032e b769 2540 1a67 e896 32af 7e27 80e9 fd70 87a4 994c c774 c2a0 7990 03ed e46c 99b4 4489
-0847 f88f 3361 77da 8652 9922 d031 f217 7582 67b4 0045 ebd4 cbd0 f7a1 7551 60e9 c692 72da 1fd1 5fcb 6513 a915 3437 b5d0
-f3e5 5f97 bc3f 3219 d699 73e3 a80a 6f08 daea 8e1a ebf3 13ca 12e6 e4a8 12f7 004e e5aa be4a 3283 0012 ff30 119c aae0 7ee6
-d293 0edf 6b30 119b 78e3 4300 8531 aefc 27e8 d02c 01de a787 2d27 e9d2 abc6 b652 6bc9 7598 9bab 7f33 07d8 8d1d 589b 3c9d
-5e55 ab6d 2dfd 4606 3fe3 c39a 24bf 499d 9680 d818 44c4 de44 b57b 7932 b890 bcd1 b1c7 2da4 394e 6a59 283b a7ba f366 6e52
-a3ca 1382 e6c3 1d86 8f3e d997 2c23 3a32 9067 97cc ab4b d01e c00c 400b 5798 1696 d532 4394 1742 a3a0 d067 459a f081 27c1
-d4b5 53ca 2a07 d8ba c50e d499 65b6 5e7b 543b 6558 e15b 61ec 3009 16bf b47f 5081 7a97 e459 bcbf
+2b10 3ef4 8f4d e466 145a 3238 032e b769 2540 1a67 e896 32af 7e27 80e9 0252 774c a399 9063 a2ca c607 4e1b 6ba7 1455 1f9b
+f27a c786 0db8 9ba7 a6ab d2a9 2152 edc2 f5e6 d276 95d9 cdda 56df dfb8 b5e3 6ffd 694d 8cf4 008f 323a b2a2 bc89 9fe0 0370
+cfa7 3853 c03e ae1a 2ad9 0af4 0b66 faff dd7a 5a39 2ca7 bc0b 275c f811 614f 4a31 1ef4 8700 fed0 f812 21f2 61fa 0d09 995a
+9c19 746a c2df c976 7c34 a5df 144d eb8f a163 748d d813 e03b b36c 7fa6 f003 2eba 5073 4c6b 92bf d0f5 fb09 99be 9fa0 29cd
+020b 1d09 e38c 2ea9 5634 04a3 2085 c3eb de05 666b 72fa c785 a9fc 2995 e5ea 9ba1 4e2a 1b1e 7cf9 872c ba5b a5a9 58be 8532
+e8d8 046a 6a8c b653 fa08 dab0 fbb7 bbf5 c986 7cb3 f79f 246a dd33 385e 9eeb 47cd bf46 8899 a7bd 5d84 08ed a989 1fb0 3e47
+fef5 6703 f38b 42d3 9512 6d03 6c1e cc34 8cad c91b 4113 20f0 b6bc 49b8 e754 1e0c 789e e459 2263
 22c80566 YAYX  matrix · yay -Syu
 287ee739 ▍SYNC    Synchronizing package databases...
 1ecd2762          core                 842.1 KiB  38.4 MiB/s 00:00  ──────────────◉ 100%
@@ -68,6 +68,7 @@ f1df047d    ⊞ Updating module dependencies
 4c32f0b3    ◈ Updating initramfs           linux 7.3.8-arch1-1 · ◉ sealed · 3 s
 55c5359e    ⊙ Signing EFI binaries         ◉ sealed
 396ef255    ◎ Performing snapper post snapshots for the following …  Snapshot #2432 root
+e2bde459
 1270bb97                  ﾈｴﾂｺｾﾆｴﾅﾍﾆ        ﾏﾋﾒﾓﾋﾘｵﾙ            ﾙﾛｲｴﾖﾙ
 f32deb4c                          ﾌﾐ                ﾍﾉ        ｱﾏ      ｲｼ
 0dbc5d86                        ｽﾀ                  ｱﾈ        ﾋｵ      ｾﾀ
@@ -75,12 +76,12 @@ cd68762a                      ｲｳ              ﾓﾌｾｲｿﾚ            
 d8cf7983                      ﾌｱ                    ﾚｵ        ﾋﾛ      ﾇﾃ
 dffb5c1c                    ﾅﾐ        ｶｷﾈｺ          ｳﾐ  ｹﾔﾅﾛ  ｸｸ      ﾒﾙ
 228cb2eb                    ｵﾌ        ｷｴﾄﾐ  ｿｺﾐﾂｺｽﾍｶ    ﾜﾌﾎﾍ    ﾘｹﾚﾕｾﾉ
+e2bde459
 c5a7d7e3                                linux · new kernel
 e2bde459
-7dd68a48                                       ｱｹ   ｷﾊ
-16b5c444                              ｼｹﾀﾑﾓﾛﾛﾎﾆﾒｶｹﾖﾎｹｼｹﾂｱｱﾎｺﾜ
-9c855f0d                           ﾁﾍﾂｷｴｶﾈｽｲﾑﾇｸｺｺｽﾎｵｱｾﾓﾜｻﾎﾕｳﾌﾅﾑﾛ
-508c4e90                              ﾌﾜｼｲｱﾛｺﾈﾕｻﾄﾋﾕﾓﾖﾏﾌﾄﾓｱｲﾈﾘ
+907ed52d                                          ⣶⡄
+3286196e                                  ⢀⣠⣤⣤⠤⠶⠶⠶⣿⣷⡤⣤⣤⣄⡀
+1897b20f                                  ⠘⠓⠶⠶⠶⠶⠶⠶⠿⠿⠷⠶⠶⠚⠃
 7a629619    ──────────────────────────────────────────────────────────────────────────━
 bc3c6694    ✓ 11 of 11 packages in 00:14 · 11 upgraded · 7 hooks · reboot recommended
 d607f09c ╭─ REPORT · 1.7 GiB reclaimable ──────────────────────────────────────────────╮

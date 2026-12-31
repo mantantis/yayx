@@ -26,7 +26,9 @@ const rgb = theme.rgb;
 const reset = text.reset;
 const noise = @import("bars.zig").noise;
 const rabbit = @import("rabbit.zig");
+const kitty = @import("kitty.zig");
 const Rabbit = rabbit.Rabbit;
+const Sheet = rabbit.Sheet;
 
 /// What the theme does on top of its picture. The first three are there from the start.
 pub const Fx = struct {
@@ -124,8 +126,13 @@ const Grid = struct {
     }
 
     fn rail(g: Grid, x: usize, y: usize, w: usize, part: f64) void {
+        g.track(x, y, w, part, false);
+    }
+
+    /// `back`: it comes from the right.
+    fn track(g: Grid, x: usize, y: usize, w: usize, part: f64, back: bool) void {
         const head: usize = text.idx(text.halfEven(text.clamp01(part) * flt(w -| 1), 1));
-        for (0..w) |i| g.set(@intCast(x + i), @intCast(y), if (i == head) "━" else "─", if (i == head) pale else if (i < head) lerp(deep, green, flt(i) / flt(@max(1, head))) else unlit);
+        for (0..w) |i| g.set(@intCast(if (back) x + w - 1 - i else x + i), @intCast(y), if (i == head) "━" else "─", if (i == head) pale else if (i < head) lerp(deep, green, flt(i) / flt(@max(1, head))) else unlit);
     }
 
     /// Without what is empty at the end of a line.
@@ -288,93 +295,89 @@ pub fn pills(x: Ctx) Error![]const u8 {
 
 // -- the rabbit -------------------------------------------------------------------------
 
-/// The one in the picture, and a small one for the end.
-pub const Den = struct { rabbit: Rabbit, small: Rabbit };
+/// What a run keeps of it.
+pub const Den = struct { rabbit: Rabbit = .{} };
 
-const Pose = struct {
-    /// Its corner in the picture, and the first row that hides it.
-    x: i64 = 0,
-    y: i64 = 0,
-    below: i64 = 1 << 20,
-    t: f64,
-    /// 0 to 1: how much of it can be told from the rain.
-    clear: f64 = 1,
-    /// Seconds since the last package.
-    since: f64 = 9,
-    flash: f64 = 0,
-    /// The run broke off.
-    torn: bool = false,
+/// The rabbit runs along the rail, always after the light at its end.
+pub const Walk = struct {
+    /// Its middle, in cells.
+    x: ?f64 = null,
+    left: bool = false,
+    leap: ?struct { from: f64, to: f64, t0: f64, long: f64 } = null,
+
+    /// Shorter ways are not worth getting up for.
+    const least = 4;
+    const most = 14;
+    /// Whoever is this far behind has to hurry.
+    const late = 22;
+
+    fn go(k: *Walk, t: f64, to: f64) void {
+        if (k.x == null) k.x = to;
+        if (k.leap) |l| {
+            const u = (t - l.t0) / l.long;
+            k.x = l.from + (l.to - l.from) * text.clamp01(u);
+            if (u < 1) return;
+            k.leap = null;
+        }
+        const way = to - k.x.?;
+        if (@abs(way) < least) return;
+        k.left = way < 0;
+        const most_now: f64 = if (@abs(way) > late) late else most;
+        const far = std.math.clamp(way, -most_now, most_now);
+        k.leap = .{ .from = k.x.?, .to = k.x.? + far, .t0 = t, .long = if (@abs(way) > late) 0.24 else 0.26 + 0.014 * @abs(far) };
+    }
+
+    /// 0 to 1 while it is in the air.
+    fn part(k: Walk, t: f64) ?f64 {
+        const l = k.leap orelse return null;
+        return text.clamp01((t - l.t0) / l.long);
+    }
+
+    fn arc(u: f64, far: f64) f64 {
+        return @min(0.8, 0.2 + 0.05 * far) * @sin(std.math.pi * u);
+    }
 };
 
-/// Marks what it covers in `solid`.
-fn portrait(g: Grid, x: Ctx, cols: usize, dots: []const rabbit.Dot, o: Pose, solid: []bool) void {
-    const pink = x.k.p.pink;
-    const blink = @mod(o.t, 4.3) < 0.14;
-    const hot = @exp(-o.since * 3);
-    for (dots, 0..) |d, i| {
-        if (d.kind == .none) continue;
-        const nx: i64 = @intCast(i % cols);
-        const ny: i64 = @intCast(i / cols);
-        const y = ny + o.y;
-        if (y >= o.below) continue;
-        const shift: i64 = if (o.torn) 3 + if (noise(@divFloor(ny, 2), 91, 0) > 0.45) text.int(noise(ny, 92, 0) * 13) - 6 else 0 else 0;
-        const cell = g.at(nx + o.x + shift, y) orelse continue;
-        const born = 0.08 + 0.84 * noise(nx, ny, 72);
-        const there = smooth(born - 0.08, born + 0.08, o.clear);
-        const v = @as(f64, d.light) * (0.92 + 0.16 * noise(nx, ny, text.int(o.t * 3)));
-        var c = switch (d.kind) {
-            .ear => lerp(lerp(black, pink, 0.4 + 0.75 * v), rgb(255, 225, 242), 0.7 * hot),
-            .eye => if (blink) lerp(deep, green, 0.3) else pink,
-            else => blk: {
-                const shade = lerp(lerp(black, deep, 0.4 + v * 3), if (o.torn) pink else lerp(green, pale, 0.72), (v - 0.1) * 2.1);
-                break :blk lerp(shade, white, (v - 0.4) * 1.6);
-            },
-        };
-        if (o.clear < 1) c = lerp(c, white, 0.7 * @exp(-std.math.pow(f64, (o.clear - born) / 0.05, 2)));
-        c = lerp(c, white, @min(0.8, o.flash * (0.12 + 1.1 * v)));
-        if (there < 0.06) { // no more than a shadow in the rain
-            cell.fg = lerp(cell.fg, black, 0.45);
-            if (cell.s[0] == ' ') cell.* = .{ .s = kana(nx, ny, o.t * 0.7), .fg = lerp(black, deep, 0.5) };
-            continue;
-        }
-        solid[(@intFromPtr(cell) - @intFromPtr(g.c.ptr)) / @sizeOf(Cell)] = true;
-        const strong: f64 = if (d.kind == .eye and !blink) 1 else @min(0.8, 0.08 + 0.74 * v);
-        cell.* = .{ .s = kana(nx, ny, o.t * 0.7), .fg = lerp(deep, c, there), .bg = lerp(black, c, strong * there) };
-    }
+fn stride(u: f64) rabbit.Pose {
+    return .{ .run = @intFromFloat(@round(text.clamp01(u) * (rabbit.strides - 1))) };
 }
 
-/// Where the rabbit goes, and everything else comes from.
-const Hole = struct {
-    x: i64,
-    y: i64,
-    rx: f64,
-    ry: f64,
-
-    fn of(w: usize, rows: usize) Hole {
-        return .{ .x = @intCast(w / 2), .y = if (rows > 15) 17 else 11, .rx = if (rows > 15) 19 else 13, .ry = if (rows > 15) 2.6 else 1.6 };
-    }
-
-    /// The far edge, or the near one, which hides what stands in the hole.
-    fn edge(o: Hole, g: Grid, open: f64, t: f64, near: bool) void {
-        if (open <= 0) return;
-        const rx = o.rx * open;
-        const high: i64 = text.int(o.ry) + 1;
-        var y = -high;
-        while (y <= high) : (y += 1) {
-            if ((y > 0) != near) continue;
-            var x = -text.int(rx) - 1;
-            while (x <= text.int(rx) + 1) : (x += 1) {
-                const r = std.math.hypot(flt(x) / rx, flt(y) / (o.ry * open));
-                if (r > 1.08) continue;
-                const rim = smooth(0.68, 1, r);
-                const c = g.at(o.x + x, o.y + y) orelse continue;
-                const beat = 0.75 + 0.25 * @sin(t * 1.7 - flt(x) * 0.18);
-                const hue = lerp(lerp(black, deep, 0.35), if (near) green else lerp(deep, green, 0.55), rim * beat);
-                c.* = .{ .s = kana(x, y, t * 0.6), .fg = hue, .bg = lerp(black, hue, 0.14 * rim) };
+/// Puts what is on the sheet over the rain, and marks it in `solid`. Returns what has to be sent first.
+fn lay(g: Grid, x: Ctx, s: Sheet, solid: []bool, final: bool) Error![]const u8 {
+    const pic: ?kitty.Pixels.Sprite = if (x.px) |px| try px.sprite(g.a, .{ .w = s.cols * s.cell.w, .h = s.rows * s.cell.h, .px = try s.rgba() }, s.cols, s.rows, final) else null;
+    for (0..s.rows) |row| {
+        var on = false;
+        for (0..s.cols) |col| {
+            const cell = g.at(@intCast(s.x + col), @intCast(s.y + row)) orelse continue;
+            if (pic) |p| {
+                // no cell far to the right can say on its own which one it is
+                on = s.any(col, row) or on and col >= kitty.Pixels.Sprite.named or col + 1 == kitty.Pixels.Sprite.named and s.cols > kitty.Pixels.Sprite.named;
+                if (!on) continue;
+                cell.* = .{ .s = try kitty.Pixels.Sprite.cellOf(g.a, col, row), .fg = p.color() };
+            } else {
+                const d = s.braille(col, row) orelse {
+                    if (s.any(col, row)) cell.* = .{};
+                    continue;
+                };
+                var b: text.Buf = .empty;
+                try text.braille(g.a, &b, d.bits);
+                cell.* = .{ .s = b.items, .fg = d.c };
             }
+            solid[(@intFromPtr(cell) - @intFromPtr(g.c.ptr)) / @sizeOf(Cell)] = true;
         }
     }
-};
+    return if (pic) |p| p.head else "";
+}
+
+/// The piece of the picture between two columns, down to its last row.
+fn sheet(g: Grid, x: Ctx, rows: usize, from: f64, to: f64, high: usize) Error!Sheet {
+    const left = text.idx(@max(0, @floor(from)));
+    const right = @min(g.w, text.idx(@max(0, @ceil(to))));
+    return .init(g.a, left, rows -| high, @max(1, right -| left), @min(high, rows), if (x.px) |px| px.cell else null);
+}
+
+/// Where everything else comes from at the end.
+const Mouth = struct { x: i64, y: i64 };
 
 const jump_from = 0.3;
 /// When it is gone, and the rest begins.
@@ -382,30 +385,28 @@ const jump_to = 1.05;
 /// The same without a rabbit.
 const calm_to = 0.3;
 
-/// Out of the crouch, over the picture and down into the hole.
-fn jump(g: Grid, x: Ctx, den: *Den, keep: Allocator, hole: Hole, q: f64, t: f64, solid: []bool) Error!void {
-    const r = &den.rabbit;
-    const rows = flt(r.rows);
-    const cx = flt(r.cols) / 2 + (flt(hole.x) - flt(r.cols) / 2) * q;
-    const cy = rows * 0.55 + (flt(hole.y) + rows * 0.45 - rows * 0.55) * q * q * q - rows * 0.3 * @sin(std.math.pi * @min(1, q * 1.15));
-    portrait(g, x, r.cols, try r.leap(keep, q * 1.05), .{
-        .x = text.int(cx - flt(r.cols) / 2),
-        .y = text.int(cy - rows / 2),
-        .below = if (q > 0.45) hole.y + 1 else 1 << 20,
+/// To the hole in a few leaps, the last one ends in it. `q` 0 to 1.
+fn dive(s: Sheet, den: *Den, keep: Allocator, from: f64, h: Sheet.Hole, floor: f64, q: f64, t: f64) Error!void {
+    const way = h.x - from;
+    const n = @max(1, @ceil(@abs(way) / 18));
+    const i = @min(n - 1, @floor(q * n));
+    const u = q * n - i;
+    const last = i == n - 1;
+    const far = @abs(way) / n;
+    try s.rabbit(&den.rabbit, keep, stride(if (last) @min(1, u * 1.2) else u), .{
+        .x = from + way * (i + u) / n,
+        .y = floor - Walk.arc(u, far) + if (last) 5 * u * u * u else 0,
+        .left = way < 0,
         .t = t,
-    }, solid);
-}
-
-/// The side it shows, going back and forth.
-fn swing(t: f64) f64 {
-    return 0.55 - 0.45 * @cos(t * 0.5);
+        .hole = if (last and u > 0.5) h else null,
+    });
 }
 
 // -- lightning, rockets, shock wave ---------------------------------------------------------
 
 const Bolt = struct { from: [2]i64, to: [2]i64, age: f64, seed: i64, big: bool };
 
-/// A small one ends at the rabbit, lightning goes across it.
+/// It ends at the rabbit, if there is one in its way.
 fn bolt(g: Grid, x: Ctx, h: i64, solid: []const bool, o: Bolt) void {
     if (o.age < 0 or o.age >= @as(f64, if (o.big) 0.42 else 0.2)) return;
     const n: usize = @max(1, @abs(o.from[0] - o.to[0]));
@@ -434,7 +435,7 @@ fn bolt(g: Grid, x: Ctx, h: i64, solid: []const bool, o: Bolt) void {
 const rocket_count = 17;
 
 /// They come out of the hole.
-fn rockets(g: Grid, x: Ctx, h: usize, hole: Hole, t: f64, solid: []const bool) void {
+fn rockets(g: Grid, x: Ctx, h: usize, hole: Mouth, t: f64, solid: []const bool) void {
     const hues = [5]Rgb{ green, x.k.p.pink, x.k.p.cyan, x.k.p.pink, green };
     const w = flt(g.w);
     for (0..rocket_count) |i| {
@@ -554,8 +555,7 @@ pub const Show = struct {
     t: f64 = 0,
     at: ?f64 = null,
     frozen: ?f64 = null,
-    /// How clear the rabbit is. Small updates are done at once, it takes its time.
-    clear: f64 = 0,
+    walk: Walk = .{},
 };
 
 /// For what is said without a grid.
@@ -565,11 +565,18 @@ const still_seconds = 1.1;
 /// How far the list reaches when it has the left side.
 const list_cols = 44;
 
+/// Rows it has without a rabbit.
+const full = 13;
+/// The rabbit gets along with less, but its hole at the end needs room below the number.
+const low = 11;
+const ending = 14;
+/// Rows of the list above the rabbit.
+const list_rows = 7;
+
 /// Rows of the picture that fit the window, null when there is no room for one.
 pub fn pictureRows(x: Ctx) ?usize {
-    if (x.k.fx.matrix.rabbit and x.rows >= 28 and span(x) >= 77) return 21; // with something beside it
-    if (x.rows >= 18 and span(x) >= 44) return 13;
-    return null;
+    if (x.rows < 18 or span(x) < 44) return null;
+    return if (x.k.fx.matrix.rabbit) low else full;
 }
 
 /// How long the finale takes, 0 without one.
@@ -616,16 +623,6 @@ pub fn bare(version: []const u8) []const u8 {
 /// `bow`: seconds since everything was done. Null while something still works.
 pub fn forge(s: *stages.Forge, x: Ctx, run: *stages.Run, now: f64, bow: ?f64) Error!List {
     const a = x.a;
-    const rows = pictureRows(x) orelse 13;
-    if (run.den == null or run.den.?.rabbit.rows != rows) {
-        run.den = try run.keep.create(Den);
-        run.den.?.* = .{ .rabbit = .size(rows), .small = .size(13) };
-    }
-    const den = run.den.?;
-    const h = &den.rabbit;
-    const fx = x.k.fx.matrix;
-    const w = span(x);
-    const g: Grid = try .init(a, w, rows + 2);
     const n = @max(1, s.n);
     var done: usize = 0;
     var last: ?struct { nr: usize, it: stages.Forge.Item } = null;
@@ -638,8 +635,14 @@ pub fn forge(s: *stages.Forge, x: Ctx, run: *stages.Run, now: f64, bow: ?f64) Er
     }
     const cur = s.items.get(s.cur);
     const torn = bow != null and done < n;
+    const leaves = bow != null and !torn;
     const part: f64 = if (cur) |it| (if (it.t1 != null) 0 else flt(it.pct) / 100) else 0;
     const frac = @min(1.0, (flt(done) + part) / flt(n));
+
+    const fx = x.k.fx.matrix;
+    const rows = if (leaves and fx.rabbit) ending else pictureRows(x) orelse full;
+    const w = span(x);
+    const g: Grid = try .init(a, w, rows + 2);
 
     // time, which a snapshot may stop
     const show = &s.show;
@@ -652,114 +655,126 @@ pub fn forge(s: *stages.Forge, x: Ctx, run: *stages.Run, now: f64, bow: ?f64) Er
     const held = if (show.frozen) |since| now - since else null;
     const still = held != null and held.? < still_seconds;
     if (!still) show.t += dt;
-    show.clear = if (bow != null) @min(1, frac) else @min(frac, show.clear + dt * 1.1);
     const calm = 1 - smooth(0.2, 1.6, bow orelse 0);
     if (!still) show.rain.go(now, 0.62) else show.rain.at = now;
     if (bow == null or calm > 0) rain(g, .{ .h = rows, .t = show.t, .flow = show.rain.flow, .power = 0.62 * calm, .light = if (still) 0.85 else 0.5 * calm, .rare = x.k.p.pink });
 
-    var turn = swing(show.t);
-    if (still) turn += (@as(f64, if (turn > 0.5) 0 else 1) - turn) * @sin(std.math.pi * smooth(0, still_seconds, held.?)); // only the camera moves
-    if (bow) |f| turn += (1 - turn) * smooth(0, 0.25, f);
     const since = if (last) |l| now - l.it.t1.? else 9;
     const big = if (last) |l| l.it.kind != .remove and run.majors.contains(l.it.name) else false;
-    const leaves = bow != null and !torn;
     const begins: f64 = if (fx.rabbit) jump_to else calm_to;
     const gone = leaves and bow.? >= begins;
-    var hole: Hole = .of(w, rows);
-    if (!fx.rabbit) hole.y = @intCast(rows); // everything comes from below then
-    const open = if (leaves and fx.rabbit) smooth(0, 0.35, bow.?) else 0;
+    const pit: Sheet.Hole = .{ .x = flt(w / 2) + 0.5, .y = flt(rows) - 0.9, .open = if (leaves) smooth(0, 0.35, bow.?) else 0 };
+    // without a rabbit everything comes from below
+    const mouth: Mouth = .{ .x = @intCast(w / 2), .y = @intCast(if (fx.rabbit) rows - 1 else rows) };
     const solid = try a.alloc(bool, g.c.len);
     @memset(solid, false);
+
+    // packages take it to the right, hooks back again
+    const hooked = if (hooks) |k| k.part(now) else null;
+    var send: []const u8 = "";
+    if (fx.rabbit) {
+        const half = 5.0;
+        const way = if (hooked) |p| 1 - p else frac;
+        if (bow == null and !still) show.walk.go(show.t, half + way * (flt(w) - 2 * half));
+        const at = show.walk.x orelse half;
+        const floor = flt(rows);
+        const keep = run.keep;
+        if (run.den == null) {
+            run.den = try keep.create(Den);
+            run.den.?.* = .{};
+        }
+        const den = run.den.?;
+        const reach = flt(rabbit.long) / 2 + 0.5;
+        if (gone) {
+            // it wants to know how it went
+            const peek = smooth(0.95, 1.35, bow.? - begins);
+            const p = try sheet(g, x, rows, pit.x - reach, pit.x + reach, 5);
+            p.hole(pit, false);
+            if (peek > 0) try p.rabbit(&den.rabbit, keep, .peek, .{ .x = pit.x, .y = pit.y + 2.85 + 2.6 * (1 - peek), .size = 1.25, .t = if (bow.? > 100) 1 else show.t, .hole = pit });
+            p.hole(pit, true);
+            send = try lay(g, x, p, solid, bow.? > 100);
+        } else if (leaves) {
+            const p = try sheet(g, x, rows, @min(at, pit.x) - reach, @max(at, pit.x) + reach, 5);
+            p.hole(pit, false);
+            if (bow.? < jump_from) {
+                try p.rabbit(&den.rabbit, keep, .{ .sit = .{ .twitch = true } }, .{ .x = at, .y = floor, .left = pit.x < at, .t = show.t });
+            } else try dive(p, den, keep, at, pit, floor, (bow.? - jump_from) / (jump_to - jump_from), show.t);
+            p.hole(pit, true);
+            send = try lay(g, x, p, solid, false);
+        } else {
+            const p = try sheet(g, x, rows, at - reach, at + reach, 5);
+            const air = if (torn) null else show.walk.part(show.t);
+            var side: u8 = 0;
+            if (still) side = @intFromFloat(@round(@sin(std.math.pi * smooth(0, still_seconds, held.?)) * (rabbit.sides - 1))); // only the camera moves
+            const pose: rabbit.Pose = if (air) |u| stride(u) else .{ .sit = .{ .side = side, .twitch = !still and !torn and (@mod(show.t, 5.7) < 0.16 or @mod(show.t, 5.7) > 0.3 and @mod(show.t, 5.7) < 0.42) } };
+            try p.rabbit(&den.rabbit, keep, pose, .{
+                .x = at,
+                .y = if (air) |u| floor - Walk.arc(u, @abs(show.walk.leap.?.to - show.walk.leap.?.from)) else floor,
+                .left = show.walk.left,
+                .t = show.t,
+                .torn = if (torn) x.k.p.pink else null,
+            });
+            send = try lay(g, x, p, solid, torn);
+        }
+    }
     if (gone) {
         const f = bow.? - begins;
-        if (fx.wave and f < 1.3) wave(g, rows, flt(hole.x), if (fx.rabbit) flt(hole.y) else flt(rows / 2), f, solid);
-        if (fx.rockets) rockets(g, x, rows, hole, f, solid);
-    }
-    hole.edge(g, open, show.t, false);
-    const dots: []const rabbit.Dot = if (!fx.rabbit) &.{} else try h.sit(run.keep, turn, !still and (since < 0.18 or @mod(show.t, 5.7) < 0.16));
-    if (!fx.rabbit) {} else if (leaves and bow.? >= jump_from) {
-        if (!gone) try jump(g, x, den, run.keep, hole, (bow.? - jump_from) / (jump_to - jump_from), show.t, solid);
-    } else {
-        var pose: Pose = .{ .t = show.t, .clear = @min(1, 0.1 + show.clear * 0.95), .since = since, .torn = torn, .y = if (leaves and bow.? > 0.12) 1 else 0 };
-        if (fx.bolts and bow == null) pose.flash = @as(f64, if (big) 0.8 else 0.12) * @exp(-since * 9);
-        portrait(g, x, h.cols, dots, pose, solid);
+        if (fx.wave and f < 1.3) wave(g, rows, flt(mouth.x), if (fx.rabbit) flt(mouth.y) else flt(rows / 2), f, solid);
+        if (fx.rockets) rockets(g, x, rows, mouth, f, solid);
     }
 
-    const side = if (fx.rabbit) h.cols + 3 else 0;
-    const room = w -| side;
-    const panel = room >= 28;
-    if (panel and !leaves) {
+    if (!leaves) {
         // the list pushes the rain aside
-        const from = if (fx.rabbit) 2 * rows / 15 else 0;
-        for (from..rows - from) |y| for (side -| 1..w) |cx| {
+        const list: usize = if (fx.rabbit) list_rows else rows - 1;
+        for (0..if (fx.rabbit) list_rows else rows) |y| for (0..w) |cx| {
+            if (solid[y * w + cx]) continue;
             const c = g.at(@intCast(cx), @intCast(y)).?;
-            c.fg = lerp(c.fg, black, if (fx.rabbit) 0.72 else 0.8 * (1 - smooth(list_cols - 12, list_cols + 8, flt(cx))));
+            c.fg = lerp(c.fg, black, 0.8 * (1 - smooth(list_cols - 12, list_cols + 8, flt(cx))));
         };
-        const top: usize = if (rows > 15) 2 else 0;
-        const list = rows - top - @as(usize, if (rows > 15) 5 else 1);
         if (hooks) |k| {
-            try hookList(g, x, k, side, top, list, room, show.t, now);
-        } else try packageList(g, s, x, run, side, top, list, room, show.t);
+            if (fx.rabbit) try hookLines(g, x, k, w, show.t, now) else try hookList(g, x, k, 0, 0, list, w, show.t, now);
+        } else try packageList(g, s, x, run, 0, 0, list, w, show.t);
+        if (bow == null and fx.bolts) if (last) |l| { // out into the rain, or after the rabbit
+            const y: i64 = @intCast(1 + @min(list -| 2, @min(s.items.count(), list) -| 2));
+            const to: [2]i64 = if (fx.rabbit) .{ text.int(show.walk.x orelse 0), @intCast(rows - 2) } else .{ @intCast(w - 1), text.int(noise(@intCast(l.nr), 95, 0) * flt(rows - 1)) };
+            bolt(g, x, @intCast(rows), solid, .{ .from = .{ @intCast(@min(list_cols, w / 2)), y }, .to = to, .age = since, .seed = @intCast(l.nr), .big = big });
+        };
     }
-    if (bow == null and fx.bolts and !fx.rabbit) if (last) |l| { // out into the rain
-        const list = rows - 1;
-        const y = 1 + @min(list -| 2, @min(s.items.count(), list) -| 2);
-        const to = text.int(noise(@intCast(l.nr), 95, 0) * flt(rows - 1));
-        bolt(g, x, @intCast(rows), solid, .{ .from = .{ @intCast(@min(list_cols, w / 2)), @intCast(y) }, .to = .{ @intCast(w - 1), to }, .age = since, .seed = @intCast(l.nr), .big = big });
-    };
-    if (bow == null and fx.bolts) if (last) |l| for (dots, 0..) |d, i| if (d.kind == .ear) { // into the tip of an ear
-        const list = rows - @as(usize, if (rows > 15) 7 else 1);
-        const y = if (!panel) rows / 2 else @as(usize, if (rows > 15) 3 else 1) + @min(list -| 2, @min(s.items.count(), list) -| 2);
-        bolt(g, x, @intCast(rows), solid, .{ .from = .{ @intCast(if (panel) side - 2 else w - 1), @intCast(y) }, .to = .{ @intCast(i % h.cols), @intCast(i / h.cols) }, .age = since, .seed = @intCast(l.nr), .big = big });
-        break;
-    };
     if (gone) {
         const what = try headline(s, x, run);
         const f = bow.? - begins - @as(f64, if (fx.rockets) 0.5 else 0.05);
         var word = what[0];
         while (wide(word) > w) word = word[0 .. std.mem.lastIndexOfScalar(u8, word, '.') orelse break];
-        const y0: i64 = if (rows > 15 or !fx.rabbit) 2 else 0;
+        const y0: i64 = if (fx.rabbit) 1 else 2;
         if (wide(word) <= w) { // rises from below
             const x1: i64 = @intCast((w - wide(word)) / 2);
             for (try lit(a, word)) |c| {
                 const u = f - 0.35 * noise(@divFloor(c.x, 2), 31, 0) - 0.05 * flt(6 - c.y);
                 if (u <= 0) continue;
                 const to = y0 + c.y;
-                const y = to + text.int(flt(hole.y - to) * (1 - smooth(-0.15, 0.3, u)));
-                g.set(x1 + c.x, y, kana(c.x, c.y, @min(3, f) * 0.5), lerp(pale, green, u * 2));
+                const y = to + text.int(flt(mouth.y - to) * (1 - smooth(-0.15, 0.3, u)));
+                const col = x1 + c.x;
+                if (y != to and y >= 0 and y < rows and solid[@as(usize, @intCast(y)) * w + @as(usize, @intCast(col))]) continue;
+                g.set(col, y, kana(c.x, c.y, @min(3, f) * 0.5), lerp(pale, green, u * 2));
             }
             // a number cut short stands in full in the line below
             const said = if (word.len == what[0].len) what[1] else if (std.mem.indexOf(u8, what[1], " · ")) |dot| try fmt(a, "{s} {s}{s}", .{ what[1][0..dot], what[0], what[1][dot..] }) else what[1];
             const line = try text.fit(a, said, w);
-            if (f > 0.7) _ = g.decode((w - text.count(line)) / 2, @intCast(y0 + @as(i64, if (y0 > 0) 8 else 7)), line, (f - 0.7) * 1.6, f, dim);
+            if (f > 0.7) _ = g.decode((w - text.count(line)) / 2, @intCast(y0 + 8), line, (f - 0.7) * 1.6, f, dim);
         }
-        // it wants to know how it went
-        const peek = if (fx.rabbit) smooth(0.95, 1.35, f) else 0;
-        const up: i64 = if (rows > 15) 7 else 4;
-        if (peek > 0) portrait(g, x, den.small.cols, try den.small.sit(run.keep, 0, false), .{
-            .x = hole.x - @as(i64, @intCast(den.small.cols / 2)),
-            .y = hole.y + 1 - text.int(flt(up) * peek),
-            .below = hole.y + 1,
-            .t = if (bow.? > 100) 1 else show.t, // the last picture has its eyes open
-        }, solid);
     }
-    hole.edge(g, open, show.t, true);
 
-    const hooked = if (hooks) |k| k.part(now) else null;
-    g.rail(0, rows, w, if (leaves) 1 else hooked orelse frac);
-    try status(g, s, x, run, .{ .y = rows + 1, .done = done, .n = n, .counts = &counts, .panel = panel, .final = bow != null, .torn = torn, .still = still, .t = show.t, .now = now });
+    g.track(0, rows, w, if (leaves) 1 else hooked orelse frac, fx.rabbit and hooked != null and !leaves);
+    try status(g, s, x, .{ .y = rows + 1, .done = done, .n = n, .counts = &counts, .final = bow != null, .torn = torn, .still = still, .t = show.t, .now = now });
     var out: List = .empty;
     try g.into(&out);
+    if (send.len > 0) out.items[0] = try std.mem.concat(a, u8, &.{ send, out.items[0] });
     return out;
 }
 
-fn sq64(v: f64) f64 {
-    return v * v;
-}
+const Status = struct { y: usize, done: usize, n: usize, counts: *const std.EnumArray(lines.Kind, usize), final: bool, torn: bool, still: bool, t: f64, now: f64 };
 
-const Status = struct { y: usize, done: usize, n: usize, counts: *const std.EnumArray(lines.Kind, usize), panel: bool, final: bool, torn: bool, still: bool, t: f64, now: f64 };
-
-fn status(g: Grid, s: *stages.Forge, x: Ctx, run: *stages.Run, o: Status) Error!void {
+fn status(g: Grid, s: *stages.Forge, x: Ctx, o: Status) Error!void {
     const a = x.a;
     const word = text.plural(o.n, x.t("package", "Paket"), x.t("packages", "Pakete"));
     if (o.final) {
@@ -778,19 +793,15 @@ fn status(g: Grid, s: *stages.Forge, x: Ctx, run: *stages.Run, o: Status) Error!
         };
         return;
     }
-    if (s.after) |k| {
+    if (s.after != null) {
         const at = g.write(0, o.y, try fmt(a, "✓ {d} {s}", .{ o.done, word }), dim) + 2;
         if (o.still) {
             _ = g.write(at, o.y, x.t("◎ Snapshot. Time stands still.", "◎ Schnappschuss. Die Zeit steht."), pale);
-        } else if (!o.panel and k.hooks.items.len > 0) {
-            _ = g.write(at, o.y, try text.fit(a, k.hooks.items[k.hooks.items.len - 1].desc, g.w -| at), green);
         } else _ = g.write(at, o.y, x.t("Hooks are running", "Hooks laufen"), green);
         return;
     }
     if (s.n == 0) return;
-    const at = g.write(0, o.y, try fmt(a, "{d}/{d} {s}", .{ @max(1, s.cur), o.n, word }), dim) + 2;
-    if (o.panel) return;
-    if (s.items.get(s.cur)) |it| _ = g.decode(at, o.y, try text.fit(a, it.name, g.w -| at), flt(it.pct) / 100, o.t, if (run.majors.contains(it.name)) x.k.p.pink else ink);
+    _ = g.write(0, o.y, try fmt(a, "{d}/{d} {s}", .{ @max(1, s.cur), o.n, word }), dim);
 }
 
 /// Appends if there is room for all of it.
@@ -811,6 +822,25 @@ fn packageList(g: Grid, s: *const stages.Forge, x: Ctx, run: *stages.Run, side: 
         const at = g.decode(side + 2, y, name, if (now_on) flt(it.pct) / 100 else 1, t, if (major) x.k.p.pink else if (now_on) ink else dim) + 2;
         const v = run.versions.get(it.name) orelse continue;
         if (!now_on and it.kind != .remove and at + text.count(v[1]) <= side + room) _ = g.write(at, y, v[1], if (major) lerp(black, x.k.p.pink, 0.6) else faint);
+    }
+}
+
+/// One line for each: there is a rabbit below.
+fn hookLines(g: Grid, x: Ctx, k: *stages.Hooks, room: usize, t: f64, now: f64) Error!void {
+    const all = k.hooks.items;
+    var done: usize = 0;
+    for (all) |h| done += @intFromBool(h.t1 != null);
+    _ = g.write(0, 0, try fmt(x.a, "HOOKS  {d}/{d}", .{ done, @max(k.n, all.len) }), green);
+    for (all[all.len -| (list_rows - 1)..], 1..) |*h, y| {
+        const busy = h.t1 == null;
+        _ = g.write(0, y, if (h.failed) "✗" else if (busy) "◌" else "◉", if (h.failed) x.k.p.pink else if (busy) pale else green);
+        const el = (h.t1 orelse now) - h.t0;
+        const name = try text.fit(x.a, std.mem.trimEnd(u8, h.desc, ". …"), room - 2);
+        const at = g.decode(2, y, name, if (busy) el * 2.5 else 1, t, if (busy) ink else dim) + 2;
+        const said = if (busy and h.usual != null)
+            try fmt(x.a, "{d:.0} s {s} {d:.0} s", .{ @floor(el), x.t("of the usual", "von sonst"), h.usual.? })
+        else if (busy) (if (el >= 1) try fmt(x.a, "{d:.0} s", .{@floor(el)}) else "") else try text.plain(x.a, try stages.Hooks.detail(x, h));
+        if (at + text.count(said) <= room) _ = g.write(at, y, said, faint);
     }
 }
 
