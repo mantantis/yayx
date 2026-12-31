@@ -22,7 +22,26 @@ the installation as a forge, and a report of what is left to do.*
 </div>
 
 <p align="center">
-  <img src="assets/demo.webp" alt="A system upgrade in yayx: manifest, download mountains, the forged blade, hooks and the report" width="880">
+  <a href="assets/demo.webp"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/film-mohawk-ii-still.webp">
+    <img src="assets/film-mohawk-ii.webp" alt="mohawk-ii: the Λ blade grows package by package until all 11 are installed" width="49%">
+  </picture></a>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/film-matrix-still.webp">
+    <img src="assets/film-matrix.webp" alt="matrix: a white rabbit runs along the bar and jumps down its hole, and the rain turns into the new kernel version" width="49%">
+  </picture><br>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/film-railgun-still.webp">
+    <img src="assets/film-railgun.webp" alt="railgun: every package is a shot onto its real size, major updates in pink" width="49%">
+  </picture>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/film-crt84-still.webp">
+    <img src="assets/film-crt84.webp" alt="crt84: a diskette is written, then the amber PC boots the new kernel from it" width="49%">
+  </picture>
+</p>
+
+<p align="center">
+  <sub>Four of eight themes: <code>mohawk-ii</code>, <code>matrix</code>, <code>railgun</code>, <code>crt84</code>. Click the first one for <a href="assets/demo.webp">a whole run</a>.</sub>
 </p>
 
 > **Early days.** yayx is young and in daily use on exactly one Arch laptop so far.
